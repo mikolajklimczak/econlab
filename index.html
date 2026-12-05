@@ -55,10 +55,6 @@
 
       <!-- Quick stats & Language Toggle -->
       <div class="flex items-center gap-3">
-        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-xl text-xs font-medium text-slate-600">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span data-i18n="status_apps_count">4 interactive simulators</span>
-        </div>
         <button onclick="toggleLanguage()" class="p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-indigo-600 rounded-xl transition flex items-center justify-center" title="Toggle language / Zmień język" aria-label="Toggle language">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
@@ -73,7 +69,7 @@
     <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
       <div class="max-w-3xl relative z-10">
         <span class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold mb-3 tracking-wide" data-i18n="hero_pill">
-          University economics laboratory
+          Economics laboratory
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display tracking-tight mb-3" data-i18n="hero_heading">
           Explore economic dynamics through interactive experimentation
@@ -84,7 +80,11 @@
         <div class="flex flex-wrap items-center gap-3 text-xs text-indigo-100">
           <span class="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
             <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-            <span data-i18n="feature_svg">Interactive SVG vectors</span>
+            <span data-i18n="feature_svg">Interactive visualisations</span>
+          </span>
+          <span class="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
+            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span data-i18n="feature_standalone">Tasks and quizzes</span>
           </span>
           <span class="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
             <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
@@ -246,21 +246,39 @@
         accentColor: 'blue'
       },
       {
+        id: 'substitution-income-effect',
+        folder: 'substitution-income-effect',
+        category: 'micro',
+        difficulty: 2,
+        order: 3,
+        title_en: 'Substitution & income effects (Hicksian decomposition)',
+        title_pl: 'Efekt substytucyjny i dochodowy (metoda Hicksa)',
+        badge_en: 'Consumer theory & utility',
+        badge_pl: 'Teoria konsumenta i użyteczność',
+        desc_en: 'Hicksian decomposition of price changes into substitution and income effects across normal, inferior, and hypothetical Giffen goods.',
+        desc_pl: 'Dekompozycja zmiany ceny na efekt substytucyjny i dochodowy metodą Hicksa dla dóbr zwykłych, podrzędnych oraz hipotetycznych dóbr Giffena.',
+        tags: ['Hicksian decomposition', 'Indifference curves', 'Normal vs inferior', 'Giffen paradox'],
+        tags_pl: ['Dekompozycja Hicksa', 'Krzywe obojętności', 'Dobra zwykłe i podrzędne', 'Paradoks Giffena'],
+        features_en: ['Compensated budget line', '3 good types', 'Step-by-step bundle coordinates'],
+        features_pl: ['Skompensowana linia budżetu', '3 typy dóbr', 'Współrzędne koszyków krok po kroku'],
+        accentColor: 'indigo'
+      },
+      {
         id: 'relevant-market',
         folder: 'relevant-market',
         category: 'io',
         difficulty: 3,
-        order: 3,
+        order: 4,
         title_en: 'Relevant market identification',
         title_pl: 'Identyfikacja rynku właściwego',
-        badge_en: 'Antitrust & SSNIP test',
-        badge_pl: 'Ochrona konkurencji i test SSNIP',
-        desc_en: 'Antitrust market delineation via SSNIP methodology, critical loss (CL) versus actual loss (AL), diversion matrices, and merger simulations.',
-        desc_pl: 'Wyznaczanie granic rynku właściwego w prawie konkurencji: test SSNIP, utrata krytyczna (CL) vs rzeczywista (AL), macierze dywersji i fuzje.',
-        tags: ['SSNIP test', 'Critical loss', 'Diversion ratios', 'Antitrust'],
-        tags_pl: ['Test SSNIP', 'Utrata krytyczna', 'Wskaźniki dywersji', 'Prawo konkurencji'],
-        features_en: ['Randomised 14-product orbital map', 'Monopoly pricing game', 'Algebraic appendix'],
-        features_pl: ['Losowa orbitalna mapa produktów', 'Gra cenowa monopolisty', 'Dodatek analityczny'],
+        badge_en: 'Competition policy & SSNIP',
+        badge_pl: 'Polityka konkurencji i test SSNIP',
+        desc_en: 'SSNIP test simulation, critical versus actual loss comparison (CL vs AL), demand diversion mapping, and monopolist merger boundaries.',
+        desc_pl: 'Symulacja testu SSNIP, porównanie krytycznej i rzeczywistej utraty sprzedaży (CL i AL), mapa odpływu popytu oraz granice rynku w fuzjach.',
+        tags: ['SSNIP test', 'Critical loss', 'Diversion ratio', 'Antitrust'],
+        tags_pl: ['Test SSNIP', 'Strata krytyczna (CL)', 'Odpływ popytu', 'Ochrona konkurencji'],
+        features_en: ['CL vs AL bar comparison', 'Spatial substitution map', '3–7 product scope generator'],
+        features_pl: ['Porównanie pasków CL i AL', 'Przestrzenna mapa substytucji', 'Generator rynku 3–7 produktów'],
         accentColor: 'emerald'
       },
       {
@@ -268,18 +286,18 @@
         folder: 'direct-network-effect',
         category: 'digital',
         difficulty: 2,
-        order: 4,
+        order: 5,
         title_en: 'Direct network effects & critical mass',
         title_pl: 'Bezpośrednie efekty sieciowe i masa krytyczna',
-        badge_en: 'Digital platforms & tipping',
-        badge_pl: 'Platformy cyfrowe i tipping',
-        desc_en: 'Self-fulfilling expectations dynamics (Katz & Shapiro), unstable critical thresholds (z1), standalone utility (u0), and platform penetration pricing.',
-        desc_pl: 'Dynamika samospełniających się oczekiwań (Katz i Shapiro), niestabilny próg masy krytycznej (z1), wartość autonomiczna (u0) i pricing.',
-        tags: ['Network externalities', 'Critical mass (z1)', 'Standalone utility', 'Platform tipping'],
-        tags_pl: ['Efekty sieciowe', 'Masa krytyczna (z1)', 'Wartość autonomiczna', 'Tipping platformy'],
-        features_en: ['Dynamic convergence engine', 'Subsidies vs standalone utility challenge', 'Dual-track concepts'],
-        features_pl: ['Silnik konwergencji dynamicznej', 'Wyzwanie: dopłaty vs u0', 'Dwa tory pojęciowe'],
-        accentColor: 'purple'
+        badge_en: 'Platform economics & Rohlfs model',
+        badge_pl: 'Ekonomia platform i model Rohlfsa',
+        desc_en: 'Dynamics of network adoption, tipping points (z1 and z2), standalone utility jumpstarts (u0), and dynamic penetration pricing.',
+        desc_pl: 'Dynamika adopcji sieci, punkty krytyczne (z1 i z2), wartość autonomiczna produktu (u0) oraz dynamiczne ceny penetracyjne.',
+        tags: ['Critical mass', 'Tipping point', 'Standalone utility', 'Network externalities'],
+        tags_pl: ['Masa krytyczna', 'Punkt krytyczny', 'Wartość autonomiczna (u0)', 'Efekty zewnętrzne'],
+        features_en: ['Rohlfs parabolic curve', 'Dynamic price ramp-up', 'Subsidy vs utility case'],
+        features_pl: ['Krzywa paraboliczna Rohlfsa', 'Dynamiczna rampa cenowa', 'Studium dopłat i wartości u0'],
+        accentColor: 'violet'
       }
     ];
 
@@ -288,12 +306,11 @@
         portal_title: 'Interactive Economics Lab',
         author_label: 'Author:',
         ai_note: 'AI support: Gemini',
-        status_apps_count: '4 interactive simulators',
-        hero_pill: 'University economics laboratory',
+        hero_pill: 'Economics laboratory',
         hero_heading: 'Explore economic dynamics through interactive experimentation',
         hero_desc: 'Autonomous, visual microeconomic models designed to bridge mathematical equations with market intuition. Test parameters, resolve case challenges, and verify insights in real time.',
-        feature_svg: 'Interactive SVG vectors',
-        feature_standalone: 'Zero dependencies',
+        feature_svg: 'Interactive visualisations',
+        feature_standalone: 'Tasks and quizzes',
         feature_bilingual: 'Bilingual (EN / PL)',
         search_placeholder: 'Search simulations, concepts, or models...',
         filter_label: 'Subject:',
@@ -308,26 +325,27 @@
         showing_prefix: 'Showing',
         showing_suffix: 'simulations',
         click_hint: 'Select any simulation to launch in a full interactive workspace',
-        launch_btn: 'Launch simulation',
-        features_heading: 'Core features:',
         empty_title: 'No simulations match your filter',
         empty_desc: 'Try broadening your search query or reset your subject category filter.',
         empty_reset_btn: 'Reset filters',
-        diff_easy: 'Introductory',
-        diff_med: 'Intermediate',
-        diff_hard: 'Advanced',
-        footer_text: 'Interactive Economics Simulator for Students. All rights reserved.'
+        footer_text: 'Interactive Economics Simulator for Students. All rights reserved.',
+        launch_btn: 'Launch lab',
+        cat_badge_micro: 'Microeconomics',
+        cat_badge_io: 'Industrial organization',
+        cat_badge_digital: 'Digital economy',
+        diff_1: 'Introductory',
+        diff_2: 'Intermediate',
+        diff_3: 'Advanced'
       },
       pl: {
         portal_title: 'Interaktywne laboratorium ekonomii',
         author_label: 'Autor:',
         ai_note: 'Wsparcie AI: Gemini',
-        status_apps_count: '4 interaktywne symulatory',
-        hero_pill: 'Uniwersyteckie laboratorium ekonomiczne',
-        hero_heading: 'Poznawaj zjawiska rynkowe poprzez interaktywny eksperyment',
-        hero_desc: 'Autonomiczne, wizualne modele mikroekonomiczne łączące zapis formalny z intuicją rynkową. Steruj parametrami, rozwiązuj zadania decyzyjne i weryfikuj wiedzę w czasie rzeczywistym.',
-        feature_svg: 'Wektory SVG w czasie rzeczywistym',
-        feature_standalone: 'Bez zewnętrznych bibliotek',
+        hero_pill: 'Laboratorium ekonomiczne',
+        hero_heading: 'Badaj dynamikę ekonomiczną poprzez interaktywne eksperymenty',
+        hero_desc: 'Autonomiczne, wizualne modele mikroekonomiczne łączące zapis matematyczny z intuicją rynkową. Testuj parametry, rozwiązuj zadania i weryfikuj wnioski na żywo.',
+        feature_svg: 'Interaktywne wizualizacje',
+        feature_standalone: 'Zadania i quizy',
         feature_bilingual: 'Dwujęzyczność (PL / EN)',
         search_placeholder: 'Szukaj symulacji, pojęć lub modeli...',
         filter_label: 'Przedmiot:',
@@ -336,63 +354,217 @@
         cat_io: 'Rynki i konkurencja',
         cat_digital: 'Gospodarka cyfrowa',
         sort_label: 'Sortuj według:',
-        sort_recommended: 'Kolejności w programie',
-        sort_title_asc: 'Tytułu (A-Z)',
-        sort_difficulty: 'Poziomu trudności',
-        showing_prefix: 'Prezentowane:',
-        showing_suffix: 'symulacje',
-        click_hint: 'Wybierz symulator, aby otworzyć pełne środowisko laboratoryjne',
-        launch_btn: 'Uruchom symulację',
-        features_heading: 'W module:',
-        empty_title: 'Brak symulacji spełniających wybrane kryteria',
-        empty_desc: 'Spróbuj zmienić wpisane hasło lub zresetuj filtr przedmiotowy.',
-        empty_reset_btn: 'Zresetuj filtry',
-        diff_easy: 'Podstawowy',
-        diff_med: 'Średniozaawansowany',
-        diff_hard: 'Zaawansowany',
-        footer_text: 'Interaktywne symulatory ekonomiczne dla studentów. Wszelkie prawa zastrzeżone.'
+        sort_recommended: 'Kolejność sylabusa',
+        sort_title_asc: 'Tytuł (A-Z)',
+        sort_difficulty: 'Poziom trudności',
+        showing_prefix: 'Wyświetlono',
+        showing_suffix: 'symulatorów',
+        click_hint: 'Wybierz dowolną symulację, aby otworzyć pełne środowisko robocze',
+        empty_title: 'Brak symulacji spełniających kryteria',
+        empty_desc: 'Zmień wyszukiwaną frazę lub zresetuj filtr kategorii przedmiotowej.',
+        empty_reset_btn: 'Resetuj filtry',
+        footer_text: 'Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.',
+        launch_btn: 'Otwórz laboratorium',
+        cat_badge_micro: 'Mikroekonomia',
+        cat_badge_io: 'Rynki i konkurencja',
+        cat_badge_digital: 'Gospodarka cyfrowa',
+        diff_1: 'Podstawowy',
+        diff_2: 'Średniozaawansowany',
+        diff_3: 'Zaawansowany'
       }
     };
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'pl' : 'en';
-      document.documentElement.lang = currentLang;
-
-      // Update text in static elements
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[currentLang][key]) {
-          el.innerHTML = translations[currentLang][key];
+    function getAccentClasses(accent) {
+      const map = {
+        indigo: {
+          badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+          btn: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+          borderHover: 'hover:border-indigo-300',
+          dot: 'bg-indigo-500'
+        },
+        blue: {
+          badge: 'bg-blue-50 text-blue-700 border-blue-200',
+          btn: 'bg-blue-600 hover:bg-blue-700 text-white',
+          borderHover: 'hover:border-blue-300',
+          dot: 'bg-blue-500'
+        },
+        emerald: {
+          badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          btn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+          borderHover: 'hover:border-emerald-300',
+          dot: 'bg-emerald-500'
+        },
+        violet: {
+          badge: 'bg-violet-50 text-violet-700 border-violet-200',
+          btn: 'bg-violet-600 hover:bg-violet-700 text-white',
+          borderHover: 'hover:border-violet-300',
+          dot: 'bg-violet-500'
         }
-      });
-
-      // Update placeholders
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        const key = el.getAttribute('data-i18n-ph');
-        if (translations[currentLang][key]) {
-          el.setAttribute('placeholder', translations[currentLang][key]);
-        }
-      });
-
-      applyFilters();
+      };
+      return map[accent] || map.indigo;
     }
 
-    function setViewMode(mode) {
-      currentViewMode = mode;
-      const gridBtn = document.getElementById('viewGridBtn');
-      const listBtn = document.getElementById('viewListBtn');
+    function renderApps(list) {
       const container = document.getElementById('appsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const visibleCount = document.getElementById('visibleCount');
+      const t = translations[currentLang];
 
-      if (mode === 'grid') {
-        gridBtn.className = 'p-1.5 rounded-lg bg-white shadow-xs text-indigo-600 transition';
-        listBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
+      visibleCount.textContent = list.length;
+
+      if (list.length === 0) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.classList.remove('hidden');
+
+      if (currentViewMode === 'grid') {
         container.className = 'grid grid-cols-1 md:grid-cols-2 gap-5';
       } else {
-        listBtn.className = 'p-1.5 rounded-lg bg-white shadow-xs text-indigo-600 transition';
-        gridBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
         container.className = 'flex flex-col gap-4';
       }
-      applyFilters();
+
+      container.innerHTML = list.map(app => {
+        const title = currentLang === 'pl' ? app.title_pl : app.title_en;
+        const badge = currentLang === 'pl' ? app.badge_pl : app.badge_en;
+        const desc = currentLang === 'pl' ? app.desc_pl : app.desc_en;
+        const tags = currentLang === 'pl' ? app.tags_pl : app.tags;
+        const features = currentLang === 'pl' ? app.features_pl : app.features_en;
+        const catLabel = t['cat_badge_' + app.category];
+        const diffLabel = t['diff_' + app.difficulty];
+        const colors = getAccentClasses(app.accentColor);
+        const targetHref = `./${app.folder}/index.html`;
+
+        const tagsHtml = tags.map(tag => `
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px] font-medium">
+            ${tag}
+          </span>
+        `).join('');
+
+        const featuresHtml = features.map(feat => `
+          <span class="inline-flex items-center gap-1.5 text-xs text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full ${colors.dot}"></span>
+            <span>${feat}</span>
+          </span>
+        `).join('');
+
+        if (currentViewMode === 'list') {
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 ${colors.borderHover} p-5 shadow-xs hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="flex-1 space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${colors.badge}">
+                    ${catLabel}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium">
+                    ${diffLabel}
+                  </span>
+                  <span class="text-xs text-slate-400 font-mono">/${app.folder}/</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold font-display text-slate-800">${title}</h3>
+                  <p class="text-xs font-medium text-slate-500">${badge}</p>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">${desc}</p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  ${tagsHtml}
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 shrink-0 border-t lg:border-t-0 pt-4 lg:pt-0 border-slate-100">
+                <div class="flex flex-col gap-1">
+                  ${featuresHtml}
+                </div>
+                <a href="${targetHref}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition shadow-xs ${colors.btn}">
+                  <span>${t.launch_btn}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 ${colors.borderHover} p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${colors.badge}">
+                  ${catLabel}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium">
+                  ${diffLabel}
+                </span>
+              </div>
+
+              <h3 class="text-lg font-bold font-display text-slate-800 mb-1 leading-snug">${title}</h3>
+              <p class="text-xs font-medium text-slate-500 mb-3">${badge}</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">${desc}</p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${tagsHtml}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                ${featuresHtml}
+              </div>
+              <a href="${targetHref}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition shrink-0 shadow-xs ${colors.btn}">
+                <span>${t.launch_btn}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const sortBy = document.getElementById('sortBy').value;
+
+      let filtered = appsData.filter(app => {
+        const matchesCat = category === 'all' || app.category === category;
+        if (!matchesCat) return false;
+
+        if (!query) return true;
+
+        const searchableText = [
+          app.title_en,
+          app.title_pl,
+          app.badge_en,
+          app.badge_pl,
+          app.desc_en,
+          app.desc_pl,
+          app.folder,
+          ...app.tags,
+          ...app.tags_pl
+        ].join(' ').toLowerCase();
+
+        return searchableText.includes(query);
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'title_asc') {
+          const titleA = currentLang === 'pl' ? a.title_pl : a.title_en;
+          const titleB = currentLang === 'pl' ? b.title_pl : b.title_en;
+          return titleA.localeCompare(titleB, currentLang);
+        }
+        if (sortBy === 'difficulty') {
+          return a.difficulty - b.difficulty || a.order - b.order;
+        }
+        return a.order - b.order;
+      });
+
+      renderApps(filtered);
     }
 
     function resetFilters() {
@@ -402,160 +574,47 @@
       applyFilters();
     }
 
-    function applyFilters() {
-      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-      const cat = document.getElementById('categoryFilter').value;
-      const sortBy = document.getElementById('sortBy').value;
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const gridBtn = document.getElementById('viewGridBtn');
+      const listBtn = document.getElementById('viewListBtn');
 
-      let filtered = appsData.filter(app => {
-        // Category check
-        if (cat !== 'all' && app.category !== cat) return false;
+      if (mode === 'grid') {
+        gridBtn.className = 'p-1.5 rounded-lg bg-white shadow-xs text-indigo-600 transition';
+        listBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
+      } else {
+        listBtn.className = 'p-1.5 rounded-lg bg-white shadow-xs text-indigo-600 transition';
+        gridBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
+      }
 
-        // Search check
-        if (!q) return true;
-        const title = (currentLang === 'en' ? app.title_en : app.title_pl).toLowerCase();
-        const desc = (currentLang === 'en' ? app.desc_en : app.desc_pl).toLowerCase();
-        const tags = (currentLang === 'en' ? app.tags : app.tags_pl).join(' ').toLowerCase();
-        return title.includes(q) || desc.includes(q) || tags.includes(q) || app.folder.includes(q);
-      });
-
-      // Sorting
-      filtered.sort((a, b) => {
-        if (sortBy === 'title_asc') {
-          const tA = currentLang === 'en' ? a.title_en : a.title_pl;
-          const tB = currentLang === 'en' ? b.title_en : b.title_pl;
-          return tA.localeCompare(tB);
-        }
-        if (sortBy === 'difficulty') {
-          return a.difficulty - b.difficulty;
-        }
-        return a.order - b.order;
-      });
-
-      renderApps(filtered);
+      applyFilters();
     }
 
-    function renderApps(items) {
-      const container = document.getElementById('appsContainer');
-      const emptyState = document.getElementById('emptyState');
-      const visibleCount = document.getElementById('visibleCount');
-
-      visibleCount.innerText = items.length;
-
-      if (items.length === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-      emptyState.classList.add('hidden');
-
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'pl' : 'en';
+      document.documentElement.lang = currentLang;
       const t = translations[currentLang];
 
-      container.innerHTML = items.map(app => {
-        const title = currentLang === 'en' ? app.title_en : app.title_pl;
-        const badge = currentLang === 'en' ? app.badge_en : app.badge_pl;
-        const desc = currentLang === 'en' ? app.desc_en : app.desc_pl;
-        const tags = currentLang === 'en' ? app.tags : app.tags_pl;
-        const feats = currentLang === 'en' ? app.features_en : app.features_pl;
-
-        let diffBadge = '';
-        if (app.difficulty === 1) {
-          diffBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${t.diff_easy}</span>`;
-        } else if (app.difficulty === 2) {
-          diffBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">${t.diff_med}</span>`;
-        } else {
-          diffBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">${t.diff_hard}</span>`;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) {
+          el.textContent = t[key];
         }
+      });
 
-        let catBadge = '';
-        if (app.category === 'micro') catBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Microeconomics</span>`;
-        if (app.category === 'io') catBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Industrial org</span>`;
-        if (app.category === 'digital') catBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">Digital economy</span>`;
-
-        // Accent border
-        let accentBorder = 'hover:border-indigo-400';
-        if (app.accentColor === 'blue') accentBorder = 'hover:border-blue-400';
-        if (app.accentColor === 'emerald') accentBorder = 'hover:border-emerald-400';
-        if (app.accentColor === 'purple') accentBorder = 'hover:border-purple-400';
-
-        if (currentViewMode === 'list') {
-          return `
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition-all duration-200 hover:shadow-md ${accentBorder} flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 group">
-              <div class="flex-1">
-                <div class="flex flex-wrap items-center gap-2 mb-2">
-                  ${catBadge}
-                  ${diffBadge}
-                  <span class="text-xs text-slate-400 font-mono">./${app.folder}/</span>
-                </div>
-                <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition mb-1">
-                  <a href="./${app.folder}/">${title}</a>
-                </h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3 max-w-3xl">${desc}</p>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${tags.map(tag => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-mono">${tag}</span>`).join('')}
-                </div>
-              </div>
-              <div class="w-full lg:w-auto flex flex-col sm:flex-row items-center gap-3 shrink-0">
-                <a href="./${app.folder}/" class="w-full sm:w-auto text-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs hover:shadow transition flex items-center justify-center gap-2">
-                  <span>${t.launch_btn}</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </a>
-              </div>
-            </div>
-          `;
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (t[key]) {
+          el.setAttribute('placeholder', t[key]);
         }
+      });
 
-        // Grid View
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm transition-all duration-200 hover:shadow-md ${accentBorder} flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-1.5">
-                  ${catBadge}
-                  ${diffBadge}
-                </div>
-                <span class="text-[11px] font-mono text-slate-400">./${app.folder}/</span>
-              </div>
-
-              <h3 class="text-lg font-bold font-display text-slate-900 group-hover:text-indigo-600 transition mb-1 leading-snug">
-                <a href="./${app.folder}/">${title}</a>
-              </h3>
-              
-              <div class="text-xs font-medium text-slate-500 mb-3">${badge}</div>
-
-              <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                ${desc}
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap items-center gap-1.5 mb-5">
-                ${tags.map(tag => `<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-mono">${tag}</span>`).join('')}
-              </div>
-
-              <!-- Feature highlights -->
-              <div class="border-t border-slate-100 pt-3 mb-5">
-                <div class="text-[11px] font-semibold text-slate-700 mb-1.5">${t.features_heading}</div>
-                <ul class="text-[11px] text-slate-500 space-y-1">
-                  ${feats.map(f => `<li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> <span>${f}</span></li>`).join('')}
-                </ul>
-              </div>
-            </div>
-
-            <!-- Launch Button -->
-            <div class="pt-2">
-              <a href="./${app.folder}/" class="w-full text-center px-4 py-2.5 bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-800 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-2 group/btn">
-                <span>${t.launch_btn}</span>
-                <svg class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </a>
-            </div>
-          </div>
-        `;
-      }).join('');
+      applyFilters();
     }
 
-    window.onload = function() {
+    window.addEventListener('DOMContentLoaded', () => {
       applyFilters();
-    };
+    });
   </script>
 </body>
 </html>
