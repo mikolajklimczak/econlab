@@ -1,0 +1,179 @@
+# EconLab — Manifest architektury i konwencji projektu
+
+Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integracji i utrzymania modułów w repozytorium **EconLab** (hostowanym jako statyczna strona na GitHub Pages). Stanowi punkt odniesienia przy tworzeniu każdego nowego modułu.
+
+---
+
+## 1. Spis istniejących plików i modułów
+
+### 1.1. Poziom główny repozytorium (`/`)
+
+| Nazwa | Ścieżka | Rola |
+| --- | --- | --- |
+| Hub główny | `index.html` | Strona startowa (katalog symulacji `appsData`, filtrowanie po przedmiocie, wyszukiwarka, sortowanie, przełącznik widoku siatka/lista, i18n EN/PL). |
+| Logo projektu | `econlab_poziomo_v2.png` | Poziome logo EconLab (72 217 B), wykorzystywane w nagłówku Hubu. |
+| Dokumentacja repozytorium | `README.md` | Dwujęzyczny (EN/PL) opis projektu, architektury i autorstwa. |
+| Licencja | `LICENSE` | Tekst licencji repozytorium. |
+
+### 1.2. Moduły symulacyjne (`/<module-id>/`)
+
+| Nazwa modułu | Ścieżka katalogu | Główne pliki | Rola / tematyka |
+| --- | --- | --- | --- |
+| **Market Mechanism Analysis** | `market-mechanism/` | `index.html`, `econlab_poziomo_v2.png`, `instructors_guide.md`, `students_guide.md` | Równowaga rynkowa, przesunięcia krzywych vs ruch wzdłuż krzywej, szoki cenowe, dobrobyt i strata społeczna (DWL). Zawiera przewodniki dla prowadzącego i studenta. |
+| **Price Elasticity of Demand** | `price-elasticity-of-demand/` | `index.html`, `econlab_poziomo_v2.png` | Cenowa elastyczność popytu (`|Ep|`), formuła punktowa i łukowa, relacja elastyczności z utargiem całkowitym (TR), nachylenie vs elastyczność. |
+| **Substitution & Income Effects** | `substitution-and-income-effects/` | `index.html`, `econlab_poziomo_v2.png` | Dekompozycja efektu substytucyjnego i dochodowego metodą Hicksa (dobra zwykłe, podrzędne, paradoks Giffena). |
+| **Short-Run Costs & Production** | `short-run-costs/` | `index.html`, `econlab_poziomo_v2.png` | Krótkookresowa funkcja produkcji i krzywe kosztów (`TC`, `VC`, `FC`, `MC`, `ATC`, `AVC`), próg zamknięcia i próg rentowności. |
+| **Relevant Market Identification** | `relevant-market/` | `index.html`, `econlab_poziomo_v2.png` | Wyznaczanie rynku właściwego w polityce konkurencji, test SSNIP, porównanie straty krytycznej (CL) i rzeczywistej (AL), mapa odpływu popytu. |
+| **Direct Network Effects** | `direct-network-effect/` | `index.html`, `econlab_poziomo_v2.png` | Bezpośrednie efekty sieciowe, model Rohlfsa, punkty masy krytycznej (`z1`, `z2`), wartość autonomiczna (`u0`) i dynamiczne ceny penetracyjne. |
+
+---
+
+## 2. Obowiązujące i zalecane konwencje
+
+### 2.1. Struktura katalogów i nazewnictwo
+
+1. **Jednoplikowe moduły (zero-build)**: Każdy moduł to autonomiczna aplikacja w pliku `/<module-id>/index.html` (HTML + CSS + JS bez bundlerów i bez backendu).
+2. **Nazwy katalogów (`<module-id>`)**: Małe litery w konwencji `kebab-case` (np. `short-run-costs`, `substitution-and-income-effects`).
+3. **Zgodność z Hubem**: Pole `folder` (oraz `id`) w tablicy `appsData` w głównym `index.html` musi być w 100% identyczne z nazwą katalogu modułu.
+4. **Materiały towarzyszące (opcjonalnie)**: Jeśli moduł zawiera przewodniki (`instructors_guide.md`, `students_guide.md`), powinny znajdować się bezpośrednio w `/<module-id>/`.
+
+### 2.2. Ścieżki względne i nawigacja (GitHub Pages)
+
+1. **Brak twardych ścieżek od rootu domeny (`/`)**: Ponieważ serwis jest publikowany pod podścieżką na GitHub Pages (np. `/econlab/`), wszystkie linki wewnętrzne muszą używać ścieżek względnych (`./` lub `../`), nigdy zaczynających się od `/`.
+2. **Linkowanie z Hubu do modułów**: Hub (`index.html`) linkuje do modułu wyłącznie przez `./<module-id>/index.html`.
+3. **Nawigacja powrotna z modułu do Hubu**: Każdy moduł musi posiadać w nagłówku (`<header>`, w grupie kontrolek nawigacyjnych przed paskiem zakładek) wyraźny link powrotny do Hubu pod ścieżką względną `../index.html`, tłumaczony dwujęzycznie przez atrybut `data-i18n="back_to_hub"`:
+   - `translations.en.back_to_hub`: `"← EconLab Hub"`
+   - `translations.pl.back_to_hub`: `"← Hub EconLab"`
+   - Wzorcowy element:
+     ```html
+     <a href="../index.html" data-i18n="back_to_hub" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-indigo-600 hover:text-indigo-700 rounded-xl text-xs font-semibold transition whitespace-nowrap shrink-0 flex items-center">← EconLab Hub</a>
+     ```
+   - Link powrotny działa niezależnie od kliknięcia logo modułu, które przełącza lokalną zakładkę na `intro` (`switchTab('intro')`).
+4. **Zasoby graficzne (logo)**:
+   - Docelowo należy używać jednego wspólnego pliku `/econlab_poziomo_v2.png` w katalogu głównym i odwoływać się do niego z modułów przez `../econlab_poziomo_v2.png` (z zachowaniem atrybutu `onerror` jako fallback).
+   - Wyjątek: lokalna kopia `econlab_poziomo_v2.png` w katalogu modułu jest dopuszczalna tylko wtedy, gdy moduł ma być dystrybuowany jako całkowicie oderwany pojedynczy folder — w przeciwnym razie duplikacja jest zbędna.
+
+### 2.3. Style CSS, Tailwind i komponenty UI
+
+1. **Wersja Tailwind CSS**: Przy korzystaniu z `https://cdn.tailwindcss.com` (Tailwind v3.x) wolno używać wyłącznie klas dostępnych w Tailwind v3 (np. `shadow-sm`, `backdrop-blur-sm`). Należy unikać klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`), które w CDN v3 nie działają.
+2. **Jednolita konfiguracja `tailwind.config`**: Każdy plik powinien definiować spójne fonty i paletę bazową:
+   ```js
+   tailwind.config = {
+     theme: {
+       extend: {
+         fontFamily: {
+           sans: ['Inter', 'sans-serif'],
+           display: ['Outfit', 'sans-serif']
+         },
+         colors: {
+           brand: {
+             50: '#eef2ff',
+             100: '#e0e7ff',
+             500: '#6366f1',
+             600: '#4f46e5',
+             700: '#4338ca',
+             navy: '#0e2b46',
+             cyan: '#00a8b5'
+           }
+         }
+       }
+     }
+   };
+   ```
+   *(Uwaga: `darkMode: 'class'` dodawać tylko wtedy, gdy moduł faktycznie implementuje przełącznik trybu ciemnego).*
+3. **Typografia i układ**:
+   - `<body>`: `bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white`.
+   - Nagłówki sekcji i hero: `font-display` (`Outfit`), tekst podstawowy: `Inter`.
+   - Kontener główny: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`.
+4. **Suwaki (`.custom-range`)**:
+   - Stosować jednolity arkusz stylów obejmujący zarówno `::-webkit-slider-thumb` (Chromium/Safari), jak i `::-moz-range-thumb` (Firefox), o stałym rozmiarze uchwytu (`18px × 18px`), białym obramowaniu `2px` i cieniu.
+   - Warianty kolorystyczne nazywać spójnie przez modyfikatory klas: `.range-indigo` (domyślny), `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose`.
+5. **Nagłówek (`<header>`) i stopka (`<footer>`)**:
+   - W nagłówku: logo EconLab (`switchTab('intro')`), tytuł modułu (`data-i18n="subtitle"`), autor `Mikołaj Klimczak` z linkiem ORCID (`https://orcid.org/0000-0003-4761-3421`, `target="_blank" rel="noopener noreferrer"`), informacja o wsparciu AI (`Gemini`), link powrotny do Hubu (`<a href="../index.html" data-i18n="back_to_hub">`), nawigacja zakładek (`nav`) oraz przycisk zmiany języka (`toggleLanguage()`).
+   - W stopce: wyśrodkowany lub jednolity układ z atrybutem `data-i18n="footer_text"` tłumaczonym dla EN i PL.
+
+### 2.4. Zewnętrzne biblioteki i kolejność ładowania
+
+Wszystkie zależności zewnętrzne muszą być ładowane w `<head>` w spójnej kolejności i w jednolity sposób:
+
+1. **Tailwind CSS**:
+   ```html
+   <script src="https://cdn.tailwindcss.com"></script>
+   ```
+   Zaraz po nim blok `<script>tailwind.config = { ... };</script>`.
+2. **Google Fonts (`Inter` i `Outfit`)** — wyłącznie przez `<link>` z `preconnect` (bez `@import url(...)` wewnątrz `<style>`):
+   ```html
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+   ```
+3. **KaTeX (opcjonalnie, jeśli moduł renderuje wzory matematyczne)** — jedna przypięta wersja (zalecane `0.16.10`) z `crossorigin="anonymous"`:
+   ```html
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" crossorigin="anonymous">
+   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script>
+   ```
+   Jeśli moduł używa auto-renderowania wzorów w HTML, dołączać z tej samej wersji:
+   ```html
+   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMath()"></script>
+   ```
+
+### 2.5. Zapis stanu w przeglądarce (`localStorage`)
+
+Aby zapewnić ciągłość pracy między Hubem a modułami oraz po odświeżeniu strony, obowiązuje jednolita przestrzeń nazw z prefiksem `econlab:`:
+
+| Klucz | Zakres | Typ / wartości | Przeznaczenie |
+| --- | --- | --- | --- |
+| `econlab:lang` | Globalny (Hub + wszystkie moduły) | `'en' \| 'pl'` | Zapamiętanie wybranego języka interfejsu. Odczytywany synchronicznie przed pierwszym renderem UI (z walidacją `'en' \| 'pl'`, domyślnie `'en'`) oraz zsynchronizowany z `document.documentElement.lang`. |
+| `econlab:hub:view` | Hub (`index.html`) | `'grid' \| 'list'` | Zapamiętanie wybranego układu kart w Hubie. |
+| `econlab:module:<module-id>:tab` | Konkretny moduł | np. `'intro' \| 'lab' \| 'tasks' \| 'quiz'` | Opcjonalne zapamiętanie ostatnio otwartej zakładki. |
+| `econlab:module:<module-id>:state` | Konkretny moduł | JSON `{ v: 1, ... }` | Opcjonalny zapis parametrów symulacji lub postępu zadań/quizu (z polem wersji schematu `v`). |
+
+**Zasady implementacji storage**:
+- Każdy odczyt i zapis do `localStorage` musi być owinięty w blok `try { ... } catch (e) {}` (ochrona przed trybem prywatnym / zablokowanym storage lub uszkodzonym JSON-em).
+- Nie używać `sessionStorage` ani `document.cookie` do przechowywania preferencji UI.
+- **Obowiązkowy wzorzec obsługi języka (`'econlab:lang'`)**:
+  ```js
+  // 1. Na początku skryptu — przed pierwszym renderem UI:
+  let currentLang = 'en';
+  try {
+    const savedLang = localStorage.getItem('econlab:lang');
+    if (savedLang === 'en' || savedLang === 'pl') {
+      currentLang = savedLang;
+    }
+  } catch (e) {}
+  document.documentElement.lang = currentLang;
+
+  // 2. W funkcji toggleLanguage():
+  currentLang = currentLang === 'en' ? 'pl' : 'en';
+  document.documentElement.lang = currentLang;
+  try {
+    localStorage.setItem('econlab:lang', currentLang);
+  } catch (e) {}
+  ```
+- Podczas inicjalizacji widoku (`DOMContentLoaded` / `window.onload`) moduł musi zaaplikować tłumaczenia statycznych elementów DOM (`[data-i18n]`, `[data-i18n-ph]`, `[data-i18n-katex]`) zgodnie z odczytanym `currentLang` przed lub w trakcie pierwszego renderu.
+
+### 2.6. Konwencje i18n i struktury zakładek
+
+1. **Inicjalizacja języka**: Domyślnie `'en'`, nadpisywane wartością `'en' | 'pl'` odczytaną z `localStorage.getItem('econlab:lang')` w bloku `try/catch` przed pierwszym renderem, z obowiązkową synchronizacją `document.documentElement.lang = currentLang` oraz aplikacją tłumaczeń DOM przy starcie strony.
+2. **Atrybuty tłumaczeń**:
+   - Tekst: `data-i18n="klucz"`
+   - Placeholder: `data-i18n-ph="klucz"`
+   - Każdy klucz użyty w HTML musi istnieć zarówno w `translations.en`, jak i `translations.pl` oraz nie może powielać się dla różnych tekstów.
+3. **Zakładki**: Standardowy zestaw to `intro`, `concepts` (lub `distinction`), `lab`, `tasks`, `quiz`, obsługiwany funkcją `switchTab(tabId)`.
+
+---
+
+## 3. Checklista wymagań dla nowego modułu
+
+Przed dodaniem nowego modułu do repozytorium i wpisaniem go do Hubu zweryfikuj poniższe punkty:
+
+- [ ] **Katalog i plik główny**: Utworzono katalog `/<module-id>/` w `kebab-case` z plikiem `index.html`.
+- [ ] **Rejestracja w Hubie**: Wpis w `appsData` w `/index.html` ma pole `folder` dokładnie równe `<module-id>`, kompletne pola `*_en` i `*_pl`, `category`, `difficulty` i `order`.
+- [ ] **Ścieżki względne i powrót do Hubu**: Brak ścieżek bezwzględnych zaczynających się od `/`. W `<header>` znajduje się link powrotny `<a href="../index.html" data-i18n="back_to_hub">` z tłumaczeniem EN (`"← EconLab Hub"`) i PL (`"← Hub EconLab"`), niezależny od przycisku/logo przełączającego zakładkę `intro`. Logo ładuje się poprawnie (wspólne `../econlab_poziomo_v2.png` z `onerror`).
+- [ ] **Tailwind i CSS**: Skrypt `cdn.tailwindcss.com` + jednolity `tailwind.config` (`Inter`, `Outfit`, `brand`). Brak klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`).
+- [ ] **Google Fonts i KaTeX**: Fonty ładowane przez `<link>` z `preconnect` (bez `@import` w `<style>`). Jeśli używany jest KaTeX — wersja `0.16.10` z `defer` i `crossorigin="anonymous"`.
+- [ ] **Suwaki i dostępność**: `.custom-range` stylowane zarówno dla `-webkit-slider-thumb`, jak i `-moz-range-thumb`. Przyciski mają `type="button"` (poza formularzami) i `aria-label`/`title`.
+- [ ] **Nagłówek i stopka**: Zgodne z konwencją EconLab (logo, podtytuł `data-i18n="subtitle"`, autor z linkiem ORCID, informacja o Gemini, link powrotny `back_to_hub`, przełącznik EN/PL, stopka z `data-i18n="footer_text"`).
+- [ ] **Dwujęzyczność (EN/PL)**: Wszystkie teksty statyczne i dynamiczne (w tym etykiety wykresów SVG, komunikaty błędów, quiz) mają warianty EN i PL. Brak zduplikowanych kluczy `data-i18n`.
+- [ ] **Zapis stanu (`econlab:lang`)**: Wybrany język (`'en'` lub `'pl'`, domyślnie `'en'`) jest odczytywany z `localStorage` pod kluczem `'econlab:lang'` przed pierwszym renderem UI, synchronizowany z `document.documentElement.lang`, aplikowany do statycznego DOM przy starcie oraz zapisywany przy `toggleLanguage()` — każdy odczyt i zapis owinięty w `try { ... } catch (e) {}`. Ewentualny stan modułu używa klucza `econlab:module:<module-id>:state`.
+- [ ] **Test na lokalnym serwerze / GitHub Pages**: Zweryfikowano brak błędów w konsoli przeglądarki, poprawność przejść Hub ↔ moduł, responsywność mobile/desktop oraz działanie w obu językach.

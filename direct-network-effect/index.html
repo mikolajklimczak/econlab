@@ -91,6 +91,7 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <a href="../index.html" data-i18n="back_to_hub" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-indigo-600 hover:text-indigo-700 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 flex items-center">← EconLab Hub</a>
         <nav class="bg-slate-100 p-1 rounded-xl flex text-xs font-semibold overflow-x-auto max-w-xs sm:max-w-none">
           <button id="nav-btn-intro" onclick="switchTab('intro')" class="tab-btn px-3 py-1.5 rounded-lg transition-all bg-white shadow-sm text-indigo-600 font-bold" data-i18n="tab_intro">Introduction</button>
           <button id="nav-btn-concepts" onclick="switchTab('concepts')" class="tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900" data-i18n="tab_concepts">Concepts</button>
@@ -824,6 +825,13 @@
 
   <script>
     let currentLang = 'en';
+    try {
+      const savedLang = localStorage.getItem('econlab:lang');
+      if (savedLang === 'en' || savedLang === 'pl') {
+        currentLang = savedLang;
+      }
+    } catch (e) {}
+    document.documentElement.lang = currentLang;
 
     function renderMath(element) {
       if (window.renderMathInElement) {
@@ -841,6 +849,7 @@
 
     const translations = {
       en: {
+        back_to_hub: "← EconLab Hub",
         subtitle: "Network effects and critical mass",
         author_prefix: "Author:",
         ai_support: "AI implementation support: Gemini",
@@ -1018,6 +1027,7 @@
         footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved."
       },
       pl: {
+        back_to_hub: "← Hub EconLab",
         subtitle: "Efekty sieciowe i masa krytyczna",
         author_prefix: "Autor:",
         ai_support: "Wsparcie w implementacji AI: Gemini",
@@ -2503,8 +2513,7 @@
       initializeQuizSession();
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'pl' : 'en';
+    function applyDomTranslations() {
       document.documentElement.lang = currentLang;
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2514,29 +2523,38 @@
         }
       });
 
-      const btnFixed = document.getElementById('btn-mode-fixed');
-      const btnDyn = document.getElementById('btn-mode-dynamic');
       const labelMode = document.getElementById('val-pricing-mode');
-      if (labState.pricingMode === 'fixed') {
-        labelMode.textContent = currentLang === 'en' ? "Fixed price" : "Stała cena";
-      } else {
-        labelMode.textContent = currentLang === 'en' ? "Dynamic ramp" : "Rampa dynamiczna";
+      if (labelMode) {
+        if (labState.pricingMode === 'fixed') {
+          labelMode.textContent = currentLang === 'en' ? "Fixed price" : "Stała cena";
+        } else {
+          labelMode.textContent = currentLang === 'en' ? "Dynamic ramp" : "Rampa dynamiczna";
+        }
       }
+
+      const defText = translations[currentLang].micro_default_text;
+      const curBox = document.getElementById('intuition-answer-text');
+      if (curBox && (curBox.textContent === translations.en.micro_default_text || curBox.textContent === translations.pl.micro_default_text)) {
+        curBox.textContent = defText;
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'pl' : 'en';
+      try {
+        localStorage.setItem('econlab:lang', currentLang);
+      } catch (e) {}
+      applyDomTranslations();
 
       updateLabSimulation();
       updateT2Promo();
       renderCurrentQuizQuestion();
 
-      const defText = translations[currentLang].micro_default_text;
-      const curBox = document.getElementById('intuition-answer-text');
-      if (curBox.textContent === translations.en.micro_default_text || curBox.textContent === translations.pl.micro_default_text) {
-        curBox.textContent = defText;
-      }
-
       renderMath();
     }
 
     window.onload = function() {
+      applyDomTranslations();
       updateLabSimulation(true);
       generateNewPredictionTask();
       generateDetectiveCase();
