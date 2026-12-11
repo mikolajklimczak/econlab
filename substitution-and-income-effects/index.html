@@ -113,44 +113,50 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
-  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button type="button" onclick="switchTab('intro')" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab Home" title="EconLab">
-          <img src="../econlab_poziomo_v2.png" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain">
-        </button>
-        <div class="border-l border-slate-200 pl-3">
-          <div class="text-sm font-semibold text-slate-800 leading-tight" data-i18n="subtitle">Hicksian substitution and income effects</div>
-          <div class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-            <span>
-              <span data-i18n="author_label">Author:</span>
-              <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
-                <span>Mikołaj Klimczak</span>
-                <svg class="w-3.5 h-3.5 text-emerald-600 inline-block" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                  <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
-                </svg>
-              </a>
-            </span>
-            <span class="text-slate-300">•</span>
-            <span class="text-indigo-600/90 font-medium" data-i18n="ai_support">AI implementation support: Gemini</span>
-          </div>
+  <header id="site-header" class="bg-white border-b border-slate-200 shadow-sm sticky z-40" style="top: 0px; transition: top 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;">
+    <div id="header-tier-1" class="border-b border-slate-100" style="transition: opacity 0.22s ease, visibility 0.22s ease;">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
+          <button type="button" onclick="switchTab('intro')" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab Home" title="EconLab">
+            <img src="../econlab_poziomo_v2.png" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';" alt="EconLab Logo" class="h-7 sm:h-8 w-auto object-contain">
+          </button>
+          <span class="h-5 w-px bg-slate-200 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
+          <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-indigo-600 transition-colors whitespace-nowrap">← Back to Hub</a>
+          <span class="text-slate-300 text-sm select-none" aria-hidden="true">/</span>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 leading-tight" data-i18n="subtitle">Hicksian substitution and income effects</div>
+        </div>
+
+        <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-500">
+          <span>
+            <span data-i18n="author_label">Author:</span>
+            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
+              <span>Mikołaj Klimczak</span>
+              <svg class="w-3.5 h-3.5 text-lime-500 inline-block shrink-0" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
+              </svg>
+            </a>
+          </span>
+          <span class="text-slate-300" aria-hidden="true">•</span>
+          <span class="text-indigo-600 font-medium" data-i18n="ai_support">AI support: Gemini</span>
         </div>
       </div>
+    </div>
 
-      <div class="flex items-center gap-2">
-        <a href="../index.html" data-i18n="back_to_hub" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-indigo-600 hover:text-indigo-700 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 flex items-center">← EconLab Hub</a>
-        <nav class="bg-slate-100 p-1 rounded-xl flex text-xs font-semibold overflow-x-auto" aria-label="Tabs">
-          <button onclick="switchTab('intro')" id="nav-btn-intro" class="px-3 py-1.5 rounded-lg transition-all whitespace-nowrap bg-white shadow-sm text-indigo-600 font-bold" data-i18n="tabIntro">Introduction</button>
-          <button onclick="switchTab('lab')" id="nav-btn-lab" class="px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabLab">Laboratory</button>
-          <button onclick="switchTab('tasks')" id="nav-btn-tasks" class="px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabTasks">Tasks</button>
-          <button onclick="switchTab('concepts')" id="nav-btn-concepts" class="px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabConcepts">Concepts</button>
-          <button onclick="switchTab('quiz')" id="nav-btn-quiz" class="px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-slate-600 hover:text-slate-900" data-i18n="tabQuiz">Quiz</button>
+    <div id="header-tier-2" class="bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
+        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Tabs">
+          <button type="button" onclick="switchTab('intro')" id="nav-btn-intro" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap" data-i18n="tabIntro">Introduction</button>
+          <button type="button" onclick="switchTab('lab')" id="nav-btn-lab" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabLab">Laboratory</button>
+          <button type="button" onclick="switchTab('tasks')" id="nav-btn-tasks" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabTasks">Tasks</button>
+          <button type="button" onclick="switchTab('concepts')" id="nav-btn-concepts" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabConcepts">Concepts</button>
+          <button type="button" onclick="switchTab('quiz')" id="nav-btn-quiz" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabQuiz">Quiz</button>
         </nav>
 
-        <button onclick="toggleLanguage()" class="p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-indigo-600 rounded-xl transition-colors shrink-0" aria-label="Switch language" title="Switch language / Zmień język">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-300 text-slate-700 hover:text-indigo-600 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" aria-label="Switch language / Zmień język" title="Switch language / Zmień język (EN / PL)">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
           </svg>
+          <span>PL/EN</span>
         </button>
       </div>
     </div>
@@ -612,10 +618,10 @@
 
     const translations = {
       en: {
-        back_to_hub: "← EconLab Hub",
+        back_to_hub: "← Back to Hub",
         subtitle: "Hicksian substitution and income effects",
         author_label: "Author:",
-        ai_support: "AI implementation support: Gemini",
+        ai_support: "AI support: Gemini",
         tabIntro: "Introduction",
         tabLab: "Laboratory",
         tabTasks: "Tasks",
@@ -718,10 +724,10 @@
         footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved."
       },
       pl: {
-        back_to_hub: "← Hub EconLab",
+        back_to_hub: "← Powrót do Hubu",
         subtitle: "Efekt substytucyjny i dochodowy metodą Hicksa",
         author_label: "Autor:",
-        ai_support: "Wsparcie w implementacji AI: Gemini",
+        ai_support: "Wsparcie AI: Gemini",
         tabIntro: "Wprowadzenie",
         tabLab: "Laboratorium",
         tabTasks: "Zadania",
@@ -1034,10 +1040,10 @@
         const btn = document.getElementById('nav-btn-' + t);
         if (t === tab) {
           panel.classList.remove('hidden');
-          btn.className = 'px-3 py-1.5 rounded-lg transition-all whitespace-nowrap bg-white shadow-sm text-indigo-600 font-bold';
+          btn.className = 'px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap';
         } else {
           panel.classList.add('hidden');
-          btn.className = 'px-3 py-1.5 rounded-lg transition-all whitespace-nowrap text-slate-600 hover:text-slate-900';
+          btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap';
         }
       });
       if (tab === 'lab') {
@@ -1720,6 +1726,35 @@
       updateSim();
       initializeQuizSession();
       renderMathFormulas();
+
+      (function initTwoTierHeader() {
+        const header = document.getElementById('site-header');
+        const tier1 = document.getElementById('header-tier-1');
+        if (!header || !tier1) return;
+        let isCollapsed = false;
+        const applyHeaderState = () => {
+          const y = window.scrollY || window.pageYOffset || 0;
+          const t1Height = tier1.offsetHeight || 0;
+          const shouldCollapse = y > 12;
+          if (shouldCollapse !== isCollapsed) {
+            isCollapsed = shouldCollapse;
+            header.classList.toggle('shadow-md', isCollapsed);
+            header.classList.toggle('shadow-sm', !isCollapsed);
+          }
+          header.style.top = isCollapsed ? `-${t1Height}px` : '0px';
+          const fullyHidden = isCollapsed && t1Height > 0 && y >= t1Height;
+          const ratio = (!isCollapsed || t1Height <= 0) ? 1 : Math.max(0, 1 - y / t1Height);
+          tier1.style.opacity = fullyHidden ? '0' : String(Number(ratio.toFixed(3)));
+          tier1.style.pointerEvents = fullyHidden ? 'none' : '';
+          tier1.style.visibility = fullyHidden ? 'hidden' : 'visible';
+        };
+        window.addEventListener('scroll', applyHeaderState, { passive: true });
+        window.addEventListener('resize', applyHeaderState, { passive: true });
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(applyHeaderState).observe(tier1);
+        }
+        applyHeaderState();
+      })();
     });
   </script>
 </body>
