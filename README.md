@@ -11,5 +11,9 @@
 - **[EN]** Zero-installation, single-file HTML/CSS/JS applications accessible on desktops, tablets, and smartphones.  
 - **[PL]** Aplikacje działające bezpośrednio w przeglądarce (pojedyncze pliki HTML/CSS/JS), niewymagające instalacji ani zaplecza serwerowego, dostępne na komputerach, tabletach i smartfonach.
 
+## Supplementary guides / Materiały pomocnicze
+- **[EN]** The `market-mechanism` module includes optional supplementary guides: [Instructor's Guide](./market-mechanism/instructors_guide.md) and [Student's Guide](./market-mechanism/students_guide.md).  
+- **[PL]** Moduł `market-mechanism` zawiera opcjonalne przewodniki pomocnicze: [przewodnik dla prowadzącego](./market-mechanism/instructors_guide.md) oraz [przewodnik dla studenta](./market-mechanism/students_guide.md).
+
 ## Author / Autor
 **Mikołaj Klimczak** (Uniwersytet Ekonomiczny we Wrocławiu) – [ORCID: 0000-0003-4761-3421](https://orcid.org/0000-0003-4761-3421)

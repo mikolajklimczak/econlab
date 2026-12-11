@@ -1,6 +1,6 @@
 # **The Student's Self-Study Guide to EconLab's Market Mechanism**
 
-**Application URL:** [https\://mikolajklimczak.github.io/econlab/market-mechanism/](https://mikolajklimczak.github.io/econlab/market-mechanism/)  
+**Application:** [./index.html](./index.html)  
 **Author:** Mikołaj Klimczak ([ORCID: 0000-0003-4761-3421](https://orcid.org/0000-0003-4761-3421))
 
 # **1\. Getting started with the application**

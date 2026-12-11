@@ -107,24 +107,23 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <button type="button" onclick="switchTab('intro')" class="focus:outline-none flex items-center" title="EconLab">
+        <button type="button" onclick="switchTab('intro')" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab Home" title="EconLab">
           <img src="../econlab_poziomo_v2.png" alt="EconLab" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
         </button>
         <div class="border-l border-slate-200 pl-3">
-          <div class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight" data-i18n="app_title">Short-run production &amp; cost curves</div>
-          <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+          <div class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight" data-i18n="subtitle">Short-run production &amp; cost curves</div>
+          <div class="text-xs text-slate-500 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-0.5">
             <span>
               <span data-i18n="author_label">Author:</span>
-              <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-indigo-600 transition-colors">
+              <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
                 <span>Mikołaj Klimczak</span>
-                <svg class="w-3.5 h-3.5 text-emerald-600 inline-block" viewBox="0 0 256 256" aria-hidden="true">
-                  <circle cx="128" cy="128" r="128" fill="currentColor"/>
-                  <path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM71.3 54.8c0-5.2 4.2-9.4 9.4-9.4s9.4 4.2 9.4 9.4c0 5.1-4.2 9.4-9.4 9.4s-9.4-4.3-9.4-9.4z"/>
+                <svg class="w-3.5 h-3.5 text-emerald-600 inline-block" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
                 </svg>
               </a>
             </span>
-            <span class="text-slate-300">|</span>
-            <span data-i18n="ai_support">AI implementation support: Gemini</span>
+            <span class="text-slate-300">•</span>
+            <span class="text-indigo-600/90 font-medium" data-i18n="ai_support">AI implementation support: Gemini</span>
           </div>
         </div>
       </div>
@@ -831,10 +830,9 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>EconLab &mdash; Interactive Economics Simulator for Students. All rights reserved.</div>
-      <div data-i18n="footer_sub">Microeconomics Workshop &bull; Short-Run Production &amp; Costs</div>
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
+      <span data-i18n="footer_text">EconLab — Interactive Economics Simulator for Students. All rights reserved.</span>
     </div>
   </footer>
 
@@ -866,7 +864,7 @@
     const translations = {
       en: {
         back_to_hub: "← EconLab Hub",
-        app_title: "Short-run production & cost curves",
+        subtitle: "Short-run production & cost curves",
         author_label: "Author:",
         ai_support: "AI implementation support: Gemini",
         nav_intro: "Introduction",
@@ -1014,11 +1012,12 @@
         quiz_title: "Short-run production &amp; cost quiz",
         quiz_restart: "Restart quiz",
         quiz_next: "Next question &rarr;",
+        footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved.",
         footer_sub: "Microeconomics Workshop &bull; Short-Run Production &amp; Costs"
       },
       pl: {
         back_to_hub: "← Hub EconLab",
-        app_title: "Krótkookresowe krzywe produkcji i kosztów",
+        subtitle: "Krótkookresowe krzywe produkcji i kosztów",
         author_label: "Autor:",
         ai_support: "Wsparcie w implementacji AI: Gemini",
         nav_intro: "Wprowadzenie",
@@ -1166,6 +1165,7 @@
         quiz_title: "Quiz: krótkookresowa produkcja i koszty",
         quiz_restart: "Zacznij od nowa",
         quiz_next: "Następne pytanie &rarr;",
+        footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.",
         footer_sub: "Warsztaty z mikroekonomii &bull; Produkcja i koszty w krótkim okresie"
       }
     };

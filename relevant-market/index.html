@@ -113,26 +113,27 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
       
-      <div class="flex items-center space-x-3.5">
-        <a href="#" onclick="switchTab('intro'); return false;" class="shrink-0 block hover:opacity-95 transition" aria-label="EconLab Home">
-          <img src="../econlab_poziomo_v2.png" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
-        </a>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="switchTab('intro')" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab Home" title="EconLab">
+          <img src="../econlab_poziomo_v2.png" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
+        </button>
 
         <div class="border-l border-slate-200 pl-3">
           <p class="text-sm font-semibold text-slate-800 leading-tight" data-i18n="subtitle">
             Relevant market identification
           </p>
-          <p class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
-            <span><strong class="text-slate-600 font-semibold" data-i18n="author_lbl">Author:</strong> 
-              <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-800 font-semibold hover:underline inline-flex items-center gap-1">
+          <p class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span>
+              <span data-i18n="author_label">Author:</span>
+              <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
                 <span>Mikołaj Klimczak</span>
-                <svg class="w-3 h-3 text-emerald-600 inline" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.041-2.062 4.041-3.722 0-2.016-1.078-3.722-3.844-3.722h-2.494z"/>
+                <svg class="w-3.5 h-3.5 text-emerald-600 inline-block" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
                 </svg>
               </a>
             </span>
             <span class="text-slate-300">•</span>
-            <span class="text-indigo-600/90 font-medium" data-i18n="ai_collab">AI implementation support: Gemini</span>
+            <span class="text-indigo-600/90 font-medium" data-i18n="ai_support">AI implementation support: Gemini</span>
           </p>
         </div>
       </div>
@@ -3881,8 +3882,8 @@
     "pl": {
       back_to_hub: "← Hub EconLab",
       subtitle: "Wyznaczanie rynku właściwego",
-      author_lbl: "Autor:",
-      ai_collab: "Wsparcie w implementacji AI: Gemini",
+      author_label: "Autor:",
+      ai_support: "Wsparcie w implementacji AI: Gemini",
       nav_intro: "Wprowadzenie",
       nav_lab: "Laboratorium",
       nav_concept: "Pojęcia",
@@ -4176,8 +4177,8 @@
     "en": {
       back_to_hub: "← EconLab Hub",
       subtitle: "Relevant market identification",
-      author_lbl: "Author:",
-      ai_collab: "AI implementation support: Gemini",
+      author_label: "Author:",
+      ai_support: "AI implementation support: Gemini",
       nav_intro: "Introduction",
       nav_lab: "Laboratory",
       nav_concept: "Concepts",

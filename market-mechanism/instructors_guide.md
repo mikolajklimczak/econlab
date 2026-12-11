@@ -1,6 +1,6 @@
 # **The Instructor's Guide to EconLab's Market Mechanism**
 
-**Application URL:** [https\://mikolajklimczak.github.io/econlab/market-mechanism/](https://mikolajklimczak.github.io/econlab/market-mechanism/)  
+**Application:** [./index.html](./index.html)  
 **Author:** Mikołaj Klimczak ([ORCID: 0000-0003-4761-3421](https://orcid.org/0000-0003-4761-3421))
 
 # **1\. Purpose and modular workshop design**
