@@ -16,11 +16,17 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#00a8b5',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#0e2b46',
+              950: '#081c2e',
               navy: '#0e2b46',
               cyan: '#00a8b5'
             }
@@ -58,7 +64,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #4f46e5;
+      background: #00a8b5;
       cursor: pointer;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
@@ -78,7 +84,7 @@
       height: 18px;
       box-sizing: border-box;
       border-radius: 50%;
-      background: #4f46e5;
+      background: #00a8b5;
       cursor: pointer;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
@@ -87,12 +93,14 @@
     .custom-range::-moz-range-thumb:hover {
       transform: scale(1.12);
     }
-    .custom-range.range-indigo::-webkit-slider-thumb { background: #4f46e5; }
+    .custom-range.range-brand::-webkit-slider-thumb { background: #00a8b5; }
+    .custom-range.range-navy::-webkit-slider-thumb { background: #0e2b46; }
     .custom-range.range-blue::-webkit-slider-thumb { background: #2563eb; }
     .custom-range.range-emerald::-webkit-slider-thumb { background: #16a34a; }
     .custom-range.range-amber::-webkit-slider-thumb { background: #d97706; }
     .custom-range.range-rose::-webkit-slider-thumb { background: #e11d48; }
-    .custom-range.range-indigo::-moz-range-thumb { background: #4f46e5; }
+    .custom-range.range-brand::-moz-range-thumb { background: #00a8b5; }
+    .custom-range.range-navy::-moz-range-thumb { background: #0e2b46; }
     .custom-range.range-blue::-moz-range-thumb { background: #2563eb; }
     .custom-range.range-emerald::-moz-range-thumb { background: #16a34a; }
     .custom-range.range-amber::-moz-range-thumb { background: #d97706; }
@@ -105,7 +113,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-600 selection:text-white">
 
   <!-- Header & Branding -->
   <header id="site-header" class="bg-white border-b border-slate-200 shadow-sm sticky z-40" style="top: 0px; transition: top 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;">
@@ -116,7 +124,7 @@
             <img src="../econlab_poziomo_v2.png" alt="EconLab Logo" class="h-7 sm:h-8 w-auto object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
           </button>
           <span class="h-5 w-px bg-slate-200 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
-          <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-indigo-600 transition-colors whitespace-nowrap">← Back to Hub</a>
+          <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-brand-700 transition-colors whitespace-nowrap">← Back to Hub</a>
           <span class="text-slate-300 text-sm select-none" aria-hidden="true">/</span>
           <p class="text-xs sm:text-sm font-bold text-slate-800 leading-tight" data-i18n="subtitle">Price elasticity of demand (PED) & total revenue</p>
         </div>
@@ -124,7 +132,7 @@
         <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-500">
           <span>
             <span data-i18n="author_label">Author:</span>
-            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
+            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-brand-700 inline-flex items-center gap-1 transition-colors">
               <span>Mikołaj Klimczak</span>
               <svg class="w-3.5 h-3.5 text-lime-500 inline-block shrink-0" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
                 <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
@@ -132,7 +140,7 @@
             </a>
           </span>
           <span class="text-slate-300" aria-hidden="true">•</span>
-          <span class="text-indigo-600 font-medium" data-i18n="ai_support">AI support: Gemini</span>
+          <span class="text-brand-700 font-medium" data-i18n="ai_support">AI support: Gemini</span>
         </div>
       </div>
     </div>
@@ -140,7 +148,7 @@
     <div id="header-tier-2" class="bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
         <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Main navigation">
-          <button type="button" id="tab-intro" onclick="switchTab('intro')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap">
+          <button type="button" id="tab-intro" onclick="switchTab('intro')" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap">
             <span data-i18n="nav_intro">Introduction</span>
           </button>
           <button type="button" id="tab-lab" onclick="switchTab('lab')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
@@ -154,7 +162,7 @@
           </button>
         </nav>
 
-        <button type="button" id="lang-btn" onclick="toggleLanguage()" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-300 text-slate-700 hover:text-indigo-600 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
           </svg>
@@ -171,7 +179,7 @@
     <section id="view-intro" class="space-y-6">
       
       <!-- Hero Banner -->
-      <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
         <div class="max-w-3xl space-y-3">
           <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold tracking-wide backdrop-blur-sm">
             <span data-i18n="intro_hero_tag">Microeconomics & behavioral pricing</span>
@@ -179,15 +187,15 @@
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="intro_hero_title">
             Price elasticity of demand, behavioral drivers & revenue strategy
           </h1>
-          <p class="text-sm sm:text-base text-indigo-100 leading-relaxed" data-i18n="intro_hero_desc">
+          <p class="text-sm sm:text-base text-brand-100 leading-relaxed" data-i18n="intro_hero_desc">
             Price elasticity of demand (PED) measures how sensitive buyers are to price changes. Understanding consumer responsiveness is the foundation of corporate pricing, revenue maximization, and excise taxation. Explore why buyer sensitivity originates from non-price market determinants.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <button onclick="switchTab('lab')" class="px-4 py-2 bg-white text-indigo-700 font-bold rounded-xl text-xs shadow hover:bg-indigo-50 transition flex items-center gap-1.5">
+            <button onclick="switchTab('lab')" class="px-4 py-2 bg-white text-brand-900 font-bold rounded-xl text-xs shadow hover:bg-brand-50 transition flex items-center gap-1.5">
               <span data-i18n="intro_hero_btn_lab">Open interactive laboratory</span>
               <span>→</span>
             </button>
-            <button onclick="switchTab('distinction')" class="px-4 py-2 bg-indigo-500/30 text-white font-semibold rounded-xl text-xs border border-white/20 hover:bg-white/10 transition">
+            <button onclick="switchTab('distinction')" class="px-4 py-2 bg-brand-500/25 text-white font-semibold rounded-xl text-xs border border-white/20 hover:bg-white/10 transition">
               <span data-i18n="intro_hero_btn_dist">Slope vs elasticity distinction</span>
             </button>
           </div>
@@ -205,7 +213,7 @@
               Percentage responsiveness of quantity demanded to price changes
             </p>
           </div>
-          <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200" data-i18n="intro_gen_badge">
+          <span class="text-xs font-bold text-brand-800 bg-brand-50 px-3 py-1 rounded-full border border-brand-200" data-i18n="intro_gen_badge">
             Core formula
           </span>
         </div>
@@ -218,7 +226,7 @@
           Interpretation: if <span data-katex="PED = -2" data-katex-display="false">PED = −2</span>, a <span data-katex="1\%" data-katex-display="false">1%</span> rise in price leads to a <span data-katex="2\%" data-katex-display="false">2%</span> drop in quantity demanded. Because elasticity is a ratio of two percentages, it is completely unit-free.
         </p>
 
-        <div data-katex="PED = \frac{\%\Delta Q_D}{\%\Delta P} = \frac{\Delta Q_D / Q_D}{\Delta P / P}" class="p-4 bg-slate-50 rounded-xl border border-indigo-200/80 text-center text-sm sm:text-base text-indigo-950 overflow-x-auto">
+        <div data-katex="PED = \frac{\%\Delta Q_D}{\%\Delta P} = \frac{\Delta Q_D / Q_D}{\Delta P / P}" class="p-4 bg-slate-50 rounded-xl border border-brand-200/80 text-center text-sm sm:text-base text-brand-900 overflow-x-auto">
           PED = %ΔQ<sub>D</sub> / %ΔP = (ΔQ<sub>D</sub> / Q<sub>D</sub>) / (ΔP / P)
         </div>
       </div>
@@ -247,7 +255,7 @@
               <p class="text-xs text-slate-600 leading-relaxed" data-i18n="intro_point_p">
                 Used when evaluating elasticity at a single specific coordinate <span data-katex="(P, Q)" data-katex-display="false">(P, Q)</span> along a continuous demand function:
               </p>
-              <div data-katex="PED = \frac{dQ}{dP} \cdot \frac{P}{Q}" class="p-3 bg-white rounded-lg border border-slate-200 text-center text-sm sm:text-base text-indigo-950 overflow-x-auto">
+              <div data-katex="PED = \frac{dQ}{dP} \cdot \frac{P}{Q}" class="p-3 bg-white rounded-lg border border-slate-200 text-center text-sm sm:text-base text-brand-900 overflow-x-auto">
                 PED = (dQ / dP) · (P / Q)
               </div>
             </div>
@@ -290,7 +298,7 @@
               Microeconomic and behavioral roots of consumer price sensitivity
             </p>
           </div>
-          <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200" data-i18n="intro_det_badge">
+          <span class="text-[11px] font-bold text-brand-800 bg-brand-50 px-2.5 py-1 rounded-full border border-brand-200" data-i18n="intro_det_badge">
             Behavioral drivers
           </span>
         </div>
@@ -302,7 +310,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
           
           <!-- Determinant 1 -->
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-indigo-300 transition">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-brand-300 transition">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
@@ -320,11 +328,11 @@
           </div>
 
           <!-- Determinant 2 -->
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-indigo-300 transition">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-brand-300 transition">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-700"></span>
                   <span data-i18n="det2_h">2. Proportion of consumer budget</span>
                 </span>
               </div>
@@ -338,7 +346,7 @@
           </div>
 
           <!-- Determinant 3 -->
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-indigo-300 transition">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-brand-300 transition">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
@@ -356,7 +364,7 @@
           </div>
 
           <!-- Determinant 4 -->
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-indigo-300 transition">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-brand-300 transition">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
@@ -374,7 +382,7 @@
           </div>
 
           <!-- Determinant 5 -->
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-indigo-300 transition">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-brand-300 transition">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
@@ -392,7 +400,7 @@
           </div>
 
           <!-- Determinant 6 -->
-          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-indigo-300 transition">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2 hover:border-brand-300 transition">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
@@ -431,21 +439,21 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           
           <!-- Zone 1: Elastic -->
-          <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 space-y-2">
-            <div class="flex items-start justify-between gap-2 font-bold text-indigo-950">
+          <div class="p-4 rounded-xl border border-brand-200 bg-brand-50/50 space-y-2">
+            <div class="flex items-start justify-between gap-2 font-bold text-brand-900">
               <div class="flex items-start gap-1.5 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0 mt-1"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-700 shrink-0 mt-1"></span>
                 <div class="leading-snug" data-i18n="zone_el_h">
                   <div>Price elastic</div>
-                  <div class="font-normal text-indigo-900 mt-0.5">(<span data-katex="|PED| > 1" data-katex-display="false">|PED| &gt; 1</span>)</div>
+                  <div class="font-normal text-brand-900 mt-0.5">(<span data-katex="|PED| > 1" data-katex-display="false">|PED| &gt; 1</span>)</div>
                 </div>
               </div>
-              <span data-katex="\%\Delta Q > \%\Delta P" data-katex-display="false" class="text-xs text-indigo-700 bg-white px-2 py-0.5 rounded border border-indigo-200 whitespace-nowrap shrink-0">%ΔQ &gt; %ΔP</span>
+              <span data-katex="\%\Delta Q > \%\Delta P" data-katex-display="false" class="text-xs text-brand-800 bg-white px-2 py-0.5 rounded border border-brand-200 whitespace-nowrap shrink-0">%ΔQ &gt; %ΔP</span>
             </div>
             <p class="text-slate-600 leading-relaxed" data-i18n="zone_el_p">
               Consumers react intensely. Quantity change outstrips price change.
             </p>
-            <div class="p-2.5 bg-white rounded-lg border border-indigo-200 font-semibold text-indigo-900 space-y-1">
+            <div class="p-2.5 bg-white rounded-lg border border-brand-200 font-semibold text-brand-900 space-y-1">
               <p data-i18n="zone_el_rule1">Price hike (<span data-katex="P \uparrow" data-katex-display="false">P ↑</span>) ⟹ Total revenue falls (<span data-katex="TR \downarrow" data-katex-display="false">TR ↓</span>)</p>
               <p data-i18n="zone_el_rule2">Price cut (<span data-katex="P \downarrow" data-katex-display="false">P ↓</span>) ⟹ Total revenue rises (<span data-katex="TR \uparrow" data-katex-display="false">TR ↑</span>)</p>
             </div>
@@ -515,7 +523,7 @@
                 Move operating point along demand curve
               </p>
             </div>
-            <span id="badge-current-price" class="font-mono text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-lg border border-indigo-200 whitespace-nowrap shrink-0">
+            <span id="badge-current-price" class="font-mono text-xs font-bold bg-brand-50 text-brand-800 px-2.5 py-0.5 rounded-lg border border-brand-200 whitespace-nowrap shrink-0">
               P = 50.0
             </span>
           </div>
@@ -523,10 +531,10 @@
           <div class="space-y-1.5">
             <div class="flex justify-between items-center text-xs">
               <span class="font-semibold text-slate-700 flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-700 inline-block"></span>
                 <span data-i18n="slider_price_lbl">Current market price:</span>
               </span>
-              <span id="slider-price-val" class="font-mono font-bold text-indigo-700">50.0</span>
+              <span id="slider-price-val" class="font-mono font-bold text-brand-800">50.0</span>
             </div>
             <input type="range" id="slider-price" min="5" max="95" value="50" step="1" class="w-full custom-range cursor-pointer" oninput="onPriceSliderChange()">
             <div class="flex justify-between text-[10px] text-slate-400">
@@ -557,7 +565,7 @@
           <div class="space-y-1.5">
             <label class="text-xs font-semibold text-slate-700 flex items-center justify-between">
               <span data-i18n="det_ctrl_sub_title">Availability of substitutes:</span>
-              <span id="det-sub-label" class="text-[11px] font-bold text-indigo-600" data-i18n="det_opt_mod">Moderate</span>
+              <span id="det-sub-label" class="text-[11px] font-bold text-brand-700" data-i18n="det_opt_mod">Moderate</span>
             </label>
             <input type="range" id="slider-sub" min="0" max="3" value="2" step="0.01" class="w-full custom-range cursor-pointer" oninput="onDeterminantSliderChange()">
             <div class="grid grid-cols-4 text-[10px] text-slate-400 pt-0.5">
@@ -572,7 +580,7 @@
           <div class="space-y-1.5">
             <label class="text-xs font-semibold text-slate-700 flex items-center justify-between">
               <span data-i18n="det_ctrl_time_title">Time horizon:</span>
-              <span id="det-time-label" class="text-[11px] font-bold text-indigo-600" data-i18n="det_opt_short">Short</span>
+              <span id="det-time-label" class="text-[11px] font-bold text-brand-700" data-i18n="det_opt_short">Short</span>
             </label>
             <input type="range" id="slider-time" min="0" max="3" value="1" step="0.01" class="w-full custom-range cursor-pointer" oninput="onDeterminantSliderChange()">
             <div class="grid grid-cols-4 text-[10px] text-slate-400 pt-0.5">
@@ -587,7 +595,7 @@
           <div class="space-y-1.5">
             <label class="text-xs font-semibold text-slate-700 flex items-center justify-between">
               <span data-i18n="det_ctrl_budget_title">Budget share:</span>
-              <span id="det-budget-label" class="text-[11px] font-bold text-indigo-600" data-i18n="det_opt_budget_mod">Moderate</span>
+              <span id="det-budget-label" class="text-[11px] font-bold text-brand-700" data-i18n="det_opt_budget_mod">Moderate</span>
             </label>
             <input type="range" id="slider-budget" min="0" max="3" value="2" step="0.01" class="w-full custom-range cursor-pointer" oninput="onDeterminantSliderChange()">
             <div class="grid grid-cols-4 text-[10px] text-slate-400 pt-0.5">
@@ -605,8 +613,8 @@
 
         <!-- Standalone Reset Simulator Box -->
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-          <button onclick="resetLabToDefault()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-800 hover:text-indigo-700 font-bold rounded-xl border border-slate-200 transition text-xs flex items-center justify-center gap-2 active:scale-[0.99]">
-            <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button onclick="resetLabToDefault()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-800 hover:text-brand-800 font-bold rounded-xl border border-slate-200 transition text-xs flex items-center justify-center gap-2 active:scale-[0.99]">
+            <svg class="w-3.5 h-3.5 text-brand-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
             </svg>
             <span data-i18n="btn_reset_sim">Reset simulator</span>
@@ -630,10 +638,10 @@
               <p class="text-[11px] text-slate-500" data-i18n="preset1_sub">Max total revenue (TR)</p>
             </button>
 
-            <button onclick="applyPreset('high_elastic')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-indigo-50/40 text-left transition space-y-0.5">
+            <button onclick="applyPreset('high_elastic')" class="p-2.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/50 text-left transition space-y-0.5">
               <div class="font-bold text-slate-900 flex items-center justify-between">
                 <span data-i18n="preset2_h">Big-ticket rival good</span>
-                <span data-katex="|PED|>2" data-katex-display="false" class="text-[10px] text-indigo-700 font-bold">|PED| &gt; 2</span>
+                <span data-katex="|PED|>2" data-katex-display="false" class="text-[10px] text-brand-800 font-bold">|PED| &gt; 2</span>
               </div>
               <p class="text-[11px] text-slate-500" data-i18n="preset2_sub">Many substitutes, large budget share</p>
             </button>
@@ -657,15 +665,15 @@
         </div>
 
         <!-- Simulation Tool: ±10% Price Shock Test on Revenue -->
-        <div class="bg-indigo-50/70 rounded-2xl p-4 border border-indigo-200 text-xs text-slate-700 space-y-3">
+        <div class="bg-brand-50/80 rounded-2xl p-4 border border-brand-200 text-xs text-slate-700 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 font-bold text-indigo-900 min-w-0">
-              <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center gap-1.5 font-bold text-brand-900 min-w-0">
+              <svg class="w-4 h-4 text-brand-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
               </svg>
               <span class="whitespace-nowrap truncate" data-i18n="sim_title">Price shock test on revenue (±10%)</span>
             </div>
-            <span class="text-[10px] uppercase font-bold text-indigo-700 bg-white px-2 py-0.5 rounded border border-indigo-200 shrink-0">
+            <span class="text-[10px] uppercase font-bold text-brand-800 bg-white px-2 py-0.5 rounded border border-brand-200 shrink-0">
               Simulation
             </span>
           </div>
@@ -675,15 +683,15 @@
           </p>
 
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="simulatePriceShock(-10)" class="py-2 px-3 bg-white hover:bg-indigo-100 text-indigo-900 font-bold rounded-xl border border-indigo-300 transition text-center shadow-sm">
+            <button onclick="simulatePriceShock(-10)" class="py-2 px-3 bg-white hover:bg-brand-100 text-brand-900 font-bold rounded-xl border border-brand-300 transition text-center shadow-sm">
               <span data-i18n="sim_btn_cut">Test −10% cut</span>
             </button>
-            <button onclick="simulatePriceShock(10)" class="py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition text-center shadow-sm">
+            <button onclick="simulatePriceShock(10)" class="py-2 px-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl transition text-center shadow-sm">
               <span data-i18n="sim_btn_hike">Test +10% hike</span>
             </button>
           </div>
 
-          <div id="sim-feedback-box" class="p-3 bg-white rounded-xl border border-indigo-200 text-[11px] leading-relaxed text-slate-700">
+          <div id="sim-feedback-box" class="p-3 bg-white rounded-xl border border-brand-200 text-[11px] leading-relaxed text-slate-700">
             <span data-i18n="sim_initial_msg">Click a shock button above to test consumer volume and revenue change.</span>
           </div>
         </div>
@@ -717,7 +725,7 @@
                 <span data-i18n="leg_revenue">Total revenue (TR)</span>
               </span>
               <span class="flex items-center gap-1.5 whitespace-nowrap">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-700 inline-block"></span>
                 <span data-i18n="leg_point">Operating point A</span>
               </span>
             </div>
@@ -751,11 +759,11 @@
             </div>
 
             <!-- Elasticity Regime Classification Tile -->
-            <div id="tile-regime-box" class="bg-indigo-50/60 p-3 rounded-xl border border-indigo-200">
-              <span class="text-[11px] font-semibold text-indigo-700 uppercase block" data-i18n="metric_regime_title">
+            <div id="tile-regime-box" class="bg-brand-50/70 p-3 rounded-xl border border-brand-200">
+              <span class="text-[11px] font-semibold text-brand-800 uppercase block" data-i18n="metric_regime_title">
                 Demand classification
               </span>
-              <span id="metric-regime-status" class="text-xs font-bold text-indigo-950 mt-1 block leading-tight">
+              <span id="metric-regime-status" class="text-xs font-bold text-brand-900 mt-1 block leading-tight">
                 Unit elastic (|PED| = 1)
               </span>
             </div>
@@ -800,12 +808,12 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-700"></span>
               <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider" data-i18n="calc_title">
                 Step-by-step mathematical calculations
               </h3>
             </div>
-            <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200" data-i18n="calc_algebra_badge">
+            <span class="text-[10px] font-bold text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200" data-i18n="calc_algebra_badge">
               PED & TR algebra
             </span>
           </div>
@@ -823,7 +831,7 @@
       
       <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
         <div class="max-w-3xl">
-          <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="dist_badge">
+          <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="dist_badge">
             Core economic misconception
           </span>
           <h2 class="text-2xl font-bold text-slate-900 mt-1" data-i18n="dist_main_title">
@@ -838,13 +846,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
           
           <!-- Column A: Constant Slope -->
-          <div class="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-5 space-y-4 flex flex-col justify-between">
+          <div class="bg-brand-50/60 border border-brand-100 rounded-2xl p-5 space-y-4 flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="flex items-center gap-2 text-indigo-900 font-bold text-base">
-                <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">1</div>
+              <div class="flex items-center gap-2 text-brand-900 font-bold text-base">
+                <div class="w-7 h-7 rounded-lg bg-brand-700 text-white flex items-center justify-center text-xs">1</div>
                 <span data-i18n="dist_slope_title">Curve slope (<span data-katex="\Delta P / \Delta Q" data-katex-display="false">ΔP / ΔQ</span>) is constant</span>
               </div>
-              <p class="text-xs font-semibold text-indigo-700" data-i18n="dist_slope_sub">
+              <p class="text-xs font-semibold text-brand-800" data-i18n="dist_slope_sub">
                 Absolute steepness of the straight line in currency and physical units
               </p>
               <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
@@ -853,7 +861,7 @@
                 <li><strong data-i18n="dist_slope_unit_lbl">Unit dependence:</strong> <span data-i18n="dist_slope_unit_desc">slope is measured in arbitrary units (e.g., dollars per kilogram, PLN per litre).</span></li>
               </ul>
             </div>
-            <div data-katex="\text{Slope} = \frac{\Delta P}{\Delta Q} = \text{const} = -\frac{1}{b}" class="p-3 bg-white rounded-xl border border-indigo-200 text-center text-xs sm:text-sm text-indigo-950 overflow-x-auto" data-i18n-katex="dist_slope_tex">
+            <div data-katex="\text{Slope} = \frac{\Delta P}{\Delta Q} = \text{const} = -\frac{1}{b}" class="p-3 bg-white rounded-xl border border-brand-200 text-center text-xs sm:text-sm text-brand-900 overflow-x-auto" data-i18n-katex="dist_slope_tex">
               Slope = ΔP / ΔQ = constant = −1/b
             </div>
           </div>
@@ -912,10 +920,10 @@
         </div>
 
         <!-- Empirical Study: The Time Horizon Dilemma -->
-        <div class="mt-6 p-5 bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 border border-indigo-200 rounded-2xl shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 pb-3">
+        <div class="mt-6 p-5 bg-gradient-to-br from-brand-50/80 via-white to-slate-50 border border-brand-200 rounded-2xl shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-100 pb-3">
             <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+              <div class="w-8 h-8 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
@@ -929,7 +937,7 @@
                 </p>
               </div>
             </div>
-            <span class="text-[10px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full" data-i18n="dist_time_badge">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-brand-100 text-brand-900 px-2.5 py-1 rounded-full" data-i18n="dist_time_badge">
               Time horizon dynamics
             </span>
           </div>
@@ -937,7 +945,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <!-- Short-run shock -->
             <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2">
-              <div class="flex items-center justify-between text-indigo-900 font-bold">
+              <div class="flex items-center justify-between text-brand-900 font-bold">
                 <span data-i18n="dist_time_sr_h">Short run: inelastic trap (<span data-katex="|PED| < 0.2" data-katex-display="false">|PED| &lt; 0.2</span>)</span>
                 <span class="text-[10px] bg-amber-100 text-amber-800 font-mono px-1.5 py-0.5 rounded">Months 1–6</span>
               </div>
@@ -951,7 +959,7 @@
 
             <!-- Long-run adaptation -->
             <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2">
-              <div class="flex items-center justify-between text-indigo-900 font-bold">
+              <div class="flex items-center justify-between text-brand-900 font-bold">
                 <span data-i18n="dist_time_lr_h">Long run: full adaptation (<span data-katex="|PED| > 1.1" data-katex-display="false">|PED| &gt; 1.1</span>)</span>
                 <span class="text-[10px] bg-emerald-100 text-emerald-800 font-mono px-1.5 py-0.5 rounded">Years 2–10</span>
               </div>
@@ -976,13 +984,13 @@
                 Click each product to examine its elasticity drivers and rationale:
               </p>
             </div>
-            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">Quick check</span>
+            <span class="text-[10px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded">Quick check</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             
             <!-- Good 1 -->
-            <div onclick="showIntuitionFact(0)" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white cursor-pointer transition space-y-1.5">
+            <div onclick="showIntuitionFact(0)" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white cursor-pointer transition space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-slate-900" data-i18n="mini_g1_title">Insulin for diabetic</span>
                 <span data-katex="|PED| \approx 0" data-katex-display="false" class="text-[10px] font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">|PED| ≈ 0</span>
@@ -991,16 +999,16 @@
             </div>
 
             <!-- Good 2 -->
-            <div onclick="showIntuitionFact(1)" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white cursor-pointer transition space-y-1.5">
+            <div onclick="showIntuitionFact(1)" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white cursor-pointer transition space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-slate-900" data-i18n="mini_g2_title">Charter flight to Greece</span>
-                <span data-katex="|PED| > 2" data-katex-display="false" class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">|PED| &gt; 2</span>
+                <span data-katex="|PED| > 2" data-katex-display="false" class="text-[10px] font-bold text-brand-800 bg-brand-50 px-1.5 py-0.5 rounded">|PED| &gt; 2</span>
               </div>
               <p class="text-[11px] text-slate-500" data-i18n="mini_g2_hint">Click to inspect behavioral drivers</p>
             </div>
 
             <!-- Good 3 -->
-            <div onclick="showIntuitionFact(2)" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white cursor-pointer transition space-y-1.5">
+            <div onclick="showIntuitionFact(2)" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white cursor-pointer transition space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-slate-900" data-i18n="mini_g3_title">Table salt</span>
                 <span data-katex="|PED| \approx 0.1" data-katex-display="false" class="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">|PED| ≈ 0.1</span>
@@ -1009,7 +1017,7 @@
             </div>
 
             <!-- Good 4 -->
-            <div onclick="showIntuitionFact(3)" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white cursor-pointer transition space-y-1.5">
+            <div onclick="showIntuitionFact(3)" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white cursor-pointer transition space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-slate-900" data-i18n="mini_g4_title">Premium brand smartphone</span>
                 <span data-katex="|PED| \approx 1.3" data-katex-display="false" class="text-[10px] font-bold text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded">|PED| ≈ 1.3</span>
@@ -1036,7 +1044,7 @@
         <!-- Quiz Header Bar -->
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <span id="quiz-category" class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="quiz_cat">
+            <span id="quiz-category" class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="quiz_cat">
               Price elasticity & revenue strategy
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5" data-i18n="quiz_title">
@@ -1061,7 +1069,7 @@
 
         <!-- Progress bar -->
         <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-          <div id="quiz-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 6.25%;"></div>
+          <div id="quiz-progress-bar" class="bg-brand-700 h-2 rounded-full transition-all duration-300" style="width: 6.25%;"></div>
         </div>
 
         <!-- Question Body Area -->
@@ -1079,7 +1087,7 @@
 
           <!-- Next Question Button -->
           <div class="pt-2 flex justify-end">
-            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow transition flex items-center gap-2">
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl text-xs shadow transition flex items-center gap-2">
               <span data-i18n="quiz_btn_next">Next question</span>
               <span>→</span>
             </button>
@@ -1097,7 +1105,7 @@
           <p id="quiz-final-score-text" class="text-sm text-slate-600 max-w-md mx-auto">
           </p>
           <div class="pt-4 flex justify-center gap-3">
-            <button onclick="restartQuiz()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow transition">
+            <button onclick="restartQuiz()" class="px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl text-xs shadow transition">
               <span data-i18n="quiz_btn_retry">Retake quiz (new shuffle)</span>
             </button>
             <button onclick="switchTab('lab')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
@@ -1306,7 +1314,7 @@
 
         intro_regimes_title: "Classification of elasticity regimes & total revenue (TR) rules",
         intro_regimes_sub: "Revenue maximization principles across elasticity zones",
-        zone_el_h: '<div>Price elastic</div><div class="font-normal text-indigo-900 mt-0.5">(<span data-katex="|PED| > 1" data-katex-display="false">|PED| &gt; 1</span>)</div>',
+        zone_el_h: '<div>Price elastic</div><div class="font-normal text-brand-900 mt-0.5">(<span data-katex="|PED| > 1" data-katex-display="false">|PED| &gt; 1</span>)</div>',
         zone_el_p: "Consumers react intensely. Quantity change outstrips price change.",
         zone_el_rule1: 'Price hike (<span data-katex="P \\uparrow" data-katex-display="false">P ↑</span>) ⟹ Total revenue falls (<span data-katex="TR \\downarrow" data-katex-display="false">TR ↓</span>)',
         zone_el_rule2: 'Price cut (<span data-katex="P \\downarrow" data-katex-display="false">P ↓</span>) ⟹ Total revenue rises (<span data-katex="TR \\uparrow" data-katex-display="false">TR ↑</span>)',
@@ -1503,7 +1511,7 @@
 
         intro_regimes_title: "Klasyfikacja stref elastyczności i reguły przychodu całkowitego (TR)",
         intro_regimes_sub: "Zasady maksymalizacji przychodów w zależności od strefy wrażliwości",
-        zone_el_h: '<div>Popyt elastyczny</div><div class="font-normal text-indigo-900 mt-0.5">(<span data-katex="|PED| > 1" data-katex-display="false">|PED| &gt; 1</span>)</div>',
+        zone_el_h: '<div>Popyt elastyczny</div><div class="font-normal text-brand-900 mt-0.5">(<span data-katex="|PED| > 1" data-katex-display="false">|PED| &gt; 1</span>)</div>',
         zone_el_p: "Konsumenci reagują bardzo silnie. Zmiana ilościowa dominuje nad zmianą ceny.",
         zone_el_rule1: 'Podwyżka ceny (<span data-katex="P \\uparrow" data-katex-display="false">P ↑</span>) ⟹ Spadek przychodu całkowitego (<span data-katex="TR \\downarrow" data-katex-display="false">TR ↓</span>)',
         zone_el_rule2: 'Obniżka ceny (<span data-katex="P \\downarrow" data-katex-display="false">P ↓</span>) ⟹ Wzrost przychodu całkowitego (<span data-katex="TR \\uparrow" data-katex-display="false">TR ↑</span>)',
@@ -1818,7 +1826,7 @@
         if (!el || !btn) return;
         if (t === tabId) {
           el.classList.remove('hidden');
-          btn.className = "px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap";
+          btn.className = "px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap";
         } else {
           el.classList.add('hidden');
           btn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap";
@@ -1947,9 +1955,9 @@
       const rectH = Math.max(0, svgConfig.upperAxisY - rectY);
 
       trRectGroup.innerHTML = `
-        <rect x="${rectX}" y="${rectY}" width="${rectW}" height="${rectH}" fill="#4f46e5" fill-opacity="0.10" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4,3" />
+        <rect x="${rectX}" y="${rectY}" width="${rectW}" height="${rectH}" fill="#00a8b5" fill-opacity="0.12" stroke="#00a8b5" stroke-width="1.5" stroke-dasharray="4,3" />
         ${rectW > 55 && rectH > 22 ? `
-        <text x="${rectX + rectW / 2}" y="${rectY + rectH / 2 + 4}" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">
+        <text x="${rectX + rectW / 2}" y="${rectY + rectH / 2 + 4}" font-size="11" font-weight="700" fill="#0e7490" text-anchor="middle">
           TR = ${Math.round(currentTR)}
         </text>` : ''}
       `;
@@ -2013,11 +2021,11 @@
           const yUnit = pToUpperY(unitP);
 
           curvesHtml += `
-            <line x1="${xStart}" y1="${yStart}" x2="${xUnit}" y2="${yUnit}" stroke="#4338ca" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="${xStart}" y1="${yStart}" x2="${xUnit}" y2="${yUnit}" stroke="#00a8b5" stroke-width="3.5" stroke-linecap="round" />
             <line x1="${xUnit}" y1="${yUnit}" x2="${xEnd}" y2="${yEnd}" stroke="#d97706" stroke-width="3.5" stroke-linecap="round" />
             
             ${Math.hypot(xUnit - xStart, yUnit - yStart) > 45 ? `
-            <text x="${(xStart + xUnit) / 2 + 10}" y="${(yStart + yUnit) / 2 - 6}" font-size="10" font-weight="700" fill="#4338ca">
+            <text x="${(xStart + xUnit) / 2 + 10}" y="${(yStart + yUnit) / 2 - 6}" font-size="10" font-weight="700" fill="#0e7490">
               ${isEn ? 'Elastic (|PED| > 1)' : 'Elastyczny (|PED| > 1)'}
             </text>` : ''}
 
@@ -2034,7 +2042,7 @@
         } else {
           // Entire visible segment within [0, 100] is in a single regime
           const isAllElastic = pEnd > unitP;
-          const segColor = isAllElastic ? '#4338ca' : '#d97706';
+          const segColor = isAllElastic ? '#00a8b5' : '#d97706';
           const segLabel = isAllElastic
             ? (isEn ? 'Elastic (|PED| > 1)' : 'Elastyczny (|PED| > 1)')
             : (isEn ? 'Inelastic (|PED| < 1)' : 'Nieelastyczny (|PED| < 1)');
@@ -2088,8 +2096,8 @@
       const currentLowerY = trToLowerY(currentTR, dynamicTRScale);
 
       projsHtml += `
-        <line x1="${svgConfig.originX}" y1="${pointOnCurveY}" x2="${pointOnCurveX}" y2="${pointOnCurveY}" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="3,3" />
-        <line x1="${pointOnCurveX}" y1="${pointOnCurveY}" x2="${pointOnCurveX}" y2="${svgConfig.lowerAxisY}" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="3,3" />
+        <line x1="${svgConfig.originX}" y1="${pointOnCurveY}" x2="${pointOnCurveX}" y2="${pointOnCurveY}" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3,3" />
+        <line x1="${pointOnCurveX}" y1="${pointOnCurveY}" x2="${pointOnCurveX}" y2="${svgConfig.lowerAxisY}" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3,3" />
         <line x1="${svgConfig.originX}" y1="${currentLowerY}" x2="${pointOnCurveX}" y2="${currentLowerY}" stroke="#059669" stroke-width="1.5" stroke-dasharray="3,3" />
       `;
 
@@ -2103,8 +2111,8 @@
 
       // 6. Active Points (Always anchored on the curve)
       pointsGroup.innerHTML = `
-        <circle cx="${pointOnCurveX}" cy="${pointOnCurveY}" r="7" fill="#4f46e5" stroke="#ffffff" stroke-width="2.5" class="shadow-sm" />
-        <circle cx="${pointOnCurveX}" cy="${pointOnCurveY}" r="11" fill="none" stroke="#4f46e5" stroke-width="1.5" opacity="0.4" />
+        <circle cx="${pointOnCurveX}" cy="${pointOnCurveY}" r="7" fill="#0e2b46" stroke="#ffffff" stroke-width="2.5" class="shadow-sm" />
+        <circle cx="${pointOnCurveX}" cy="${pointOnCurveY}" r="11" fill="none" stroke="#00a8b5" stroke-width="1.5" opacity="0.5" />
         <circle cx="${pointOnCurveX}" cy="${currentLowerY}" r="6" fill="#059669" stroke="#ffffff" stroke-width="2" />
       `;
 
@@ -2116,16 +2124,16 @@
       const trLabelY = currentLowerY > svgConfig.lowerAxisY - 12 ? svgConfig.lowerAxisY - 12 : currentLowerY + 4;
 
       labelsGroup.innerHTML = `
-        <text x="${svgConfig.originX - 6}" y="${pointOnCurveY + 4}" font-size="11" font-weight="bold" fill="#4338ca" text-anchor="end">
+        <text x="${svgConfig.originX - 6}" y="${pointOnCurveY + 4}" font-size="11" font-weight="bold" fill="#0e7490" text-anchor="end">
           P = ${(currentQ > 100 ? clampedPlotP : currentP).toFixed(1)}
         </text>
-        <text x="${pointOnCurveX}" y="${svgConfig.upperAxisY + 15}" font-size="11" font-weight="bold" fill="#4338ca" text-anchor="middle">
+        <text x="${pointOnCurveX}" y="${svgConfig.upperAxisY + 15}" font-size="11" font-weight="bold" fill="#0e7490" text-anchor="middle">
           Q = ${currentQ.toFixed(1)}
         </text>
         <text x="${svgConfig.originX - 6}" y="${trLabelY}" font-size="11" font-weight="bold" fill="#065f46" text-anchor="end">
           TR = ${Math.round(currentTR)}
         </text>
-        <text x="${calloutX}" y="${calloutY}" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="${calloutAnchor}">
+        <text x="${calloutX}" y="${calloutY}" font-size="12" font-weight="800" fill="#0e2b46" text-anchor="${calloutAnchor}">
           A(${currentP.toFixed(1)}, ${currentQ.toFixed(1)})
         </text>
       `;
@@ -2179,8 +2187,8 @@
         regimeStatus.className = "text-xs font-bold text-rose-950 mt-1 block leading-tight";
         regimeStatus.textContent = isEn ? "Perfect inelastic (|PED| = 0)" : "Doskonale sztywny (|PED| = 0)";
       } else if (absPED > 1.05) {
-        regimeBox.className = "bg-indigo-50/70 p-3 rounded-xl border border-indigo-200";
-        regimeStatus.className = "text-xs font-bold text-indigo-950 mt-1 block leading-tight";
+        regimeBox.className = "bg-brand-50/80 p-3 rounded-xl border border-brand-200";
+        regimeStatus.className = "text-xs font-bold text-brand-900 mt-1 block leading-tight";
         regimeStatus.textContent = isEn ? `Price elastic (|PED| = ${absPED.toFixed(2)} > 1)` : `Popyt elastyczny (|PED| = ${absPED.toFixed(2)} > 1)`;
       } else if (absPED < 0.95) {
         regimeBox.className = "bg-amber-50/70 p-3 rounded-xl border border-amber-200";
@@ -2321,7 +2329,7 @@
             </div>
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
               <strong class="text-slate-900">Step 2: Point elasticity formula</strong>
-              <div data-katex="PED = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} = 0 \\cdot \\frac{${p.toFixed(1)}}{50.0} = 0.00" class="text-center text-indigo-950 overflow-x-auto">PED = 0.00</div>
+              <div data-katex="PED = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} = 0 \\cdot \\frac{${p.toFixed(1)}}{50.0} = 0.00" class="text-center text-brand-900 overflow-x-auto">PED = 0.00</div>
             </div>
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
               <strong class="text-slate-900">Step 3: Total revenue</strong>
@@ -2336,7 +2344,7 @@
             </div>
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
               <strong class="text-slate-900">Krok 2: Formuła elastyczności punktowej</strong>
-              <div data-katex="PED = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} = 0 \\cdot \\frac{${p.toFixed(1)}}{50{,}0} = 0{,}00" class="text-center text-indigo-950 overflow-x-auto">PED = 0,00</div>
+              <div data-katex="PED = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} = 0 \\cdot \\frac{${p.toFixed(1)}}{50{,}0} = 0{,}00" class="text-center text-brand-900 overflow-x-auto">PED = 0,00</div>
             </div>
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
               <strong class="text-slate-900">Krok 3: Przychód całkowity</strong>
@@ -2365,7 +2373,7 @@
           </div>
           <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
             <strong class="text-slate-900">Step 2: Evaluate point elasticity at <span data-katex="P = ${p.toFixed(1)}" data-katex-display="false">P = ${p.toFixed(1)}</span> (<span data-katex="Q = ${q.toFixed(2)}" data-katex-display="false">Q = ${q.toFixed(2)}</span>)</strong>
-            <div data-katex="PED = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} = (-${b.toFixed(2)}) \\cdot \\frac{${p.toFixed(1)}}{${q.toFixed(2)}} = ${pedTex} \\quad (|PED| = ${absTex})" class="text-center text-indigo-950 overflow-x-auto">
+            <div data-katex="PED = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} = (-${b.toFixed(2)}) \\cdot \\frac{${p.toFixed(1)}}{${q.toFixed(2)}} = ${pedTex} \\quad (|PED| = ${absTex})" class="text-center text-brand-900 overflow-x-auto">
               PED = ${pedTex} (|PED| = ${absTex})
             </div>
           </div>
@@ -2386,7 +2394,7 @@
           </div>
           <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
             <strong class="text-slate-900">Krok 2: Wyznaczenie elastyczności punktowej dla <span data-katex="P = ${p.toFixed(1)}" data-katex-display="false">P = ${p.toFixed(1)}</span> (<span data-katex="Q = ${q.toFixed(2)}" data-katex-display="false">Q = ${q.toFixed(2)}</span>)</strong>
-            <div data-katex="PED = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} = (-${b.toFixed(2)}) \\cdot \\frac{${p.toFixed(1)}}{${q.toFixed(2)}} = ${pedTex} \\quad (|PED| = ${absTex})" class="text-center text-indigo-950 overflow-x-auto">
+            <div data-katex="PED = \\frac{dQ}{dP} \\cdot \\frac{P}{Q} = (-${b.toFixed(2)}) \\cdot \\frac{${p.toFixed(1)}}{${q.toFixed(2)}} = ${pedTex} \\quad (|PED| = ${absTex})" class="text-center text-brand-900 overflow-x-auto">
               PED = ${pedTex} (|PED| = ${absTex})
             </div>
           </div>
@@ -2832,7 +2840,7 @@
 
       options.forEach((optText, index) => {
         const btn = document.createElement('button');
-        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white text-xs sm:text-sm font-medium text-slate-800 transition flex items-center justify-between";
+        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-xs sm:text-sm font-medium text-slate-800 transition flex items-center justify-between";
         btn.innerHTML = `
           <span class="pr-2 leading-relaxed">${optText}</span>
           <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-400 shrink-0">${String.fromCharCode(65 + index)}</span>

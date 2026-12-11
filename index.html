@@ -15,11 +15,17 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#00a8b5',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#0e2b46',
+              950: '#081c2e',
               navy: '#0e2b46',
               cyan: '#00a8b5'
             }
@@ -32,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-600 selection:text-white">
 
   <!-- Header (Two-Tier: collapsible top bar + sticky bottom navigation bar) -->
   <header id="site-header" class="bg-white border-b border-slate-200 shadow-sm sticky z-40" style="top: 0px; transition: top 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;">
@@ -50,7 +56,7 @@
         <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-500">
           <span>
             <span data-i18n="author_label">Author:</span>
-            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
+            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-brand-700 inline-flex items-center gap-1 transition-colors">
               <span>Mikołaj Klimczak</span>
               <svg class="w-3.5 h-3.5 text-lime-500 inline-block shrink-0" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
                 <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
@@ -58,7 +64,7 @@
             </a>
           </span>
           <span class="text-slate-300" aria-hidden="true">•</span>
-          <span class="text-indigo-600 font-medium" data-i18n="ai_support">AI support: Gemini</span>
+          <span class="text-brand-700 font-medium" data-i18n="ai_support">AI support: Gemini</span>
         </div>
       </div>
     </div>
@@ -67,13 +73,13 @@
     <div id="header-tier-2" class="bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
         <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Subject navigation">
-          <button type="button" id="hub-tab-all" onclick="selectCategoryTab('all')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap" data-i18n="nav_cat_all">All subjects</button>
+          <button type="button" id="hub-tab-all" onclick="selectCategoryTab('all')" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap" data-i18n="nav_cat_all">All subjects</button>
           <button type="button" id="hub-tab-micro" onclick="selectCategoryTab('micro')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="nav_cat_micro">Microeconomics</button>
           <button type="button" id="hub-tab-io" onclick="selectCategoryTab('io')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="nav_cat_io">Industrial organization</button>
           <button type="button" id="hub-tab-digital" onclick="selectCategoryTab('digital')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="nav_cat_digital">Digital economy</button>
         </nav>
 
-        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-300 text-slate-700 hover:text-indigo-600 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
           </svg>
@@ -85,32 +91,32 @@
 
   <!-- Hero Section -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4 w-full">
-    <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+    <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
       <div class="max-w-3xl relative z-10">
-        <span class="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold mb-3 tracking-wide" data-i18n="hero_pill">
+        <span class="inline-block bg-white/15 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full text-xs font-semibold mb-3 tracking-wide text-brand-50" data-i18n="hero_pill">
           Economics laboratory
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-display tracking-tight mb-3" data-i18n="hero_heading">
           Explore economic dynamics through interactive experimentation
         </h2>
-        <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-6" data-i18n="hero_desc">
+        <p class="text-brand-100 text-sm sm:text-base leading-relaxed mb-6" data-i18n="hero_desc">
           Autonomous, visual microeconomic models designed to bridge mathematical equations with market intuition. Test parameters, resolve case challenges, and verify insights in real time.
         </p>
-        <div class="flex flex-wrap items-center gap-3 text-xs text-indigo-100">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-brand-50">
           <span class="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
-            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <svg class="w-4 h-4 text-brand-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
             <span data-i18n="feature_svg">Interactive visualisations</span>
           </span>
           <span class="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
-            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <svg class="w-4 h-4 text-brand-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
             <span data-i18n="feature_tasks">Tasks and quizzes</span>
           </span>
           <span class="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
-            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <svg class="w-4 h-4 text-brand-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
             <span data-i18n="feature_zero_deps">Zero dependencies</span>
           </span>
           <span class="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
-            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <svg class="w-4 h-4 text-brand-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
             <span data-i18n="feature_bilingual">Bilingual (EN / PL)</span>
           </span>
         </div>
@@ -133,7 +139,7 @@
       
       <!-- Search input -->
       <div class="relative flex-1 max-w-md">
-        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Search simulations, concepts, or models..." data-i18n-ph="search_placeholder" class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Search simulations, concepts, or models..." data-i18n-ph="search_placeholder" class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
@@ -144,7 +150,7 @@
         <!-- Category Filter -->
         <div class="flex items-center gap-1.5 text-xs">
           <span class="text-slate-500 font-medium" data-i18n="filter_label">Subject:</span>
-          <select id="categoryFilter" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <select id="categoryFilter" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
             <option value="all" data-i18n="cat_all">All subjects</option>
             <option value="micro" data-i18n="cat_micro">Microeconomics</option>
             <option value="io" data-i18n="cat_io">Industrial organization</option>
@@ -155,7 +161,7 @@
         <!-- Sort Select -->
         <div class="flex items-center gap-1.5 text-xs">
           <span class="text-slate-500 font-medium" data-i18n="sort_label">Sort by:</span>
-          <select id="sortBy" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <select id="sortBy" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
             <option value="recommended" data-i18n="sort_recommended">Curriculum order</option>
             <option value="title_asc" data-i18n="sort_title_asc">Title (A-Z)</option>
             <option value="difficulty" data-i18n="sort_difficulty">Difficulty</option>
@@ -164,7 +170,7 @@
 
         <!-- View Toggle (Grid / List) -->
         <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
-          <button id="viewGridBtn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-white shadow-sm text-indigo-600 transition" title="Grid view">
+          <button id="viewGridBtn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-white shadow-sm text-brand-700 transition" title="Grid view">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
           </button>
           <button id="viewListBtn" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition" title="List view">
@@ -198,7 +204,7 @@
       </div>
       <h3 class="text-base font-semibold text-slate-800 mb-1" data-i18n="empty_title">No simulations match your filter</h3>
       <p class="text-xs text-slate-500 max-w-sm mx-auto mb-4" data-i18n="empty_desc">Try broadening your search query or reset your subject category filter.</p>
-      <button onclick="resetFilters()" class="px-4 py-2 bg-indigo-50 text-indigo-600 rounded-xl text-xs font-semibold hover:bg-indigo-100 transition" data-i18n="empty_reset_btn">
+      <button onclick="resetFilters()" class="px-4 py-2 bg-brand-50 text-brand-800 border border-brand-200 rounded-xl text-xs font-semibold hover:bg-brand-100 transition" data-i18n="empty_reset_btn">
         Reset filters
       </button>
     </div>
@@ -240,7 +246,7 @@
         tags_pl: ['P* i Q*', 'Równowaga', 'Dobrobyt i DWL', 'Podwójne szoki'],
         features_en: ['4 canonical shocks', 'Algebraic derivation', 'Market detective challenge'],
         features_pl: ['4 kanoniczne szoki', 'Wyprowadzenie algebraiczne', 'Wyzwanie detektywa rynkowego'],
-        accentColor: 'indigo'
+        accentColor: 'cyan'
       },
       {
         id: 'price-elasticity-of-demand',
@@ -258,7 +264,7 @@
         tags_pl: ['|Ep|', 'Utarg całkowity (TR)', 'Łukowa i punktowa', 'Nachylenie a elastyczność'],
         features_en: ['Revenue graph pairing', 'Threshold simulator', '12-question quiz'],
         features_pl: ['Sprzężony wykres utargu', 'Symulator progowy', 'Quiz 12 pytań'],
-        accentColor: 'blue'
+        accentColor: 'teal'
       },
       {
         id: 'substitution-and-income-effects',
@@ -276,7 +282,7 @@
         tags_pl: ['Dekompozycja Hicksa', 'Krzywe obojętności', 'Dobra zwykłe i podrzędne', 'Paradoks Giffena'],
         features_en: ['Compensated budget line', '3 good types', 'Step-by-step bundle coordinates'],
         features_pl: ['Skompensowana linia budżetu', '3 typy dóbr', 'Współrzędne koszyków krok po kroku'],
-        accentColor: 'indigo'
+        accentColor: 'cyan'
       },
       {
         id: 'short-run-costs',
@@ -294,7 +300,7 @@
         tags_pl: ['TC, VC i FC', 'MC, ATC i AVC', 'Próg zamknięcia i rentowności', 'Malejące przychody'],
         features_en: ['Linear & cubic MC levels', '4-stage chair workshop', 'FC & VC ghost shifts'],
         features_pl: ['Liniowy i sześcienny model MC', '4-etapowy warsztat krzeseł', 'Przesunięcia FC i VC'],
-        accentColor: 'blue'
+        accentColor: 'teal'
       },
       {
         id: 'relevant-market',
@@ -312,7 +318,7 @@
         tags_pl: ['Test SSNIP', 'Strata krytyczna (CL)', 'Odpływ popytu', 'Ochrona konkurencji'],
         features_en: ['CL vs AL bar comparison', 'Spatial substitution map', '3–7 product scope generator'],
         features_pl: ['Porównanie pasków CL i AL', 'Przestrzenna mapa substytucji', 'Generator rynku 3–7 produktów'],
-        accentColor: 'emerald'
+        accentColor: 'deep'
       },
       {
         id: 'direct-network-effect',
@@ -330,7 +336,7 @@
         tags_pl: ['Masa krytyczna', 'Punkt krytyczny', 'Wartość autonomiczna (u0)', 'Efekty zewnętrzne'],
         features_en: ['Rohlfs parabolic curve', 'Dynamic price ramp-up', 'Subsidy vs utility case'],
         features_pl: ['Krzywa paraboliczna Rohlfsa', 'Dynamiczna rampa cenowa', 'Studium dopłat i wartości u0'],
-        accentColor: 'violet'
+        accentColor: 'navy'
       }
     ];
 
@@ -419,32 +425,32 @@
 
     function getAccentClasses(accent) {
       const map = {
-        indigo: {
-          badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-          btn: 'bg-indigo-600 hover:bg-indigo-700 text-white',
-          borderHover: 'hover:border-indigo-300',
-          dot: 'bg-indigo-500'
+        cyan: {
+          badge: 'bg-brand-50 text-brand-800 border-brand-200',
+          btn: 'bg-brand-700 hover:bg-brand-800 text-white',
+          borderHover: 'hover:border-brand-400',
+          dot: 'bg-brand-600'
         },
-        blue: {
-          badge: 'bg-blue-50 text-blue-700 border-blue-200',
-          btn: 'bg-blue-600 hover:bg-blue-700 text-white',
-          borderHover: 'hover:border-blue-300',
-          dot: 'bg-blue-500'
+        teal: {
+          badge: 'bg-cyan-50 text-brand-900 border-brand-200',
+          btn: 'bg-brand-800 hover:bg-brand-900 text-white',
+          borderHover: 'hover:border-brand-500',
+          dot: 'bg-brand-500'
         },
-        emerald: {
-          badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-          btn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-          borderHover: 'hover:border-emerald-300',
-          dot: 'bg-emerald-500'
+        deep: {
+          badge: 'bg-teal-50 text-teal-900 border-teal-200',
+          btn: 'bg-teal-700 hover:bg-teal-800 text-white',
+          borderHover: 'hover:border-teal-400',
+          dot: 'bg-teal-600'
         },
-        violet: {
-          badge: 'bg-violet-50 text-violet-700 border-violet-200',
-          btn: 'bg-violet-600 hover:bg-violet-700 text-white',
-          borderHover: 'hover:border-violet-300',
-          dot: 'bg-violet-500'
+        navy: {
+          badge: 'bg-brand-100/60 text-brand-900 border-brand-300',
+          btn: 'bg-brand-900 hover:bg-brand-800 text-white',
+          borderHover: 'hover:border-brand-700',
+          dot: 'bg-brand-700'
         }
       };
-      return map[accent] || map.indigo;
+      return map[accent] || map.cyan;
     }
 
     function renderApps(list) {
@@ -574,7 +580,7 @@
         const btn = document.getElementById('hub-tab-' + cat);
         if (!btn) return;
         if (cat === activeCat) {
-          btn.className = 'px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap';
+          btn.className = 'px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap';
         } else {
           btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap';
         }
@@ -642,10 +648,10 @@
       const listBtn = document.getElementById('viewListBtn');
 
       if (mode === 'grid') {
-        gridBtn.className = 'p-1.5 rounded-lg bg-white shadow-sm text-indigo-600 transition';
+        gridBtn.className = 'p-1.5 rounded-lg bg-white shadow-sm text-brand-700 transition';
         listBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
       } else {
-        listBtn.className = 'p-1.5 rounded-lg bg-white shadow-sm text-indigo-600 transition';
+        listBtn.className = 'p-1.5 rounded-lg bg-white shadow-sm text-brand-700 transition';
         gridBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
       }
 

@@ -6,7 +6,7 @@ Poniższe zestawienie służy do rejestrowania wykrytych błędów, niespójnoś
 
 ## Status bieżący
 
-**Brak otwartych zgłoszeń** (stan na `2026-12-11` — wszystkie wykryte wcześniej problemy `ISS-001`–`ISS-014` zostały zamknięte w Etapach I–III, a nagłówek i stopka Hubu `index.html` zostały ujednolicone ze standardem modułów).
+**Brak otwartych zgłoszeń** (stan na `2026-12-11` — wszystkie wykryte wcześniej problemy `ISS-001`–`ISS-014` zostały zamknięte w Etapach I–III, a Hub `index.html` i wszystkie 6 modułów zostały ujednolicone pod kątem dwupoziomowego nagłówka, stopki oraz spójnej palety `brand` `#00a8b5` / `#0e2b46` w `tailwind.config`).
 
 ---
 

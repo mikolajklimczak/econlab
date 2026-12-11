@@ -57,7 +57,7 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
 ### 2.3. Style CSS, Tailwind i komponenty UI
 
 1. **Wersja Tailwind CSS**: Przy korzystaniu z `https://cdn.tailwindcss.com` (Tailwind v3.x) wolno używać wyłącznie klas dostępnych w Tailwind v3 (np. `shadow-sm`, `backdrop-blur-sm`). Należy unikać klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`), które w CDN v3 nie działają.
-2. **Jednolita konfiguracja `tailwind.config`**: Każdy plik powinien definiować spójne fonty i paletę bazową:
+2. **Jednolita konfiguracja `tailwind.config` i paleta kolorystyczna (`#00a8b5` / `#0e2b46`)**: Każdy plik definiuje spójne fonty oraz skalę `colors.brand` opartą na morsko-cyjanowym kolorze logo EconLab (`#00a8b5`) zestawionym z ciemnym granatem (`#0e2b46`):
    ```js
    tailwind.config = {
      theme: {
@@ -68,11 +68,17 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
          },
          colors: {
            brand: {
-             50: '#eef2ff',
-             100: '#e0e7ff',
-             500: '#6366f1',
-             600: '#4f46e5',
-             700: '#4338ca',
+             50: '#ecfeff',
+             100: '#cffafe',
+             200: '#a5f3fc',
+             300: '#67e8f9',
+             400: '#22d3ee',
+             500: '#06b6d4',
+             600: '#00a8b5',
+             700: '#0e7490',
+             800: '#155e75',
+             900: '#0e2b46',
+             950: '#081c2e',
              navy: '#0e2b46',
              cyan: '#00a8b5'
            }
@@ -82,22 +88,26 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
    };
    ```
    *(Uwaga: `darkMode: 'class'` dodawać tylko wtedy, gdy moduł faktycznie implementuje przełącznik trybu ciemnego).*
+   - **Zasady kontrastu i czytelności wykresów**:
+     - Jasne odcienie (`brand-50`, `brand-100`, `brand-200`) stosować na tła badge'y, aktywnych zakładek, delikatnych wyróżnień oraz wypełnień pomocniczych.
+     - Kolor bazowy (`brand-600` / `#00a8b5`) stosować na główne akcenty wizualne, suwaki i wiodące serie wykresów, a odcienie ciemne (`brand-700` `#0e7490`, `brand-800` `#155e75`, `brand-900` `#0e2b46`) na tekst, obramowania, główne przyciski i banery Hero dla zachowania wysokiego kontrastu.
+     - Na wykresach wieloseriowych (SVG) dobierać odróżnialne kolory dla sąsiednich krzywych i stanów (np. `#00a8b5` / `#0e2b46` zestawione z `#2563eb`, `#16a34a`, `#d97706`, `#e11d48`, `#64748b`), aby żadne serie nie zlewały się ze sobą.
 3. **Typografia i układ**:
-   - `<body>`: `bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white`.
-   - Nagłówki sekcji i hero: `font-display` (`Outfit`), tekst podstawowy: `Inter`.
+   - `<body>`: `bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-600 selection:text-white`.
+   - Nagłówki sekcji i hero: `font-display` (`Outfit`), tekst podstawowy: `Inter`, baner Hero w gradiencie `from-brand-900 via-brand-800 to-brand-600`.
    - Kontener główny: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`.
 4. **Suwaki (`.custom-range`)**:
-   - Stosować jednolity arkusz stylów obejmujący `::-webkit-slider-thumb` (Chromium/Safari) oraz `::-moz-range-thumb` i `::-moz-range-track` (Firefox), o stałym rozmiarze uchwytu (`18px × 18px`, `box-sizing: border-box`), białym obramowaniu `2px`, cieniu oraz `cursor: pointer` (bez używania samego `accent-color`).
-   - Warianty kolorystyczne nazywać spójnie przez modyfikatory klas łączone z klasą bazową `.custom-range`: `.range-indigo` (domyślny), `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose` (a w uzasadnionych przypadkach modułowych także `.range-cyan`, `.range-purple`, `.range-slate`, `.range-transparent`).
+   - Stosować jednolity arkusz stylów obejmujący `::-webkit-slider-thumb` (Chromium/Safari) oraz `::-moz-range-thumb` i `::-moz-range-track` (Firefox), o stałym rozmiarze uchwytu (`18px × 18px`, `box-sizing: border-box`), białym obramowaniu `2px`, cieniu, `cursor: pointer` i domyślnym kolorze `#00a8b5` (bez używania samego `accent-color`).
+   - Warianty kolorystyczne nazywać spójnie przez modyfikatory klas łączone z klasą bazową `.custom-range`: `.range-brand` (`#00a8b5`, domyślny), `.range-navy` (`#0e2b46`), `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose` (a w uzasadnionych przypadkach modułowych także `.range-cyan`, `.range-purple`, `.range-slate`, `.range-transparent`).
 5. **Dwupoziomowy nagłówek (`<header id="site-header">`) i stopka (`<footer>`) — wspólny standard Hubu i modułów**:
    - **Architektura dwupoziomowa (`Refined Two-Tier Header`)**:
      - `<header id="site-header" class="bg-white border-b border-slate-200 shadow-sm sticky z-40" style="top: 0px; transition: top 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;">` zawiera dwie linie: `#header-tier-1` (górną) oraz `#header-tier-2` (dolną).
      - **Górna linia (`#header-tier-1`, `border-b border-slate-100`)**:
-       - Po lewej: przycisk logo `<button type="button" ...>` (`h-7 sm:h-8`, w modułach `switchTab('intro')` z `../econlab_poziomo_v2.png`, w Hubie `window.scrollTo({ top: 0, behavior: 'smooth' })` z `econlab_poziomo_v2.png`), pionowy separator `h-5 w-px bg-slate-200`, w modułach link powrotny `<a href="../index.html" data-i18n="back_to_hub">← Back to Hub</a>` i ukośnik `/`, oraz tytuł kontekstu/modułu z `data-i18n="subtitle"` (`font-bold text-slate-800`).
-       - Po prawej: zaokrąglony pill (`rounded-full bg-slate-50 border border-slate-200 px-3 py-1`) zawierający `data-i18n="author_label"` (`"Author:"` / `"Autor:"`), link do ORCID autora (`https://orcid.org/0000-0003-4761-3421`, `target="_blank" rel="noopener noreferrer"`, SVG `viewBox="0 0 256 256"` w kolorze `text-lime-500`), separator `•` oraz `data-i18n="ai_support"` (`"AI support: Gemini"` / `"Wsparcie AI: Gemini"`).
+       - Po lewej: przycisk logo `<button type="button" ...>` (`h-7 sm:h-8`, w modułach `switchTab('intro')` z `../econlab_poziomo_v2.png`, w Hubie `window.scrollTo({ top: 0, behavior: 'smooth' })` z `econlab_poziomo_v2.png`), pionowy separator `h-5 w-px bg-slate-200`, w modułach link powrotny `<a href="../index.html" data-i18n="back_to_hub">` (`hover:text-brand-700`) i ukośnik `/`, oraz tytuł kontekstu/modułu z `data-i18n="subtitle"` (`font-bold text-slate-800`).
+       - Po prawej: zaokrąglony pill (`rounded-full bg-slate-50 border border-slate-200 px-3 py-1`) zawierający `data-i18n="author_label"` (`"Author:"` / `"Autor:"`), link do ORCID autora (`https://orcid.org/0000-0003-4761-3421`, `target="_blank" rel="noopener noreferrer"`, `hover:text-brand-700`, SVG `viewBox="0 0 256 256"` w kolorze `text-lime-500`), separator `•` oraz `data-i18n="ai_support"` (`"AI support: Gemini"` / `"Wsparcie AI: Gemini"`, `text-brand-700`).
      - **Dolna linia (`#header-tier-2`, przyklejona przy przewijaniu)**:
-       - Po lewej: czysty pasek zakładek `<nav>` bezpośrednio na białym tle (bez szarego kontenera `bg-slate-100`, bez przycisku `+` i bez pionowych kresek za ostatnią zakładką). Aktywna zakładka ma klasy `px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap`, a nieaktywne `px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap` (identyczne klasy muszą być ustawiane w `switchTab()`). W Hubie w tym miejscu znajduje się pasek zakładek kategorii przedmiotowych zsynchronizowany z `#categoryFilter`.
-       - Po prawej: przycisk zmiany języka `<button type="button" id="lang-btn" onclick="toggleLanguage()">` w formie pilla z obramowaniem (`border-slate-200 rounded-lg`), ikoną tłumaczenia SVG oraz etykietą `PL/EN`, zapisujący wybór do `'econlab:lang'` w `localStorage`.
+       - Po lewej: czysty pasek zakładek `<nav>` bezpośrednio na białym tle (bez szarego kontenera `bg-slate-100`, bez przycisku `+` i bez pionowych kresek za ostatnią zakładką). Aktywna zakładka ma klasy `px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap`, a nieaktywne `px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap` (identyczne klasy muszą być ustawiane w `switchTab()`). W Hubie w tym miejscu znajduje się pasek zakładek kategorii przedmiotowych zsynchronizowany z `#categoryFilter`.
+       - Po prawej: przycisk zmiany języka `<button type="button" id="lang-btn" onclick="toggleLanguage()">` w formie pilla z obramowaniem (`border-slate-200 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 rounded-lg`), ikoną tłumaczenia SVG oraz etykietą `PL/EN`, zapisujący wybór do `'econlab:lang'` w `localStorage`.
    - **Zachowanie przy przewijaniu (scroll)**:
      - Nagłówek pozostaje w normalnym przepływie dokumentu (`position: sticky`), dzięki czemu nie nakłada się na `<main>` i nie powoduje skakania treści (`CLS = 0`).
      - Po przewinięciu w dół (`window.scrollY > 12`) skrypt `initTwoTierHeader` ustawia `header.style.top = -tier1.offsetHeight + 'px'` (aktualizowane dynamicznie przez `ResizeObserver` na `#header-tier-1`), płynnie wygasza `#header-tier-1` (`opacity` / `visibility`) i przełącza cień na `shadow-md`, dzięki czemu górna linia chowa się płynnie nad krawędzią ekranu, a dolna linia (`#header-tier-2`) pozostaje przyklejona na `top: 0` zarówno na desktopie, jak i na urządzeniach mobilnych.
@@ -181,10 +191,10 @@ Przed dodaniem nowego modułu do repozytorium i wpisaniem go do Hubu zweryfikuj 
 - [ ] **Katalog i plik główny**: Utworzono katalog `/<module-id>/` w `kebab-case` z plikiem `index.html`.
 - [ ] **Rejestracja w Hubie**: Wpis w `appsData` w `/index.html` ma pole `folder` dokładnie równe `<module-id>`, kompletne pola `*_en` i `*_pl`, `category`, `difficulty` i `order`.
 - [ ] **Ścieżki względne i powrót do Hubu**: Brak ścieżek bezwzględnych zaczynających się od `/`. W górnej linii nagłówka (`#header-tier-1`) znajduje się link powrotny `<a href="../index.html" data-i18n="back_to_hub">` z tłumaczeniem EN (`"← Back to Hub"`) i PL (`"← Powrót do Hubu"`), oddzielony ukośnikiem `/` od tytułu modułu i niezależny od przycisku/logo przełączającego zakładkę `intro`. Logo ładuje się ze wspólnego `../econlab_poziomo_v2.png` (z fallbackiem `onerror`), bez duplikowania pliku PNG w katalogu modułu.
-- [ ] **Tailwind i CSS**: Skrypt `cdn.tailwindcss.com` + jednolity `tailwind.config` (`Inter`, `Outfit`, `brand`) bez nieużywanego `darkMode: 'class'`. Brak klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`) — stosować `shadow-sm` i `backdrop-blur-sm`.
+- [ ] **Tailwind, paleta `brand` i wykresy**: Skrypt `cdn.tailwindcss.com` + jednolity `tailwind.config` (`Inter`, `Outfit`, pełna skala `brand.50`–`brand.950` oparta na `#00a8b5` i `#0e2b46`) bez nieużywanego `darkMode: 'class'`. Brak klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`) — stosować `shadow-sm` i `backdrop-blur-sm`. Zachowany wysoki kontrast tekstu (`brand-700`/`800`/`900`) na jasnych tłach (`brand-50`/`100`) oraz wyraźna rozróżnialność serii/krzywych na wykresach SVG.
 - [ ] **Google Fonts i KaTeX**: Fonty ładowane przez `<link>` z `preconnect` (bez `@import` w `<style>`). Jeśli używany jest KaTeX — wersja `0.16.10` z `defer` i `crossorigin="anonymous"` (oraz `contrib/auto-render.min.js` z `onload="renderMath()"` przy auto-renderowaniu).
-- [ ] **Suwaki i dostępność**: `.custom-range` stylowane spójnie dla `-webkit-slider-thumb`, `-moz-range-thumb` i `-moz-range-track` (`18px × 18px`, `2px` białe obramowanie), z wariantami `.range-indigo`, `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose`. Przyciski mają `type="button"` (poza formularzami) i `aria-label`/`title`.
-- [ ] **Dwupoziomowy nagłówek, scroll i stopka**: Układ `#site-header` podzielony na `#header-tier-1` (logo `<button type="button" onclick="switchTab('intro')">`, `back_to_hub`, `/`, `subtitle` oraz po prawej pill z `author_label`, ORCID `viewBox="0 0 256 256"` `text-lime-500`, `•`, `ai_support`) oraz `#header-tier-2` (czysty pasek zakładek z aktywnym `bg-indigo-50 text-indigo-700 font-semibold` spójnym ze `switchTab()` oraz po prawej przycisk `id="lang-btn"` `PL/EN`). Górna linia płynnie chowa się przy scrollu w dół (`initTwoTierHeader` + `ResizeObserver`), dolna pozostaje przyklejona na `top: 0` bez skakania treści. Wyśrodkowana stopka `py-4 mt-8` ma `data-i18n="footer_text"` w pełnych wariantach EN/PL (`"EconLab — ..."`).
+- [ ] **Suwaki i dostępność**: `.custom-range` stylowane spójnie dla `-webkit-slider-thumb`, `-moz-range-thumb` i `-moz-range-track` (`18px × 18px`, `2px` białe obramowanie, domyślnie `#00a8b5`), z wariantami `.range-brand`, `.range-navy`, `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose`. Przyciski mają `type="button"` (poza formularzami) i `aria-label`/`title`.
+- [ ] **Dwupoziomowy nagłówek, scroll i stopka**: Układ `#site-header` podzielony na `#header-tier-1` (logo `<button type="button" onclick="switchTab('intro')">`, `back_to_hub`, `/`, `subtitle` oraz po prawej pill z `author_label`, ORCID `viewBox="0 0 256 256"` `text-lime-500`, `•`, `ai_support`) oraz `#header-tier-2` (czysty pasek zakładek z aktywnym `bg-brand-50 text-brand-800 font-semibold` spójnym ze `switchTab()` oraz po prawej przycisk `id="lang-btn"` `PL/EN`). Górna linia płynnie chowa się przy scrollu w dół (`initTwoTierHeader` + `ResizeObserver`), dolna pozostaje przyklejona na `top: 0` bez skakania treści. Wyśrodkowana stopka `py-4 mt-8` ma `data-i18n="footer_text"` w pełnych wariantach EN/PL (`"EconLab — ..."`).
 - [ ] **Materiały towarzyszące (opcjonalne)**: Jeśli moduł zawiera przewodniki `.md`, używają one ścieżek względnych (np. `./index.html`) zamiast twardych URL-i GitHub Pages.
 - [ ] **Dwujęzyczność (EN/PL)**: Wszystkie teksty statyczne i dynamiczne (w tym etykiety wykresów SVG, komunikaty błędów, quiz) mają warianty EN i PL. Brak zduplikowanych kluczy `data-i18n`.
 - [ ] **Zapis stanu (`econlab:lang`)**: Wybrany język (`'en'` lub `'pl'`, domyślnie `'en'`) jest odczytywany z `localStorage` pod kluczem `'econlab:lang'` przed pierwszym renderem UI, synchronizowany z `document.documentElement.lang`, aplikowany do statycznego DOM przy starcie oraz zapisywany przy `toggleLanguage()` — każdy odczyt i zapis owinięty w `try { ... } catch (e) {}`. Ewentualny stan modułu używa klucza `econlab:module:<module-id>:state`.

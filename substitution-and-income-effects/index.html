@@ -15,11 +15,17 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#00a8b5',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#0e2b46',
+              950: '#081c2e',
               navy: '#0e2b46',
               cyan: '#00a8b5'
             }
@@ -50,7 +56,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #4f46e5;
+      background: #00a8b5;
       cursor: pointer;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
@@ -70,7 +76,7 @@
       height: 18px;
       box-sizing: border-box;
       border-radius: 50%;
-      background: #4f46e5;
+      background: #00a8b5;
       cursor: pointer;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
@@ -79,13 +85,15 @@
     .custom-range::-moz-range-thumb:hover {
       transform: scale(1.12);
     }
-    .custom-range.range-indigo::-webkit-slider-thumb { background: #4f46e5; }
+    .custom-range.range-brand::-webkit-slider-thumb { background: #00a8b5; }
+    .custom-range.range-navy::-webkit-slider-thumb { background: #0e2b46; }
     .custom-range.range-blue::-webkit-slider-thumb { background: #2563eb; }
     .custom-range.range-emerald::-webkit-slider-thumb { background: #16a34a; }
     .custom-range.range-amber::-webkit-slider-thumb { background: #d97706; }
     .custom-range.range-rose::-webkit-slider-thumb { background: #e11d48; }
     .custom-range.range-slate::-webkit-slider-thumb { background: #64748b; }
-    .custom-range.range-indigo::-moz-range-thumb { background: #4f46e5; }
+    .custom-range.range-brand::-moz-range-thumb { background: #00a8b5; }
+    .custom-range.range-navy::-moz-range-thumb { background: #0e2b46; }
     .custom-range.range-blue::-moz-range-thumb { background: #2563eb; }
     .custom-range.range-emerald::-moz-range-thumb { background: #16a34a; }
     .custom-range.range-amber::-moz-range-thumb { background: #d97706; }
@@ -111,7 +119,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-600 selection:text-white">
 
   <header id="site-header" class="bg-white border-b border-slate-200 shadow-sm sticky z-40" style="top: 0px; transition: top 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;">
     <div id="header-tier-1" class="border-b border-slate-100" style="transition: opacity 0.22s ease, visibility 0.22s ease;">
@@ -121,7 +129,7 @@
             <img src="../econlab_poziomo_v2.png" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';" alt="EconLab Logo" class="h-7 sm:h-8 w-auto object-contain">
           </button>
           <span class="h-5 w-px bg-slate-200 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
-          <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-indigo-600 transition-colors whitespace-nowrap">← Back to Hub</a>
+          <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-brand-700 transition-colors whitespace-nowrap">← Back to Hub</a>
           <span class="text-slate-300 text-sm select-none" aria-hidden="true">/</span>
           <div class="text-xs sm:text-sm font-bold text-slate-800 leading-tight" data-i18n="subtitle">Hicksian substitution and income effects</div>
         </div>
@@ -129,7 +137,7 @@
         <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-500">
           <span>
             <span data-i18n="author_label">Author:</span>
-            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
+            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-brand-700 inline-flex items-center gap-1 transition-colors">
               <span>Mikołaj Klimczak</span>
               <svg class="w-3.5 h-3.5 text-lime-500 inline-block shrink-0" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
                 <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
@@ -137,7 +145,7 @@
             </a>
           </span>
           <span class="text-slate-300" aria-hidden="true">•</span>
-          <span class="text-indigo-600 font-medium" data-i18n="ai_support">AI support: Gemini</span>
+          <span class="text-brand-700 font-medium" data-i18n="ai_support">AI support: Gemini</span>
         </div>
       </div>
     </div>
@@ -145,14 +153,14 @@
     <div id="header-tier-2" class="bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
         <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Tabs">
-          <button type="button" onclick="switchTab('intro')" id="nav-btn-intro" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap" data-i18n="tabIntro">Introduction</button>
+          <button type="button" onclick="switchTab('intro')" id="nav-btn-intro" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap" data-i18n="tabIntro">Introduction</button>
           <button type="button" onclick="switchTab('lab')" id="nav-btn-lab" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabLab">Laboratory</button>
           <button type="button" onclick="switchTab('tasks')" id="nav-btn-tasks" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabTasks">Tasks</button>
           <button type="button" onclick="switchTab('concepts')" id="nav-btn-concepts" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabConcepts">Concepts</button>
           <button type="button" onclick="switchTab('quiz')" id="nav-btn-quiz" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabQuiz">Quiz</button>
         </nav>
 
-        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-300 text-slate-700 hover:text-indigo-600 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" aria-label="Switch language / Zmień język" title="Switch language / Zmień język (EN / PL)">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" aria-label="Switch language / Zmień język" title="Switch language / Zmień język (EN / PL)">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
           </svg>
@@ -166,23 +174,23 @@
 
     <!-- TAB 1: INTRODUCTION -->
     <section id="tab-intro" class="space-y-6">
-      <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
         <span class="inline-block bg-white/15 px-3 py-1 rounded-full text-xs font-semibold mb-3" data-i18n="heroBadge">Microeconomics I • Consumer theory</span>
         <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-2" data-i18n="heroTitle">Hicksian decomposition of price changes</h1>
-        <p class="text-indigo-100 text-sm sm:text-base max-w-3xl leading-relaxed mb-5" data-i18n="heroDesc">
+        <p class="text-brand-100 text-sm sm:text-base max-w-3xl leading-relaxed mb-5" data-i18n="heroDesc">
           A price change in good X alters both the relative price ratio between goods and the real purchasing power of nominal income. John Hicks' method separates these two forces by holding consumer utility constant.
         </p>
         <div class="flex flex-wrap gap-3">
-          <button onclick="switchTab('lab')" class="bg-white text-indigo-700 hover:bg-indigo-50 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition-colors" data-i18n="ctaLab">Open laboratory</button>
-          <button onclick="switchTab('tasks')" class="bg-indigo-800/60 hover:bg-indigo-800 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-i18n="ctaTasks">Workshop tasks</button>
-          <button onclick="switchTab('concepts')" class="bg-indigo-800/60 hover:bg-indigo-800 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-i18n="ctaConcepts">Compare concepts</button>
+          <button onclick="switchTab('lab')" class="bg-white text-brand-900 hover:bg-brand-50 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition-colors" data-i18n="ctaLab">Open laboratory</button>
+          <button onclick="switchTab('tasks')" class="bg-brand-900/60 hover:bg-brand-900 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-i18n="ctaTasks">Workshop tasks</button>
+          <button onclick="switchTab('concepts')" class="bg-brand-900/60 hover:bg-brand-900 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-i18n="ctaConcepts">Compare concepts</button>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 class="font-display text-lg font-bold text-slate-800" data-i18n="eqCardTitle">Central decomposition identity</h2>
-          <span class="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1 rounded-lg font-semibold" data-katex="\Delta X_C = \Delta X_S + \Delta X_D" data-katex-display="false">\Delta X_C = \Delta X_S + \Delta X_D</span>
+          <span class="text-xs bg-brand-50 text-brand-800 border border-brand-200 px-3 py-1 rounded-lg font-semibold" data-katex="\Delta X_C = \Delta X_S + \Delta X_D" data-katex-display="false">\Delta X_C = \Delta X_S + \Delta X_D</span>
         </div>
         <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="eqCardDesc">
           Moving from the initial equilibrium bundle <span data-katex="A" data-katex-display="false">A</span> to the final bundle <span data-katex="C" data-katex-display="false">C</span> passes through an intermediate compensated bundle <span data-katex="B" data-katex-display="false">B</span> located on the initial indifference curve <span data-katex="U_1" data-katex-display="false">U_1</span>.
@@ -263,13 +271,13 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-3">
               <h2 class="font-display text-base font-bold text-slate-800" data-i18n="controlsTitle">Model parameters</h2>
-              <button onclick="resetSim()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg transition-colors" data-i18n="btnReset">Defaults</button>
+              <button onclick="resetSim()" class="text-xs font-semibold text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-lg transition-colors" data-i18n="btnReset">Defaults</button>
             </div>
 
             <div class="mb-4">
               <label class="block text-xs font-semibold text-slate-600 mb-2" data-i18n="goodTypeLabel">Nature of good X</label>
               <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                <button id="btn-normal" onclick="setGoodType('normal')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-600 shadow-sm" data-i18n="btnNormal">Normal</button>
+                <button id="btn-normal" onclick="setGoodType('normal')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all bg-white text-brand-700 shadow-sm" data-i18n="btnNormal">Normal</button>
                 <button id="btn-inferior" onclick="setGoodType('inferior')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-i18n="btnInferior">Inferior</button>
                 <button id="btn-giffen" onclick="setGoodType('giffen')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-i18n="btnGiffen">Giffen*</button>
               </div>
@@ -279,7 +287,7 @@
               <div>
                 <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
                   <span class="text-slate-700" data-i18n="lblIncome">Nominal income (<span data-katex="M" data-katex-display="false">M</span>)</span>
-                  <span id="val-M" class="font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold">120</span>
+                  <span id="val-M" class="font-mono bg-brand-50 text-brand-800 px-2 py-0.5 rounded font-bold">120</span>
                 </div>
                 <input type="range" id="slider-M" class="custom-range" min="80" max="180" step="1" value="120" oninput="updateSim()">
                 <div class="flex justify-between text-[11px] text-slate-400 mt-1">
@@ -343,15 +351,15 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <h3 class="font-display text-sm font-bold text-slate-800 mb-2.5" data-i18n="presetsTitle">Quick scenarios</h3>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="loadTaskPreset('normal', 120, 6, 3, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition-colors">
+              <button onclick="loadTaskPreset('normal', 120, 6, 3, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
                 <div class="text-xs font-bold text-slate-800" data-i18n="pre1Title">Price drop 50%</div>
                 <div class="text-[11px] text-slate-500" data-i18n="pre1Sub">Normal good</div>
               </button>
-              <button onclick="loadTaskPreset('normal', 120, 4, 8, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition-colors">
+              <button onclick="loadTaskPreset('normal', 120, 4, 8, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
                 <div class="text-xs font-bold text-slate-800" data-i18n="pre2Title">Price hike 100%</div>
                 <div class="text-[11px] text-slate-500" data-i18n="pre2Sub">Normal good</div>
               </button>
-              <button onclick="loadTaskPreset('inferior', 120, 8, 4, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition-colors">
+              <button onclick="loadTaskPreset('inferior', 120, 8, 4, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
                 <div class="text-xs font-bold text-slate-800" data-i18n="pre3Title">Opposing effects</div>
                 <div class="text-[11px] text-slate-500" data-i18n="pre3Sub">Inferior good</div>
               </button>
@@ -367,7 +375,7 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 block" data-i18n="chartOverline">Indifference curves & budget lines</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700 block" data-i18n="chartOverline">Indifference curves & budget lines</span>
                 <h2 class="font-display text-lg font-bold text-slate-800" data-i18n="chartTitle">Hicksian decomposition diagram</h2>
               </div>
               <div class="flex flex-wrap gap-3 text-xs text-slate-600">
@@ -443,7 +451,7 @@
             <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasksIntro">Load each scenario into the laboratory, observe the transition <span data-katex="A \to B \to C" data-katex-display="false">A &rarr; B &rarr; C</span>, and verify your economic reasoning.</p>
           </div>
           <div class="bg-slate-100 p-1 rounded-xl flex text-xs font-semibold">
-            <button onclick="switchTask(1)" id="task-nav-1" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-indigo-600 font-bold" data-i18n="taskTab1">Task 1</button>
+            <button onclick="switchTask(1)" id="task-nav-1" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold" data-i18n="taskTab1">Task 1</button>
             <button onclick="switchTask(2)" id="task-nav-2" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900" data-i18n="taskTab2">Task 2</button>
             <button onclick="switchTask(3)" id="task-nav-3" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900" data-i18n="taskTab3">Task 3</button>
           </div>
@@ -458,7 +466,7 @@
             Select a normal good with nominal income <span data-katex="M = 120" data-katex-display="false">M = 120</span>, <span data-katex="P_{X1} = 6.0" data-katex-display="false">P_{X1} = 6.0</span>, <span data-katex="P_{X2} = 3.0" data-katex-display="false">P_{X2} = 3.0</span>, and <span data-katex="P_Y = 4.0" data-katex-display="false">P_Y = 4.0</span>. Identify the coordinates of bundles <span data-katex="A" data-katex-display="false">A</span>, <span data-katex="B" data-katex-display="false">B</span>, and <span data-katex="C" data-katex-display="false">C</span>. What share of the total increase in good <span data-katex="X" data-katex-display="false">X</span> comes from the substitution effect versus the income effect?
           </p>
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="loadTaskPreset('normal', 120, 6, 3, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
+            <button onclick="loadTaskPreset('normal', 120, 6, 3, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
             <button onclick="toggleAnswer('ans-1')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
           </div>
           <div id="ans-1" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="t1Ans">
@@ -475,7 +483,7 @@
             Switch the good type to inferior with <span data-katex="M = 120" data-katex-display="false">M = 120</span>, <span data-katex="P_{X1} = 8.0" data-katex-display="false">P_{X1} = 8.0</span>, <span data-katex="P_{X2} = 4.0" data-katex-display="false">P_{X2} = 4.0</span>, and <span data-katex="P_Y = 4.0" data-katex-display="false">P_Y = 4.0</span>. Explain why bundle <span data-katex="C" data-katex-display="false">C</span> lies to the left of bundle <span data-katex="B" data-katex-display="false">B</span> even though final consumption <span data-katex="X_C" data-katex-display="false">X_C</span> exceeds initial consumption <span data-katex="X_A" data-katex-display="false">X_A</span>.
           </p>
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="loadTaskPreset('inferior', 120, 8, 4, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
+            <button onclick="loadTaskPreset('inferior', 120, 8, 4, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
             <button onclick="toggleAnswer('ans-2')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
           </div>
           <div id="ans-2" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="t2Ans">
@@ -492,7 +500,7 @@
             Load the Giffen good case (<span data-katex="M = 100" data-katex-display="false">M = 100</span>, <span data-katex="P_{X1} = 6.0" data-katex-display="false">P_{X1} = 6.0</span>, <span data-katex="P_{X2} = 3.0" data-katex-display="false">P_{X2} = 3.0</span>, <span data-katex="P_Y = 4.0" data-katex-display="false">P_Y = 4.0</span>). Compare the horizontal positions of <span data-katex="A" data-katex-display="false">A</span>, <span data-katex="B" data-katex-display="false">B</span>, and <span data-katex="C" data-katex-display="false">C</span>. Which structural conditions would be required for this theoretical paradox to emerge?
           </p>
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="loadTaskPreset('giffen', 100, 6, 3, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
+            <button onclick="loadTaskPreset('giffen', 100, 6, 3, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
             <button onclick="toggleAnswer('ans-3')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
           </div>
           <div id="ans-3" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="t3Ans">
@@ -505,7 +513,7 @@
         <h3 class="font-display text-base font-bold text-slate-800 mb-3" data-i18n="glossaryTitle">Notation reference</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
-            <span class="font-bold text-indigo-700" data-katex="BL_1,\, BL_2" data-katex-display="false">BL_1, BL_2</span>
+            <span class="font-bold text-brand-800" data-katex="BL_1,\, BL_2" data-katex-display="false">BL_1, BL_2</span>
             <p class="text-slate-600 mt-1" data-i18n="glBL">Initial and final budget lines for nominal income <span data-katex="M" data-katex-display="false">M</span>.</p>
           </div>
           <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
@@ -554,12 +562,12 @@
         <h3 class="font-display text-base font-bold text-slate-800 mb-1" data-i18n="microCheckTitle">Intuition micro-check</h3>
         <p class="text-xs text-slate-500 mb-4" data-i18n="microCheckSub">Click a scenario to inspect the classification of substitution and income effects.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <button onclick="showMiniFact(0)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn0">1. Price of coffee rises (normal good)</button>
-          <button onclick="showMiniFact(1)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn1">2. Price of instant noodles falls (inferior good)</button>
-          <button onclick="showMiniFact(2)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn2">3. Perfect complements (left and right shoes)</button>
-          <button onclick="showMiniFact(3)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn3">4. Quasilinear utility for good X</button>
+          <button onclick="showMiniFact(0)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn0">1. Price of coffee rises (normal good)</button>
+          <button onclick="showMiniFact(1)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn1">2. Price of instant noodles falls (inferior good)</button>
+          <button onclick="showMiniFact(2)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn2">3. Perfect complements (left and right shoes)</button>
+          <button onclick="showMiniFact(3)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn3">4. Quasilinear utility for good X</button>
         </div>
-        <div id="mini-fact-box" class="hidden mt-4 p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950 leading-relaxed"></div>
+        <div id="mini-fact-box" class="hidden mt-4 p-4 rounded-xl bg-brand-50 border border-brand-200 text-xs sm:text-sm text-brand-900 leading-relaxed"></div>
       </div>
     </section>
 
@@ -569,7 +577,7 @@
         <div id="quiz-active-view">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
             <div class="flex items-center gap-2">
-              <span id="quiz-counter" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg">Question 1/8</span>
+              <span id="quiz-counter" class="text-xs font-bold bg-brand-50 text-brand-800 px-2.5 py-1 rounded-lg">Question 1/8</span>
               <span id="quiz-category" class="text-xs font-medium text-slate-500">Hicksian method</span>
             </div>
             <div id="quiz-score-badge" class="font-mono text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-lg">Score: 0 / 8</div>
@@ -581,15 +589,15 @@
           <div id="quiz-explanation" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
 
           <div class="mt-5 flex justify-end">
-            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors" data-i18n="btnNextQ">Next question</button>
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition-colors" data-i18n="btnNextQ">Next question</button>
           </div>
         </div>
 
         <div id="quiz-result-view" class="hidden text-center py-6 space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="quizDoneTag">Assessment complete</div>
-          <div id="quiz-final-pct" class="font-mono text-4xl font-extrabold text-indigo-700">100%</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-700" data-i18n="quizDoneTag">Assessment complete</div>
+          <div id="quiz-final-pct" class="font-mono text-4xl font-extrabold text-brand-800">100%</div>
           <p id="quiz-final-summary" class="text-sm text-slate-600 max-w-md mx-auto"></p>
-          <button onclick="initializeQuizSession()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors" data-i18n="btnRestartQuiz">Start new session</button>
+          <button onclick="initializeQuizSession()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition-colors" data-i18n="btnRestartQuiz">Start new session</button>
         </div>
       </div>
     </section>
@@ -1040,7 +1048,7 @@
         const btn = document.getElementById('nav-btn-' + t);
         if (t === tab) {
           panel.classList.remove('hidden');
-          btn.className = 'px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap';
+          btn.className = 'px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap';
         } else {
           panel.classList.add('hidden');
           btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap';
@@ -1059,7 +1067,7 @@
         const btn = document.getElementById('task-nav-' + n);
         if (n === num) {
           panel.classList.remove('hidden');
-          btn.className = 'px-3 py-1.5 rounded-lg bg-white shadow-sm text-indigo-600 font-bold';
+          btn.className = 'px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold';
         } else {
           panel.classList.add('hidden');
           btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
@@ -1097,7 +1105,7 @@
       ['normal', 'inferior', 'giffen'].forEach(t => {
         const btn = document.getElementById('btn-' + t);
         if (t === type) {
-          btn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-600 shadow-sm';
+          btn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition-all bg-white text-brand-700 shadow-sm';
         } else {
           btn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
         }
@@ -1366,7 +1374,7 @@
       if (currentLang === 'en') {
         stepsEl.innerHTML = `
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="font-bold text-indigo-700">1. Initial equilibrium (<span data-katex="A" data-katex-display="false">A</span> on <span data-katex="BL_1" data-katex-display="false">BL_1</span>):</span>
+            <span class="font-bold text-brand-800">1. Initial equilibrium (<span data-katex="A" data-katex-display="false">A</span> on <span data-katex="BL_1" data-katex-display="false">BL_1</span>):</span>
             Budget constraint <span data-katex="${Px1.toFixed(1)}X + ${Py.toFixed(1)}Y = ${M.toFixed(0)}" data-katex-display="false">${Px1.toFixed(1)}X + ${Py.toFixed(1)}Y = ${M.toFixed(0)}</span> yields optimal bundle
             <span data-katex="A = (${eq.A.x.toFixed(2)};\\, ${eq.A.y.toFixed(2)})" data-katex-display="false">A = (${eq.A.x.toFixed(2)}; ${eq.A.y.toFixed(2)})</span> at utility <span data-katex="U_1 = ${eq.U1.toFixed(2)}" data-katex-display="false">U_1 = ${eq.U1.toFixed(2)}</span>.
           </div>
@@ -1380,7 +1388,7 @@
             Restoring nominal income <span data-katex="M = ${M.toFixed(0)}" data-katex-display="false">M = ${M.toFixed(0)}</span> at <span data-katex="P_{X2} = ${Px2.toFixed(1)}" data-katex-display="false">P_{X2} = ${Px2.toFixed(1)}</span> leads to
             <span data-katex="C = (${eq.C.x.toFixed(2)};\\, ${eq.C.y.toFixed(2)})" data-katex-display="false">C = (${eq.C.x.toFixed(2)}; ${eq.C.y.toFixed(2)})</span> at utility <span data-katex="U_2 = ${eq.U2.toFixed(2)}" data-katex-display="false">U_2 = ${eq.U2.toFixed(2)}</span>.
           </div>
-          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+          <div class="p-3 rounded-xl bg-brand-50/80 border border-brand-100">
             <span class="font-bold text-slate-800">4. Decomposition balance:</span>
             <span data-katex="\\Delta X_C = \\Delta X_S + \\Delta X_D \\implies ${fmtTex(dTot)} = (${fmtTex(dSub)}) + (${fmtTex(dInc)})" data-katex-display="false">\\Delta X_C = \\Delta X_S + \\Delta X_D</span>.
           </div>
@@ -1388,7 +1396,7 @@
       } else {
         stepsEl.innerHTML = `
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="font-bold text-indigo-700">1. Równowaga początkowa (<span data-katex="A" data-katex-display="false">A</span> na linii <span data-katex="BL_1" data-katex-display="false">BL_1</span>):</span>
+            <span class="font-bold text-brand-800">1. Równowaga początkowa (<span data-katex="A" data-katex-display="false">A</span> na linii <span data-katex="BL_1" data-katex-display="false">BL_1</span>):</span>
             Ograniczenie budżetowe <span data-katex="${Px1.toFixed(1)}X + ${Py.toFixed(1)}Y = ${M.toFixed(0)}" data-katex-display="false">${Px1.toFixed(1)}X + ${Py.toFixed(1)}Y = ${M.toFixed(0)}</span> wyznacza koszyk
             <span data-katex="A = (${eq.A.x.toFixed(2)};\\, ${eq.A.y.toFixed(2)})" data-katex-display="false">A = (${eq.A.x.toFixed(2)}; ${eq.A.y.toFixed(2)})</span> przy użyteczności <span data-katex="U_1 = ${eq.U1.toFixed(2)}" data-katex-display="false">U_1 = ${eq.U1.toFixed(2)}</span>.
           </div>
@@ -1402,7 +1410,7 @@
             Przywrócenie dochodu nominalnego <span data-katex="M = ${M.toFixed(0)}" data-katex-display="false">M = ${M.toFixed(0)}</span> przy <span data-katex="P_{X2} = ${Px2.toFixed(1)}" data-katex-display="false">P_{X2} = ${Px2.toFixed(1)}</span> prowadzi do koszyka
             <span data-katex="C = (${eq.C.x.toFixed(2)};\\, ${eq.C.y.toFixed(2)})" data-katex-display="false">C = (${eq.C.x.toFixed(2)}; ${eq.C.y.toFixed(2)})</span> przy użyteczności <span data-katex="U_2 = ${eq.U2.toFixed(2)}" data-katex-display="false">U_2 = ${eq.U2.toFixed(2)}</span>.
           </div>
-          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+          <div class="p-3 rounded-xl bg-brand-50/80 border border-brand-100">
             <span class="font-bold text-slate-800">4. Bilans dekompozycji:</span>
             <span data-katex="\\Delta X_C = \\Delta X_S + \\Delta X_D \\implies ${fmtTex(dTot)} = (${fmtTex(dSub)}) + (${fmtTex(dInc)})" data-katex-display="false">\\Delta X_C = \\Delta X_S + \\Delta X_D</span>.
           </div>
@@ -1459,7 +1467,7 @@
       }
 
       // 2. Subtle triangle between BL1 and BL2
-      areasG.innerHTML += `<polygon points="${toX(0).toFixed(1)},${toY(M / Py).toFixed(1)} ${toX(M / Px1).toFixed(1)},${toY(0).toFixed(1)} ${toX(M / Px2).toFixed(1)},${toY(0).toFixed(1)}" fill="#4f46e5" fill-opacity="0.04"/>`;
+      areasG.innerHTML += `<polygon points="${toX(0).toFixed(1)},${toY(M / Py).toFixed(1)} ${toX(M / Px1).toFixed(1)},${toY(0).toFixed(1)} ${toX(M / Px2).toFixed(1)},${toY(0).toFixed(1)}" fill="#00a8b5" fill-opacity="0.06"/>`;
 
       // 4. Axes
       axisG.innerHTML += `<line x1="${pad.left}" y1="${pad.top + plotH}" x2="${pad.left}" y2="${pad.top - 8}" stroke="#475569" stroke-width="2" marker-end="url(#arrow-axis)"/>`;
@@ -1649,7 +1657,7 @@
       const listEl = document.getElementById('quiz-options-list');
 
       listEl.innerHTML = item.shuffledIndices.map((origIdx, dispIdx) => {
-        let style = 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700';
+        let style = 'border-slate-200 hover:border-brand-300 hover:bg-slate-50 text-slate-700';
         let badgeStyle = 'bg-slate-100 text-slate-600';
 
         if (item.answered) {

@@ -15,11 +15,17 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#00a8b5',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#0e2b46',
+              950: '#081c2e',
               navy: '#0e2b46',
               cyan: '#00a8b5'
             }
@@ -51,7 +57,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #4f46e5;
+      background: #00a8b5;
       cursor: pointer;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
@@ -71,7 +77,7 @@
       height: 18px;
       box-sizing: border-box;
       border-radius: 50%;
-      background: #4f46e5;
+      background: #00a8b5;
       cursor: pointer;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
@@ -80,13 +86,15 @@
     .custom-range::-moz-range-thumb:hover {
       transform: scale(1.12);
     }
-    .custom-range.range-indigo::-webkit-slider-thumb { background: #4f46e5; }
+    .custom-range.range-brand::-webkit-slider-thumb { background: #00a8b5; }
+    .custom-range.range-navy::-webkit-slider-thumb { background: #0e2b46; }
     .custom-range.range-blue::-webkit-slider-thumb { background: #2563eb; }
     .custom-range.range-emerald::-webkit-slider-thumb { background: #16a34a; }
     .custom-range.range-amber::-webkit-slider-thumb { background: #d97706; }
     .custom-range.range-rose::-webkit-slider-thumb { background: #e11d48; }
     .custom-range.range-cyan::-webkit-slider-thumb { background: #0284c7; }
-    .custom-range.range-indigo::-moz-range-thumb { background: #4f46e5; }
+    .custom-range.range-brand::-moz-range-thumb { background: #00a8b5; }
+    .custom-range.range-navy::-moz-range-thumb { background: #0e2b46; }
     .custom-range.range-blue::-moz-range-thumb { background: #2563eb; }
     .custom-range.range-emerald::-moz-range-thumb { background: #16a34a; }
     .custom-range.range-amber::-moz-range-thumb { background: #d97706; }
@@ -108,7 +116,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-600 selection:text-white">
 
   <header id="site-header" class="bg-white border-b border-slate-200 shadow-sm sticky z-40" style="top: 0px; transition: top 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;">
     <div id="header-tier-1" class="border-b border-slate-100" style="transition: opacity 0.22s ease, visibility 0.22s ease;">
@@ -118,7 +126,7 @@
             <img src="../econlab_poziomo_v2.png" alt="EconLab Logo" class="h-7 sm:h-8 w-auto object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
           </button>
           <span class="h-5 w-px bg-slate-200 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
-          <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-indigo-600 transition-colors whitespace-nowrap">← Back to Hub</a>
+          <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-brand-700 transition-colors whitespace-nowrap">← Back to Hub</a>
           <span class="text-slate-300 text-sm select-none" aria-hidden="true">/</span>
           <p class="text-xs sm:text-sm font-bold text-slate-800 leading-tight" data-i18n="subtitle">Relevant market identification</p>
         </div>
@@ -126,7 +134,7 @@
         <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-500">
           <span>
             <span data-i18n="author_label">Author:</span>
-            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
+            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-brand-700 inline-flex items-center gap-1 transition-colors">
               <span>Mikołaj Klimczak</span>
               <svg class="w-3.5 h-3.5 text-lime-500 inline-block shrink-0" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
                 <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
@@ -134,7 +142,7 @@
             </a>
           </span>
           <span class="text-slate-300" aria-hidden="true">•</span>
-          <span class="text-indigo-600 font-medium" data-i18n="ai_support">AI support: Gemini</span>
+          <span class="text-brand-700 font-medium" data-i18n="ai_support">AI support: Gemini</span>
         </div>
       </div>
     </div>
@@ -142,7 +150,7 @@
     <div id="header-tier-2" class="bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
         <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Main navigation">
-          <button type="button" id="tab-intro" onclick="switchTab('intro')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap">
+          <button type="button" id="tab-intro" onclick="switchTab('intro')" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap">
             <span data-i18n="nav_intro">Introduction</span>
           </button>
           <button type="button" id="tab-lab" onclick="switchTab('lab')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
@@ -159,7 +167,7 @@
           </button>
         </nav>
 
-        <button type="button" id="lang-btn" onclick="toggleLanguage()" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-300 text-slate-700 hover:text-indigo-600 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
           </svg>
@@ -173,7 +181,7 @@
 
     <section id="view-intro" class="space-y-6">
       
-      <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
         <div class="max-w-3xl space-y-3">
           <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold tracking-wide">
             <span data-i18n="intro_hero_tag">Competition economics & antitrust policy</span>
@@ -181,15 +189,15 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="intro_hero_title">
             Relevant market identification and the SSNIP test
           </h2>
-          <p class="text-sm sm:text-base text-indigo-100 leading-relaxed" data-i18n="intro_hero_desc">
+          <p class="text-sm sm:text-base text-brand-100 leading-relaxed" data-i18n="intro_hero_desc">
             Before competition authorities evaluate market power, concentration ratios, or mergers, they determine the boundary of the relevant market. A market is neither an entire industry nor an isolated product variant. It is the boundary where direct demand and supply substitution occur.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <button onclick="switchTab('lab')" class="px-4 py-2 bg-white text-indigo-700 font-bold rounded-xl text-xs shadow hover:bg-indigo-50 transition flex items-center gap-1.5">
+            <button onclick="switchTab('lab')" class="px-4 py-2 bg-white text-brand-900 font-bold rounded-xl text-xs shadow hover:bg-brand-50 transition flex items-center gap-1.5">
               <span data-i18n="intro_hero_btn_lab">Open laboratory</span>
               <span>→</span>
             </button>
-            <button onclick="switchTab('distinction')" class="px-4 py-2 bg-indigo-500/30 text-white font-semibold rounded-xl text-xs border border-white/20 hover:bg-white/10 transition">
+            <button onclick="switchTab('distinction')" class="px-4 py-2 bg-brand-500/25 text-white font-semibold rounded-xl text-xs border border-white/20 hover:bg-white/10 transition">
               <span data-i18n="intro_hero_btn_concept">Concepts</span>
             </button>
           </div>
@@ -246,7 +254,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
           <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-1.5 text-xs">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-700 inline-block"></span>
               <strong class="text-slate-900 text-sm font-bold" data-i18n="intro_dim_prod_h">Product market</strong>
             </div>
             <p class="text-slate-600 leading-relaxed" data-i18n="intro_dim_prod_p">
@@ -282,7 +290,7 @@
             <h3 class="text-base sm:text-lg font-bold text-slate-900" data-i18n="intro_ssnip_title">The SSNIP test</h3>
             <p class="text-xs text-slate-500 mt-0.5" data-i18n="intro_ssnip_sub">Small but Significant Non-Transitory Increase in Price</p>
           </div>
-          <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">
+          <span class="text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-full">
             SSNIP: 5–10%
           </span>
         </div>
@@ -316,7 +324,7 @@
     <section id="view-lab" class="hidden space-y-6">
       
       <div class="bg-white rounded-2xl p-2 sm:p-2.5 border border-slate-200 shadow-sm flex flex-wrap gap-1.5 sm:gap-2 items-center justify-center">
-        <button id="btn-sublab-1" onclick="switchLabTask(1)" class="px-3.5 py-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-sm">
+        <button id="btn-sublab-1" onclick="switchLabTask(1)" class="px-3.5 py-2 rounded-xl text-xs font-bold transition bg-brand-700 text-white shadow-sm">
           <span data-i18n="sublab_tab1">Zadanie 1: Krytyczna utrata sprzedaży</span>
         </button>
         <button id="btn-sublab-2" onclick="switchLabTask(2)" class="px-3.5 py-2 rounded-xl text-xs font-bold transition bg-slate-100 hover:bg-slate-200 text-slate-700">
@@ -334,14 +342,14 @@
             <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
               <div class="border-b border-slate-100 pb-3 flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="t1_badge">Warunek opłacalności</span>
+                  <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="t1_badge">Warunek opłacalności</span>
                   <h3 class="text-lg font-bold text-slate-900 mt-0.5" data-i18n="t1_title">Krytyczna utrata sprzedaży a rzeczywisty odpływ</h3>
                   <p class="text-xs text-slate-500 mt-1" data-i18n="t1_subtitle">
                     Porównaj próg dopuszczalnego spadku wolumenu z realną ucieczką klientów i reakcją podaży rywali.
                   </p>
                 </div>
-                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-[11px] font-semibold text-indigo-900 cursor-pointer select-none hover:bg-indigo-100/70 transition">
-                  <input type="checkbox" id="t1-chk-lerner" onchange="onT1LernerToggle()" class="accent-indigo-600 rounded">
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-brand-50/85 border border-brand-200 text-[11px] font-semibold text-brand-900 cursor-pointer select-none hover:bg-brand-100/70 transition">
+                  <input type="checkbox" id="t1-chk-lerner" onchange="onT1LernerToggle()" class="accent-brand-600 rounded">
                   <span data-i18n="t1_lerner_lock_lbl">Sprzęgnij m i e<sub>p</sub> (e<sub>p</sub> ≤ 1/m)</span>
                 </label>
               </div>
@@ -363,13 +371,13 @@
                 <div class="space-y-1">
                   <div class="flex justify-between items-center text-xs">
                     <span class="font-semibold text-slate-700" data-i18n="t1_slider_ssnip">Podwyżka w teście SSNIP (X = ΔP/P):</span>
-                    <span id="t1-val-x" class="font-mono font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">+5%</span>
+                    <span id="t1-val-x" class="font-mono font-bold bg-brand-50 text-brand-800 px-2 py-0.5 rounded">+5%</span>
                   </div>
                   <input type="range" id="t1-range-x" min="1" max="20" value="5" step="1" class="w-full custom-range cursor-pointer" oninput="onT1SliderInput('x')">
                   <div class="flex justify-between text-[10px] text-slate-400">
                     <span>1%</span>
-                    <span class="font-semibold text-indigo-600 cursor-pointer" onclick="document.getElementById('t1-range-x').value=5; onT1SliderInput('x');">+5% (standard UE)</span>
-                    <span class="font-semibold text-indigo-600 cursor-pointer" onclick="document.getElementById('t1-range-x').value=10; onT1SliderInput('x');">+10% (standard)</span>
+                    <span class="font-semibold text-brand-700 cursor-pointer" onclick="document.getElementById('t1-range-x').value=5; onT1SliderInput('x');">+5% (standard UE)</span>
+                    <span class="font-semibold text-brand-700 cursor-pointer" onclick="document.getElementById('t1-range-x').value=10; onT1SliderInput('x');">+10% (standard)</span>
                     <span>20%</span>
                   </div>
                 </div>
@@ -426,14 +434,14 @@
 
                 <div class="space-y-1">
                   <div class="flex justify-between text-xs">
-                    <span class="font-semibold text-indigo-700 flex items-center gap-1">
-                      <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>
+                    <span class="font-semibold text-brand-800 flex items-center gap-1">
+                      <span class="w-2.5 h-2.5 rounded-full bg-brand-700 inline-block"></span>
                       <span data-i18n="t1_bar_cl_lbl">Krytyczna utrata sprzedaży (CL = X / (X + m)):</span>
                     </span>
-                    <span id="t1-cl-num" class="font-mono font-bold text-indigo-700">11.1%</span>
+                    <span id="t1-cl-num" class="font-mono font-bold text-brand-800">11.1%</span>
                   </div>
                   <div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden">
-                    <div id="t1-bar-cl" class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: 11.1%;"></div>
+                    <div id="t1-bar-cl" class="bg-brand-700 h-full rounded-full transition-all duration-300" style="width: 11.1%;"></div>
                   </div>
                 </div>
 
@@ -460,7 +468,7 @@
 
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
                   <span class="text-[10px] font-bold text-slate-500 uppercase block" data-i18n="t1_out_eps_crit">Graniczna elastyczność (e<sub>p,crit</sub>):</span>
-                  <div id="t1-res-crit-eps" class="text-base sm:text-lg font-mono font-bold text-indigo-700 mt-0.5">2.22</div>
+                  <div id="t1-res-crit-eps" class="text-base sm:text-lg font-mono font-bold text-brand-800 mt-0.5">2.22</div>
                   <span class="text-[10px] text-slate-400" data-i18n="t1_out_eps_sub">Próg opłacalności</span>
                 </div>
 
@@ -506,7 +514,7 @@
 
                 <div id="t1-pred-feedback" class="hidden p-3 rounded-lg text-xs leading-relaxed space-y-2"></div>
 
-                <button onclick="applyScenarioToSliders()" id="btn-apply-scen" class="w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
+                <button onclick="applyScenarioToSliders()" id="btn-apply-scen" class="w-full py-2 px-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
                   <span data-i18n="t1_btn_apply">Ustaw parametry na suwakach</span>
                   <span>→</span>
                 </button>
@@ -519,40 +527,40 @@
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
           <div class="border-b border-slate-100 pb-2.5">
-            <span class="text-[10px] font-mono font-bold text-indigo-600 uppercase tracking-wider" data-i18n="t1_not_tag">Aparatura pojęciowa</span>
+            <span class="text-[10px] font-mono font-bold text-brand-700 uppercase tracking-wider" data-i18n="t1_not_tag">Aparatura pojęciowa</span>
             <h3 class="text-sm font-bold text-slate-900 mt-0.5" data-i18n="t1_not_title">Wykaz oznaczeń i skrótów (Zadanie 1)</h3>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">TP, ΔTP</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">TP, ΔTP</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t1_not_tp"><strong>Zysk całkowity</strong> (Total Profit) oraz jego procentowa zmiana po podwyżce cen i spadku sprzedaży.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">E<sub>p</sub>, e<sub>p</sub></span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">E<sub>p</sub>, e<sub>p</sub></span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t1_not_ep"><strong>Cenowa elastyczność popytu</strong>; zapis e<sub>p</sub> = |E<sub>p</sub>| oznacza jej wartość bezwzględną.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">e<sub>p,crit</sub></span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">e<sub>p,crit</sub></span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t1_not_epcrit"><strong>Graniczna elastyczność</strong>; maksymalna wrażliwość popytu, przy której podwyżka ceny nie przynosi strat.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">m</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">m</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t1_not_m"><strong>Początkowa marża cenowa</strong>, m = (P - MC) / P, gdzie P to cena, a MC to koszt krańcowy.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">X</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">X</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t1_not_x"><strong>Hipotetyczna podwyżka ceny</strong> w teście SSNIP (X = ΔP / P), standardowo przyjmowana jako 5% lub 10%.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">CL</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">CL</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t1_not_cl"><strong>Krytyczna utrata sprzedaży</strong> (Critical Loss); dopuszczalny spadek wolumenu dający ΔTP = 0: CL = X / (X + m).</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">AL</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">AL</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t1_not_al"><strong>Rzeczywista utrata sprzedaży</strong> (Actual Loss); faktyczny odpływ wolumenu: AL = e<sub>p</sub>·X + S·X.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">S</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">S</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t1_not_s"><strong>Substytucyjność podaży</strong>; siła reakcji rywali przestawiających linie wytwórcze w odpowiedzi na podwyżkę.</p>
             </div>
           </div>
@@ -563,7 +571,7 @@
         <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
-              <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="t2_badge">Polowanie na najmniejszy rynek</span>
+              <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="t2_badge">Polowanie na najmniejszy rynek</span>
               <h3 class="text-lg font-bold text-slate-900 mt-0.5" data-i18n="t2_title">Mapa substytucji: odpływ popytu i reakcja podaży</h3>
               <p class="text-xs text-slate-500 mt-0.5" data-i18n="t2_subtitle">
                 Dodawaj produkty do koszyka w kolejności od najbliższego substytutu. Zatrzymaj się, gdy podwyżka ceny o 5% staje się opłacalna.
@@ -578,9 +586,9 @@
                 <div>
                   <div class="flex justify-between items-center mb-1">
                     <label class="font-bold text-slate-800 uppercase text-[10px] tracking-wider" data-i18n="t2_lbl_ssnip">Podwyżka SSNIP</label>
-                    <span id="t2-val-ssnip" class="font-mono font-bold text-indigo-700">5%</span>
+                    <span id="t2-val-ssnip" class="font-mono font-bold text-brand-800">5%</span>
                   </div>
-                  <input type="range" id="t2-range-ssnip" min="1" max="10" step="1" value="5" oninput="onT2SsnipChange()" class="w-full custom-range range-indigo">
+                  <input type="range" id="t2-range-ssnip" min="1" max="10" step="1" value="5" oninput="onT2SsnipChange()" class="w-full custom-range range-brand">
                   <p class="text-[10px] text-slate-500 mt-1 leading-normal" data-i18n="t2_desc_ssnip">
                     Wielkość hipotetycznej podwyżki cen (standardowo 5–10%), której opłacalność sprawdza test.
                   </p>
@@ -588,9 +596,9 @@
                 <div>
                   <div class="flex justify-between items-center mb-1">
                     <label class="font-bold text-slate-800 uppercase text-[10px] tracking-wider" data-i18n="t2_lbl_outside">Siła opcji zewnętrznej</label>
-                    <span id="t2-val-outside" class="font-mono font-bold text-indigo-700">140</span>
+                    <span id="t2-val-outside" class="font-mono font-bold text-brand-800">140</span>
                   </div>
-                  <input type="range" id="t2-range-outside" min="60" max="400" step="10" value="140" oninput="onT2OutsideChange()" class="w-full custom-range range-indigo">
+                  <input type="range" id="t2-range-outside" min="60" max="400" step="10" value="140" oninput="onT2OutsideChange()" class="w-full custom-range range-brand">
                   <p class="text-[10px] text-slate-500 mt-1 leading-normal" data-i18n="t2_desc_outside">
                     Skłonność klientów do całkowitej rezygnacji z zakupu lub przejścia do innych kategorii produktów.
                   </p>
@@ -605,7 +613,7 @@
                   Podpowiedź
                 </button>
                 <label class="flex items-center gap-2 px-3 py-2 min-h-[44px] bg-slate-100 rounded-lg cursor-pointer text-xs font-semibold text-slate-700">
-                  <input type="checkbox" id="t2-chk-showdiv" onchange="toggleT2Diversion()" class="accent-indigo-600">
+                  <input type="checkbox" id="t2-chk-showdiv" onchange="toggleT2Diversion()" class="accent-brand-600">
                   <span data-i18n="t2_lbl_showdiv">Pokaż odpływ popytu</span>
                 </label>
               </div>
@@ -621,7 +629,7 @@
                 <div id="t2-cart-items" class="space-y-1.5"></div>
               </div>
 
-              <button onclick="generateNewTask2()" id="t2-btn-new-task" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold rounded-xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2">
+              <button onclick="generateNewTask2()" id="t2-btn-new-task" class="w-full py-3 px-4 bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white font-bold rounded-xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                 </svg>
@@ -640,7 +648,7 @@
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-4 text-xs mt-3 pt-2 border-t border-slate-200 w-full text-slate-600">
                   <span class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-brand-700 inline-block"></span>
                     <span data-i18n="t2_leg_core">Produkt wyjściowy</span>
                   </span>
                   <span class="flex items-center gap-1.5">
@@ -696,40 +704,40 @@
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
           <div class="border-b border-slate-100 pb-2.5">
-            <span class="text-[10px] font-mono font-bold text-indigo-600 uppercase tracking-wider" data-i18n="t2_not_tag">Aparatura pojęciowa</span>
+            <span class="text-[10px] font-mono font-bold text-brand-700 uppercase tracking-wider" data-i18n="t2_not_tag">Aparatura pojęciowa</span>
             <h3 class="text-sm font-bold text-slate-900 mt-0.5" data-i18n="t2_not_title">Wykaz oznaczeń i skrótów (Zadanie 2)</h3>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">S</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">S</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t2_not_s_basket"><strong>Koszyk kandydacki</strong>; zbiór produktów poddany wspólnemu testowi hipotetycznego monopolisty.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">TP(S), ΔTP(S)</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">TP(S), ΔTP(S)</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t2_not_tps"><strong>Zysk koszyka</strong> i jego procentowa zmiana po podwyżce cen na całym koszyku S.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">d<sub>D</sub>, d<sub>S</sub></span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">d<sub>D</sub>, d<sub>S</sub></span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t2_not_dist"><strong>Dystans popytowy</strong> (różnica właściwości) oraz <strong>dystans podażowy</strong> (koszt przestawienia linii).</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">D<sub>ij</sub></span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">D<sub>ij</sub></span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t2_not_div"><strong>Wskaźnik odpływu popytu</strong> (Diversion Ratio); ułamek klientów porzucających produkt i, którzy przechodzą na produkt j.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">m̄(S)</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">m̄(S)</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t2_not_mbar"><strong>Średnia ważona marża</strong> produktów tworzących koszyk S, ważona ich wolumenami sprzedaży q<sub>i</sub>.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">CL(S)</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">CL(S)</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t2_not_cls"><strong>Krytyczna utrata sprzedaży koszyka</strong>; próg dopuszczalnego odpływu: CL(S) = X / (X + m̄(S)).</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">AL(S)</span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">AL(S)</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t2_not_als"><strong>Rzeczywisty odpływ sprzedaży</strong> poza koszyk S; popyt przechwycony wewnątrz koszyka nie stanowi straty.</p>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span class="font-mono font-bold text-indigo-700 text-[11px]">W<sub>outside</sub></span>
+              <span class="font-mono font-bold text-brand-800 text-[11px]">W<sub>outside</sub></span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t2_not_wout"><strong>Siła opcji zewnętrznej</strong>; skłonność klientów do rezygnacji z zakupu lub wyboru dóbr spoza mapy.</p>
             </div>
           </div>
@@ -741,14 +749,14 @@
           
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
-              <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="t3_badge">Analiza przestrzenna rynku</span>
+              <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="t3_badge">Analiza przestrzenna rynku</span>
               <h3 class="text-lg font-bold text-slate-900 mt-0.5" data-i18n="t3_title">Izochrony drogowe: obszar wyboru nabywcy, zasięg sprzedawcy i konkurencja</h3>
               <p class="text-xs text-slate-500 mt-0.5" data-i18n="t3_subtitle">
                 Rynek betonu towarowego w zamkniętym regionie. Czas transportu po sieci dróg i przez mosty wyznacza odmienne granice dla nabywcy i sprzedawcy.
               </p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="generateNewTask3Map()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-1.5">
+              <button onclick="generateNewTask3Map()" class="px-3.5 py-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                 </svg>
@@ -763,8 +771,8 @@
               <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3 text-xs">
                 <span class="font-bold text-slate-800 uppercase text-[10px] tracking-wider block" data-i18n="t3_mode_lbl">Perspektywa analizy geograficznej:</span>
                 <div class="space-y-1.5">
-                  <button id="t3-mode-buyer" onclick="setTask3Mode('buyer')" class="w-full text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 bg-indigo-50 border-indigo-300 text-indigo-950 font-bold">
-                    <span class="w-5 h-5 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-[10px] font-mono shrink-0 mt-0.5">1</span>
+                  <button id="t3-mode-buyer" onclick="setTask3Mode('buyer')" class="w-full text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 bg-brand-50 border-brand-300 text-brand-900 font-bold">
+                    <span class="w-5 h-5 rounded-lg bg-brand-700 text-white flex items-center justify-center text-[10px] font-mono shrink-0 mt-0.5">1</span>
                     <div>
                       <div data-i18n="t3_mode1_h">Perspektywa nabywcy (popyt)</div>
                       <div class="text-[10px] font-normal text-slate-600 mt-0.5" data-i18n="t3_mode1_p">Obszar, w którym wybrana budowa B może kupić beton w limicie czasu T.</div>
@@ -791,7 +799,7 @@
                 <div>
                   <div class="flex justify-between items-center mb-1">
                     <label class="font-bold text-slate-800 uppercase text-[10px] tracking-wider" data-i18n="t3_lbl_time">Maksymalny czas dowozu betonu (T<sub>max</sub>):</label>
-                    <span id="t3-val-time" class="font-mono font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">20 min</span>
+                    <span id="t3-val-time" class="font-mono font-bold bg-brand-50 text-brand-800 px-2 py-0.5 rounded">20 min</span>
                   </div>
                   <input type="range" id="t3-range-time" min="10" max="35" step="5" value="20" oninput="onT3TimeChange()" class="w-full custom-range cursor-pointer">
                   <div class="flex justify-between text-[10px] text-slate-400 mt-1">
@@ -803,7 +811,7 @@
 
                 <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
                   <span class="font-semibold text-slate-700" id="t3-active-target-lbl" data-i18n="t3_sel_lbl">Aktywny punkt na mapie:</span>
-                  <span id="t3-active-badge" class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-indigo-600 text-white">B1</span>
+                  <span id="t3-active-badge" class="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-brand-700 text-white">B1</span>
                 </div>
                 <p class="text-[11px] text-slate-500 leading-relaxed" id="t3-click-instruction" data-i18n="t3_click_instr">
                   Kliknij dowolny plac budowy (B1–B9) lub betoniarnię (S1–S4) bezpośrednio na mapie, aby zmienić punkt odniesienia.
@@ -849,7 +857,7 @@
                     <span data-i18n="t3_leg_s">Wytwórnia betonu (S1–S4)</span>
                   </span>
                   <span class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-indigo-600 inline-block border border-white shadow-sm"></span>
+                    <span class="w-3 h-3 rounded-full bg-brand-900 inline-block border border-white shadow-sm"></span>
                     <span data-i18n="t3_leg_b">Plac budowy / nabywca (B1–B9)</span>
                   </span>
                   <span class="flex items-center gap-1.5">
@@ -876,7 +884,7 @@
                 </div>
                 <div class="p-3 rounded-xl border border-slate-200 bg-white">
                   <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider" id="t3-kpi3-lbl" data-i18n="t3_kpi3">Popyt w zasięgu</div>
-                  <div id="t3-kpi3-val" class="text-base font-mono font-bold text-indigo-700 mt-0.5">180 tys. m³</div>
+                  <div id="t3-kpi3-val" class="text-base font-mono font-bold text-brand-800 mt-0.5">180 tys. m³</div>
                 </div>
                 <div class="p-3 rounded-xl border border-slate-200 bg-white">
                   <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider" id="t3-kpi4-lbl" data-i18n="t3_kpi4">Popyt sporny (konkurencja)</div>
@@ -892,12 +900,12 @@
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
           <div class="border-b border-slate-100 pb-2.5">
-            <span class="text-[10px] font-mono font-bold text-indigo-600 uppercase tracking-wider" data-i18n="t3_not_tag">Aparatura pojęciowa</span>
+            <span class="text-[10px] font-mono font-bold text-brand-700 uppercase tracking-wider" data-i18n="t3_not_tag">Aparatura pojęciowa</span>
             <h3 class="text-sm font-bold text-slate-900 mt-0.5" data-i18n="t3_not_title">Trzy odmienne obszary geograficzne w analizie rynku (Zadanie 3)</h3>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-1">
-              <span class="font-bold text-indigo-900 block" data-i18n="t3_not_1_h">1. Obszar wyboru nabywcy (T<sub>B</sub> ≤ T<sub>max</sub>)</span>
+            <div class="p-3 rounded-xl bg-brand-50/70 border border-brand-200 space-y-1">
+              <span class="font-bold text-brand-900 block" data-i18n="t3_not_1_h">1. Obszar wyboru nabywcy (T<sub>B</sub> ≤ T<sub>max</sub>)</span>
               <p class="text-[11px] text-slate-600 leading-relaxed" data-i18n="t3_not_1_p">
                 Obszar wokół konkretnego kupującego (placu budowy B), z którego może on sprowadzić towar bez przekroczenia akceptowalnego czasu i kosztu transportu. Wyznacza bezpośrednich dostawców dostępnych dla tego jednego klienta.
               </p>
@@ -925,7 +933,7 @@
       <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="dist_badge">Podstawowe pojęcia</span>
+            <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="dist_badge">Podstawowe pojęcia</span>
             <h2 class="text-xl font-bold text-slate-900" data-i18n="dist_main_title">Branża, rynek właściwy i segment produktowy</h2>
           </div>
           <span class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200" data-i18n="dist_hierarchy_tag">
@@ -1035,7 +1043,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="p-4 bg-slate-50 rounded-xl border border-slate-150 space-y-2">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-700"></span>
               <strong class="text-slate-900 font-bold text-sm" data-i18n="dist_ssndq_h">Test SSNDQ (spadek jakości zamiast ceny)</strong>
             </div>
             <p class="text-slate-600 leading-relaxed" data-i18n="dist_ssndq_p">
@@ -1062,19 +1070,19 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <button onclick="showMiniFact(1)" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white text-left transition space-y-1">
+          <button onclick="showMiniFact(1)" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-left transition space-y-1">
             <span class="font-bold text-slate-800 block" data-i18n="mini_q1_h">A. Samochody miejskie segmentu B</span>
             <span class="text-slate-500 block" data-i18n="mini_q1_p">Jaka jest granica rynku właściwego?</span>
           </button>
-          <button onclick="showMiniFact(2)" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white text-left transition space-y-1">
+          <button onclick="showMiniFact(2)" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-left transition space-y-1">
             <span class="font-bold text-slate-800 block" data-i18n="mini_q2_h">B. Usługi stomatologiczne</span>
             <span class="text-slate-500 block" data-i18n="mini_q2_p">Jak zaklasyfikować te usługi?</span>
           </button>
-          <button onclick="showMiniFact(3)" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white text-left transition space-y-1">
+          <button onclick="showMiniFact(3)" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-left transition space-y-1">
             <span class="font-bold text-slate-800 block" data-i18n="mini_q3_h">C. Produkcja roślin ozdobnych</span>
             <span class="text-slate-500 block" data-i18n="mini_q3_p">Dlaczego kwiaty i sadzonki tworzą jeden rynek?</span>
           </button>
-          <button onclick="showMiniFact(4)" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white text-left transition space-y-1">
+          <button onclick="showMiniFact(4)" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-left transition space-y-1">
             <span class="font-bold text-slate-800 block" data-i18n="mini_q4_h">D. Kruszywa budowlane i piasek</span>
             <span class="text-slate-500 block" data-i18n="mini_q4_p">Co wyznacza zasięg geograficzny?</span>
           </button>
@@ -1090,11 +1098,11 @@
       <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="math_badge">Matematyczne podstawy rynku</span>
+            <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="math_badge">Matematyczne podstawy rynku</span>
             <h2 class="text-xl font-bold text-slate-900" data-i18n="math_main_title">Wzory i logika: od intuicji do pełnego modelu</h2>
           </div>
           <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
-            <button id="btn-math-track-intuition" onclick="switchMathTrack('intuition')" class="px-3 py-1 rounded-lg bg-white shadow-sm text-indigo-600 font-bold transition">
+            <button id="btn-math-track-intuition" onclick="switchMathTrack('intuition')" class="px-3 py-1 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition">
               <span data-i18n="math_tab_intuition">Tor intuicyjny</span>
             </button>
             <button id="btn-math-track-formal" onclick="switchMathTrack('formal')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">
@@ -1115,7 +1123,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
           <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3 text-xs">
-            <div class="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 font-bold font-mono text-sm">
+            <div class="w-8 h-8 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-700 font-bold font-mono text-sm">
               1
             </div>
             <h3 class="text-sm font-bold text-slate-900" data-i18n="math_int_h1">Dwa przeciwstawne efekty</h3>
@@ -1153,8 +1161,8 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/60 space-y-2">
-              <span class="font-bold text-indigo-900 text-sm block" data-i18n="math_cl_box_h">CL (Krytyczna utrata sprzedaży) = Twój margines błędu</span>
+            <div class="p-4 rounded-xl border border-brand-200 bg-brand-50/70 space-y-2">
+              <span class="font-bold text-brand-900 text-sm block" data-i18n="math_cl_box_h">CL (Krytyczna utrata sprzedaży) = Twój margines błędu</span>
               <p class="text-slate-700 leading-relaxed" data-i18n="math_cl_box_p">
                 To maksymalny spadek wolumenu sprzedaży, jaki monopolista może odnotować po podwyżce ceny o 5–10%, aby ta podwyżka nadal była dla niego opłacalna.
               </p>
@@ -1175,7 +1183,7 @@
 
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 text-xs">
           <div class="border-b border-slate-100 pb-3">
-            <span class="text-[10px] font-mono font-bold text-indigo-600 uppercase tracking-wider" data-i18n="math_f1_badge">Część 1 • Pojedynczy produkt</span>
+            <span class="text-[10px] font-mono font-bold text-brand-700 uppercase tracking-wider" data-i18n="math_f1_badge">Część 1 • Pojedynczy produkt</span>
             <h3 class="text-base font-bold text-slate-900 mt-0.5" data-i18n="math_f1_title">Wyprowadzenie wzoru na krytyczną utratę sprzedaży (CL)</h3>
           </div>
 
@@ -1195,7 +1203,7 @@
             <p data-i18n="math_f1_p3">
               Krytyczną utratę sprzedaży (CL) wyznacza warunek opłacalności ΔTP = TP<sub>1</sub> - TP<sub>0</sub> = 0. Podstawiając i dzieląc obie strony przez P · q, otrzymujemy:
             </p>
-            <div class="p-3 bg-indigo-50 border border-indigo-200 rounded-xl font-mono text-center font-bold text-indigo-950 text-sm">
+            <div class="p-3 bg-brand-50 border border-brand-200 rounded-xl font-mono text-center font-bold text-brand-900 text-sm">
               (m + X) · (1 - CL) = m &nbsp;&Longleftrightarrow;&nbsp; CL = X / (X + m)
             </div>
             <p data-i18n="math_f1_p4">
@@ -1315,7 +1323,7 @@
             <p data-i18n="math_p2_p2">
               Błąd tego rozumowania wynika z pominięcia przyczyny wysokiej marży. Z warunku maksymalizacji zysku pojedynczej firmy (indeks Lernera) wynika bezpośredni związek między marżą m a cenową elastycznością popytu e<sub>p</sub> = |E<sub>p</sub>|:
             </p>
-            <div class="p-3 bg-indigo-50 border border-indigo-200 rounded-xl font-mono text-center font-bold text-indigo-950 text-sm">
+            <div class="p-3 bg-brand-50 border border-brand-200 rounded-xl font-mono text-center font-bold text-brand-900 text-sm">
               m = (P - MC) / P = 1 / e<sub>p</sub> &nbsp;&Longleftrightarrow;&nbsp; e<sub>p</sub> = 1 / m
             </div>
             <p data-i18n="math_p2_p3">
@@ -1332,35 +1340,35 @@
 
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3 text-xs">
           <div class="border-b border-slate-100 pb-2.5">
-            <span class="text-[10px] font-mono font-bold text-indigo-600 uppercase tracking-wider" data-i18n="math_p3_badge">Literatura źródłowa</span>
+            <span class="text-[10px] font-mono font-bold text-brand-700 uppercase tracking-wider" data-i18n="math_p3_badge">Literatura źródłowa</span>
             <h3 class="text-sm font-bold text-slate-900 mt-0.5" data-i18n="math_p3_title">Odwołania bibliograficzne</h3>
           </div>
           <p class="text-slate-600 leading-relaxed" data-i18n="math_p3_intro">
             Mechanizm paradoksu krytycznej utraty sprzedaży oraz jego konsekwencje dla wyznaczania rynku właściwego zostały sformalizowane w dwóch publikacjach:
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-            <a href="https://www.semanticscholar.org/paper/Critical-Loss%3A-Let%E2%80%99s-Tell-the-Whole-Story-B.-L./654c34ade53d78dec453918d2c8516f4f9718cd9?utm_source=direct_link" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50/60 hover:border-indigo-300 transition group flex flex-col justify-between gap-2">
+            <a href="https://www.semanticscholar.org/paper/Critical-Loss%3A-Let%E2%80%99s-Tell-the-Whole-Story-B.-L./654c34ade53d78dec453918d2c8516f4f9718cd9?utm_source=direct_link" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50/70 hover:border-brand-300 transition group flex flex-col justify-between gap-2">
               <div class="space-y-1">
-                <div class="font-bold text-slate-900 group-hover:text-indigo-700 flex items-center justify-between gap-2">
+                <div class="font-bold text-slate-900 group-hover:text-brand-800 flex items-center justify-between gap-2">
                   <span>Katz, Michael L., &amp; Carl Shapiro (2002)</span>
-                  <span class="text-indigo-600 text-xs shrink-0">↗</span>
+                  <span class="text-brand-700 text-xs shrink-0">↗</span>
                 </div>
                 <p class="text-slate-700 font-medium">Critical loss: Let’s tell the whole story</p>
                 <p class="text-[11px] text-slate-500">Antitrust 17 (2002): 49–56.</p>
               </div>
-              <span class="text-[11px] font-semibold text-indigo-600 group-hover:underline" data-i18n="math_p3_link_lbl">Otwórz publikację (Semantic Scholar)</span>
+              <span class="text-[11px] font-semibold text-brand-700 group-hover:underline" data-i18n="math_p3_link_lbl">Otwórz publikację (Semantic Scholar)</span>
             </a>
 
-            <a href="https://ssrn.com/abstract=402100" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50/60 hover:border-indigo-300 transition group flex flex-col justify-between gap-2">
+            <a href="https://ssrn.com/abstract=402100" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50/70 hover:border-brand-300 transition group flex flex-col justify-between gap-2">
               <div class="space-y-1">
-                <div class="font-bold text-slate-900 group-hover:text-indigo-700 flex items-center justify-between gap-2">
+                <div class="font-bold text-slate-900 group-hover:text-brand-800 flex items-center justify-between gap-2">
                   <span>O'Brien, Daniel P. &amp; Wickelgren, Abraham L. (January 2003)</span>
-                  <span class="text-indigo-600 text-xs shrink-0">↗</span>
+                  <span class="text-brand-700 text-xs shrink-0">↗</span>
                 </div>
                 <p class="text-slate-700 font-medium">A Critical Analysis of Critical Loss Analysis</p>
                 <p class="text-[11px] text-slate-500">FTC Bureau of Economics Working Paper No. 254 (DOI: 10.2139/ssrn.402100).</p>
               </div>
-              <span class="text-[11px] font-semibold text-indigo-600 group-hover:underline" data-i18n="math_p3_link_ssrn">Otwórz publikację (SSRN)</span>
+              <span class="text-[11px] font-semibold text-brand-700 group-hover:underline" data-i18n="math_p3_link_ssrn">Otwórz publikację (SSRN)</span>
             </a>
           </div>
         </div>
@@ -1374,18 +1382,18 @@
         
         <div class="flex items-center justify-between border-b border-slate-100 pb-4">
           <div>
-            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider" data-i18n="quiz_tag">Weryfikacja wiedzy</span>
+            <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="quiz_tag">Weryfikacja wiedzy</span>
             <h2 class="text-xl font-bold text-slate-900" data-i18n="quiz_title">Pytania testowe: wyznaczanie rynku właściwego</h2>
           </div>
           <div class="text-right">
             <span class="text-xs text-slate-400" data-i18n="quiz_score_label">Twój wynik:</span>
-            <div class="text-lg font-mono font-bold text-indigo-600" id="quiz-score">0 / 0</div>
+            <div class="text-lg font-mono font-bold text-brand-700" id="quiz-score">0 / 0</div>
           </div>
         </div>
 
         <div class="py-6 space-y-5">
           <div class="flex items-center gap-2">
-            <span id="quiz-step" class="text-xs font-bold px-2 py-1 rounded bg-indigo-100 text-indigo-800">Pytanie 1/16</span>
+            <span id="quiz-step" class="text-xs font-bold px-2 py-1 rounded bg-brand-100 text-brand-900">Pytanie 1/16</span>
             <span id="quiz-category" class="text-xs text-slate-400">Rynek właściwy &amp; SSNIP</span>
           </div>
 
@@ -1402,7 +1410,7 @@
           <button onclick="resetQuiz()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold" data-i18n="quiz_btn_reset">
             Rozpocznij od nowa
           </button>
-          <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-md shadow-indigo-100">
+          <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-md shadow-brand-100">
             <span data-i18n="quiz_btn_next">Następne pytanie →</span>
           </button>
         </div>
@@ -2167,7 +2175,7 @@
       const btn = document.getElementById(`t3-mode-${m}`);
       if (!btn) return;
       if (m === mode) {
-        btn.className = "w-full text-left p-2.5 rounded-xl border-2 transition flex items-start gap-2.5 bg-indigo-50/90 border-indigo-500 text-indigo-950 font-bold shadow-sm";
+        btn.className = "w-full text-left p-2.5 rounded-xl border-2 transition flex items-start gap-2.5 bg-brand-50/90 border-brand-600 text-brand-900 font-bold shadow-sm";
       } else {
         btn.className = "w-full text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 bg-white hover:bg-slate-100 border-slate-200 text-slate-700 font-semibold";
       }
@@ -2306,7 +2314,7 @@
       const btn = document.createElement('button');
       btn.className = `px-2.5 py-1 rounded-lg font-mono text-xs font-bold border transition ${
         isSelected
-          ? 'bg-indigo-600 text-white border-indigo-700 shadow-sm'
+          ? 'bg-brand-700 text-white border-brand-800 shadow-sm'
           : 'bg-white hover:bg-amber-100 text-slate-700 border-slate-300'
       }`;
       btn.textContent = label;
@@ -2473,7 +2481,7 @@
     if (mode === 'buyer') {
       const buyer = t3State.buyers.find(b => b.id === t3State.selectedBuyer) || t3State.buyers[0];
       const bNode = T3_GRAPH_NODES[buyer.nodeId];
-      isochroneHtml += computeRoadIsochroneElements(buyer.nodeId, T, '#4f46e5', 0.18, '#4f46e5', 2, '5,3');
+      isochroneHtml += computeRoadIsochroneElements(buyer.nodeId, T, '#00a8b5', 0.18, '#0e2b46', 2, '5,3');
 
       const reachingSellers = getT3BuyerSuppliers(buyer.id, T);
       reachingSellers.forEach(s => {
@@ -2482,9 +2490,9 @@
         const mx = (bNode.x + sNode.x) / 2;
         const my = (bNode.y + sNode.y) / 2;
         connectionsHtml += `
-          <line x1="${bNode.x}" y1="${bNode.y}" x2="${sNode.x}" y2="${sNode.y}" stroke="#4f46e5" stroke-width="2.2" />
-          <rect x="${mx - 18}" y="${my - 7.5}" width="36" height="15" rx="4" fill="#ffffff" stroke="#6366f1" stroke-width="1.2" />
-          <text x="${mx}" y="${my + 3}" font-size="8.5" font-weight="800" fill="#4338ca" text-anchor="middle">${tVal.toFixed(0)}m</text>
+          <line x1="${bNode.x}" y1="${bNode.y}" x2="${sNode.x}" y2="${sNode.y}" stroke="#0e2b46" stroke-width="2.2" />
+          <rect x="${mx - 18}" y="${my - 7.5}" width="36" height="15" rx="4" fill="#ffffff" stroke="#00a8b5" stroke-width="1.2" />
+          <text x="${mx}" y="${my + 3}" font-size="8.5" font-weight="800" fill="#0e2b46" text-anchor="middle">${tVal.toFixed(0)}m</text>
         `;
       });
     } else if (mode === 'catchment') {
@@ -2552,12 +2560,12 @@
       const isInCatchment = activeSellerBuyers.has(b.id);
       const isContested = isInCatchment && supsInT.length >= 2;
 
-      let fill = '#6366f1';
+      let fill = '#155e75';
       let stroke = '#ffffff';
       let r = 9.5;
 
       if (isSelected) {
-        fill = '#4f46e5';
+        fill = '#0e2b46';
         stroke = '#fde047';
         r = 12.5;
       } else if (mode === 'competition' && isContested) {
@@ -2622,7 +2630,7 @@
     svg.innerHTML = `
       <defs>
         <marker id="t2arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-          <path d="M0,0 L6,3 L0,6 Z" fill="#4f46e5" />
+          <path d="M0,0 L6,3 L0,6 Z" fill="#00a8b5" />
         </marker>
       </defs>
       ${backgroundDecorHtml}${riverHtml}${isochroneHtml}${roadsHtml}${connectionsHtml}${buyersHtml}${sellersHtml}
@@ -2653,7 +2661,7 @@
       const supIds = sups.map(s => s.id).join(', ') || (isEn ? 'None' : 'Brak');
 
       badge.textContent = b.id;
-      badge.className = "font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-indigo-600 text-white";
+      badge.className = "font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-brand-700 text-white";
 
       kpi1Lbl.textContent = isEn ? 'Selected buyer' : 'Wybrany nabywca';
       kpi1Val.textContent = `${b.id} (${b.vol}k m³)`;
@@ -2712,7 +2720,7 @@
 
       if (num === taskNumber) {
         view.classList.remove('hidden');
-        btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-sm";
+        btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition bg-brand-700 text-white shadow-sm";
       } else {
         view.classList.add('hidden');
         btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition bg-slate-100 hover:bg-slate-200 text-slate-700";
@@ -2871,12 +2879,12 @@
       const btn = document.createElement('button');
       btn.className = `w-full text-left p-2.5 rounded-xl text-xs font-semibold border transition flex items-center justify-between ${
         isActive 
-          ? 'bg-indigo-50/80 border-indigo-300 text-indigo-950 font-bold' 
+          ? 'bg-brand-50/85 border-brand-300 text-brand-900 font-bold' 
           : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
       }`;
       btn.innerHTML = `
         <span class="truncate">${isEn ? s.title_en : s.title_pl}</span>
-        <span class="w-2 h-2 rounded-full ${isActive ? 'bg-indigo-600' : 'bg-transparent'}"></span>
+        <span class="w-2 h-2 rounded-full ${isActive ? 'bg-brand-700' : 'bg-transparent'}"></span>
       `;
       btn.onclick = () => selectTask1Scenario(key);
       container.appendChild(btn);
@@ -2912,10 +2920,10 @@
     const btnNo = document.getElementById('btn-pred-no');
 
     if (choice === true) {
-      btnYes.className = "py-2 px-3 rounded-lg border-2 border-indigo-600 bg-indigo-50 text-xs font-bold text-indigo-900";
+      btnYes.className = "py-2 px-3 rounded-lg border-2 border-brand-600 bg-brand-50 text-xs font-bold text-brand-900";
       btnNo.className = "py-2 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-400 opacity-60";
     } else {
-      btnNo.className = "py-2 px-3 rounded-lg border-2 border-indigo-600 bg-indigo-50 text-xs font-bold text-indigo-900";
+      btnNo.className = "py-2 px-3 rounded-lg border-2 border-brand-600 bg-brand-50 text-xs font-bold text-brand-900";
       btnYes.className = "py-2 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-400 opacity-60";
     }
 
@@ -3025,9 +3033,9 @@
           const pctStr = (score * 100).toFixed(1) + '%';
           arrowsHtml += `
             <g class="pointer-events-none">
-              <line x1="${cx}" y1="${cy}" x2="${endX}" y2="${endY}" stroke="#4f46e5" stroke-width="2" stroke-opacity="0.8" />
-              <rect x="${badgeX - 16}" y="${badgeY - 7.5}" width="32" height="15" rx="4" ry="4" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2" />
-              <text x="${badgeX}" y="${badgeY + 3}" font-size="9" font-weight="800" fill="#4338ca" text-anchor="middle">${pctStr}</text>
+              <line x1="${cx}" y1="${cy}" x2="${endX}" y2="${endY}" stroke="#00a8b5" stroke-width="2" stroke-opacity="0.85" />
+              <rect x="${badgeX - 16}" y="${badgeY - 7.5}" width="32" height="15" rx="4" ry="4" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.2" />
+              <text x="${badgeX}" y="${badgeY + 3}" font-size="9" font-weight="800" fill="#0e7490" text-anchor="middle">${pctStr}</text>
             </g>
           `;
         }
@@ -3038,8 +3046,8 @@
       const p = T2_PRODUCTS[id];
       const isCore = id === 'A';
       const inBasket = basket.includes(id);
-      const fill = isCore ? "#4f46e5" : (inBasket ? "#16a34a" : "#ffffff");
-      const stroke = isCore ? "#4338ca" : (inBasket ? "#15803d" : "#94a3b8");
+      const fill = isCore ? "#0e2b46" : (inBasket ? "#16a34a" : "#ffffff");
+      const stroke = isCore ? "#00a8b5" : (inBasket ? "#15803d" : "#94a3b8");
       const textFill = (isCore || inBasket) ? "#ffffff" : "#1e293b";
       const r = t2Radius(p.q);
       const name = isEn ? p.name_en : p.name_pl;
@@ -3159,7 +3167,7 @@
         el.className = "flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 text-xs";
         el.innerHTML = `
           <span class="font-semibold text-slate-800">${idx + 1}. [${p.letter}] ${isEn ? p.name_en : p.name_pl}</span>
-          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${id === 'A' ? 'bg-indigo-50 text-indigo-700' : 'bg-emerald-50 text-emerald-700'}">
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${id === 'A' ? 'bg-brand-50 text-brand-800' : 'bg-emerald-50 text-emerald-700'}">
             ${id === 'A' ? (isEn ? 'Base' : 'Baza') : (isEn ? 'Added' : 'Dodany')}
           </span>
         `;
@@ -3702,7 +3710,7 @@
 
     options.forEach((optText, index) => {
       const btn = document.createElement('button');
-      btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-white text-xs font-medium text-slate-800 transition flex items-center justify-between";
+      btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-xs font-medium text-slate-800 transition flex items-center justify-between";
       btn.innerHTML = `
         <span class="pr-2 leading-relaxed">${optText}</span>
         <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-400 shrink-0">${String.fromCharCode(65 + index)}</span>
@@ -3809,8 +3817,8 @@
 
     if (container) {
       container.innerHTML = `
-        <div class="p-6 bg-indigo-50 border border-indigo-200 rounded-2xl text-center space-y-3">
-          <div class="text-4xl font-extrabold text-indigo-700 font-mono">${pct}%</div>
+        <div class="p-6 bg-brand-50 border border-brand-200 rounded-2xl text-center space-y-3">
+          <div class="text-4xl font-extrabold text-brand-800 font-mono">${pct}%</div>
           <p class="text-xs text-slate-600">
             ${score === total 
               ? (isEn ? "All answers correct." : "Wszystkie odpowiedzi poprawne.")
@@ -3851,7 +3859,7 @@
         }</p>
       `;
     } else if (id === 2) {
-      resBox.className = "mt-4 p-4 rounded-xl text-xs leading-relaxed border bg-indigo-50 border-indigo-200 text-indigo-950";
+      resBox.className = "mt-4 p-4 rounded-xl text-xs leading-relaxed border bg-brand-50 border-brand-200 text-brand-900";
       resBox.innerHTML = `
         <strong class="font-bold text-sm block mb-1">${isEn ? "Dental clinic services = Relevant market" : "Usługi stomatologiczne = Rynek właściwy"}</strong>
         <p>${isEn 
@@ -4480,7 +4488,7 @@
       if (!el || !btn) return;
       if (t === tabId) {
         el.classList.remove('hidden');
-        btn.className = "px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold transition whitespace-nowrap";
+        btn.className = "px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap";
       } else {
         el.classList.add('hidden');
         btn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap";
@@ -4500,7 +4508,7 @@
       if (!view || !btn) return;
       if (t === track) {
         view.classList.remove('hidden');
-        btn.className = "px-3 py-1 rounded-lg bg-white shadow-sm text-indigo-600 font-bold transition";
+        btn.className = "px-3 py-1 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition";
       } else {
         view.classList.add('hidden');
         btn.className = "px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition";
