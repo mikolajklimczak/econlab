@@ -35,32 +35,34 @@
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40 min-h-16 flex items-center">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-3 flex flex-wrap items-center justify-between gap-4">
+  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <a href="#" class="flex items-center group">
-          <img src="econlab_poziomo_v2.png" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
-        </a>
-        <div class="border-l border-slate-200 pl-3 hidden sm:block">
-          <h1 class="text-sm font-semibold text-slate-800 leading-tight" data-i18n="portal_title">Interactive Economics Lab</h1>
-          <div class="flex items-center gap-1.5 text-xs text-slate-500">
-            <span data-i18n="author_label">Author:</span>
-            <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-emerald-700 transition">
-              <span>Mikołaj Klimczak</span>
-              <svg class="w-3.5 h-3.5 text-emerald-600 fill-current" viewBox="0 0 256 256">
-                <path d="M128,0A128,128,0,1,0,256,128,128,128,0,0,0,128,0ZM86.35,186.29H65V77.85H86.35ZM75.68,64.44a13.38,13.38,0,1,1,13.37-13.37A13.38,13.38,0,0,1,75.68,64.44Zm125,75.81c0,27.52-19.14,46-49.85,46H110.15V77.85h41.45C182,77.85,200.72,96.65,200.72,140.25Zm-22.37.16c0-17.7-10.23-28.77-28.43-28.77H131.5v57.69h18.42C168.12,169.33,178.35,158.26,178.35,140.41Z"/>
-              </svg>
-            </a>
+        <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab Home" title="EconLab">
+          <img src="econlab_poziomo_v2.png" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
+        </button>
+        <div class="border-l border-slate-200 pl-3">
+          <h1 class="text-sm font-semibold text-slate-800 leading-tight" data-i18n="subtitle">Interactive Economics Lab</h1>
+          <div class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span>
+              <span data-i18n="author_label">Author:</span>
+              <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-indigo-600 inline-flex items-center gap-1 transition-colors">
+                <span>Mikołaj Klimczak</span>
+                <svg class="w-3.5 h-3.5 text-emerald-600 inline-block" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                  <path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-121.3c-5.4 0-9.7-4.4-9.7-9.7s4.4-9.7 9.7-9.7 9.7 4.4 9.7 9.7-4.3 9.7-9.7 9.7zm109.7 69.8c0 31.8-22.8 51.5-56.2 51.5H103V79.1h30.1c32.4 0 55.2 19.3 55.2 55.6zm-16.1.3c0-25.6-15.6-41.8-40.3-41.8h-13.5v79.1h14.4c24.4 0 39.4-14.6 39.4-37.3z"/>
+                </svg>
+              </a>
+            </span>
             <span class="text-slate-300">•</span>
-            <span class="text-indigo-600 font-medium" data-i18n="ai_note">AI support: Gemini</span>
+            <span class="text-indigo-600/90 font-medium" data-i18n="ai_support">AI implementation support: Gemini</span>
           </div>
         </div>
       </div>
 
-      <!-- Quick stats & Language Toggle -->
-      <div class="flex items-center gap-3">
-        <button onclick="toggleLanguage()" class="p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-indigo-600 rounded-xl transition flex items-center justify-center" title="Toggle language / Zmień język" aria-label="Toggle language">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Language Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-indigo-600 hover:text-indigo-700 rounded-xl transition flex items-center justify-center shrink-0" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
           </svg>
         </button>
@@ -190,20 +192,9 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div class="flex items-center gap-2">
-        <span class="font-semibold text-slate-700">EconLab Hub</span>
-        <span>—</span>
-        <span data-i18n="footer_text">Interactive Economics Simulator for Students. All rights reserved.</span>
-      </div>
-      <div class="flex items-center gap-4 text-slate-400">
-        <a href="https://orcid.org/0000-0003-4761-3421" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition flex items-center gap-1">
-          <span>Mikołaj Klimczak</span>
-        </a>
-        <span>•</span>
-        <span>GitHub Pages Hosted</span>
-      </div>
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
+      <span data-i18n="footer_text">EconLab — Interactive Economics Simulator for Students. All rights reserved.</span>
     </div>
   </footer>
 
@@ -332,9 +323,9 @@
 
     const translations = {
       en: {
-        portal_title: 'Interactive Economics Lab',
+        subtitle: 'Interactive Economics Lab',
         author_label: 'Author:',
-        ai_note: 'AI support: Gemini',
+        ai_support: 'AI implementation support: Gemini',
         hero_pill: 'Economics laboratory',
         hero_heading: 'Explore economic dynamics through interactive experimentation',
         hero_desc: 'Autonomous, visual microeconomic models designed to bridge mathematical equations with market intuition. Test parameters, resolve case challenges, and verify insights in real time.',
@@ -358,7 +349,7 @@
         empty_title: 'No simulations match your filter',
         empty_desc: 'Try broadening your search query or reset your subject category filter.',
         empty_reset_btn: 'Reset filters',
-        footer_text: 'Interactive Economics Simulator for Students. All rights reserved.',
+        footer_text: 'EconLab — Interactive Economics Simulator for Students. All rights reserved.',
         launch_btn: 'Launch lab',
         cat_badge_micro: 'Microeconomics',
         cat_badge_io: 'Industrial organization',
@@ -368,9 +359,9 @@
         diff_3: 'Advanced'
       },
       pl: {
-        portal_title: 'Interaktywne laboratorium ekonomii',
+        subtitle: 'Interaktywne laboratorium ekonomii',
         author_label: 'Autor:',
-        ai_note: 'Wsparcie AI: Gemini',
+        ai_support: 'Wsparcie w implementacji AI: Gemini',
         hero_pill: 'Laboratorium ekonomiczne',
         hero_heading: 'Badaj dynamikę ekonomiczną poprzez interaktywne eksperymenty',
         hero_desc: 'Autonomiczne, wizualne modele mikroekonomiczne łączące zapis matematyczny z intuicją rynkową. Testuj parametry, rozwiązuj zadania i weryfikuj wnioski na żywo.',
@@ -394,7 +385,7 @@
         empty_title: 'Brak symulacji spełniających kryteria',
         empty_desc: 'Zmień wyszukiwaną frazę lub zresetuj filtr kategorii przedmiotowej.',
         empty_reset_btn: 'Resetuj filtry',
-        footer_text: 'Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.',
+        footer_text: 'EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.',
         launch_btn: 'Otwórz laboratorium',
         cat_badge_micro: 'Mikroekonomia',
         cat_badge_io: 'Rynki i konkurencja',

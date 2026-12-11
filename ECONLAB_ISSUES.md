@@ -6,7 +6,7 @@ Poniższe zestawienie służy do rejestrowania wykrytych błędów, niespójnoś
 
 ## Status bieżący
 
-**Brak otwartych zgłoszeń** (stan na `2026-12-11` — wszystkie wykryte wcześniej problemy `ISS-001`–`ISS-014` zostały zamknięte w Etapach I–III).
+**Brak otwartych zgłoszeń** (stan na `2026-12-11` — wszystkie wykryte wcześniej problemy `ISS-001`–`ISS-014` zostały zamknięte w Etapach I–III, a nagłówek i stopka Hubu `index.html` zostały ujednolicone ze standardem modułów).
 
 ---
 
