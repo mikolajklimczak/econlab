@@ -7,9 +7,12 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          },
           colors: {
             brand: {
               50: '#eef2ff',
@@ -17,22 +20,76 @@
               500: '#6366f1',
               600: '#4f46e5',
               700: '#4338ca',
-            },
-            demand: '#2563eb',
-            supply: '#16a34a',
+              navy: '#0e2b46',
+              cyan: '#00a8b5'
+            }
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap');
     body {
       font-family: 'Inter', sans-serif;
     }
     .custom-range {
-      accent-color: #4f46e5;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
     }
+    .custom-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .custom-range::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .custom-range::-moz-range-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      border: none;
+    }
+    .custom-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .custom-range::-moz-range-thumb:hover {
+      transform: scale(1.12);
+    }
+    .custom-range.range-indigo::-webkit-slider-thumb { background: #4f46e5; }
+    .custom-range.range-blue::-webkit-slider-thumb { background: #2563eb; }
+    .custom-range.range-emerald::-webkit-slider-thumb { background: #16a34a; }
+    .custom-range.range-amber::-webkit-slider-thumb { background: #d97706; }
+    .custom-range.range-rose::-webkit-slider-thumb { background: #e11d48; }
+    .custom-range.range-indigo::-moz-range-thumb { background: #4f46e5; }
+    .custom-range.range-blue::-moz-range-thumb { background: #2563eb; }
+    .custom-range.range-emerald::-moz-range-thumb { background: #16a34a; }
+    .custom-range.range-amber::-moz-range-thumb { background: #d97706; }
+    .custom-range.range-rose::-moz-range-thumb { background: #e11d48; }
     @keyframes pulse-ring {
       0% { transform: scale(0.8); opacity: 0.9; }
       70% { transform: scale(1.9); opacity: 0; }
@@ -52,7 +109,7 @@
       
       <div class="flex items-center space-x-3.5">
         <a href="#" onclick="switchTab('intro'); return false;" class="shrink-0 block hover:opacity-95 transition" aria-label="EconLab home">
-          <img src="econlab_poziomo_v2.png" alt="EconLab logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
+          <img src="../econlab_poziomo_v2.png" alt="EconLab logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
         </a>
 
         <div class="border-l border-slate-200 pl-3">
@@ -875,10 +932,10 @@
 
         </div>
 
-        <div class="mt-6 p-5 bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 border border-indigo-200 rounded-2xl shadow-xs space-y-4">
+        <div class="mt-6 p-5 bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 border border-indigo-200 rounded-2xl shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 pb-3">
             <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+              <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
                 </svg>
@@ -892,7 +949,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2.5">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2.5">
               <div class="flex items-center justify-between text-indigo-900 font-bold">
                 <span data-i18n="dist_root_s_h">A. Supply shift triggers movement along demand</span>
                 <span class="text-[10px] bg-green-100 text-green-800 font-mono px-1.5 py-0.5 rounded" data-i18n="dist_root_s_badge">ΔS ⟹ movement along D</span>
@@ -901,7 +958,7 @@
               <div class="p-2 bg-slate-50 rounded-lg border border-slate-100 font-semibold text-slate-700 text-[11px]" data-i18n="dist_root_s_concl">💡 Takeaway: shift of S changed the price, which forced demand to adjust via a movement along its curve.</div>
             </div>
 
-            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2.5">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2.5">
               <div class="flex items-center justify-between text-indigo-900 font-bold">
                 <span data-i18n="dist_root_d_h">B. Demand shift triggers movement along supply</span>
                 <span class="text-[10px] bg-blue-100 text-blue-800 font-mono px-1.5 py-0.5 rounded" data-i18n="dist_root_d_badge">ΔD ⟹ movement along S</span>
@@ -949,15 +1006,15 @@
           <p class="text-xs text-slate-500 mb-4" data-i18n="dist_demo_sub">Click a scenario to see how it is classified:</p>
           
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button onclick="showQuickFact(1)" class="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white text-left transition text-xs shadow-xs">
+            <button onclick="showQuickFact(1)" class="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white text-left transition text-xs shadow-sm">
               <span class="font-bold text-slate-800 block" data-i18n="fact1_q">Butter price drops by 20%</span>
               <span class="text-slate-500 mt-1 block" data-i18n="fact1_desc">What happens in the butter market?</span>
             </button>
-            <button onclick="showQuickFact(2)" class="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white text-left transition text-xs shadow-xs">
+            <button onclick="showQuickFact(2)" class="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white text-left transition text-xs shadow-sm">
               <span class="font-bold text-slate-800 block" data-i18n="fact2_q">Study: Apples prolong life expectancy</span>
               <span class="text-slate-500 mt-1 block" data-i18n="fact2_desc">What happens in the apple market?</span>
             </button>
-            <button onclick="showQuickFact(3)" class="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white text-left transition text-xs shadow-xs">
+            <button onclick="showQuickFact(3)" class="p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white text-left transition text-xs shadow-sm">
               <span class="font-bold text-slate-800 block" data-i18n="fact3_q">Automation in car factories</span>
               <span class="text-slate-500 mt-1 block" data-i18n="fact3_desc">What happens in the car market?</span>
             </button>

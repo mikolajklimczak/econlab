@@ -5,64 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EconLab — Short-Run Costs & Production | Krótkookresowe koszty i produkcja</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Outfit', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
           },
           colors: {
             brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
               navy: '#0e2b46',
-              cyan: '#00a8b5',
+              cyan: '#00a8b5'
             }
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMath()"></script>
   <style>
-    input[type="range"].custom-range {
+    .custom-range {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 6px;
       background: #e2e8f0;
-      border-radius: 999px;
+      border-radius: 9999px;
       outline: none;
+      cursor: pointer;
     }
-    input[type="range"].custom-range::-webkit-slider-thumb {
+    .custom-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #4f46e5;
       cursor: pointer;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
-      transition: transform 0.12s ease;
+      transition: transform 0.15s ease;
     }
-    input[type="range"].custom-range::-webkit-slider-thumb:hover {
+    .custom-range::-webkit-slider-thumb:hover {
       transform: scale(1.12);
     }
-    input[type="range"].custom-range.rose::-webkit-slider-thumb {
-      background: #e11d48;
+    .custom-range::-moz-range-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      border: none;
     }
-    input[type="range"].custom-range.emerald::-webkit-slider-thumb {
-      background: #059669;
+    .custom-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
     }
-    input[type="range"].custom-range.amber::-webkit-slider-thumb {
-      background: #d97706;
+    .custom-range::-moz-range-thumb:hover {
+      transform: scale(1.12);
     }
+    .custom-range.range-indigo::-webkit-slider-thumb { background: #4f46e5; }
+    .custom-range.range-blue::-webkit-slider-thumb { background: #2563eb; }
+    .custom-range.range-emerald::-webkit-slider-thumb { background: #16a34a; }
+    .custom-range.range-amber::-webkit-slider-thumb { background: #d97706; }
+    .custom-range.range-rose::-webkit-slider-thumb { background: #e11d48; }
+    .custom-range.range-indigo::-moz-range-thumb { background: #4f46e5; }
+    .custom-range.range-blue::-moz-range-thumb { background: #2563eb; }
+    .custom-range.range-emerald::-moz-range-thumb { background: #16a34a; }
+    .custom-range.range-amber::-moz-range-thumb { background: #d97706; }
+    .custom-range.range-rose::-moz-range-thumb { background: #e11d48; }
     @keyframes pulseTarget {
       0%, 100% { transform: scale(1); opacity: 0.9; }
       50% { transform: scale(1.32); opacity: 0.4; }
@@ -77,11 +104,11 @@
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- HEADER -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-2xs">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <button type="button" onclick="switchTab('intro')" class="focus:outline-none flex items-center" title="EconLab">
-          <img src="econlab_poziomo_v2.png" alt="EconLab" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
+          <img src="../econlab_poziomo_v2.png" alt="EconLab" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
         </button>
         <div class="border-l border-slate-200 pl-3">
           <div class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight" data-i18n="app_title">Short-run production &amp; cost curves</div>
@@ -134,7 +161,7 @@
             Cost curves are not arbitrary lines drawn on a blackboard. They are the direct monetary reflection of how physical inputs combine inside a workshop or factory when at least one resource is fixed in size.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <button type="button" onclick="switchTab('concepts')" class="px-4 py-2 bg-white text-indigo-700 hover:bg-indigo-50 font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition" data-i18n="intro_cta_concepts">Explore the chair workshop case &rarr;</button>
+            <button type="button" onclick="switchTab('concepts')" class="px-4 py-2 bg-white text-indigo-700 hover:bg-indigo-50 font-semibold text-xs sm:text-sm rounded-xl shadow-sm transition" data-i18n="intro_cta_concepts">Explore the chair workshop case &rarr;</button>
             <button type="button" onclick="switchTab('lab')" class="px-4 py-2 bg-indigo-500/40 hover:bg-indigo-500/60 border border-white/25 text-white font-semibold text-xs sm:text-sm rounded-xl transition" data-i18n="intro_cta_lab">Open cost simulator</button>
           </div>
         </div>
@@ -142,7 +169,7 @@
 
       <!-- Horizon & Cost Perspectives -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold text-slate-900" data-i18n="intro_sr_title">1. Short run vs long run</h2>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700" data-i18n="intro_sr_pill">Time horizon</span>
@@ -155,7 +182,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-3">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-bold text-slate-900" data-i18n="intro_ec_title">2. Accounting vs economic costs</h2>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700" data-i18n="intro_ec_pill">Opportunity cost</span>
@@ -170,7 +197,7 @@
       </div>
 
       <!-- Cost Taxonomy Grid -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h2 class="text-base font-bold text-slate-900" data-i18n="intro_tax_title">3. Short-run cost taxonomy</h2>
@@ -243,7 +270,7 @@
       </div>
 
       <!-- Formal Formulas & Worked Quadratic Example -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <h2 class="text-base font-bold text-slate-900" data-i18n="intro_form_title">4. Cost formulas &amp; worked quadratic example</h2>
@@ -327,7 +354,7 @@
     <section id="view-concepts" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <!-- TOP-LEFT: SQUEEZED CASE STUDY & CONTROLS -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
           <div class="space-y-2 border-b border-slate-100 pb-3">
             <span class="text-[11px] font-semibold text-indigo-600 uppercase tracking-wider" data-i18n="conc_case_badge">Case study &bull; Diminishing returns to cost curves</span>
             <h2 class="text-lg font-bold text-slate-900" data-i18n="conc_case_title">The school-chair workshop: 4 production stages</h2>
@@ -377,13 +404,13 @@
                 <span class="font-semibold text-slate-700" data-i18n="ws_w_label">Wage per worker (w)</span>
                 <span id="ws-w-val" class="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">10</span>
               </div>
-              <input id="ws-w-slider" type="range" min="5" max="25" step="1" value="10" oninput="updateWorkshop()" class="custom-range emerald">
+              <input id="ws-w-slider" type="range" min="5" max="25" step="1" value="10" oninput="updateWorkshop()" class="custom-range range-emerald">
             </div>
           </div>
         </div>
 
         <!-- TOP-RIGHT: TOTAL COSTS GRAPH -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
           <div>
             <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600" data-i18n="ws_tot_badge">Total cost curves</span>
             <h3 class="text-sm font-bold text-slate-900" data-i18n="ws_tot_title">Total cost (TC), variable cost (VC) &amp; fixed cost (FC)</h3>
@@ -394,7 +421,7 @@
         </div>
 
         <!-- BOTTOM-LEFT: PRODUCTION & COST TABLE -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
           <div class="space-y-3">
             <div>
               <h3 class="text-sm font-bold text-slate-900" data-i18n="ws_table_title">Production &amp; cost schedule (school chairs)</h3>
@@ -429,7 +456,7 @@
         </div>
 
         <!-- BOTTOM-RIGHT: UNIT COST CURVES GRAPH -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
           <div>
             <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600" data-i18n="ws_chart_badge">Discrete schedule plotted at midpoints</span>
             <h3 class="text-sm font-bold text-slate-900" data-i18n="ws_chart_title">Unit cost curves (MC, ATC &amp; AVC)</h3>
@@ -453,7 +480,7 @@
       </div>
 
       <!-- Geometry & Micro-Checks -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
         <div>
           <h3 class="text-base font-bold text-slate-900" data-i18n="conc_check_title">Quick intuition check: how shifts affect cost curves</h3>
           <p class="text-xs text-slate-500 mt-0.5" data-i18n="conc_check_sub">Click a scenario card to reveal how the short-run curves respond</p>
@@ -465,7 +492,7 @@
     <!-- VIEW 3: LABORATORY (PARAMETRIC SIMULATOR) -->
     <section id="view-lab" class="hidden space-y-5">
       <!-- Top Level Bar -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600" data-i18n="lab_mode_overline">Functional form selector</span>
           <h2 class="text-sm sm:text-base font-bold text-slate-900" data-i18n="lab_mode_title">Choose cost function complexity</h2>
@@ -481,7 +508,7 @@
         <!-- LEFT COLUMN: CONTROLS -->
         <div class="lg:col-span-4 space-y-4">
           <!-- Reset Card -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
             <div>
               <div class="text-xs font-bold text-slate-900" data-i18n="lab_reset_t">Reset parameters</div>
               <div class="text-[11px] text-slate-500" data-i18n="lab_reset_d">Restore default baseline and clear shifts</div>
@@ -490,7 +517,7 @@
           </div>
 
           <!-- Presets Card -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
             <div class="text-xs font-bold text-slate-900" data-i18n="lab_presets_t">Presets &amp; cost shock scenarios</div>
             <div class="grid grid-cols-2 gap-2 text-xs">
               <button type="button" onclick="applyLabPreset('base')" class="p-2 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-left font-medium text-slate-700 transition" data-i18n="pre_base">Baseline workshop</button>
@@ -501,7 +528,7 @@
           </div>
 
           <!-- Cost Function Parameters Card -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5">
             <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
               <div>
                 <h3 class="text-xs font-bold text-slate-900" data-i18n="lab_param_t">Baseline cost parameters</h3>
@@ -540,20 +567,20 @@
                   <span class="font-medium text-slate-700" data-i18n="s_b2_label">Specialization term (&minus;bQ&sup2;)</span>
                   <span id="val-b2" class="font-mono font-bold text-emerald-700">1.60</span>
                 </div>
-                <input id="sl-b2" type="range" min="0.4" max="2.4" step="0.05" value="1.6" oninput="updateLab()" class="custom-range emerald">
+                <input id="sl-b2" type="range" min="0.4" max="2.4" step="0.05" value="1.6" oninput="updateLab()" class="custom-range range-emerald">
               </div>
               <div class="space-y-1">
                 <div class="flex justify-between text-xs">
                   <span class="font-medium text-slate-700" data-i18n="s_c2_label">Diminishing returns term (+cQ&sup3;)</span>
                   <span id="val-c2" class="font-mono font-bold text-rose-700">0.12</span>
                 </div>
-                <input id="sl-c2" type="range" min="0.05" max="0.25" step="0.01" value="0.12" oninput="updateLab()" class="custom-range rose">
+                <input id="sl-c2" type="range" min="0.05" max="0.25" step="0.01" value="0.12" oninput="updateLab()" class="custom-range range-rose">
               </div>
             </div>
           </div>
 
           <!-- FC and VC Shifts Card -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3.5">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5">
             <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
               <div>
                 <h3 class="text-xs font-bold text-slate-900" data-i18n="lab_shift_t">FC &amp; VC shift controls</h3>
@@ -567,7 +594,7 @@
                 <span class="font-medium text-slate-700" data-i18n="s_dfc_label">Fixed cost shift (&Delta;FC)</span>
                 <span id="val-dfc" class="font-mono font-bold text-amber-700">0</span>
               </div>
-              <input id="sl-dfc" type="range" min="-80" max="120" step="10" value="0" oninput="updateLab()" class="custom-range amber">
+              <input id="sl-dfc" type="range" min="-80" max="120" step="10" value="0" oninput="updateLab()" class="custom-range range-amber">
             </div>
 
             <div class="space-y-1">
@@ -575,12 +602,12 @@
                 <span class="font-medium text-slate-700" data-i18n="s_dvc_label">Variable cost multiplier (&Delta;VC %)</span>
                 <span id="val-dvc" class="font-mono font-bold text-rose-700">0%</span>
               </div>
-              <input id="sl-dvc" type="range" min="-30" max="60" step="5" value="0" oninput="updateLab()" class="custom-range rose">
+              <input id="sl-dvc" type="range" min="-30" max="60" step="5" value="0" oninput="updateLab()" class="custom-range range-rose">
             </div>
           </div>
 
           <!-- Market Price Overlay Card -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
               <label class="inline-flex items-center gap-2 cursor-pointer">
                 <input id="chk-price" type="checkbox" onchange="updateLab()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
@@ -589,14 +616,14 @@
               <span id="val-price" class="font-mono text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">P = 22.0</span>
             </div>
             <div id="price-slider-box" class="space-y-1 opacity-50 pointer-events-none transition">
-              <input id="sl-price" type="range" min="2" max="42" step="0.5" value="22" oninput="updateLab()" class="custom-range emerald">
+              <input id="sl-price" type="range" min="2" max="42" step="0.5" value="22" oninput="updateLab()" class="custom-range range-emerald">
             </div>
           </div>
         </div>
 
         <!-- RIGHT COLUMN: DUAL CHARTS, KPI & ALGEBRA -->
         <div class="lg:col-span-8 space-y-4">
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
             <div class="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-indigo-600" data-i18n="chart_overline">Synchronized dual cost diagram</span>
@@ -618,22 +645,22 @@
 
           <!-- KPI Tiles -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
               <div class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_shut">Shutdown threshold</div>
               <div id="kpi-min-avc" class="font-mono text-base font-bold text-blue-700 mt-0.5">6.00</div>
               <div id="kpi-min-avc-q" class="text-[11px] text-slate-500">min AVC at Q = 0.0</div>
             </div>
-            <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
               <div class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_be">Break-even threshold</div>
               <div id="kpi-min-atc" class="font-mono text-base font-bold text-indigo-700 mt-0.5">21.49</div>
               <div id="kpi-min-atc-q" class="text-[11px] text-slate-500">min ATC at Q = 15.5</div>
             </div>
-            <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
               <div class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_qstar">Optimal output (Q*)</div>
               <div id="kpi-qstar" class="font-mono text-base font-bold text-slate-900 mt-0.5">&mdash;</div>
               <div id="kpi-regime" class="text-[11px] text-slate-500" data-i18n="kpi_price_off">Price line hidden</div>
             </div>
-            <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
               <div class="text-[11px] font-semibold text-slate-500" data-i18n="kpi_pi">Economic profit (&pi;)</div>
               <div id="kpi-pi" class="font-mono text-base font-bold text-slate-900 mt-0.5">&mdash;</div>
               <div id="kpi-pi-sub" class="text-[11px] text-slate-500">TR &minus; TC</div>
@@ -641,7 +668,7 @@
           </div>
 
           <!-- Economic Commentary & Step-by-Step Algebra -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
             <h3 class="text-sm font-bold text-slate-900" data-i18n="lab_alg_title">Behavioral commentary &amp; step-by-step equations</h3>
             <p id="lab-commentary" class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200/80"></p>
             <div id="lab-algebra" class="text-xs font-mono text-slate-700 space-y-1.5 bg-indigo-50/40 p-3.5 rounded-xl border border-indigo-100 overflow-x-auto"></div>
@@ -652,15 +679,15 @@
 
     <!-- VIEW 4: TASKS -->
     <section id="view-tasks" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs flex flex-wrap items-center justify-center gap-2">
-        <button type="button" id="task-tab-1" onclick="switchTask(1)" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition" data-i18n="task1_btn">1. Shutdown vs break-even diagnostic</button>
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-center gap-2">
+        <button type="button" id="task-tab-1" onclick="switchTask(1)" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition" data-i18n="task1_btn">1. Shutdown vs break-even diagnostic</button>
         <button type="button" id="task-tab-2" onclick="switchTask(2)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="task2_btn">2. Rent hike vs wage hike</button>
         <button type="button" id="task-tab-3" onclick="switchTask(3)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="task3_btn">3. Cost detective</button>
       </div>
 
       <!-- TASK 1 -->
       <div id="task-view-1" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700" data-i18n="t1_badge">Predictive decision challenge</span>
             <button type="button" onclick="nextTask1Scenario()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition" data-i18n="t1_new">New scenario</button>
@@ -693,7 +720,7 @@
           <div id="t1-feedback" class="hidden p-3.5 rounded-xl text-xs leading-relaxed border"></div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
           <h4 class="text-sm font-bold text-slate-900" data-i18n="t1_chart_t">Short-run supply thresholds &amp; active market price</h4>
           <svg id="t1-svg" viewBox="0 0 640 340" class="w-full h-auto bg-slate-50/60 rounded-xl border border-slate-100"></svg>
         </div>
@@ -701,7 +728,7 @@
 
       <!-- TASK 2 -->
       <div id="task-view-2" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200" data-i18n="t2_badge">Cost shock explorer</span>
           <h3 class="text-base font-bold text-slate-900" data-i18n="t2_title">Rent hike vs carpenter wage hike</h3>
           <p class="text-xs text-slate-600 leading-relaxed" data-i18n="t2_desc">
@@ -717,7 +744,7 @@
           <div id="t2-summary" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed"></div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
           <h4 class="text-sm font-bold text-slate-900" data-i18n="t2_chart_t">Effect of fixed vs variable shocks on MC, ATC, and Q*</h4>
           <svg id="t2-svg" viewBox="0 0 640 340" class="w-full h-auto bg-slate-50/60 rounded-xl border border-slate-100"></svg>
         </div>
@@ -725,7 +752,7 @@
 
       <!-- TASK 3 -->
       <div id="task-view-3" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700" data-i18n="t3_badge">Reverse engineering</span>
             <button type="button" onclick="generateTask3Mystery()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition" data-i18n="t3_new">New mystery</button>
@@ -757,18 +784,18 @@
             </div>
           </div>
 
-          <button type="button" onclick="verifyTask3()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition" data-i18n="t3_verify">Verify cost function</button>
+          <button type="button" onclick="verifyTask3()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition" data-i18n="t3_verify">Verify cost function</button>
           <div id="t3-feedback" class="hidden p-3.5 rounded-xl text-xs leading-relaxed border"></div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
           <h4 class="text-sm font-bold text-slate-900" data-i18n="t3_chart_t">Align your ATC minimum with the observed break-even target</h4>
           <svg id="t3-svg" viewBox="0 0 640 340" class="w-full h-auto bg-slate-50/60 rounded-xl border border-slate-100"></svg>
         </div>
       </div>
 
       <!-- Notation Dictionary -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
         <div class="text-xs font-bold text-slate-800 mb-2" data-i18n="dict_title">Notation dictionary</div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-600">
           <div><strong class="text-slate-900">FC, VC, TC</strong> &ndash; <span data-i18n="dict_1">fixed, variable, and total cost</span></div>
@@ -781,7 +808,7 @@
 
     <!-- VIEW 5: QUIZ -->
     <section id="view-quiz" class="hidden max-w-3xl mx-auto">
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
             <span id="quiz-progress" class="text-xs font-semibold text-indigo-600">Question 1 of 12</span>
@@ -796,7 +823,7 @@
 
         <div class="pt-2 flex items-center justify-between">
           <button type="button" onclick="restartQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition" data-i18n="quiz_restart">Restart quiz</button>
-          <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs sm:text-sm font-bold text-white shadow-xs transition" data-i18n="quiz_next">Next question &rarr;</button>
+          <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs sm:text-sm font-bold text-white shadow-sm transition" data-i18n="quiz_next">Next question &rarr;</button>
         </div>
       </div>
     </section>
@@ -1792,7 +1819,7 @@
         const btn = document.getElementById(`task-tab-${n}`);
         const view = document.getElementById(`task-view-${n}`);
         if (n === num) {
-          btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition";
+          btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
           view.classList.remove('hidden');
         } else {
           btn.className = "px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";

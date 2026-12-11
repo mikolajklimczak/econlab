@@ -6,34 +6,36 @@
   <title>EconLab - Price Elasticity of Demand (PED) & Total Revenue</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- KaTeX CSS & JS CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          },
           colors: {
             brand: {
               50: '#eef2ff',
               100: '#e0e7ff',
-              200: '#c7d2fe',
               500: '#6366f1',
               600: '#4f46e5',
               700: '#4338ca',
-            },
-            demand: '#2563eb',
-            revenue: '#059669',
-            elastic: '#4338ca',
-            inelastic: '#d97706',
+              navy: '#0e2b46',
+              cyan: '#00a8b5'
+            }
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- KaTeX CSS & JS CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap');
     body {
       font-family: 'Inter', sans-serif;
     }
@@ -41,8 +43,60 @@
       font-family: 'Outfit', 'Inter', sans-serif;
     }
     .custom-range {
-      accent-color: #4f46e5;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
     }
+    .custom-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .custom-range::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .custom-range::-moz-range-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      border: none;
+    }
+    .custom-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .custom-range::-moz-range-thumb:hover {
+      transform: scale(1.12);
+    }
+    .custom-range.range-indigo::-webkit-slider-thumb { background: #4f46e5; }
+    .custom-range.range-blue::-webkit-slider-thumb { background: #2563eb; }
+    .custom-range.range-emerald::-webkit-slider-thumb { background: #16a34a; }
+    .custom-range.range-amber::-webkit-slider-thumb { background: #d97706; }
+    .custom-range.range-rose::-webkit-slider-thumb { background: #e11d48; }
+    .custom-range.range-indigo::-moz-range-thumb { background: #4f46e5; }
+    .custom-range.range-blue::-moz-range-thumb { background: #2563eb; }
+    .custom-range.range-emerald::-moz-range-thumb { background: #16a34a; }
+    .custom-range.range-amber::-moz-range-thumb { background: #d97706; }
+    .custom-range.range-rose::-moz-range-thumb { background: #e11d48; }
     .transition-all-200 {
       transition: all 0.2s ease-in-out;
     }
@@ -60,7 +114,7 @@
       <!-- Brand Logo & Author Attribution -->
       <div class="flex items-center space-x-3.5">
         <a href="#" onclick="switchTab('intro'); return false;" class="shrink-0 block hover:opacity-95 transition" aria-label="EconLab Home">
-          <img src="econlab_poziomo_v2.png" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
+          <img src="../econlab_poziomo_v2.png" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
         </a>
 
         <div class="border-l border-slate-200 pl-3">
@@ -118,7 +172,7 @@
       <!-- Hero Banner -->
       <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
         <div class="max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold tracking-wide backdrop-blur-xs">
+          <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold tracking-wide backdrop-blur-sm">
             <span data-i18n="intro_hero_tag">Microeconomics & behavioral pricing</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="intro_hero_title">
@@ -620,10 +674,10 @@
           </p>
 
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="simulatePriceShock(-10)" class="py-2 px-3 bg-white hover:bg-indigo-100 text-indigo-900 font-bold rounded-xl border border-indigo-300 transition text-center shadow-xs">
+            <button onclick="simulatePriceShock(-10)" class="py-2 px-3 bg-white hover:bg-indigo-100 text-indigo-900 font-bold rounded-xl border border-indigo-300 transition text-center shadow-sm">
               <span data-i18n="sim_btn_cut">Test −10% cut</span>
             </button>
-            <button onclick="simulatePriceShock(10)" class="py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition text-center shadow-xs">
+            <button onclick="simulatePriceShock(10)" class="py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition text-center shadow-sm">
               <span data-i18n="sim_btn_hike">Test +10% hike</span>
             </button>
           </div>
@@ -857,10 +911,10 @@
         </div>
 
         <!-- Empirical Study: The Time Horizon Dilemma -->
-        <div class="mt-6 p-5 bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 border border-indigo-200 rounded-2xl shadow-xs space-y-4">
+        <div class="mt-6 p-5 bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 border border-indigo-200 rounded-2xl shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 pb-3">
             <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+              <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
@@ -881,7 +935,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <!-- Short-run shock -->
-            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2">
               <div class="flex items-center justify-between text-indigo-900 font-bold">
                 <span data-i18n="dist_time_sr_h">Short run: inelastic trap (<span data-katex="|PED| < 0.2" data-katex-display="false">|PED| &lt; 0.2</span>)</span>
                 <span class="text-[10px] bg-amber-100 text-amber-800 font-mono px-1.5 py-0.5 rounded">Months 1–6</span>
@@ -895,7 +949,7 @@
             </div>
 
             <!-- Long-run adaptation -->
-            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2">
               <div class="flex items-center justify-between text-indigo-900 font-bold">
                 <span data-i18n="dist_time_lr_h">Long run: full adaptation (<span data-katex="|PED| > 1.1" data-katex-display="false">|PED| &gt; 1.1</span>)</span>
                 <span class="text-[10px] bg-emerald-100 text-emerald-800 font-mono px-1.5 py-0.5 rounded">Years 2–10</span>

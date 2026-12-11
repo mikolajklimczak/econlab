@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EconLab — Interactive Economics Simulations Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -18,15 +15,22 @@
           },
           colors: {
             brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
               navy: '#0e2b46',
-              cyan: '#00a8b5',
-              dark: '#0a1d30'
+              cyan: '#00a8b5'
             }
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
@@ -145,7 +149,7 @@
 
         <!-- View Toggle (Grid / List) -->
         <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
-          <button id="viewGridBtn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-white shadow-xs text-indigo-600 transition" title="Grid view">
+          <button id="viewGridBtn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-white shadow-sm text-indigo-600 transition" title="Grid view">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
           </button>
           <button id="viewListBtn" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition" title="List view">
@@ -481,7 +485,7 @@
 
         if (currentViewMode === 'list') {
           return `
-            <article class="bg-white rounded-2xl border border-slate-200 ${colors.borderHover} p-5 shadow-xs hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <article class="bg-white rounded-2xl border border-slate-200 ${colors.borderHover} p-5 shadow-sm hover:shadow-md transition flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <div class="flex-1 space-y-2.5">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${colors.badge}">
@@ -505,7 +509,7 @@
                 <div class="flex flex-col gap-1">
                   ${featuresHtml}
                 </div>
-                <a href="${targetHref}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition shadow-xs ${colors.btn}">
+                <a href="${targetHref}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition shadow-sm ${colors.btn}">
                   <span>${t.launch_btn}</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -517,7 +521,7 @@
         }
 
         return `
-          <article class="bg-white rounded-2xl border border-slate-200 ${colors.borderHover} p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+          <article class="bg-white rounded-2xl border border-slate-200 ${colors.borderHover} p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${colors.badge}">
@@ -541,7 +545,7 @@
               <div class="flex flex-col gap-1">
                 ${featuresHtml}
               </div>
-              <a href="${targetHref}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition shrink-0 shadow-xs ${colors.btn}">
+              <a href="${targetHref}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition shrink-0 shadow-sm ${colors.btn}">
                 <span>${t.launch_btn}</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -607,10 +611,10 @@
       const listBtn = document.getElementById('viewListBtn');
 
       if (mode === 'grid') {
-        gridBtn.className = 'p-1.5 rounded-lg bg-white shadow-xs text-indigo-600 transition';
+        gridBtn.className = 'p-1.5 rounded-lg bg-white shadow-sm text-indigo-600 transition';
         listBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
       } else {
-        listBtn.className = 'p-1.5 rounded-lg bg-white shadow-xs text-indigo-600 transition';
+        listBtn.className = 'p-1.5 rounded-lg bg-white shadow-sm text-indigo-600 transition';
         gridBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
       }
 

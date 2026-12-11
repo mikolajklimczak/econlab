@@ -5,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EconLab - Hicksian Substitution and Income Effects | Dekompozycja efektu substytucyjnego i dochodowego</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -17,11 +12,27 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             display: ['Outfit', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              navy: '#0e2b46',
+              cyan: '#00a8b5'
+            }
           }
         }
       }
     };
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script>
   <style>
     .custom-range {
       -webkit-appearance: none;
@@ -31,6 +42,7 @@
       background: #e2e8f0;
       border-radius: 9999px;
       outline: none;
+      cursor: pointer;
     }
     .custom-range::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -41,33 +53,44 @@
       background: #4f46e5;
       cursor: pointer;
       border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
       transition: transform 0.15s ease;
     }
     .custom-range::-webkit-slider-thumb:hover {
       transform: scale(1.12);
     }
-    .custom-range.range-blue::-webkit-slider-thumb { background: #2563eb; }
-    .custom-range.range-emerald::-webkit-slider-thumb { background: #16a34a; }
-    .custom-range.range-rose::-webkit-slider-thumb { background: #dc2626; }
-    .custom-range.range-slate::-webkit-slider-thumb { background: #64748b; }
-    .custom-range.range-amber::-webkit-slider-thumb { background: #d97706; }
-
+    .custom-range::-moz-range-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      border: none;
+    }
     .custom-range::-moz-range-thumb {
       width: 18px;
       height: 18px;
+      box-sizing: border-box;
       border-radius: 50%;
       background: #4f46e5;
       cursor: pointer;
       border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
       transition: transform 0.15s ease;
     }
+    .custom-range::-moz-range-thumb:hover {
+      transform: scale(1.12);
+    }
+    .custom-range.range-indigo::-webkit-slider-thumb { background: #4f46e5; }
+    .custom-range.range-blue::-webkit-slider-thumb { background: #2563eb; }
+    .custom-range.range-emerald::-webkit-slider-thumb { background: #16a34a; }
+    .custom-range.range-amber::-webkit-slider-thumb { background: #d97706; }
+    .custom-range.range-rose::-webkit-slider-thumb { background: #e11d48; }
+    .custom-range.range-slate::-webkit-slider-thumb { background: #64748b; }
+    .custom-range.range-indigo::-moz-range-thumb { background: #4f46e5; }
     .custom-range.range-blue::-moz-range-thumb { background: #2563eb; }
     .custom-range.range-emerald::-moz-range-thumb { background: #16a34a; }
-    .custom-range.range-rose::-moz-range-thumb { background: #dc2626; }
-    .custom-range.range-slate::-moz-range-thumb { background: #64748b; }
     .custom-range.range-amber::-moz-range-thumb { background: #d97706; }
+    .custom-range.range-rose::-moz-range-thumb { background: #e11d48; }
+    .custom-range.range-slate::-moz-range-thumb { background: #64748b; }
 
     .custom-range.range-transparent {
       background: transparent;
@@ -94,7 +117,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <button onclick="switchTab('intro')" class="focus:outline-none flex items-center" title="EconLab">
-          <img src="econlab_poziomo_v2.png" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain">
+          <img src="../econlab_poziomo_v2.png" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';" alt="EconLab Logo" class="h-9 sm:h-10 w-auto max-h-11 object-contain">
         </button>
         <div class="border-l border-slate-200 pl-3">
           <div class="text-sm font-semibold text-slate-800 leading-tight" data-i18n="subtitle">Hicksian substitution and income effects</div>

@@ -19,12 +19,12 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
 
 | Nazwa modułu | Ścieżka katalogu | Główne pliki | Rola / tematyka |
 | --- | --- | --- | --- |
-| **Market Mechanism Analysis** | `market-mechanism/` | `index.html`, `econlab_poziomo_v2.png`, `instructors_guide.md`, `students_guide.md` | Równowaga rynkowa, przesunięcia krzywych vs ruch wzdłuż krzywej, szoki cenowe, dobrobyt i strata społeczna (DWL). Zawiera przewodniki dla prowadzącego i studenta. |
-| **Price Elasticity of Demand** | `price-elasticity-of-demand/` | `index.html`, `econlab_poziomo_v2.png` | Cenowa elastyczność popytu (`|Ep|`), formuła punktowa i łukowa, relacja elastyczności z utargiem całkowitym (TR), nachylenie vs elastyczność. |
-| **Substitution & Income Effects** | `substitution-and-income-effects/` | `index.html`, `econlab_poziomo_v2.png` | Dekompozycja efektu substytucyjnego i dochodowego metodą Hicksa (dobra zwykłe, podrzędne, paradoks Giffena). |
-| **Short-Run Costs & Production** | `short-run-costs/` | `index.html`, `econlab_poziomo_v2.png` | Krótkookresowa funkcja produkcji i krzywe kosztów (`TC`, `VC`, `FC`, `MC`, `ATC`, `AVC`), próg zamknięcia i próg rentowności. |
-| **Relevant Market Identification** | `relevant-market/` | `index.html`, `econlab_poziomo_v2.png` | Wyznaczanie rynku właściwego w polityce konkurencji, test SSNIP, porównanie straty krytycznej (CL) i rzeczywistej (AL), mapa odpływu popytu. |
-| **Direct Network Effects** | `direct-network-effect/` | `index.html`, `econlab_poziomo_v2.png` | Bezpośrednie efekty sieciowe, model Rohlfsa, punkty masy krytycznej (`z1`, `z2`), wartość autonomiczna (`u0`) i dynamiczne ceny penetracyjne. |
+| **Market Mechanism Analysis** | `market-mechanism/` | `index.html`, `instructors_guide.md`, `students_guide.md` | Równowaga rynkowa, przesunięcia krzywych vs ruch wzdłuż krzywej, szoki cenowe, dobrobyt i strata społeczna (DWL). Zawiera przewodniki dla prowadzącego i studenta. |
+| **Price Elasticity of Demand** | `price-elasticity-of-demand/` | `index.html` | Cenowa elastyczność popytu (`|Ep|`), formuła punktowa i łukowa, relacja elastyczności z utargiem całkowitym (TR), nachylenie vs elastyczność. |
+| **Substitution & Income Effects** | `substitution-and-income-effects/` | `index.html` | Dekompozycja efektu substytucyjnego i dochodowego metodą Hicksa (dobra zwykłe, podrzędne, paradoks Giffena). |
+| **Short-Run Costs & Production** | `short-run-costs/` | `index.html` | Krótkookresowa funkcja produkcji i krzywe kosztów (`TC`, `VC`, `FC`, `MC`, `ATC`, `AVC`), próg zamknięcia i próg rentowności. |
+| **Relevant Market Identification** | `relevant-market/` | `index.html` | Wyznaczanie rynku właściwego w polityce konkurencji, test SSNIP, porównanie straty krytycznej (CL) i rzeczywistej (AL), mapa odpływu popytu. |
+| **Direct Network Effects** | `direct-network-effect/` | `index.html` | Bezpośrednie efekty sieciowe, model Rohlfsa, punkty masy krytycznej (`z1`, `z2`), wartość autonomiczna (`u0`) i dynamiczne ceny penetracyjne. |
 
 ---
 
@@ -50,8 +50,9 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
      ```
    - Link powrotny działa niezależnie od kliknięcia logo modułu, które przełącza lokalną zakładkę na `intro` (`switchTab('intro')`).
 4. **Zasoby graficzne (logo)**:
-   - Docelowo należy używać jednego wspólnego pliku `/econlab_poziomo_v2.png` w katalogu głównym i odwoływać się do niego z modułów przez `../econlab_poziomo_v2.png` (z zachowaniem atrybutu `onerror` jako fallback).
-   - Wyjątek: lokalna kopia `econlab_poziomo_v2.png` w katalogu modułu jest dopuszczalna tylko wtedy, gdy moduł ma być dystrybuowany jako całkowicie oderwany pojedynczy folder — w przeciwnym razie duplikacja jest zbędna.
+   - W repozytorium utrzymywany jest jeden wspólny plik `econlab_poziomo_v2.png` w katalogu głównym (`/`).
+   - Każdy moduł odwołuje się do logo przez ścieżkę względną `../econlab_poziomo_v2.png` (z zachowaniem atrybutu `onerror` jako fallback na placeholder).
+   - Nie należy tworzyć lokalnych kopii `econlab_poziomo_v2.png` w podkatalogach modułów.
 
 ### 2.3. Style CSS, Tailwind i komponenty UI
 
@@ -86,8 +87,8 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
    - Nagłówki sekcji i hero: `font-display` (`Outfit`), tekst podstawowy: `Inter`.
    - Kontener główny: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`.
 4. **Suwaki (`.custom-range`)**:
-   - Stosować jednolity arkusz stylów obejmujący zarówno `::-webkit-slider-thumb` (Chromium/Safari), jak i `::-moz-range-thumb` (Firefox), o stałym rozmiarze uchwytu (`18px × 18px`), białym obramowaniu `2px` i cieniu.
-   - Warianty kolorystyczne nazywać spójnie przez modyfikatory klas: `.range-indigo` (domyślny), `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose`.
+   - Stosować jednolity arkusz stylów obejmujący `::-webkit-slider-thumb` (Chromium/Safari) oraz `::-moz-range-thumb` i `::-moz-range-track` (Firefox), o stałym rozmiarze uchwytu (`18px × 18px`, `box-sizing: border-box`), białym obramowaniu `2px`, cieniu oraz `cursor: pointer` (bez używania samego `accent-color`).
+   - Warianty kolorystyczne nazywać spójnie przez modyfikatory klas łączone z klasą bazową `.custom-range`: `.range-indigo` (domyślny), `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose` (a w uzasadnionych przypadkach modułowych także `.range-cyan`, `.range-purple`, `.range-slate`, `.range-transparent`).
 5. **Nagłówek (`<header>`) i stopka (`<footer>`)**:
    - W nagłówku: logo EconLab (`switchTab('intro')`), tytuł modułu (`data-i18n="subtitle"`), autor `Mikołaj Klimczak` z linkiem ORCID (`https://orcid.org/0000-0003-4761-3421`, `target="_blank" rel="noopener noreferrer"`), informacja o wsparciu AI (`Gemini`), link powrotny do Hubu (`<a href="../index.html" data-i18n="back_to_hub">`), nawigacja zakładek (`nav`) oraz przycisk zmiany języka (`toggleLanguage()`).
    - W stopce: wyśrodkowany lub jednolity układ z atrybutem `data-i18n="footer_text"` tłumaczonym dla EN i PL.
@@ -169,10 +170,10 @@ Przed dodaniem nowego modułu do repozytorium i wpisaniem go do Hubu zweryfikuj 
 
 - [ ] **Katalog i plik główny**: Utworzono katalog `/<module-id>/` w `kebab-case` z plikiem `index.html`.
 - [ ] **Rejestracja w Hubie**: Wpis w `appsData` w `/index.html` ma pole `folder` dokładnie równe `<module-id>`, kompletne pola `*_en` i `*_pl`, `category`, `difficulty` i `order`.
-- [ ] **Ścieżki względne i powrót do Hubu**: Brak ścieżek bezwzględnych zaczynających się od `/`. W `<header>` znajduje się link powrotny `<a href="../index.html" data-i18n="back_to_hub">` z tłumaczeniem EN (`"← EconLab Hub"`) i PL (`"← Hub EconLab"`), niezależny od przycisku/logo przełączającego zakładkę `intro`. Logo ładuje się poprawnie (wspólne `../econlab_poziomo_v2.png` z `onerror`).
-- [ ] **Tailwind i CSS**: Skrypt `cdn.tailwindcss.com` + jednolity `tailwind.config` (`Inter`, `Outfit`, `brand`). Brak klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`).
-- [ ] **Google Fonts i KaTeX**: Fonty ładowane przez `<link>` z `preconnect` (bez `@import` w `<style>`). Jeśli używany jest KaTeX — wersja `0.16.10` z `defer` i `crossorigin="anonymous"`.
-- [ ] **Suwaki i dostępność**: `.custom-range` stylowane zarówno dla `-webkit-slider-thumb`, jak i `-moz-range-thumb`. Przyciski mają `type="button"` (poza formularzami) i `aria-label`/`title`.
+- [ ] **Ścieżki względne i powrót do Hubu**: Brak ścieżek bezwzględnych zaczynających się od `/`. W `<header>` znajduje się link powrotny `<a href="../index.html" data-i18n="back_to_hub">` z tłumaczeniem EN (`"← EconLab Hub"`) i PL (`"← Hub EconLab"`), niezależny od przycisku/logo przełączającego zakładkę `intro`. Logo ładuje się ze wspólnego `../econlab_poziomo_v2.png` (z fallbackiem `onerror`), bez duplikowania pliku PNG w katalogu modułu.
+- [ ] **Tailwind i CSS**: Skrypt `cdn.tailwindcss.com` + jednolity `tailwind.config` (`Inter`, `Outfit`, `brand`) bez nieużywanego `darkMode: 'class'`. Brak klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`) — stosować `shadow-sm` i `backdrop-blur-sm`.
+- [ ] **Google Fonts i KaTeX**: Fonty ładowane przez `<link>` z `preconnect` (bez `@import` w `<style>`). Jeśli używany jest KaTeX — wersja `0.16.10` z `defer` i `crossorigin="anonymous"` (oraz `contrib/auto-render.min.js` z `onload="renderMath()"` przy auto-renderowaniu).
+- [ ] **Suwaki i dostępność**: `.custom-range` stylowane spójnie dla `-webkit-slider-thumb`, `-moz-range-thumb` i `-moz-range-track` (`18px × 18px`, `2px` białe obramowanie), z wariantami `.range-indigo`, `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose`. Przyciski mają `type="button"` (poza formularzami) i `aria-label`/`title`.
 - [ ] **Nagłówek i stopka**: Zgodne z konwencją EconLab (logo, podtytuł `data-i18n="subtitle"`, autor z linkiem ORCID, informacja o Gemini, link powrotny `back_to_hub`, przełącznik EN/PL, stopka z `data-i18n="footer_text"`).
 - [ ] **Dwujęzyczność (EN/PL)**: Wszystkie teksty statyczne i dynamiczne (w tym etykiety wykresów SVG, komunikaty błędów, quiz) mają warianty EN i PL. Brak zduplikowanych kluczy `data-i18n`.
 - [ ] **Zapis stanu (`econlab:lang`)**: Wybrany język (`'en'` lub `'pl'`, domyślnie `'en'`) jest odczytywany z `localStorage` pod kluczem `'econlab:lang'` przed pierwszym renderem UI, synchronizowany z `document.documentElement.lang`, aplikowany do statycznego DOM przy starcie oraz zapisywany przy `toggleLanguage()` — każdy odczyt i zapis owinięty w `try { ... } catch (e) {}`. Ewentualny stan modułu używa klucza `econlab:module:<module-id>:state`.
