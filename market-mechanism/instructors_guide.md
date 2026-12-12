@@ -15,12 +15,13 @@ The application runs directly in any modern web browser without installation, us
 
 A language toggle in the top header switches the entire interface – including theoretical definitions, graph labels, algebraic steps, tasks, and quiz questions – between English and Polish. This makes the tool suitable for both Polish-language groups and international tracks taught in English, and allows bilingual students to verify terminology in both languages during class.
 
-The workspace is arranged vertically into four self-contained blocks:
+The workspace is organized into five tabs in the sticky navigation bar – matching the standard EconLab learning path (`Introduction` -> `Shift vs movement` -> `Laboratory` -> `Tasks` -> `Quiz`; PL: `Wprowadzenie` -> `Przesunięcie a ruch` -> `Laboratorium` -> `Zadania` -> `Quiz`):
 
-* **Market equilibrium theory and price shocks:** Concise definitions of equilibrium, excess demand, excess supply, non-price determinants of demand and supply, and the four canonical comparative statics outcomes under ceteris paribus.  
-* **Interactive market simulator:** Controls for linear demand and supply equations, one-click shock presets, parallel curve shift sliders, a market price probe, a live coordinate graph, equilibrium summary cards, an adjustment pressure indicator, and a step-by-step algebraic solver.  
-* **Market problem-solving tasks:** Structured applied scenarios requiring students to predict the direction of equilibrium changes and calculate new equilibrium prices and quantities.  
-* **Self-assessment quiz:** A randomized twelve-question multiple-choice test covering equilibrium conditions, disequilibrium adjustment, and single or simultaneous shifts.
+* **Introduction (`Wprowadzenie`):** Concise definitions of equilibrium, excess demand, excess supply, non-price determinants of demand and supply, and the four canonical comparative statics outcomes under ceteris paribus, with quick-jump buttons to the core tabs.  
+* **Shift vs movement (`Przesunięcie a ruch`):** Focused conceptual comparison distinguishing a movement along a stationary curve (caused by own-price changes) from a shift of the entire curve (caused by non-price determinants).  
+* **Laboratory (`Laboratorium`):** Open parametric simulator with linear demand and supply equations, one-click quick scenarios, parallel curve shift sliders, a market price probe, a live coordinate graph, equilibrium summary cards, an adjustment pressure indicator, and a step-by-step algebraic solver.  
+* **Tasks (`Zadania`):** Guided practice tasks with a top header card (`Guided practice tasks` / `Zadania praktyczne`) and a three-button segmented switcher (`1. Simultaneous shocks`, `2. Price controls & welfare`, `3. Market detective`) for applied predictions, policy analysis, and reverse-engineering exercises.  
+* **Quiz:** A randomized twelve-question multiple-choice test covering equilibrium conditions, disequilibrium adjustment, and single or simultaneous shifts.
 
 # **3\. Module-by-module classroom integration**
 
@@ -45,7 +46,7 @@ In a classic problem-solving seminar where students spend most of the time worki
 
 ## **Scenario B: Interactive comparative statics workshop (45–60 minutes of app use)**
 
-When the workshop focuses on market shocks and ceteris paribus reasoning, start with the baseline equilibrium E0 \= (50, 50\) already loaded in the simulator. Present a real-world news event – such as a rise in energy prices combined with a shift in consumer preferences – and ask groups to decide which curves move, in what direction, and whether PE or QE becomes ambiguous. Have students test their hypotheses using the Demand shift (ΔD) and Supply shift (ΔS) sliders, then use the Market problem-solving tasks to practice quantitative simultaneous shocks.
+When the workshop focuses on market shocks and ceteris paribus reasoning, start with the baseline equilibrium E0 \= (50, 50\) already loaded in the **Laboratory** tab. Present a real-world news event – such as a rise in energy prices combined with a shift in consumer preferences – and ask groups to decide which curves move, in what direction, and whether PE or QE becomes ambiguous. Have students test their hypotheses using the Demand shift (ΔD) and Supply shift (ΔS) sliders, then switch to the **Tasks** tab (`1. Simultaneous shocks`) to practice quantitative simultaneous shocks.
 
 ## **Scenario C: Flipped classroom or diagnostic review session (60–90 minutes of app use)**
 
@@ -57,7 +58,7 @@ Several recurring errors appear during microeconomics workshops on market equili
 
 ## **Confusing a movement along a curve with a shift of the curve**
 
-Students frequently assume that a change in the good's own price shifts the demand or supply curve. To address this, keep ΔD \= 0 and ΔS \= 0 in the simulator and move only the Market price (P) slider away from 50\. Point out on the graph that both curves remain stationary while the horizontal gap between QD and QS widens into a shortage or surplus.
+Students frequently assume that a change in the good's own price shifts the demand or supply curve. To address this, review the **Shift vs movement** tab, then open **Laboratory**, keep ΔD \= 0 and ΔS \= 0, and move only the Market price (P) slider away from 50\. Point out on the graph that both curves remain stationary while the horizontal gap between QD and QS widens into a shortage or surplus.
 
 ## **Assuming simultaneous shifts always produce definite changes in both PE and QE**
 

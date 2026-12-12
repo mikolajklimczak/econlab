@@ -11,7 +11,7 @@ At the top right of the screen, you can switch the interface language between En
 
 # **2\. Reviewing core equilibrium concepts**
 
-Before adjusting sliders or solving equations, read through the opening theory section ("Market equilibrium theory and price shocks"). It summarizes the core rules you need for both workshops and exams:
+Before adjusting sliders or solving equations, read through the **Introduction** tab ("Market equilibrium theory and price shocks") and the **Shift vs movement** tab. Together they summarize the core rules you need for both workshops and exams:
 
 * **Equilibrium condition:** A market clears at the equilibrium price (PE) where consumer quantity demanded equals producer quantity supplied (QD \= QS \= QE).  
 * **Disequilibrium adjustment:** When the market price is below PE, quantity demanded exceeds quantity supplied (QD \> QS), creating a shortage that pushes prices upward. When the price is above PE, quantity supplied exceeds quantity demanded (QS \> QD), creating a surplus that pushes prices downward.  
@@ -22,7 +22,7 @@ As you read each non-price shifter, pause and think of one concrete product or s
 
 # **3\. Experimenting with the interactive simulator**
 
-The middle section of the page contains an interactive market simulator starting from a baseline equilibrium of E0 \= (PE \= 50.0, QE \= 50.0), defined by the linear equations QD \= 85 \- 1.7·P and QS \= 10 \+ 1.4·P. Explore its controls in three stages:
+The **Laboratory** tab contains an interactive market simulator starting from a baseline equilibrium of E0 \= (PE \= 50.0, QE \= 50.0), defined by the linear equations QD \= 85 \- 1.7·P and QS \= 10 \+ 1.4·P. Explore its controls in three stages:
 
 1. **Test prices away from equilibrium:** Keep the demand and supply curves at their baseline positions and move the Market price (P) slider above and below 50\. Watch the horizontal gap between the two curves on the graph and read the Market adjustment mechanism panel to see how the exact size of the shortage or surplus changes with price.  
 2. **Modify curve slopes and intercepts:** Use the Market equation parameters sliders (a, b, c, d) to make demand or supply steeper, flatter, or larger. Observe how changing a slope rotates the curve around its intercept, whereas changing an intercept shifts the curve horizontally.  
@@ -30,17 +30,17 @@ The middle section of the page contains an interactive market simulator starting
 
 # **4\. Working through the analytical tasks**
 
-Below the simulator, the "Market problem-solving tasks" section presents applied scenarios – such as simultaneous demand and supply shocks in an artisan bakery market – that mirror exam and workshop problems.
+In the **Tasks** tab, the "Guided practice tasks" header card lets you switch between three applied exercises (`1. Simultaneous shocks`, `2. Price controls & welfare`, and `3. Market detective`) – such as simultaneous demand and supply shocks in an artisan bakery market – that mirror exam and workshop problems.
 
 To get the most benefit from these tasks, follow a three-step routine:
 
 1. **Predict the direction on paper first:** Before looking at the solution, identify which curve or curves shift, sketch a quick graph in your notebook, and determine whether PE and QE increase, decrease, or become ambiguous.  
 2. **Solve the algebra by hand:** Set the new demand equation equal to the new supply equation (QD \= QS), solve for PE, and substitute PE back into either equation to find QE.  
-3. **Verify in the application:** Check your final numbers and reasoning against the task feedback, or reproduce the exact equations in the simulator above to inspect the visual shift from E0 to E1.
+3. **Verify in the application:** Check your final numbers and reasoning against the task feedback, or reproduce the exact equations in the **Laboratory** tab to inspect the visual shift from E0 to E1.
 
 # **5\. Testing understanding with the self-assessment quiz**
 
-Once you have practiced with the simulator and analytical tasks, complete the randomized multiple-choice quiz. The quiz draws from a pool of twelve questions covering equilibrium definitions, shortages and surpluses, single curve shifts, and simultaneous shocks.
+Once you have practiced in **Laboratory** and **Tasks**, open the **Quiz** tab and complete the randomized multiple-choice quiz. The quiz draws from a pool of twelve questions covering equilibrium definitions, shortages and surpluses, single curve shifts, and simultaneous shocks.
 
 Treat each attempt as a diagnostic check rather than a one-time test. Whenever you miss a question, note the concept involved, return to the simulator to recreate that exact scenario, and observe how the curves and algebraic steps behave before retaking the quiz.
 
