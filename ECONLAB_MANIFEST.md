@@ -25,6 +25,7 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
 | **Short-Run Costs & Production** | `short-run-costs/` | `index.html` | Krótkookresowa funkcja produkcji i krzywe kosztów (`TC`, `VC`, `FC`, `MC`, `ATC`, `AVC`), próg zamknięcia i próg rentowności. |
 | **Relevant Market Identification** | `relevant-market/` | `index.html` | Wyznaczanie rynku właściwego w polityce konkurencji, test SSNIP, porównanie straty krytycznej (CL) i rzeczywistej (AL), mapa odpływu popytu. |
 | **Direct Network Effects** | `direct-network-effect/` | `index.html` | Bezpośrednie efekty sieciowe, model Rohlfsa, punkty masy krytycznej (`z1`, `z2`), wartość autonomiczna (`u0`) i dynamiczne ceny penetracyjne. |
+| **Monopoly and Market Power** | `monopoly-and-market-power/` | `index.html` | Równowaga monopolu (`MR = MC`), indeks Lernera i elastyczność cenowa popytu, zbędna strata społeczna (`DWL`), cena maksymalna (`Pmax`) oraz podatek jednostkowy. |
 
 ---
 
