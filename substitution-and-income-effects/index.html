@@ -154,9 +154,9 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
         <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Tabs">
           <button type="button" onclick="switchTab('intro')" id="nav-btn-intro" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap" data-i18n="tabIntro">Introduction</button>
+          <button type="button" onclick="switchTab('concepts')" id="nav-btn-concepts" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabConcepts">Concepts</button>
           <button type="button" onclick="switchTab('lab')" id="nav-btn-lab" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabLab">Laboratory</button>
           <button type="button" onclick="switchTab('tasks')" id="nav-btn-tasks" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabTasks">Tasks</button>
-          <button type="button" onclick="switchTab('concepts')" id="nav-btn-concepts" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabConcepts">Concepts</button>
           <button type="button" onclick="switchTab('quiz')" id="nav-btn-quiz" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabQuiz">Quiz</button>
         </nav>
 
@@ -181,9 +181,9 @@
           A price change in good X alters both the relative price ratio between goods and the real purchasing power of nominal income. John Hicks' method separates these two forces by holding consumer utility constant.
         </p>
         <div class="flex flex-wrap gap-3">
-          <button onclick="switchTab('lab')" class="bg-white text-brand-900 hover:bg-brand-50 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition-colors" data-i18n="ctaLab">Open laboratory</button>
-          <button onclick="switchTab('tasks')" class="bg-brand-900/60 hover:bg-brand-900 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-i18n="ctaTasks">Workshop tasks</button>
-          <button onclick="switchTab('concepts')" class="bg-brand-900/60 hover:bg-brand-900 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-i18n="ctaConcepts">Compare concepts</button>
+          <button type="button" onclick="switchTab('concepts')" class="bg-white text-brand-900 hover:bg-brand-50 px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition-colors" data-i18n="ctaConcepts">Compare concepts</button>
+          <button type="button" onclick="switchTab('lab')" class="bg-brand-900/60 hover:bg-brand-900 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-i18n="ctaLab">Open laboratory</button>
+          <button type="button" onclick="switchTab('tasks')" class="bg-brand-900/60 hover:bg-brand-900 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors" data-i18n="ctaTasks">Workshop tasks</button>
         </div>
       </div>
 
@@ -444,18 +444,19 @@
 
     <!-- TAB 3: TASKS -->
     <section id="tab-tasks" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-200">
-          <div>
-            <h2 class="font-display text-lg font-bold text-slate-800" data-i18n="tasksTitle">Workshop tasks</h2>
-            <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasksIntro">Load each scenario into the laboratory, observe the transition <span data-katex="A \to B \to C" data-katex-display="false">A &rarr; B &rarr; C</span>, and verify your economic reasoning.</p>
-          </div>
-          <div class="bg-slate-100 p-1 rounded-xl flex text-xs font-semibold">
-            <button onclick="switchTask(1)" id="task-nav-1" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold" data-i18n="taskTab1">Task 1</button>
-            <button onclick="switchTask(2)" id="task-nav-2" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900" data-i18n="taskTab2">Task 2</button>
-            <button onclick="switchTask(3)" id="task-nav-3" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900" data-i18n="taskTab3">Task 3</button>
-          </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="tasksTitle">Guided practice tasks</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasksIntro">Load each scenario into the laboratory, observe the transition <span data-katex="A \to B \to C" data-katex-display="false">A &rarr; B &rarr; C</span>, and verify your economic reasoning.</p>
         </div>
+        <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0">
+          <button type="button" onclick="switchTask(1)" id="task-nav-1" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition" data-i18n="taskTab1">1. Normal good</button>
+          <button type="button" onclick="switchTask(2)" id="task-nav-2" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="taskTab2">2. Inferior good</button>
+          <button type="button" onclick="switchTask(3)" id="task-nav-3" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="taskTab3">3. Giffen good</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
 
         <div id="task-panel-1" class="space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
@@ -688,11 +689,11 @@
         resInc: "Income effect (<span data-katex=\"\\Delta X_D\" data-katex-display=\"false\">\\Delta X_D</span>)",
         resTot: "Total effect (<span data-katex=\"\\Delta X_C\" data-katex-display=\"false\">\\Delta X_C</span>)",
         stepsHeading: "Step-by-step decomposition",
-        tasksTitle: "Workshop tasks",
+        tasksTitle: "Guided practice tasks",
         tasksIntro: "Load each scenario into the laboratory, observe the transition <span data-katex=\"A \\to B \\to C\" data-katex-display=\"false\">A &rarr; B &rarr; C</span>, and verify your economic reasoning.",
-        taskTab1: "Task 1",
-        taskTab2: "Task 2",
-        taskTab3: "Task 3",
+        taskTab1: "1. Normal good",
+        taskTab2: "2. Inferior good",
+        taskTab3: "3. Giffen good",
         t1Title: "Task 1: Normal good and 50% price reduction",
         t1Level: "Foundational",
         t1Desc: "Select a normal good with nominal income <span data-katex=\"M = 120\" data-katex-display=\"false\">M = 120</span>, <span data-katex=\"P_{X1} = 6.0\" data-katex-display=\"false\">P_{X1} = 6.0</span>, <span data-katex=\"P_{X2} = 3.0\" data-katex-display=\"false\">P_{X2} = 3.0</span>, and <span data-katex=\"P_Y = 4.0\" data-katex-display=\"false\">P_Y = 4.0</span>. Identify the coordinates of bundles <span data-katex=\"A\" data-katex-display=\"false\">A</span>, <span data-katex=\"B\" data-katex-display=\"false\">B</span>, and <span data-katex=\"C\" data-katex-display=\"false\">C</span>. What share of the total increase in good <span data-katex=\"X\" data-katex-display=\"false\">X</span> comes from the substitution effect versus the income effect?",
@@ -794,11 +795,11 @@
         resInc: "Efekt dochodowy (<span data-katex=\"\\Delta X_D\" data-katex-display=\"false\">\\Delta X_D</span>)",
         resTot: "Efekt całkowity (<span data-katex=\"\\Delta X_C\" data-katex-display=\"false\">\\Delta X_C</span>)",
         stepsHeading: "Dekompozycja krok po kroku",
-        tasksTitle: "Zadania warsztatowe",
+        tasksTitle: "Zadania praktyczne",
         tasksIntro: "Wczytaj scenariusz do laboratorium, przeanalizuj przejście <span data-katex=\"A \\to B \\to C\" data-katex-display=\"false\">A &rarr; B &rarr; C</span> i zweryfikuj swoje wnioski.",
-        taskTab1: "Zadanie 1",
-        taskTab2: "Zadanie 2",
-        taskTab3: "Zadanie 3",
+        taskTab1: "1. Dobro zwykłe",
+        taskTab2: "2. Dobro podrzędne",
+        taskTab3: "3. Dobro Giffena",
         t1Title: "Zadanie 1: dobro zwykłe i spadek ceny o połowę",
         t1Level: "Poziom podstawowy",
         t1Desc: "Wybierz dobro zwykłe przy dochodzie <span data-katex=\"M = 120\" data-katex-display=\"false\">M = 120</span>, <span data-katex=\"P_{X1} = 6{,}0\" data-katex-display=\"false\">P_{X1} = 6,0</span>, <span data-katex=\"P_{X2} = 3{,}0\" data-katex-display=\"false\">P_{X2} = 3,0</span> oraz <span data-katex=\"P_Y = 4{,}0\" data-katex-display=\"false\">P_Y = 4,0</span>. Odczytaj współrzędne koszyków <span data-katex=\"A\" data-katex-display=\"false\">A</span>, <span data-katex=\"B\" data-katex-display=\"false\">B</span> i <span data-katex=\"C\" data-katex-display=\"false\">C</span>. Jaki udział w całkowitym wzroście konsumpcji dobra <span data-katex=\"X\" data-katex-display=\"false\">X</span> ma efekt substytucyjny, a jaki dochodowy?",
@@ -1043,7 +1044,7 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ['intro', 'lab', 'tasks', 'concepts', 'quiz'].forEach(t => {
+      ['intro', 'concepts', 'lab', 'tasks', 'quiz'].forEach(t => {
         const panel = document.getElementById('tab-' + t);
         const btn = document.getElementById('nav-btn-' + t);
         if (t === tab) {
@@ -1067,10 +1068,10 @@
         const btn = document.getElementById('task-nav-' + n);
         if (n === num) {
           panel.classList.remove('hidden');
-          btn.className = 'px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold';
+          btn.className = 'px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition';
         } else {
           panel.classList.add('hidden');
-          btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+          btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
         }
       });
     }

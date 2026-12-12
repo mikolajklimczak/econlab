@@ -147,14 +147,14 @@
           <button type="button" id="tab-intro" onclick="switchTab('intro')" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap">
             <span data-i18n="nav_intro">Introduction</span>
           </button>
+          <button type="button" id="tab-distinction" onclick="switchTab('distinction')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
+            <span data-i18n="nav_concept">Shift vs movement</span>
+          </button>
           <button type="button" id="tab-model" onclick="switchTab('model')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
             <span data-i18n="nav_lab">Laboratory</span>
           </button>
           <button type="button" id="tab-tasks" onclick="switchTab('tasks')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
             <span data-i18n="nav_tasks">Tasks</span>
-          </button>
-          <button type="button" id="tab-distinction" onclick="switchTab('distinction')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
-            <span data-i18n="nav_concept">Shift vs movement</span>
           </button>
           <button type="button" id="tab-quiz" onclick="switchTab('quiz')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
             <span data-i18n="nav_quiz">Quiz</span>
@@ -184,16 +184,17 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="intro_hero_title">Market equilibrium theory and price shocks</h2>
           <p class="text-sm sm:text-base text-brand-100 leading-relaxed" data-i18n="intro_hero_desc">Understanding how markets establish equilibrium prices and allocate resources is fundamental to economic reasoning. Explore universal laws of supply and demand, root causes of market shocks, and market self-adjustment.</p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <button onclick="switchTab('model')" class="px-4 py-2 bg-white text-brand-900 font-bold rounded-xl text-xs shadow hover:bg-brand-50 transition flex items-center gap-1.5">
+            <button type="button" onclick="switchTab('distinction')" class="px-4 py-2 bg-white text-brand-900 font-bold rounded-xl text-xs shadow hover:bg-brand-50 transition flex items-center gap-1.5">
+              <span data-i18n="intro_hero_btn_concept">Shift vs movement along</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="switchTab('model')" class="px-4 py-2 bg-brand-500/25 text-white font-semibold rounded-xl text-xs border border-white/25 hover:bg-white/15 transition flex items-center gap-1.5">
               <span data-i18n="intro_hero_btn_lab">Open laboratory</span>
               <span>→</span>
             </button>
-            <button onclick="switchTab('tasks')" class="px-4 py-2 bg-emerald-400/20 text-white font-bold rounded-xl text-xs border border-white/30 hover:bg-white/15 transition flex items-center gap-1.5">
+            <button type="button" onclick="switchTab('tasks')" class="px-4 py-2 bg-emerald-400/20 text-white font-bold rounded-xl text-xs border border-white/30 hover:bg-white/15 transition flex items-center gap-1.5">
               <span data-i18n="intro_hero_btn_tasks">Interactive tasks</span>
               <span>→</span>
-            </button>
-            <button onclick="switchTab('distinction')" class="px-4 py-2 bg-brand-500/25 text-white font-semibold rounded-xl text-xs border border-white/20 hover:bg-white/10 transition">
-              <span data-i18n="intro_hero_btn_concept">Shift vs movement along</span>
             </button>
           </div>
         </div>
@@ -640,25 +641,16 @@
     <!-- TAB 2: TASKS (3 CHALLENGES) -->
     <section id="view-tasks" class="hidden space-y-6">
 
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold text-brand-700 uppercase tracking-wider" data-i18n="tasks_header_badge">Interactive analytical modules</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="tasks_header_title">Market problem-solving tasks</h2>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="tasks_header_title">Guided practice tasks</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasks_header_sub">Practice simultaneous market shocks, price controls and welfare, and reverse market detective analysis.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-xl text-xs font-semibold">
-          <button id="subtask-btn-1" onclick="switchSubTask(1)" class="px-3.5 py-2 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition text-left flex items-center gap-2">
-            <span class="w-5 h-5 rounded-md bg-brand-700 text-white flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
-            <span class="truncate" data-i18n="task1_tab">Simultaneous shocks</span>
-          </button>
-          <button id="subtask-btn-2" onclick="switchSubTask(2)" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition text-left flex items-center gap-2">
-            <span class="w-5 h-5 rounded-md bg-slate-300 text-slate-700 flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
-            <span class="truncate" data-i18n="task2_tab">Price controls &amp; welfare</span>
-          </button>
-          <button id="subtask-btn-3" onclick="switchSubTask(3)" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition text-left flex items-center gap-2">
-            <span class="w-5 h-5 rounded-md bg-slate-300 text-slate-700 flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
-            <span class="truncate" data-i18n="task3_tab">Market detective</span>
-          </button>
+        <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0">
+          <button type="button" id="subtask-btn-1" onclick="switchSubTask(1)" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition" data-i18n="task1_tab">1. Simultaneous shocks</button>
+          <button type="button" id="subtask-btn-2" onclick="switchSubTask(2)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task2_tab">2. Price controls &amp; welfare</button>
+          <button type="button" id="subtask-btn-3" onclick="switchSubTask(3)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task3_tab">3. Market detective</button>
         </div>
       </div>
 
@@ -1203,10 +1195,11 @@ const translations = {
     metric_s_state: "Krzywa podaży (S)",
     mech_title: "Mechanizm dostosowawczy rynku",
     tasks_header_badge: "Interaktywne moduły zadaniowe",
-    tasks_header_title: "Zadania analityczne i decyzyjne",
-    task1_tab: "Podwójne szoki",
-    task2_tab: "Regulacje cen i dobrobyt",
-    task3_tab: "Detektyw rynkowy",
+    tasks_header_title: "Zadania praktyczne",
+    tasks_header_sub: "Przećwicz podwójne szoki rynkowe, regulacje cenowe i dobrobyt oraz odtwarzanie przyczyn zmian cen.",
+    task1_tab: "1. Podwójne szoki",
+    task2_tab: "2. Regulacje cen i dobrobyt",
+    task3_tab: "3. Detektyw rynkowy",
     t1_badge: "Zadanie 1 • Wyzwanie predykcyjne",
     t1_title: "Jednoczesne szoki popytowe i podażowe",
     t1_next_case: "Kolejny scenariusz",
@@ -1406,10 +1399,11 @@ const translations = {
     metric_s_state: "Supply curve (S)",
     mech_title: "Market adjustment mechanism",
     tasks_header_badge: "Interactive analytical modules",
-    tasks_header_title: "Market problem-solving tasks",
-    task1_tab: "Simultaneous shocks",
-    task2_tab: "Price controls & welfare",
-    task3_tab: "Market detective",
+    tasks_header_title: "Guided practice tasks",
+    tasks_header_sub: "Practice simultaneous market shocks, price controls and welfare, and reverse market detective analysis.",
+    task1_tab: "1. Simultaneous shocks",
+    task2_tab: "2. Price controls & welfare",
+    task3_tab: "3. Market detective",
     t1_badge: "Task 1 • Predictive challenge",
     t1_title: "Simultaneous market shocks",
     t1_next_case: "Next case",
@@ -2246,12 +2240,10 @@ function switchSubTask(num) {
     const btn = document.getElementById(`subtask-btn-${i}`);
     if (i === num) {
       panel.classList.remove('hidden');
-      btn.className = "px-3.5 py-2 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition text-left flex items-center gap-2";
-      btn.querySelector('span:first-child').className = "w-5 h-5 rounded-md bg-brand-700 text-white flex items-center justify-center text-[11px] font-bold shrink-0";
+      btn.className = "px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition";
     } else {
       panel.classList.add('hidden');
-      btn.className = "px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition text-left flex items-center gap-2";
-      btn.querySelector('span:first-child').className = "w-5 h-5 rounded-md bg-slate-300 text-slate-700 flex items-center justify-center text-[11px] font-bold shrink-0";
+      btn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
     }
   });
   renderActiveSubTask();

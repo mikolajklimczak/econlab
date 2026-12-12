@@ -692,10 +692,16 @@
 
     <!-- VIEW 4: TASKS -->
     <section id="view-tasks" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-wrap items-center justify-center gap-2">
-        <button type="button" id="task-tab-1" onclick="switchTask(1)" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 text-white shadow-sm transition" data-i18n="task1_btn">1. Shutdown vs break-even diagnostic</button>
-        <button type="button" id="task-tab-2" onclick="switchTask(2)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="task2_btn">2. Rent hike vs wage hike</button>
-        <button type="button" id="task-tab-3" onclick="switchTask(3)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="task3_btn">3. Cost detective</button>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="tasks_header">Guided practice tasks</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasks_sub">Practice shutdown and break-even decisions, fixed versus variable cost shocks, and reverse cost reconstruction.</p>
+        </div>
+        <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0">
+          <button type="button" id="task-tab-1" onclick="switchTask(1)" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition" data-i18n="task1_btn">1. Shutdown vs break-even diagnostic</button>
+          <button type="button" id="task-tab-2" onclick="switchTask(2)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task2_btn">2. Rent hike vs wage hike</button>
+          <button type="button" id="task-tab-3" onclick="switchTask(3)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task3_btn">3. Cost detective</button>
+        </div>
       </div>
 
       <!-- TASK 1 -->
@@ -996,6 +1002,8 @@
         kpi_price_off: "Price line hidden",
         kpi_pi: "Economic profit (&pi;)",
         lab_alg_title: "Behavioral commentary &amp; step-by-step equations",
+        tasks_header: "Guided practice tasks",
+        tasks_sub: "Practice shutdown and break-even decisions, fixed versus variable cost shocks, and reverse cost reconstruction.",
         task1_btn: "1. Shutdown vs break-even diagnostic",
         task2_btn: "2. Rent hike vs wage hike",
         task3_btn: "3. Cost detective",
@@ -1148,6 +1156,8 @@
         kpi_price_off: "Linia ceny ukryta",
         kpi_pi: "Zysk ekonomiczny (&pi;)",
         lab_alg_title: "Komentarz ekonomiczny i równania krok po kroku",
+        tasks_header: "Zadania praktyczne",
+        tasks_sub: "Przećwicz decyzje o progu zamknięcia i rentowności, szoki kosztów stałych i zmiennych oraz odtwarzanie kosztów.",
         task1_btn: "1. Diagnostyka progu zamknięcia i rentowności",
         task2_btn: "2. Wzrost czynszu a wzrost płac",
         task3_btn: "3. Detektyw kosztów",
@@ -1831,10 +1841,10 @@
         const btn = document.getElementById(`task-tab-${n}`);
         const view = document.getElementById(`task-view-${n}`);
         if (n === num) {
-          btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 text-white shadow-sm transition";
+          btn.className = "px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition";
           view.classList.remove('hidden');
         } else {
-          btn.className = "px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+          btn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
           view.classList.add('hidden');
         }
       });

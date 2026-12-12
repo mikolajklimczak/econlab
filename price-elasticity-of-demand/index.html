@@ -151,11 +151,11 @@
           <button type="button" id="tab-intro" onclick="switchTab('intro')" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap">
             <span data-i18n="nav_intro">Introduction</span>
           </button>
-          <button type="button" id="tab-lab" onclick="switchTab('lab')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
-            <span data-i18n="nav_lab">Laboratory</span>
-          </button>
           <button type="button" id="tab-distinction" onclick="switchTab('distinction')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
             <span data-i18n="nav_distinction">Slope vs elasticity</span>
+          </button>
+          <button type="button" id="tab-lab" onclick="switchTab('lab')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
+            <span data-i18n="nav_lab">Laboratory</span>
           </button>
           <button type="button" id="tab-quiz" onclick="switchTab('quiz')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap">
             <span data-i18n="nav_quiz">Quiz</span>
@@ -191,12 +191,13 @@
             Price elasticity of demand (PED) measures how sensitive buyers are to price changes. Understanding consumer responsiveness is the foundation of corporate pricing, revenue maximization, and excise taxation. Explore why buyer sensitivity originates from non-price market determinants.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <button onclick="switchTab('lab')" class="px-4 py-2 bg-white text-brand-900 font-bold rounded-xl text-xs shadow hover:bg-brand-50 transition flex items-center gap-1.5">
-              <span data-i18n="intro_hero_btn_lab">Open interactive laboratory</span>
+            <button type="button" onclick="switchTab('distinction')" class="px-4 py-2 bg-white text-brand-900 font-bold rounded-xl text-xs shadow hover:bg-brand-50 transition flex items-center gap-1.5">
+              <span data-i18n="intro_hero_btn_dist">Slope vs elasticity distinction</span>
               <span>→</span>
             </button>
-            <button onclick="switchTab('distinction')" class="px-4 py-2 bg-brand-500/25 text-white font-semibold rounded-xl text-xs border border-white/20 hover:bg-white/10 transition">
-              <span data-i18n="intro_hero_btn_dist">Slope vs elasticity distinction</span>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 bg-brand-500/25 text-white font-semibold rounded-xl text-xs border border-white/20 hover:bg-white/10 transition flex items-center gap-1.5">
+              <span data-i18n="intro_hero_btn_lab">Open interactive laboratory</span>
+              <span>→</span>
             </button>
           </div>
         </div>
@@ -1820,7 +1821,7 @@
 
     /* Switch tabs */
     function switchTab(tabId) {
-      ['intro', 'lab', 'distinction', 'quiz'].forEach(t => {
+      ['intro', 'distinction', 'lab', 'quiz'].forEach(t => {
         const el = document.getElementById(`view-${t}`);
         const btn = document.getElementById(`tab-${t}`);
         if (!el || !btn) return;

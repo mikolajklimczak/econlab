@@ -181,7 +181,16 @@ Aby zapewnić ciągłość pracy między Hubem a modułami oraz po odświeżeniu
    - Tekst: `data-i18n="klucz"`
    - Placeholder: `data-i18n-ph="klucz"`
    - Każdy klucz użyty w HTML musi istnieć zarówno w `translations.en`, jak i `translations.pl` oraz nie może powielać się dla różnych tekstów.
-3. **Zakładki**: Standardowy zestaw to `intro`, `concepts` (lub `distinction`), `lab`, `tasks`, `quiz`, obsługiwany funkcją `switchTab(tabId)`.
+3. **Kanoniczna kolejność zakładek**:
+   - Obowiązkowa sekwencja we wszystkich modułach: `Introduction (Wprowadzenie)` -> zakładki teoretyczne, rozwinięcia i zagadnienia zaawansowane (np. `Concepts`, `Slope vs elasticity`, `Shift vs movement`, `Formulas & logic`) -> `Laboratory (Laboratorium)` -> `Tasks (Zadania)` -> `Quiz (Quiz)`.
+   - Moduł może pominąć `Laboratory` albo `Tasks`, jeśli jego charakter dydaktyczny obejmuje tylko jeden z tych trybów, ale pozostałe zakładki zachowują podaną kolejność (obsługa przez `switchTab(tabId)`).
+4. **Rozróżnienie między `Laboratory` a `Tasks`**:
+   - `Laboratory (Laboratorium)`: otwarty symulator parametryczny do swobodnej eksploracji modelu (suwaki, scenariusze bazowe, wykres na żywo, wyprowadzenia algebraiczne).
+   - `Tasks (Zadania)`: zestaw kierowanych ćwiczeń i wyzwań interaktywnych z weryfikacją odpowiedzi studenta. Jeśli moduł ma tylko kierowane zadania (jak `relevant-market`), zakładka nosi nazwę `Tasks / Zadania`, a nie `Laboratory / Laboratorium`.
+5. **Wzorzec UI dla wielu zadań (referencja: `monopoly-and-market-power/index.html`)**:
+   - U góry zakładki `Tasks` znajduje się osobna biała zaokrąglona karta nagłówkowa (`bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3`) z tytułem sekcji (np. `Guided practice tasks` / `Zadania praktyczne`) i krótkim jednozdaniowym opisem po lewej oraz zintegrowanym przełącznikiem segmentowym po prawej (`bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0`).
+   - Przyciski przełącznika (`1. ...`, `2. ...`, `3. ...`) wyróżniają aktywne zadanie białym tłem i kolorem brandowym (`bg-white shadow-sm text-brand-800 font-bold`), a nieaktywne neutralnym tekstem (`text-slate-600 hover:text-slate-900`). Na węższych ekranach układ `flex-col md:flex-row` przenosi przełącznik czysto pod opis i pozwala na zawijanie (`flex-wrap`) bez rozbijania układu.
+   - Poniżej karty nawigacyjnej wyświetla się właściwa karta aktywnego zadania (`#task-panel-t1`, `#task-panel-t2`, itd.).
 
 ---
 
@@ -198,5 +207,7 @@ Przed dodaniem nowego modułu do repozytorium i wpisaniem go do Hubu zweryfikuj 
 - [ ] **Dwupoziomowy nagłówek, scroll i stopka**: Układ `#site-header` podzielony na `#header-tier-1` (logo `<button type="button" onclick="switchTab('intro')">`, `back_to_hub`, `/`, `subtitle` oraz po prawej pill z `author_label`, ORCID `viewBox="0 0 256 256"` `text-lime-500`, `•`, `ai_support`) oraz `#header-tier-2` (czysty pasek zakładek z aktywnym `bg-brand-50 text-brand-800 font-semibold` spójnym ze `switchTab()` oraz po prawej przycisk `id="lang-btn"` `PL/EN`). Górna linia płynnie chowa się przy scrollu w dół (`initTwoTierHeader` + `ResizeObserver`), dolna pozostaje przyklejona na `top: 0` bez skakania treści. Wyśrodkowana stopka `py-4 mt-8` ma `data-i18n="footer_text"` w pełnych wariantach EN/PL (`"EconLab — ..."`).
 - [ ] **Materiały towarzyszące (opcjonalne)**: Jeśli moduł zawiera przewodniki `.md`, używają one ścieżek względnych (np. `./index.html`) zamiast twardych URL-i GitHub Pages.
 - [ ] **Dwujęzyczność (EN/PL)**: Wszystkie teksty statyczne i dynamiczne (w tym etykiety wykresów SVG, komunikaty błędów, quiz) mają warianty EN i PL. Brak zduplikowanych kluczy `data-i18n`.
+- [ ] **Kanoniczna kolejność zakładek i rozróżnienie `Laboratory` / `Tasks`**: Zakładki zachowują kolejność `Introduction` -> zakładki teoretyczne/rozwinięcia -> `Laboratory` -> `Tasks` -> `Quiz`. Otwarty symulator ma nazwę `Laboratory / Laboratorium`, a kierowane ćwiczenia `Tasks / Zadania`.
+- [ ] **Wzorzec UI dla wielu zadań**: Jeśli zakładka `Tasks` zawiera kilka ćwiczeń, u góry znajduje się biała zaokrąglona karta nagłówkowa z tytułem i krótkim opisem po lewej oraz segmentowym przełącznikiem `1. ...`, `2. ...`, `3. ...` po prawej, a poniżej wyświetla się wyłącznie karta aktywnego zadania.
 - [ ] **Zapis stanu (`econlab:lang`)**: Wybrany język (`'en'` lub `'pl'`, domyślnie `'en'`) jest odczytywany z `localStorage` pod kluczem `'econlab:lang'` przed pierwszym renderem UI, synchronizowany z `document.documentElement.lang`, aplikowany do statycznego DOM przy starcie oraz zapisywany przy `toggleLanguage()` — każdy odczyt i zapis owinięty w `try { ... } catch (e) {}`. Ewentualny stan modułu używa klucza `econlab:module:<module-id>:state`.
 - [ ] **Test na lokalnym serwerze / GitHub Pages**: Zweryfikowano brak błędów w konsoli przeglądarki, poprawność przejść Hub ↔ moduł, responsywność mobile/desktop oraz działanie w obu językach.

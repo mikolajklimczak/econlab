@@ -644,15 +644,15 @@
     </section>
 
     <section id="tab-tasks" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-slate-800" data-i18n="tasks_header">Interactive challenges</h2>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="tasks_header">Guided practice tasks</h2>
           <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasks_sub">Apply critical mass logic to three distinct managerial decisions.</p>
         </div>
-        <div class="bg-slate-100 p-1 rounded-xl flex text-xs font-semibold shrink-0">
-          <button id="task-nav-1" onclick="switchTask(1)" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition" data-i18n="task1_btn">Challenge 1: Prediction</button>
-          <button id="task-nav-2" onclick="switchTask(2)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task2_btn">Challenge 2: Subsidies vs Utility</button>
-          <button id="task-nav-3" onclick="switchTask(3)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task3_btn">Challenge 3: Reverse detective</button>
+        <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0">
+          <button type="button" id="task-nav-1" onclick="switchTask(1)" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition" data-i18n="task1_btn">1. Prediction</button>
+          <button type="button" id="task-nav-2" onclick="switchTask(2)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task2_btn">2. Subsidies vs utility</button>
+          <button type="button" id="task-nav-3" onclick="switchTask(3)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task3_btn">3. Reverse detective</button>
         </div>
       </div>
 
@@ -1026,11 +1026,11 @@
         chart_title: "Willingness-to-pay curve & expectations equilibrium",
         algebra_header: "Step-by-step mathematical solution",
 
-        tasks_header: "Interactive challenges",
+        tasks_header: "Guided practice tasks",
         tasks_sub: "Apply critical mass logic to three distinct managerial decisions.",
-        task1_btn: "Challenge 1: Prediction",
-        task2_btn: "Challenge 2: Subsidies vs Utility",
-        task3_btn: "Challenge 3: Reverse detective",
+        task1_btn: "1. Prediction",
+        task2_btn: "2. Subsidies vs utility",
+        task3_btn: "3. Reverse detective",
 
         task1_tag: "Prediction challenge",
         btn_new_scenario: "New scenario",
@@ -1204,11 +1204,11 @@
         chart_title: "Krzywa gotowości do płacenia i równowaga oczekiwań",
         algebra_header: "Rozwiązanie algebraiczne krok po kroku",
 
-        tasks_header: "Zadania interaktywne",
+        tasks_header: "Zadania praktyczne",
         tasks_sub: "Zastosuj logikę masy krytycznej w trzech decyzjach menedżerskich.",
-        task1_btn: "Zadanie 1: Prognoza",
-        task2_btn: "Zadanie 2: Dopłaty vs Wartość własna",
-        task3_btn: "Zadanie 3: Detektyw rynkowy",
+        task1_btn: "1. Prognoza",
+        task2_btn: "2. Dopłaty a wartość własna",
+        task3_btn: "3. Detektyw rynkowy",
 
         task1_tag: "Wyzwanie predykcyjne",
         btn_new_scenario: "Nowy scenariusz",
@@ -1341,7 +1341,7 @@
         if (panel) panel.classList.toggle('hidden', id !== taskId);
         if (btn) {
           if (id === taskId) {
-            btn.className = "px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition";
+            btn.className = "px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition";
           } else {
             btn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
           }
