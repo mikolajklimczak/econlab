@@ -609,29 +609,304 @@
     </section>
 
     <section id="tab-tasks" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-3xl mx-auto text-center space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-800" data-i18n="stage_b_badge">Stage B – Planned extension</div>
-        <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900" data-i18n="tasks_placeholder_title">Interactive tasks</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="tasks_placeholder_desc">
-          This workspace is ready for Stage B, which will add three guided exercises: a predictive challenge on demand and cost shocks, a price-ceiling regulation explorer, and a market detective task using the Lerner index.
-        </p>
-        <div class="pt-2 flex flex-wrap justify-center gap-3">
-          <button type="button" onclick="switchTab('lab')" class="px-4 py-2 bg-brand-900 text-white text-xs sm:text-sm font-semibold rounded-xl hover:bg-brand-800 transition" data-i18n="placeholder_go_lab">Go to laboratory</button>
-          <button type="button" onclick="switchTab('concepts')" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl hover:bg-slate-200 transition" data-i18n="placeholder_go_concepts">Review concepts</button>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="tasks_header">Guided practice tasks</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasks_sub">Apply monopoly pricing, regulation, and reverse-engineering logic across three exercises.</p>
+        </div>
+        <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0">
+          <button type="button" id="task-subbtn-t1" onclick="switchTaskSubtab('t1')" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition" data-i18n="task_btn_1">1. Predictive challenge</button>
+          <button type="button" id="task-subbtn-t2" onclick="switchTaskSubtab('t2')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task_btn_2">2. Policy &amp; welfare explorer</button>
+          <button type="button" id="task-subbtn-t3" onclick="switchTaskSubtab('t3')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task_btn_3">3. Market detective</button>
+        </div>
+      </div>
+
+      <div id="task-panel-t1" class="space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-display font-bold text-slate-900" data-i18n="t1_title">Predictive challenge</h3>
+              <p class="text-xs text-slate-500 mt-0.5" data-i18n="t1_sub">Predict the market outcome before revealing the exact numerical calculation.</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-900">
+              <span data-i18n="t1_score_label">Solved:</span>
+              <span id="t1-score-val">0 / 5</span>
+            </div>
+          </div>
+
+          <div id="t1-case-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="t1-case-badge" class="text-[11px] font-bold uppercase tracking-wide text-brand-800 bg-brand-100 px-2.5 py-0.5 rounded-md"></span>
+                  <span id="t1-case-params" class="text-[11px] font-mono text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md"></span>
+                </div>
+                <h4 id="t1-case-heading" class="text-sm sm:text-base font-display font-bold text-slate-900"></h4>
+                <p id="t1-case-story" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-bold text-slate-800" data-i18n="t1_choose_prompt">Choose your prediction:</div>
+                <div id="t1-options-wrap" class="space-y-2"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="t1-confirm-btn" onclick="confirmT1Prediction()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed" data-i18n="t1_confirm_btn">Confirm prediction</button>
+                <button type="button" onclick="resetT1Case()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="t1_retry_btn">Try this case again</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div id="t1-locked-box" class="h-full min-h-[220px] p-5 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex flex-col items-center justify-center text-center space-y-2">
+                <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <p class="text-xs font-semibold text-slate-700" data-i18n="t1_locked_title">Calculation locked</p>
+                <p class="text-xs text-slate-500 max-w-xs" data-i18n="t1_locked_desc">Select an option and confirm your prediction to reveal the before-and-after numbers.</p>
+              </div>
+
+              <div id="t1-result-box" class="hidden p-4 rounded-xl border space-y-3">
+                <div id="t1-verdict-banner" class="text-xs font-bold px-3 py-2 rounded-lg"></div>
+                <div id="t1-table-wrap" class="overflow-x-auto"></div>
+                <p id="t1-explanation" class="text-xs text-slate-700 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="task-panel-t2" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-display font-bold text-slate-900" data-i18n="t2_title">Policy and welfare explorer</h3>
+              <p class="text-xs text-slate-500 mt-0.5" data-i18n="t2_sub">Adjust regulation tools to reduce deadweight loss without causing shortages or driving the firm below ATC.</p>
+            </div>
+            <div class="bg-slate-100 p-1 rounded-xl flex gap-1 text-xs font-semibold">
+              <button type="button" id="t2-mission-btn-0" onclick="selectT2Mission(0)" class="px-3 py-1.5 rounded-lg bg-white text-brand-900 shadow-sm transition" data-i18n="t2_mission_0">Mission 1: Natural monopoly</button>
+              <button type="button" id="t2-mission-btn-1" onclick="selectT2Mission(1)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="t2_mission_1">Mission 2: Ceiling vs. tax</button>
+            </div>
+          </div>
+
+          <div id="t2-mission-brief" class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-200 text-xs text-brand-950 leading-relaxed"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800" data-i18n="t2_tool_label">Policy instrument</span>
+                  <button type="button" onclick="resetT2Mission()" class="text-[11px] font-semibold text-brand-700 hover:text-brand-900 transition" data-i18n="t2_reset_btn">Reset policy</button>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 bg-white p-1 rounded-xl border border-slate-200 text-[11px] font-semibold">
+                  <button type="button" id="t2-tool-none" onclick="setT2Tool('none')" class="px-2 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="reg_none">None</button>
+                  <button type="button" id="t2-tool-ceiling" onclick="setT2Tool('ceiling')" class="px-2 py-1.5 rounded-lg bg-brand-50 text-brand-900 transition" data-i18n="reg_ceiling">Price ceiling</button>
+                  <button type="button" id="t2-tool-tax" onclick="setT2Tool('tax')" class="px-2 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="reg_tax">Unit tax</button>
+                </div>
+
+                <div id="t2-ctrl-ceiling" class="space-y-1.5 pt-1">
+                  <div class="flex justify-between text-xs">
+                    <label for="t2-slider-pmax" class="font-medium text-slate-700" data-i18n="lbl_pmax">Price ceiling (P<sub>max</sub>)</label>
+                    <span id="t2-val-pmax" class="font-mono font-bold text-blue-700">45</span>
+                  </div>
+                  <input type="range" id="t2-slider-pmax" min="10" max="100" step="1" value="45" oninput="onT2SliderChange()" class="custom-range range-blue" aria-label="Task 2 price ceiling Pmax">
+                </div>
+
+                <div id="t2-ctrl-tax" class="hidden space-y-1.5 pt-1">
+                  <div class="flex justify-between text-xs">
+                    <label for="t2-slider-tax" class="font-medium text-slate-700" data-i18n="lbl_tax">Unit tax (t)</label>
+                    <span id="t2-val-tax" class="font-mono font-bold text-purple-700">10</span>
+                  </div>
+                  <input type="range" id="t2-slider-tax" min="0" max="40" step="1" value="10" oninput="onT2SliderChange()" class="custom-range range-purple" aria-label="Task 2 unit tax t">
+                </div>
+
+                <div id="t2-atc-alert" class="p-2.5 rounded-lg text-[11px] font-medium border"></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
+                <div class="text-xs font-bold text-slate-900" data-i18n="t2_goals_title">Regulatory checklist</div>
+                <div id="t2-goals-list" class="space-y-2 text-xs"></div>
+                <div id="t2-success-banner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold leading-relaxed"></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-900" data-i18n="t2_bars_title">Welfare distribution</span>
+                  <span id="t2-wc-note" class="text-[11px] font-mono text-slate-500"></span>
+                </div>
+                <div id="t2-welfare-bars" class="space-y-2 text-xs"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              <div class="rounded-xl border border-slate-200 bg-slate-50/40 overflow-hidden p-2">
+                <svg id="t2-svg" viewBox="0 0 640 380" class="w-full h-auto block" role="img" aria-label="Regulation and welfare diagram"></svg>
+              </div>
+              <div id="t2-metrics-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="task-panel-t3" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-display font-bold text-slate-900" data-i18n="t3_title">Market detective – reverse engineering</h3>
+              <p class="text-xs text-slate-500 mt-0.5" data-i18n="t3_sub">Use observed market data to infer hidden marginal cost or demand parameters and compare with perfect competition (P = MC).</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-900">
+              <span data-i18n="t3_score_label">Solved:</span>
+              <span id="t3-score-val">0 / 4</span>
+            </div>
+          </div>
+
+          <div id="t3-case-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <h4 id="t3-case-heading" class="text-sm sm:text-base font-display font-bold text-slate-900"></h4>
+                <p id="t3-case-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                <div id="t3-clues-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1"></div>
+              </div>
+
+              <div id="t3-inputs-wrap" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="checkT3Answers()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition" data-i18n="t3_check_btn">Check answers</button>
+                <button type="button" onclick="toggleT3Hint()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold transition" data-i18n="t3_hint_btn">Show hint</button>
+                <button type="button" onclick="revealT3Solution()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="t3_reveal_btn">Show solution</button>
+              </div>
+
+              <div id="t3-hint-box" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed"></div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div id="t3-feedback-panel" class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3 h-full">
+                <div id="t3-status-banner" class="text-xs font-semibold text-slate-600"></div>
+                <div id="t3-solution-body" class="hidden space-y-3 text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-base font-display font-bold text-slate-900" data-i18n="gloss_title">Notation glossary</h3>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="gloss_sub">Quick reference for symbols used in monopoly equilibrium, market power, and welfare analysis.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-brand-700 text-sm">MR</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_mr_name">Marginal revenue</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_mr_desc">Extra revenue from selling one more unit; lies below demand because price falls for all units.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-rose-600 text-sm">MC</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_mc_name">Marginal cost</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_mc_desc">Additional total cost of producing one more unit of output.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-amber-600 text-sm">ATC</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_atc_name">Average total cost</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_atc_desc">Total cost per unit (TC / Q). If price drops below ATC, the firm makes an economic loss.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-brand-900 text-sm">P<sub>M</sub>, Q<sub>M</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="g_pmqm_name">Monopoly price and output</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_pmqm_desc">Profit-maximizing quantity where MR = MC and the matching price read off the demand curve.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-emerald-700 text-sm">P<sub>C</sub>, Q<sub>C</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="g_pcqc_name">Competitive benchmark</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_pcqc_desc">Allocatively efficient price and output where P = MC and deadweight loss equals zero.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-brand-700 text-sm">L</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_l_name">Lerner index</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_l_desc">Relative markup over marginal cost, (P – MC) / P, ranging from 0 in competition toward 1.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-brand-900 text-sm">|&varepsilon;<sub>D</sub>|</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_ed_name">Price elasticity of demand</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_ed_desc">Responsiveness of quantity demanded to price. In monopoly optimum, |&varepsilon;<sub>D</sub>| = 1 / L &gt; 1.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-cyan-700 text-sm">CS</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_cs_name">Consumer surplus</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_cs_desc">Total net benefit to buyers – the area under the demand curve and above the market price.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-emerald-700 text-sm">PS</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_ps_name">Producer surplus</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_ps_desc">Revenue above variable costs; equals economic profit plus fixed cost (PS = &pi; + FC).</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-rose-600 text-sm">DWL</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_dwl_name">Deadweight loss</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_dwl_desc">Lost social surplus from mutually beneficial trades blocked when output sits below Q<sub>C</sub>.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-blue-700 text-sm">P<sub>max</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="g_pmax_name">Price ceiling</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_pmax_desc">Legal cap on price; between P<sub>C</sub> and P<sub>M</sub> it raises monopoly output and lowers DWL.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-purple-700 text-sm">t, T</div>
+            <div class="font-semibold text-slate-800" data-i18n="g_tax_name">Unit tax and tax revenue</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="g_tax_desc">Per-unit levy t shifts MC upward, reduces output, and generates public revenue T = t &middot; Q<sub>t</sub>.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="tab-quiz" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-3xl mx-auto text-center space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-800" data-i18n="stage_b_badge">Stage B – Planned extension</div>
-        <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900" data-i18n="quiz_placeholder_title">Knowledge quiz</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="quiz_placeholder_desc">
-          This workspace is ready for Stage B, which will add a 12-question single-choice quiz with shuffled answers, real-world competition policy cases, and bilingual explanations.
-        </p>
-        <div class="pt-2 flex flex-wrap justify-center gap-3">
-          <button type="button" onclick="switchTab('lab')" class="px-4 py-2 bg-brand-900 text-white text-xs sm:text-sm font-semibold rounded-xl hover:bg-brand-800 transition" data-i18n="placeholder_go_lab">Go to laboratory</button>
-          <button type="button" onclick="switchTab('concepts')" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl hover:bg-slate-200 transition" data-i18n="placeholder_go_concepts">Review concepts</button>
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_header">Knowledge quiz</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">12 real-world questions on monopoly power, pricing, elasticity, and regulation.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 12</span>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">0 / 12</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 8%;"></div>
+        </div>
+
+        <div id="quiz-active-view" class="space-y-4">
+          <div class="space-y-2">
+            <div id="quiz-q-topic" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md"></div>
+            <h3 id="quiz-q-text" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options-list" class="space-y-2.5"></div>
+
+          <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="restartQuizSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="quiz_restart_btn">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition"></button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-view" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-final-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_done_title">Quiz completed</h3>
+            <p class="text-sm font-bold text-brand-800" id="quiz-final-score">0 / 12</p>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed" id="quiz-final-message"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="restartQuizSession()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="quiz_retry_full_btn">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="placeholder_go_lab">Go to laboratory</button>
+          </div>
         </div>
       </div>
     </section>
@@ -816,13 +1091,65 @@
         lab_steps_title: "Step-by-step algebraic derivation",
         lab_steps_sub: "Live substitution of your current slider values.",
 
-        stage_b_badge: "Stage B – Planned extension",
-        tasks_placeholder_title: "Interactive tasks",
-        tasks_placeholder_desc: "This workspace is ready for Stage B, which will add three guided exercises: a predictive challenge on demand and cost shocks, a price-ceiling regulation explorer, and a market detective task using the Lerner index.",
-        quiz_placeholder_title: "Knowledge quiz",
-        quiz_placeholder_desc: "This workspace is ready for Stage B, which will add a 12-question single-choice quiz with shuffled answers, real-world competition policy cases, and bilingual explanations.",
-        placeholder_go_lab: "Go to laboratory",
-        placeholder_go_concepts: "Review concepts"
+        tasks_header: "Guided practice tasks",
+        tasks_sub: "Apply monopoly pricing, regulation, and reverse-engineering logic across three exercises.",
+        task_btn_1: "1. Predictive challenge",
+        task_btn_2: "2. Policy & welfare explorer",
+        task_btn_3: "3. Market detective",
+        t1_title: "Predictive challenge",
+        t1_sub: "Predict the market outcome before revealing the exact numerical calculation.",
+        t1_score_label: "Solved:",
+        t1_choose_prompt: "Choose your prediction:",
+        t1_confirm_btn: "Confirm prediction",
+        t1_retry_btn: "Try this case again",
+        t1_locked_title: "Calculation locked",
+        t1_locked_desc: "Select an option and confirm your prediction to reveal the before-and-after numbers.",
+        t2_title: "Policy and welfare explorer",
+        t2_sub: "Adjust regulation tools to reduce deadweight loss without causing shortages or driving the firm below ATC.",
+        t2_mission_0: "Mission 1: Natural monopoly",
+        t2_mission_1: "Mission 2: Ceiling vs. tax",
+        t2_tool_label: "Policy instrument",
+        t2_reset_btn: "Reset policy",
+        t2_goals_title: "Regulatory checklist",
+        t2_bars_title: "Welfare distribution",
+        t3_title: "Market detective – reverse engineering",
+        t3_sub: "Use observed market data to infer hidden marginal cost or demand parameters and compare with perfect competition (P = MC).",
+        t3_score_label: "Solved:",
+        t3_check_btn: "Check answers",
+        t3_hint_btn: "Show hint",
+        t3_reveal_btn: "Show solution",
+        gloss_title: "Notation glossary",
+        gloss_sub: "Quick reference for symbols used in monopoly equilibrium, market power, and welfare analysis.",
+        g_mr_name: "Marginal revenue",
+        g_mr_desc: "Extra revenue from selling one more unit; lies below demand because price falls for all units.",
+        g_mc_name: "Marginal cost",
+        g_mc_desc: "Additional total cost of producing one more unit of output.",
+        g_atc_name: "Average total cost",
+        g_atc_desc: "Total cost per unit (TC / Q). If price drops below ATC, the firm makes an economic loss.",
+        g_pmqm_name: "Monopoly price and output",
+        g_pmqm_desc: "Profit-maximizing quantity where MR = MC and the matching price read off the demand curve.",
+        g_pcqc_name: "Competitive benchmark",
+        g_pcqc_desc: "Allocatively efficient price and output where P = MC and deadweight loss equals zero.",
+        g_l_name: "Lerner index",
+        g_l_desc: "Relative markup over marginal cost, (P – MC) / P, ranging from 0 in competition toward 1.",
+        g_ed_name: "Price elasticity of demand",
+        g_ed_desc: "Responsiveness of quantity demanded to price. In monopoly optimum, |&varepsilon;<sub>D</sub>| = 1 / L &gt; 1.",
+        g_cs_name: "Consumer surplus",
+        g_cs_desc: "Total net benefit to buyers – the area under the demand curve and above the market price.",
+        g_ps_name: "Producer surplus",
+        g_ps_desc: "Revenue above variable costs; equals economic profit plus fixed cost (PS = &pi; + FC).",
+        g_dwl_name: "Deadweight loss",
+        g_dwl_desc: "Lost social surplus from mutually beneficial trades blocked when output sits below Q<sub>C</sub>.",
+        g_pmax_name: "Price ceiling",
+        g_pmax_desc: "Legal cap on price; between P<sub>C</sub> and P<sub>M</sub> it raises monopoly output and lowers DWL.",
+        g_tax_name: "Unit tax and tax revenue",
+        g_tax_desc: "Per-unit levy t shifts MC upward, reduces output, and generates public revenue T = t &middot; Q<sub>t</sub>.",
+        quiz_header: "Knowledge quiz",
+        quiz_sub: "12 real-world questions on monopoly power, pricing, elasticity, and regulation.",
+        quiz_restart_btn: "Restart and reshuffle",
+        quiz_done_title: "Quiz completed",
+        quiz_retry_full_btn: "Take quiz again (reshuffle)",
+        placeholder_go_lab: "Go to laboratory"
       },
       pl: {
         back_to_hub: "← Powrót do Hubu",
@@ -965,13 +1292,65 @@
         lab_steps_title: "Wyprowadzenie algebraiczne krok po kroku",
         lab_steps_sub: "Podstawienie bieżących wartości z suwaków.",
 
-        stage_b_badge: "Etap B – Planowane rozszerzenie",
-        tasks_placeholder_title: "Zadania interaktywne",
-        tasks_placeholder_desc: "Ten moduł jest gotowy na Etap B, w którym pojawią się trzy zadania z automatyczną weryfikacją: wyzwanie predykcyjne, symulator regulacji ceną maksymalną oraz detektyw rynkowy oparty na indeksie Lernera.",
-        quiz_placeholder_title: "Quiz sprawdzający",
-        quiz_placeholder_desc: "Ten moduł jest gotowy na Etap B, w którym pojawi się quiz 12 pytań jednokrotnego wyboru z tasowaniem odpowiedzi, przykładami z polityki konkurencji i pełnymi wyjaśnieniami w dwóch językach.",
-        placeholder_go_lab: "Przejdź do laboratorium",
-        placeholder_go_concepts: "Wróć do pojęć"
+        tasks_header: "Zadania praktyczne",
+        tasks_sub: "Przećwicz wycenę monopolową, regulację rynku i odtwarzanie ukrytych parametrów w trzech zadaniach.",
+        task_btn_1: "1. Wyzwanie predykcyjne",
+        task_btn_2: "2. Regulator i dobrobyt",
+        task_btn_3: "3. Detektyw rynkowy",
+        t1_title: "Wyzwanie predykcyjne",
+        t1_sub: "Wytypuj kierunek zmian na rynku, zanim odsłonisz dokładne wyliczenie.",
+        t1_score_label: "Rozwiązane:",
+        t1_choose_prompt: "Wybierz swoją prognozę:",
+        t1_confirm_btn: "Zatwierdź predykcję",
+        t1_retry_btn: "Spróbuj ten przypadek ponownie",
+        t1_locked_title: "Wyliczenie zablokowane",
+        t1_locked_desc: "Zaznacz odpowiedź i zatwierdź predykcję, aby zobaczyć pełne porównanie liczb przed i po zmianie.",
+        t2_title: "Regulator i dobrobyt",
+        t2_sub: "Dobierz instrument regulacyjny tak, aby obniżyć DWL bez niedoboru i bez zejścia ceny poniżej ATC.",
+        t2_mission_0: "Misja 1: Monopol naturalny",
+        t2_mission_1: "Misja 2: Limit ceny a podatek",
+        t2_tool_label: "Instrument polityki",
+        t2_reset_btn: "Resetuj regulację",
+        t2_goals_title: "Cele regulacyjne",
+        t2_bars_title: "Podział dobrobytu",
+        t3_title: "Detektyw rynkowy – inżynieria odwrotna",
+        t3_sub: "Na podstawie obserwowanych danych rynkowych odtwórz ukryty koszt krańcowy lub parametry popytu i porównaj wynik z punktem P = MC.",
+        t3_score_label: "Rozwiązane:",
+        t3_check_btn: "Sprawdź odpowiedzi",
+        t3_hint_btn: "Pokaż podpowiedź",
+        t3_reveal_btn: "Pokaż rozwiązanie",
+        gloss_title: "Słownik oznaczeń",
+        gloss_sub: "Skrócony opis symboli używanych w analizie równowagi monopolowej, siły rynkowej i dobrobytu.",
+        g_mr_name: "Utarg krańcowy",
+        g_mr_desc: "Dodatkowy przychód ze sprzedaży kolejnej sztuki; leży poniżej popytu, bo cena spada dla wszystkich sztuk.",
+        g_mc_name: "Koszt krańcowy",
+        g_mc_desc: "Przyrost kosztu całkowitego wynikający z wytworzenia jednej dodatkowej jednostki produkcji.",
+        g_atc_name: "Koszt przeciętny całkowity",
+        g_atc_desc: "Koszt całkowity na sztukę (TC / Q). Gdy cena jest niższa od ATC, firma ponosi stratę ekonomiczną.",
+        g_pmqm_name: "Cena i produkcja monopolu",
+        g_pmqm_desc: "Optymalna wielkość produkcji z warunku MR = MC oraz odpowiadająca jej cena z krzywej popytu.",
+        g_pcqc_name: "Punkt konkurencji doskonałej",
+        g_pcqc_desc: "Efektywna alokacyjnie cena i produkcja z warunku P = MC, przy której strata społeczna wynosi zero.",
+        g_l_name: "Indeks Lernera",
+        g_l_desc: "Względna marża ponad koszt krańcowy, (P – MC) / P, przyjmująca wartości od 0 w konkurencji w stronę 1.",
+        g_ed_name: "Elastyczność cenowa popytu",
+        g_ed_desc: "Wrażliwość wielkości popytu na zmianę ceny. W optimum monopolu zachodzi |&varepsilon;<sub>D</sub>| = 1 / L &gt; 1.",
+        g_cs_name: "Nadwyżka konsumenta",
+        g_cs_desc: "Łączna korzyść netto kupujących – pole pod krzywą popytu i nad ceną rynkową.",
+        g_ps_name: "Nadwyżka producenta",
+        g_ps_desc: "Nadwyżka przychodów nad kosztami zmiennymi; to suma zysku ekonomicznego i kosztu stałego (PS = &pi; + FC).",
+        g_dwl_name: "Zbędna strata społeczna",
+        g_dwl_desc: "Utracona część dobrobytu wynikająca z zablokowania korzystnych transakcji poniżej Q<sub>C</sub>.",
+        g_pmax_name: "Cena maksymalna",
+        g_pmax_desc: "Prawny limit ceny; w przedziale między P<sub>C</sub> a P<sub>M</sub> zwiększa produkcję monopolu i zmniejsza DWL.",
+        g_tax_name: "Podatek jednostkowy i wpływy",
+        g_tax_desc: "Podatek t od sztuki przesuwa MC w górę, zmniejsza produkcję i daje budżetowi wpływy T = t &middot; Q<sub>t</sub>.",
+        quiz_header: "Quiz sprawdzający",
+        quiz_sub: "12 pytań z praktyki gospodarczej o sile rynkowej, wycenie monopolowej, elastyczności i regulacji.",
+        quiz_restart_btn: "Powtórz i przetasuj",
+        quiz_done_title: "Quiz zakończony",
+        quiz_retry_full_btn: "Rozwiąż quiz ponownie (nowa kolejność)",
+        placeholder_go_lab: "Przejdź do laboratorium"
       }
     };
 
@@ -1056,6 +1435,10 @@
       });
       if (tabId === 'lab') {
         updateLab();
+      } else if (tabId === 'tasks') {
+        renderActiveTask();
+      } else if (tabId === 'quiz') {
+        renderQuiz();
       }
       renderMath();
     }
@@ -1699,6 +2082,1267 @@
       });
     }
 
+    let activeTaskSubtab = 't1';
+
+    const t1Cases = [
+      {
+        tab_en: "1. Patented medicine",
+        tab_pl: "1. Lek na patencie",
+        badge_en: "Marginal cost shock",
+        badge_pl: "Szok kosztu krańcowego",
+        params: "P = 120 – 1.5Q | c: 20 → 35, d = 0",
+        heading_en: "Active-ingredient cost rises for a patented drug",
+        heading_pl: "Wzrost kosztu substancji czynnej dla leku z patentem",
+        story_en: "A pharmaceutical monopolist sells a patented therapy facing P(Q) = 120 – 1.5Q with constant marginal cost c = 20. Supply-chain disruptions push marginal cost up to c = 35 (+15 per dose). Predict how monopoly price (P<sub>M</sub>), quantity (Q<sub>M</sub>), and the Lerner index (L) react.",
+        story_pl: "Monopolista farmaceutyczny sprzedaje opatentowany lek przy popycie P(Q) = 120 – 1.5Q i stałym koszcie krańcowym c = 20. Zakłócenia dostaw podnoszą koszt krańcowy do c = 35 (+15 za dawkę). Przewidź, jak zmienią się cena monopolowa (P<sub>M</sub>), wolumen (Q<sub>M</sub>) oraz indeks Lernera (L).",
+        options_en: [
+          "P<sub>M</sub> rises by 7.5 (half of the cost rise), Q<sub>M</sub> falls by 5.0, and L falls",
+          "P<sub>M</sub> rises by the full 15.0, Q<sub>M</sub> stays constant, and L rises",
+          "P<sub>M</sub> rises by 7.5, Q<sub>M</sub> falls by 5.0, and L stays unchanged"
+        ],
+        options_pl: [
+          "P<sub>M</sub> rośnie o 7.5 (połowę wzrostu kosztu), Q<sub>M</sub> spada o 5.0, a L maleje",
+          "P<sub>M</sub> rośnie o pełne 15.0, Q<sub>M</sub> się nie zmienia, a L rośnie",
+          "P<sub>M</sub> rośnie o 7.5, Q<sub>M</sub> spada o 5.0, a L pozostaje bez zmian"
+        ],
+        correct: 0,
+        rows: [
+          { lbl: "Q<sub>M</sub>", before: "33.3", after: "28.3", delta: "–5.0" },
+          { lbl: "P<sub>M</sub>", before: "70.0", after: "77.5", delta: "+7.5" },
+          { lbl: "MC", before: "20.0", after: "35.0", delta: "+15.0" },
+          { lbl: "L", before: "0.714", after: "0.548", delta: "–0.166" }
+        ],
+        exp_en: "With linear demand and constant MC, a cost increase raises monopoly price by exactly half of the shock (ΔP = Δc / 2 = 7.5). Moving up the linear demand curve makes demand more elastic, so the Lerner index drops from 0.714 to 0.548.",
+        exp_pl: "Przy liniowym popycie i stałym MC podwyżka kosztu podnosi cenę monopolu dokładnie o połowę szoku (ΔP = Δc / 2 = 7.5). Przesunięcie w górę wzdłuż liniowej krzywej popytu zwiększa elastyczność, dlatego indeks Lernera spada z 0.714 do 0.548."
+      },
+      {
+        tab_en: "2. Local water utility",
+        tab_pl: "2. Lokalne wodociągi",
+        badge_en: "Natural monopoly",
+        badge_pl: "Monopol naturalny",
+        params: "P = 110 – Q | c = 10, d = 0, FC = 1200",
+        heading_en: "Marginal-cost pricing rule in a municipal water network",
+        heading_pl: "Reguła ceny równej kosztowi krańcowemu w sieci wodociągowej",
+        story_en: "A city water provider has demand P(Q) = 110 – Q, constant marginal cost c = 10, and high fixed pipeline cost FC = 1200. Suppose the municipality forces the firm to drop from monopoly pricing to competitive pricing (P = MC = 10). What happens to output (Q), deadweight loss (DWL), and economic profit (&pi;)?",
+        story_pl: "Miejskie wodociągi obsługują popyt P(Q) = 110 – Q przy stałym koszcie krańcowym c = 10 i wysokim koszcie stałym sieci FC = 1200. Załóż, że miasto wymusza przejście z ceny monopolowej na cenę konkurencyjną (P = MC = 10). Co dzieje się z produkcją (Q), stratą społeczną (DWL) i zyskiem ekonomicznym (&pi;)?",
+        options_en: [
+          "Q doubles to 100, DWL drops to 0, and the utility faces a loss of –1200",
+          "Q doubles to 100, DWL drops to 0, and economic profit equals 0",
+          "Q rises to 75, DWL drops by half, and profit stays positive"
+        ],
+        options_pl: [
+          "Q podwaja się do 100, DWL spada do 0, a firma ponosi stratę –1200",
+          "Q podwaja się do 100, DWL spada do 0, a zysk ekonomiczny wynosi 0",
+          "Q rośnie do 75, DWL spada o połowę, a zysk pozostaje dodatni"
+        ],
+        correct: 0,
+        rows: [
+          { lbl: "Q", before: "50.0", after: "100.0", delta: "+50.0" },
+          { lbl: "P", before: "60.0", after: "10.0", delta: "–50.0" },
+          { lbl: "DWL", before: "1250.0", after: "0.0", delta: "–1250.0" },
+          { lbl: "&pi;", before: "+1300.0", after: "–1200.0", delta: "–2500.0" }
+        ],
+        exp_en: "At P = MC = 10, output reaches the efficient level Q<sub>C</sub> = 100 and DWL vanishes. However, ATC(100) = 10 + 1200/100 = 22 exceeds price, so the utility loses its entire fixed cost (–1200) unless subsidized.",
+        exp_pl: "Przy cenie P = MC = 10 produkcja osiąga poziom efektywny Q<sub>C</sub> = 100, a DWL znika. Ponieważ jednak ATC(100) = 10 + 1200/100 = 22 przewyższa cenę, przedsiębiorstwo traci pełny koszt stały (–1200) bez dopłaty."
+      },
+      {
+        tab_en: "3. Engineering software",
+        tab_pl: "3. Oprogramowanie CAD",
+        badge_en: "Substitute entry",
+        badge_pl: "Wejście substytutu",
+        params: "a: 140 → 100, b = 1.0 | c = 20, d = 0",
+        heading_en: "Open-source alternative reduces willingness to pay",
+        heading_pl: "Alternatywa open-source obniża skłonność do zapłaty",
+        story_en: "A niche engineering CAD vendor initially faces P(Q) = 140 – Q with marginal cost c = 20. An open-source partial substitute enters, shifting residual demand down to P(Q) = 100 – Q. Predict the impact on P<sub>M</sub>, Q<sub>M</sub>, and the Lerner index L.",
+        story_pl: "Dostawca niszowego oprogramowania inżynierskiego napotyka początkowo popyt P(Q) = 140 – Q przy koszcie krańcowym c = 20. Pojawienie się częściowego substytutu open-source obniża popyt rezydualny do P(Q) = 100 – Q. Przewidź wpływ na P<sub>M</sub>, Q<sub>M</sub> i indeks Lernera L.",
+        options_en: [
+          "P<sub>M</sub> falls from 80 to 60, Q<sub>M</sub> falls from 60 to 40, and L drops from 0.750 to 0.667",
+          "P<sub>M</sub> stays at 80, Q<sub>M</sub> falls from 60 to 40, and L stays at 0.750",
+          "P<sub>M</sub> falls from 80 to 60, Q<sub>M</sub> rises to 80, and L rises to 0.800"
+        ],
+        options_pl: [
+          "P<sub>M</sub> spada z 80 do 60, Q<sub>M</sub> spada z 60 do 40, a L maleje z 0.750 do 0.667",
+          "P<sub>M</sub> zostaje na poziomie 80, Q<sub>M</sub> spada z 60 do 40, a L zostaje 0.750",
+          "P<sub>M</sub> spada z 80 do 60, Q<sub>M</sub> rośnie do 80, a L rośnie do 0.800"
+        ],
+        correct: 0,
+        rows: [
+          { lbl: "Q<sub>M</sub>", before: "60.0", after: "40.0", delta: "–20.0" },
+          { lbl: "P<sub>M</sub>", before: "80.0", after: "60.0", delta: "–20.0" },
+          { lbl: "|&varepsilon;<sub>D</sub>|", before: "1.33", after: "1.50", delta: "+0.17" },
+          { lbl: "L", before: "0.750", after: "0.667", delta: "–0.083" }
+        ],
+        exp_en: "A downward demand shift lowers both optimal quantity and optimal price. Because the gap between choke price a and marginal cost c narrows, demand at the new optimum is more elastic and market power (L) weakens.",
+        exp_pl: "Przesunięcie popytu w dół obniża zarówno optymalną ilość, jak i cenę. Ponieważ różnica między ceną maksymalną a i kosztem krańcowym c maleje, popyt w nowym optimum jest bardziej elastyczny, a siła rynkowa (L) słabnie."
+      },
+      {
+        tab_en: "4. Regional airport",
+        tab_pl: "4. Lotnisko regionalne",
+        badge_en: "Price ceiling",
+        badge_pl: "Cena maksymalna",
+        params: "P = 100 – Q | MC = 20 + 0.5Q | P<sub>max</sub> = 56",
+        heading_en: "Binding fee cap on the sole regional airport",
+        heading_pl: "Wiążący limit opłat dla jedynego lotniska regionalnego",
+        story_en: "A regional airport operates as a local monopoly with P(Q) = 100 – Q and MC(Q) = 20 + 0.5Q (so unregulated P<sub>M</sub> = 68, Q<sub>M</sub> = 32, while competitive P<sub>C</sub> = 46.7). The aviation regulator caps the passenger fee at P<sub>max</sub> = 56. What happens to passenger volume, DWL, and shortage?",
+        story_pl: "Lotnisko regionalne działa jako lokalny monopol przy P(Q) = 100 – Q oraz MC(Q) = 20 + 0.5Q (bez regulacji P<sub>M</sub> = 68, Q<sub>M</sub> = 32, natomiast P<sub>C</sub> = 46.7). Urząd lotnictwa wprowadza limit opłaty pasażerskiej P<sub>max</sub> = 56. Co dzieje się z liczbą pasażerów, DWL i niedoborem?",
+        options_en: [
+          "Volume rises from 32 to 44, DWL falls from 341.3 to 65.3, and no shortage occurs",
+          "Volume falls from 32 to 24, DWL rises, and a shortage of 20 units appears",
+          "Nothing changes because P<sub>max</sub> = 56 is above the competitive price"
+        ],
+        options_pl: [
+          "Wolumen rośnie z 32 do 44, DWL spada z 341.3 do 65.3 i nie ma niedoboru",
+          "Wolumen spada z 32 do 24, DWL rośnie i powstaje niedobór 20 jednostek",
+          "Nic się nie zmienia, ponieważ P<sub>max</sub> = 56 leży powyżej ceny konkurencyjnej"
+        ],
+        correct: 0,
+        rows: [
+          { lbl: "Q", before: "32.0", after: "44.0", delta: "+12.0" },
+          { lbl: "P", before: "68.0", after: "56.0", delta: "–12.0" },
+          { lbl: "DWL", before: "341.3", after: "65.3", delta: "–276.0" },
+          { lbl: "Q<sub>D</sub> – Q<sub>S</sub>", before: "0.0", after: "0.0", delta: "0.0" }
+        ],
+        exp_en: "Because P<sub>C</sub> = 46.7 ≤ P<sub>max</sub> = 56 &lt; P<sub>M</sub> = 68, marginal revenue becomes flat at 56 up to Q = 44. Since MC(44) = 42 &lt; 56, the airport willingly serves all 44 units – expanding output and cutting DWL by over 80%.",
+        exp_pl: "Ponieważ P<sub>C</sub> = 46.7 ≤ P<sub>max</sub> = 56 &lt; P<sub>M</sub> = 68, utarg krańcowy jest stały i równy 56 aż do Q = 44. Koszt MC(44) = 42 &lt; 56 sprawia, że lotnisko obsługuje wszystkie 44 jednostki – produkcja rośnie, a DWL spada o ponad 80%."
+      },
+      {
+        tab_en: "5. Toll bridge",
+        tab_pl: "5. Most płatny",
+        badge_en: "Unit tax",
+        badge_pl: "Podatek jednostkowy",
+        params: "P = 100 – Q | MC = 20 + 0.5Q | t = 15",
+        heading_en: "Per-crossing levy on a private monopoly bridge",
+        heading_pl: "Podatek od przejazdu na prywatnym moście monopolowym",
+        story_en: "An exclusive toll bridge faces P(Q) = 100 – Q and MC(Q) = 20 + 0.5Q (baseline P<sub>M</sub> = 68, Q<sub>M</sub> = 32, DWL = 341.3). Local authorities impose a unit tax of t = 15 per crossing. Predict the effect on toll price, traffic volume, and DWL.",
+        story_pl: "Prywatny most płatny o pozycji monopolowej ma popyt P(Q) = 100 – Q oraz MC(Q) = 20 + 0.5Q (bazowo P<sub>M</sub> = 68, Q<sub>M</sub> = 32, DWL = 341.3). Samorząd nakłada podatek jednostkowy t = 15 od przejazdu. Przewidź zmianę opłaty, ruchu i DWL.",
+        options_en: [
+          "Price rises by 6 (to 74), volume falls to 26, and DWL expands to 560.3",
+          "Price rises by the full 15 (to 83), volume falls to 17, and DWL drops",
+          "Price stays at 68 because the operator absorbs the tax out of monopoly profit"
+        ],
+        options_pl: [
+          "Cena rośnie o 6 (do 74), ruch spada do 26, a DWL powiększa się do 560.3",
+          "Cena rośnie o pełne 15 (do 83), ruch spada do 17, a DWL maleje",
+          "Cena zostaje na 68, bo operator pokrywa podatek z zysku monopolowego"
+        ],
+        correct: 0,
+        rows: [
+          { lbl: "Q", before: "32.0", after: "26.0", delta: "–6.0" },
+          { lbl: "P", before: "68.0", after: "74.0", delta: "+6.0" },
+          { lbl: "DWL", before: "341.3", after: "560.3", delta: "+219.0" },
+          { lbl: "T", before: "0.0", after: "390.0", delta: "+390.0" }
+        ],
+        exp_en: "Tax-inclusive MC becomes 35 + 0.5Q, yielding Q<sub>t</sub> = (100 – 35) / 2.5 = 26 and P<sub>t</sub> = 74. Pass-through equals b / (2b + d) = 1 / 2.5 = 40% (+6). Because a monopoly already underproduces, adding a tax worsens deadweight loss.",
+        exp_pl: "Koszt krańcowy z podatkiem wynosi 35 + 0.5Q, co daje Q<sub>t</sub> = (100 – 35) / 2.5 = 26 oraz P<sub>t</sub> = 74. Przerzucenie to b / (2b + d) = 1 / 2.5 = 40% (+6). Ponieważ monopol już ogranicza podaż, podatek dodatkowo powiększa DWL."
+      }
+    ];
+
+    const t1State = {
+      activeIdx: 0,
+      selected: [null, null, null, null, null],
+      revealed: [false, false, false, false, false]
+    };
+
+    const t2Missions = [
+      {
+        a: 110, b: 1.0, c: 15, d: 0.0, fc: 1000,
+        defaultTool: 'ceiling', defaultPMax: 50, defaultTax: 10,
+        dwlTarget: 150,
+        brief_en: "<strong>Mission 1 – Municipal water network (natural monopoly):</strong> Demand is P = 110 – Q, constant marginal cost is c = 15, and fixed network cost is FC = 1000 (unregulated DWL = 1128.1). <strong>Goal:</strong> Cut DWL below <strong>150</strong> without causing a market shortage and without pushing price below ATC (&pi; ≥ 0).",
+        brief_pl: "<strong>Misja 1 – Miejska sieć wodociągowa (monopol naturalny):</strong> Popyt to P = 110 – Q, stały koszt krańcowy to c = 15, a koszt stały sieci to FC = 1000 (bez regulacji DWL = 1128.1). <strong>Cel:</strong> Ogranicz DWL poniżej <strong>150</strong> bez wywołania niedoboru i bez zejścia ceny poniżej ATC (&pi; ≥ 0)."
+      },
+      {
+        a: 100, b: 1.0, c: 20, d: 0.5, fc: 200,
+        defaultTool: 'tax', defaultPMax: 62, defaultTax: 12,
+        dwlTarget: 50,
+        brief_en: "<strong>Mission 2 – Regional energy operator (ceiling vs. unit tax):</strong> Demand is P = 100 – Q, MC = 20 + 0.5Q, FC = 200 (unregulated DWL = 341.3). Compare a unit tax and a price ceiling. <strong>Goal:</strong> Bring DWL below <strong>50</strong> with zero shortage and non-negative economic profit (&pi; ≥ 0).",
+        brief_pl: "<strong>Misja 2 – Regionalny operator energii (limit ceny a podatek):</strong> Popyt to P = 100 – Q, MC = 20 + 0.5Q, FC = 200 (bez regulacji DWL = 341.3). Porównaj działanie podatku jednostkowego i ceny maksymalnej. <strong>Cel:</strong> Obniż DWL poniżej <strong>50</strong> przy zerowym niedoborze i nieujemnym zysku (&pi; ≥ 0)."
+      }
+    ];
+
+    const t2State = {
+      missionIdx: 0,
+      tool: 'ceiling',
+      pMax: 50,
+      tax: 10
+    };
+
+    const t3Cases = [
+      {
+        tab_en: "Case 1: Biotech firm",
+        tab_pl: "Przypadek 1: Biotech",
+        heading_en: "Recover hidden marginal cost from price and elasticity",
+        heading_pl: "Odtwórz ukryty koszt krańcowy z ceny i elastyczności",
+        desc_en: "A biotech monopolist sells a diagnostic kit at P<sub>M</sub> = 80 and Q<sub>M</sub> = 40. Market research estimates point elasticity |&varepsilon;<sub>D</sub>| = 2.0 at equilibrium, with linear demand slope b = 1.0 and constant marginal cost (d = 0).",
+        desc_pl: "Monopolista biotechnologiczny sprzedaje zestaw diagnostyczny po cenie P<sub>M</sub> = 80 w ilości Q<sub>M</sub> = 40. Badania rynku wskazują elastyczność punktową |&varepsilon;<sub>D</sub>| = 2.0 w równowadze, przy nachyleniu popytu b = 1.0 i stałym koszcie krańcowym (d = 0).",
+        clues: [
+          { lbl: "P<sub>M</sub>", val: "80" },
+          { lbl: "Q<sub>M</sub>", val: "40" },
+          { lbl: "|&varepsilon;<sub>D</sub>|", val: "2.0" },
+          { lbl: "b", val: "1.0" },
+          { lbl: "d", val: "0" }
+        ],
+        fields: [
+          { key: "L", lbl_en: "Lerner index (L)", lbl_pl: "Indeks Lernera (L)", target: 0.5, tol: 0.02, ph: "0.50" },
+          { key: "MC", lbl_en: "Marginal cost (MC)", lbl_pl: "Koszt krańcowy (MC)", target: 40, tol: 1.0, ph: "40" },
+          { key: "QC", lbl_en: "Competitive output (Q<sub>C</sub>)", lbl_pl: "Produkcja konkurencyjna (Q<sub>C</sub>)", target: 80, tol: 1.5, ph: "80" }
+        ],
+        hint_en: "Use L = 1 / |&varepsilon;<sub>D</sub>|, then solve (P<sub>M</sub> – MC) / P<sub>M</sub> = L for MC. For linear demand with constant MC, Q<sub>C</sub> = (a – MC) / b where a = P<sub>M</sub> + bQ<sub>M</sub>.",
+        hint_pl: "Użyj wzoru L = 1 / |&varepsilon;<sub>D</sub>|, a potem wyznacz MC z (P<sub>M</sub> – MC) / P<sub>M</sub> = L. Dla liniowego popytu i stałego MC mamy Q<sub>C</sub> = (a – MC) / b, gdzie a = P<sub>M</sub> + bQ<sub>M</sub>.",
+        sol_math: "$$L = \\frac{1}{2.0} = 0.50, \\quad MC = 80(1 - 0.50) = 40$$ $$a = 80 + 1.0 \\cdot 40 = 120 \\implies Q_C = \\frac{120 - 40}{1.0} = 80, \\quad P_C = 40$$",
+        cmp_en: "Monopoly (P<sub>M</sub> = 80, Q<sub>M</sub> = 40) restricts output to exactly half of the competitive level (P<sub>C</sub> = 40, Q<sub>C</sub> = 80).",
+        cmp_pl: "Monopol (P<sub>M</sub> = 80, Q<sub>M</sub> = 40) ogranicza produkcję dokładnie do połowy poziomu konkurencyjnego (P<sub>C</sub> = 40, Q<sub>C</sub> = 80)."
+      },
+      {
+        tab_en: "Case 2: Cloud license",
+        tab_pl: "Przypadek 2: Licencja",
+        heading_en: "Infer elasticity and marginal cost from the Lerner index",
+        heading_pl: "Wyznacz elastyczność i koszt krańcowy z indeksu Lernera",
+        desc_en: "An industrial software vendor charges P<sub>M</sub> = 100 for Q<sub>M</sub> = 20 enterprise seats along linear demand P(Q) = 180 – 4Q. A competition audit reports a Lerner index L = 0.80 with constant MC (d = 0).",
+        desc_pl: "Dostawca oprogramowania przemysłowego pobiera cenę P<sub>M</sub> = 100 za Q<sub>M</sub> = 20 licencji przy popycie P(Q) = 180 – 4Q. Audyt konkurencji wykazał indeks Lernera L = 0.80 przy stałym koszcie MC (d = 0).",
+        clues: [
+          { lbl: "P<sub>M</sub>", val: "100" },
+          { lbl: "Q<sub>M</sub>", val: "20" },
+          { lbl: "L", val: "0.80" },
+          { lbl: "P(Q)", val: "180 – 4Q" },
+          { lbl: "d", val: "0" }
+        ],
+        fields: [
+          { key: "ED", lbl_en: "Demand elasticity (|&varepsilon;<sub>D</sub>|)", lbl_pl: "Elastyczność popytu (|&varepsilon;<sub>D</sub>|)", target: 1.25, tol: 0.03, ph: "1.25" },
+          { key: "MC", lbl_en: "Marginal cost (MC)", lbl_pl: "Koszt krańcowy (MC)", target: 20, tol: 1.0, ph: "20" },
+          { key: "QC", lbl_en: "Competitive output (Q<sub>C</sub>)", lbl_pl: "Produkcja konkurencyjna (Q<sub>C</sub>)", target: 40, tol: 1.0, ph: "40" }
+        ],
+        hint_en: "Apply |&varepsilon;<sub>D</sub>| = 1 / L, then compute MC = P<sub>M</sub>(1 – L). Finally set 180 – 4Q<sub>C</sub> = MC.",
+        hint_pl: "Zastosuj |&varepsilon;<sub>D</sub>| = 1 / L, a następnie oblicz MC = P<sub>M</sub>(1 – L). Na koniec rozwiąż równanie 180 – 4Q<sub>C</sub> = MC.",
+        sol_math: "$$|\\varepsilon_D| = \\frac{1}{0.80} = 1.25, \\quad MC = 100(1 - 0.80) = 20$$ $$180 - 4Q_C = 20 \\implies Q_C = 40, \\quad P_C = 20$$",
+        cmp_en: "High market power (L = 0.80) keeps price five times above marginal cost (100 vs. 20) and halves output (20 vs. 40).",
+        cmp_pl: "Wysoka siła rynkowa (L = 0.80) utrzymuje cenę pięciokrotnie wyższą od kosztu krańcowego (100 wobec 20) i obniża produkcję o połowę (20 wobec 40)."
+      },
+      {
+        tab_en: "Case 3: Regional rail",
+        tab_pl: "Przypadek 3: Kolej",
+        heading_en: "Reconstruct linear demand and DWL from observed equilibrium",
+        heading_pl: "Odtwórz funkcję popytu i DWL z obserwowanej równowagi",
+        desc_en: "A regional rail operator charges P<sub>M</sub> = 90 and sells Q<sub>M</sub> = 30 tickets per hour. Engineering records confirm constant marginal cost MC = 30 (d = 0). Recover the slope b, intercept a, and deadweight loss DWL.",
+        desc_pl: "Regionalny przewoźnik kolejowy pobiera cenę P<sub>M</sub> = 90 i sprzedaje Q<sub>M</sub> = 30 biletów na godzinę. Dane techniczne potwierdzają stały koszt krańcowy MC = 30 (d = 0). Odtwórz nachylenie b, wyraz wolny a oraz stratę DWL.",
+        clues: [
+          { lbl: "P<sub>M</sub>", val: "90" },
+          { lbl: "Q<sub>M</sub>", val: "30" },
+          { lbl: "MC", val: "30" },
+          { lbl: "d", val: "0" }
+        ],
+        fields: [
+          { key: "b", lbl_en: "Demand slope (b)", lbl_pl: "Nachylenie popytu (b)", target: 2.0, tol: 0.08, ph: "2.0" },
+          { key: "a", lbl_en: "Demand intercept (a)", lbl_pl: "Wyraz wolny popytu (a)", target: 150, tol: 2.0, ph: "150" },
+          { key: "DWL", lbl_en: "Deadweight loss (DWL)", lbl_pl: "Strata społeczna (DWL)", target: 900, tol: 15, ph: "900" }
+        ],
+        hint_en: "Subtract MR = a – 2bQ<sub>M</sub> = MC from P<sub>M</sub> = a – bQ<sub>M</sub> to get P<sub>M</sub> – MC = bQ<sub>M</sub>. Then find a = P<sub>M</sub> + bQ<sub>M</sub>, Q<sub>C</sub> = (a – MC) / b, and DWL = 0.5(P<sub>M</sub> – MC)(Q<sub>C</sub> – Q<sub>M</sub>).",
+        hint_pl: "Odejmij MR = a – 2bQ<sub>M</sub> = MC od P<sub>M</sub> = a – bQ<sub>M</sub>, aby uzyskać P<sub>M</sub> – MC = bQ<sub>M</sub>. Następnie wyznacz a = P<sub>M</sub> + bQ<sub>M</sub>, Q<sub>C</sub> = (a – MC) / b oraz DWL = 0.5(P<sub>M</sub> – MC)(Q<sub>C</sub> – Q<sub>M</sub>).",
+        sol_math: "$$b = \\frac{90 - 30}{30} = 2.0, \\quad a = 90 + 2.0 \\cdot 30 = 150$$ $$Q_C = \\frac{150 - 30}{2.0} = 60, \\quad DWL = \\frac{1}{2}(90 - 30)(60 - 30) = 900$$",
+        cmp_en: "Compared with P = MC (P<sub>C</sub> = 30, Q<sub>C</sub> = 60), monopoly pricing removes 30 trips per hour and creates DWL = 900.",
+        cmp_pl: "W porównaniu z punktem P = MC (P<sub>C</sub> = 30, Q<sub>C</sub> = 60) wycena monopolowa eliminuje 30 przejazdów na godzinę i generuje DWL = 900."
+      },
+      {
+        tab_en: "Case 4: Pharma audit",
+        tab_pl: "Przypadek 4: Audyt leku",
+        heading_en: "Antitrust margin audit on an exclusive medicine",
+        heading_pl: "Audyt marży antymonopolowej dla leku na wyłączność",
+        desc_en: "An exclusive specialty drug sells at P<sub>M</sub> = 120 with Q<sub>M</sub> = 25 thousand packs per month. Econometric estimates put equilibrium elasticity at |&varepsilon;<sub>D</sub>| = 1.60 under linear demand and constant marginal cost (d = 0).",
+        desc_pl: "Specjalistyczny lek sprzedawany na wyłączność kosztuje P<sub>M</sub> = 120 przy wolumenie Q<sub>M</sub> = 25 tys. opakowań miesięcznie. Badanie ekonometryczne daje elastyczność |&varepsilon;<sub>D</sub>| = 1.60 przy liniowym popycie i stałym MC (d = 0).",
+        clues: [
+          { lbl: "P<sub>M</sub>", val: "120" },
+          { lbl: "Q<sub>M</sub>", val: "25" },
+          { lbl: "|&varepsilon;<sub>D</sub>|", val: "1.60" },
+          { lbl: "d", val: "0" }
+        ],
+        fields: [
+          { key: "L", lbl_en: "Lerner index (L)", lbl_pl: "Indeks Lernera (L)", target: 0.625, tol: 0.02, ph: "0.625" },
+          { key: "MC", lbl_en: "Marginal cost (MC)", lbl_pl: "Koszt krańcowy (MC)", target: 45, tol: 1.0, ph: "45" },
+          { key: "QC", lbl_en: "Competitive output (Q<sub>C</sub>)", lbl_pl: "Produkcja konkurencyjna (Q<sub>C</sub>)", target: 50, tol: 1.0, ph: "50" }
+        ],
+        hint_en: "Compute L = 1 / 1.60 and MC = P<sub>M</sub>(1 – L). With linear demand and constant MC, competitive output Q<sub>C</sub> is always 2 &middot; Q<sub>M</sub> (verify via b = P<sub>M</sub> / (|&varepsilon;<sub>D</sub>|Q<sub>M</sub>) = 3).",
+        hint_pl: "Oblicz L = 1 / 1.60 oraz MC = P<sub>M</sub>(1 – L). Przy liniowym popycie i stałym MC produkcja konkurencyjna Q<sub>C</sub> to zawsze 2 &middot; Q<sub>M</sub> (sprawdź z b = P<sub>M</sub> / (|&varepsilon;<sub>D</sub>|Q<sub>M</sub>) = 3).",
+        sol_math: "$$L = \\frac{1}{1.60} = 0.625, \\quad MC = 120(1 - 0.625) = 45$$ $$b = \\frac{120}{1.60 \\cdot 25} = 3.0, \\quad a = 195 \\implies Q_C = \\frac{195 - 45}{3.0} = 50, \\quad P_C = 45$$",
+        cmp_en: "Competitive pricing (P<sub>C</sub> = 45) would double monthly patient access from 25 to 50 thousand packs.",
+        cmp_pl: "Cena konkurencyjna (P<sub>C</sub> = 45) podwoiłaby miesięczny dostęp pacjentów z 25 do 50 tys. opakowań."
+      }
+    ];
+
+    const t3State = {
+      activeIdx: 0,
+      values: [{}, {}, {}, {}],
+      checked: [false, false, false, false],
+      solved: [false, false, false, false],
+      showHint: [false, false, false, false],
+      revealed: [false, false, false, false]
+    };
+
+    const quizBank = [
+      {
+        topic_en: "Sources of market power",
+        topic_pl: "Źródła siły rynkowej",
+        q_en: "A pharmaceutical company holds a 15-year patent on a unique treatment with no close substitutes. Why does it earn a high markup above marginal cost?",
+        q_pl: "Firma farmaceutyczna posiada 15-letni patent na unikalną terapię bez bliskich substytutów. Dlaczego osiąga wysoką marżę ponad koszt krańcowy?",
+        options_en: [
+          "Legal entry barriers and low demand elasticity let the firm raise price with little loss of sales",
+          "Patent law forces buyers to purchase a fixed quantity regardless of income",
+          "Patented products always have rising marginal costs that equal market price",
+          "Fixed research costs directly increase marginal cost for each pill produced"
+        ],
+        options_pl: [
+          "Bariera prawna i niska elastyczność popytu pozwalają podnieść cenę przy małym spadku sprzedaży",
+          "Prawo patentowe zmusza nabywców do zakupu stałej ilości niezależnie od dochodu",
+          "Produkty chronione patentem zawsze mają rosnący koszt krańcowy równy cenie rynkowej",
+          "Koszty stałe badań bezpośrednio podnoszą koszt krańcowy każdej wytworzonej tabletki"
+        ],
+        correct: 0,
+        exp_en: "Patents block direct imitation and keep demand relatively inelastic, allowing a wide gap between P<sub>M</sub> and MC.",
+        exp_pl: "Patent blokuje bezpośrednie naśladownictwo i utrzymuje niską elastyczność popytu, co pozwala na wysoką marżę ponad MC."
+      },
+      {
+        topic_en: "Natural monopoly",
+        topic_pl: "Monopol naturalny",
+        q_en: "Why does setting P = MC in a municipal water network (high fixed cost, low constant MC) create a financial problem for the utility?",
+        q_pl: "Dlaczego narzucenie ceny P = MC w miejskiej sieci wodociągowej (wysoki koszt stały, niski stały MC) tworzy problem finansowy dla przedsiębiorstwa?",
+        options_en: [
+          "Because average total cost (ATC) lies above MC, so price below ATC causes an economic loss",
+          "Because marginal revenue exceeds price when fixed costs are large",
+          "Because consumers refuse to buy water at prices below the monopoly level",
+          "Because constant MC implies zero variable costs at every output level"
+        ],
+        options_pl: [
+          "Ponieważ koszt przeciętny (ATC) leży powyżej MC, więc cena niższa od ATC powoduje stratę ekonomiczną",
+          "Ponieważ utarg krańcowy przewyższa cenę, gdy koszty stałe są duże",
+          "Ponieważ konsumenci rezygnują z zakupu wody przy cenie niższej od monopolowej",
+          "Ponieważ stały MC oznacza zerowe koszty zmienne dla każdej wielkości produkcji"
+        ],
+        correct: 0,
+        exp_en: "With constant MC and positive FC, ATC = MC + FC / Q is always strictly above MC. Pricing at P = MC leaves fixed costs uncovered.",
+        exp_pl: "Przy stałym MC i dodatnim FC koszt przeciętny ATC = MC + FC / Q jest zawsze wyższy od MC. Cena P = MC nie pokrywa kosztów stałych."
+      },
+      {
+        topic_en: "No supply curve",
+        topic_pl: "Brak krzywej podaży",
+        q_en: "Why does a profit-maximizing monopolist not have a classical supply curve?",
+        q_pl: "Dlaczego monopolista maksymalizujący zysk nie ma klasycznej krzywej podaży?",
+        options_en: [
+          "There is no unique mapping from price to quantity – the same price can match different quantities as demand rotates",
+          "A monopolist ignores marginal cost when deciding how much to produce",
+          "A monopolist can only sell one fixed quantity determined by its fixed cost",
+          "Marginal revenue is always horizontal in monopoly markets"
+        ],
+        options_pl: [
+          "Nie istnieje jednoznaczna zależność między ceną a ilością – ta sama cena może odpowiadać różnym wolumenom przy zmianie kształtu popytu",
+          "Monopolista pomija koszt krańcowy przy wyborze wielkości produkcji",
+          "Monopolista może sprzedawać tylko jedną stałą ilość wyznaczoną przez koszt stały",
+          "Utarg krańcowy w monopolu jest zawsze linią poziomą"
+        ],
+        correct: 0,
+        exp_en: "A supply curve requires a price-taking firm reacting to an exogenous price. A monopolist picks price and quantity jointly using demand elasticity.",
+        exp_pl: "Krzywa podaży wymaga cenobiorcy reagującego na cenę zewnętrzną. Monopolista wybiera cenę i ilość łącznie na podstawie elastyczności popytu."
+      },
+      {
+        topic_en: "Elasticity condition",
+        topic_pl: "Warunek elastyczności",
+        q_en: "At the profit-maximizing output of an unregulated monopolist with positive marginal cost (MC &gt; 0), what must be true about price elasticity of demand |&varepsilon;<sub>D</sub>|?",
+        q_pl: "Co musi zachodzić dla cenowej elastyczności popytu |&varepsilon;<sub>D</sub>| w optimum nieuregulowanego monopolisty o dodatnim koszcie krańcowym (MC &gt; 0)?",
+        options_en: [
+          "|&varepsilon;<sub>D</sub>| &gt; 1 (the firm always operates in the elastic portion of demand)",
+          "|&varepsilon;<sub>D</sub>| &lt; 1 (the firm operates where demand is inelastic)",
+          "|&varepsilon;<sub>D</sub>| = 1 (the firm always maximizes total revenue)",
+          "|&varepsilon;<sub>D</sub>| = 0 (demand must be perfectly inelastic)"
+        ],
+        options_pl: [
+          "|&varepsilon;<sub>D</sub>| &gt; 1 (firma zawsze działa w elastycznej części krzywej popytu)",
+          "|&varepsilon;<sub>D</sub>| &lt; 1 (firma działa tam, gdzie popyt jest nieelastyczny)",
+          "|&varepsilon;<sub>D</sub>| = 1 (firma zawsze maksymalizuje utarg całkowity)",
+          "|&varepsilon;<sub>D</sub>| = 0 (popyt musi być doskonale nieelastyczny)"
+        ],
+        correct: 0,
+        exp_en: "Since MR = P(1 – 1 / |&varepsilon;<sub>D</sub>|) = MC &gt; 0, we must have 1 – 1 / |&varepsilon;<sub>D</sub>| &gt; 0, which guarantees |&varepsilon;<sub>D</sub>| &gt; 1.",
+        exp_pl: "Ponieważ MR = P(1 – 1 / |&varepsilon;<sub>D</sub>|) = MC &gt; 0, musi zachodzić 1 – 1 / |&varepsilon;<sub>D</sub>| &gt; 0, co oznacza |&varepsilon;<sub>D</sub>| &gt; 1."
+      },
+      {
+        topic_en: "Lerner index",
+        topic_pl: "Indeks Lernera",
+        q_en: "An exclusive software vendor charges P = 120 per license while its marginal cost is MC = 30. What are its Lerner index (L) and equilibrium elasticity (|&varepsilon;<sub>D</sub>|)?",
+        q_pl: "Wyłączny dostawca oprogramowania pobiera cenę P = 120 za licencję przy koszcie krańcowym MC = 30. Ile wynoszą jego indeks Lernera (L) oraz elastyczność w optimum (|&varepsilon;<sub>D</sub>|)?",
+        options_en: [
+          "L = 0.75 and |&varepsilon;<sub>D</sub>| = 1.33",
+          "L = 0.25 and |&varepsilon;<sub>D</sub>| = 4.00",
+          "L = 3.00 and |&varepsilon;<sub>D</sub>| = 0.33",
+          "L = 0.90 and |&varepsilon;<sub>D</sub>| = 1.11"
+        ],
+        options_pl: [
+          "L = 0.75 oraz |&varepsilon;<sub>D</sub>| = 1.33",
+          "L = 0.25 oraz |&varepsilon;<sub>D</sub>| = 4.00",
+          "L = 3.00 oraz |&varepsilon;<sub>D</sub>| = 0.33",
+          "L = 0.90 oraz |&varepsilon;<sub>D</sub>| = 1.11"
+        ],
+        correct: 0,
+        exp_en: "L = (120 – 30) / 120 = 90 / 120 = 0.75. By the inverse-elasticity rule, |&varepsilon;<sub>D</sub>| = 1 / 0.75 = 4 / 3 ≈ 1.33.",
+        exp_pl: "L = (120 – 30) / 120 = 90 / 120 = 0.75. Z reguły odwrotności elastyczności mamy |&varepsilon;<sub>D</sub>| = 1 / 0.75 = 4 / 3 ≈ 1.33."
+      },
+      {
+        topic_en: "Marginal revenue",
+        topic_pl: "Utarg krańcowy",
+        q_en: "Why does the marginal revenue (MR) curve of a single-price monopolist lie below the demand curve?",
+        q_pl: "Dlaczego krzywa utargu krańcowego (MR) monopolisty stosującego jednolitą cenę leży poniżej krzywej popytu?",
+        options_en: [
+          "Selling an extra unit requires lowering the price on all previously sold units (negative price effect)",
+          "Fixed costs subtract directly from revenue on every additional unit",
+          "Buyers receive a tax refund whenever output expands",
+          "Marginal cost always rises faster than market demand"
+        ],
+        options_pl: [
+          "Sprzedaż dodatkowej sztuki wymaga obniżki ceny dla wszystkich wcześniejszych sztuk (ujemny efekt ceny)",
+          "Koszty stałe bezpośrednio zmniejszają utarg z każdej dodatkowej sztuki",
+          "Kupujący otrzymują zwrot podatku przy każdym wzroście produkcji",
+          "Koszt krańcowy zawsze rośnie szybciej niż popyt rynkowy"
+        ],
+        correct: 0,
+        exp_en: "Extra sales add the new price (volume effect) but cut revenue on infra-marginal units (price effect), so MR &lt; P.",
+        exp_pl: "Dodatkowa sprzedaż przynosi nową cenę (efekt wolumenu), ale obniża przychód z wcześniejszych sztuk (efekt ceny), więc MR &lt; P."
+      },
+      {
+        topic_en: "Price ceiling in monopoly",
+        topic_pl: "Cena maksymalna w monopolu",
+        q_en: "A regulator sets a binding price ceiling P<sub>max</sub> on a monopoly strictly between P<sub>C</sub> and P<sub>M</sub>. How does output change compared with the unregulated monopoly?",
+        q_pl: "Regulator wprowadza na monopol wiążącą cenę maksymalną P<sub>max</sub> ściśle między P<sub>C</sub> a P<sub>M</sub>. Jak zmienia się produkcja względem nieuregulowanego monopolu?",
+        options_en: [
+          "Output increases and deadweight loss decreases without creating a shortage",
+          "Output falls immediately and creates long queues",
+          "Output stays unchanged while deadweight loss doubles",
+          "Output jumps above Q<sub>C</sub> and marginal cost exceeds price"
+        ],
+        options_pl: [
+          "Produkcja rośnie, a zbędna strata społeczna maleje bez powstawania niedoboru",
+          "Produkcja od razu spada i pojawiają się długie kolejki",
+          "Produkcja nie ulega zmianie, a strata społeczna podwaja się",
+          "Produkcja rośnie powyżej Q<sub>C</sub>, a koszt krańcowy przekracza cenę"
+        ],
+        correct: 0,
+        exp_en: "The cap flattens MR at P<sub>max</sub> up to Q<sub>D</sub>(P<sub>max</sub>). Since P<sub>max</sub> ≥ MC along that range, the firm expands output to meet demand.",
+        exp_pl: "Limit spłaszcza MR na poziomie P<sub>max</sub> aż do Q<sub>D</sub>(P<sub>max</sub>). Ponieważ P<sub>max</sub> ≥ MC w tym przedziale, firma zwiększa produkcję do poziomu popytu."
+      },
+      {
+        topic_en: "Excessive price cap",
+        topic_pl: "Zbyt niski limit ceny",
+        q_en: "What happens if a regulator sets a price ceiling P<sub>max</sub> below the competitive price P<sub>C</sub> (where P = MC)?",
+        q_pl: "Co dzieje się, gdy regulator ustali cenę maksymalną P<sub>max</sub> poniżej ceny konkurencyjnej P<sub>C</sub> (gdzie P = MC)?",
+        options_en: [
+          "Quantity demanded exceeds what the firm is willing to supply, creating a market shortage and DWL",
+          "Deadweight loss stays at zero because buyers pay a lower price",
+          "The monopolist produces Q<sub>C</sub> anyway to maximize market share",
+          "Producer surplus reaches its maximum possible value"
+        ],
+        options_pl: [
+          "Popyt przewyższa ilość, którą firma chce dostarczyć – powstaje niedobór rynkowy i strata DWL",
+          "Strata społeczna pozostaje zerowa, ponieważ konsumenci płacą niższą cenę",
+          "Monopolista i tak produkuje Q<sub>C</sub>, aby utrzymać udział w rynku",
+          "Nadwyżka producenta osiąga najwyższą możliwą wartość"
+        ],
+        correct: 0,
+        exp_en: "Below P<sub>C</sub>, marginal cost exceeds P<sub>max</sub> before demand is satisfied, so the firm restricts supply to P<sub>max</sub> = MC(Q<sub>S</sub>) and a shortage appears.",
+        exp_pl: "Poniżej P<sub>C</sub> koszt krańcowy przekracza P<sub>max</sub> przed zaspokojeniem popytu, więc firma ogranicza podaż do P<sub>max</sub> = MC(Q<sub>S</sub>) i pojawia się niedobór."
+      },
+      {
+        topic_en: "Unit tax pass-through",
+        topic_pl: "Przerzucanie podatku jednostkowego",
+        q_en: "A monopolist with linear demand P(Q) = a – bQ and constant marginal cost (d = 0) faces a new unit tax t = 10. By how much does the equilibrium monopoly price rise?",
+        q_pl: "Monopolista o liniowym popycie P(Q) = a – bQ i stałym koszcie krańcowym (d = 0) zostaje objęty podatkiem jednostkowym t = 10. O ile wzrośnie cena równowagi monopolu?",
+        options_en: [
+          "By 5 (50% pass-through)",
+          "By 10 (100% pass-through)",
+          "By 0 (the monopolist absorbs the entire tax)",
+          "By 15 (150% over-shifting)"
+        ],
+        options_pl: [
+          "O 5 (przerzucenie 50%)",
+          "O 10 (przerzucenie 100%)",
+          "O 0 (monopolista pokrywa cały podatek)",
+          "O 15 (nadmierne przerzucenie 150%)"
+        ],
+        correct: 0,
+        exp_en: "With linear demand and constant MC, ΔP / Δt = b / (2b + 0) = 0.5, so price increases by exactly half of the unit tax.",
+        exp_pl: "Przy liniowym popycie i stałym MC przerzucenie wynosi ΔP / Δt = b / (2b + 0) = 0.5, więc cena rośnie dokładnie o połowę podatku."
+      },
+      {
+        topic_en: "Deadweight loss",
+        topic_pl: "Zbędna strata społeczna",
+        q_en: "What economic inefficiency does deadweight loss (DWL) in a monopoly represent?",
+        q_pl: "Jaką nieefektywność ekonomiczną mierzy zbędna strata społeczna (DWL) w monopolu?",
+        options_en: [
+          "Foregone gains from trade for units where buyers' willingness to pay exceeds marginal cost, yet the units are not produced",
+          "The transfer of surplus from consumers to the monopolist in the form of profit",
+          "Total fixed costs paid to build factories and infrastructure",
+          "Tax revenue collected by the government from the monopolist"
+        ],
+        options_pl: [
+          "Utracone korzyści z wymiany dla sztuk, których wartość dla nabywców przewyższa koszt krańcowy, ale które nie powstają",
+          "Transfer nadwyżki od konsumentów do monopolisty w formie zysku",
+          "Całkowite koszty stałe poniesione na budowę fabryk i infrastruktury",
+          "Wpływy podatkowe zebrane przez budżet państwa od monopolisty"
+        ],
+        correct: 0,
+        exp_en: "Higher monopoly profit on sold units is a transfer from CS to PS. True DWL comes strictly from the lost output between Q<sub>M</sub> and Q<sub>C</sub>.",
+        exp_pl: "Wyższy zysk na sprzedanych sztukach to transfer z CS do PS. Właściwe DWL wynika wyłącznie z utraconej produkcji między Q<sub>M</sub> a Q<sub>C</sub>."
+      },
+      {
+        topic_en: "Second-best regulation",
+        topic_pl: "Regulacja drugiego najlepszego wyboru",
+        q_en: "Why do energy and water regulators often rely on average-cost pricing (P = ATC) instead of P = MC when regulating natural monopolies without public subsidies?",
+        q_pl: "Dlaczego regulatorzy rynku energii i wody (np. URE) często stosują cenę równą kosztowi przeciętnemu (P = ATC) zamiast P = MC, gdy brakuje dotacji publicznych?",
+        options_en: [
+          "It lets the utility break even (&pi; = 0) while still cutting most of the monopoly deadweight loss",
+          "It eliminates deadweight loss completely and maximizes producer profit",
+          "It guarantees that price stays higher than the unregulated monopoly price",
+          "It removes fixed costs from the firm's accounting balance sheet"
+        ],
+        options_pl: [
+          "Pozwala firmie wyjść na zero (&pi; = 0), jednocześnie likwidując większą część straty społecznej monopolu",
+          "Całkowicie usuwa stratę społeczną i maksymalizuje zysk producenta",
+          "Gwarantuje, że cena pozostanie wyższa od nieuregulowanej ceny monopolowej",
+          "Usuwa koszty stałe z bilansu przedsiębiorstwa"
+        ],
+        correct: 0,
+        exp_en: "Setting P = ATC is the second-best solution: the firm covers total costs without subsidies while output expands far closer to Q<sub>C</sub>.",
+        exp_pl: "Ustalenie P = ATC to rozwiązanie drugiego najlepszego wyboru: firma pokrywa koszty całkowite bez dopłat, a produkcja zbliża się mocno do Q<sub>C</sub>."
+      },
+      {
+        topic_en: "Fixed cost shock",
+        topic_pl: "Szok kosztu stałego",
+        q_en: "Suppose a profitable monopolist faces an unexpected annual lump-sum license fee (an increase in FC that does not affect MC). Assuming the firm stays open, how do short-run P<sub>M</sub> and Q<sub>M</sub> change?",
+        q_pl: "Załóż, że zyskowny monopolista musi zapłacić nową roczną opłatę koncesyjną ryczałtową (wzrost FC bez zmiany MC). Jeśli firma nadal działa, jak zmienią się w krótkim okresie P<sub>M</sub> i Q<sub>M</sub>?",
+        options_en: [
+          "Both P<sub>M</sub> and Q<sub>M</sub> remain unchanged, while economic profit falls by the fee",
+          "The monopolist raises P<sub>M</sub> and cuts Q<sub>M</sub> to pass the fixed fee onto buyers",
+          "The monopolist expands Q<sub>M</sub> to spread the higher fixed cost across more units",
+          "The Lerner index increases because average total cost is higher"
+        ],
+        options_pl: [
+          "Zarówno P<sub>M</sub>, jak i Q<sub>M</sub> pozostają bez zmian, a zysk ekonomiczny spada o kwotę opłaty",
+          "Monopolista podnosi P<sub>M</sub> i zmniejsza Q<sub>M</sub>, aby przerzucić opłatę stałą na klientów",
+          "Monopolista zwiększa Q<sub>M</sub>, aby rozłożyć wyższy koszt stały na więcej sztuk",
+          "Indeks Lernera rośnie, ponieważ wyższy jest koszt przeciętny całkowity"
+        ],
+        correct: 0,
+        exp_en: "A lump-sum fee changes FC but leaves MR and MC untouched. The intersection MR = MC – and therefore P<sub>M</sub> and Q<sub>M</sub> – stays identical.",
+        exp_pl: "Opłata ryczałtowa zmienia FC, lecz nie wpływa na MR ani MC. Punkt przecięcia MR = MC – a zatem P<sub>M</sub> i Q<sub>M</sub> – pozostaje taki sam."
+      }
+    ];
+
+    const quizSession = {
+      currentIdx: 0,
+      score: 0,
+      finished: false,
+      optionOrders: [],
+      selectedOrig: []
+    };
+
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function switchTaskSubtab(sub) {
+      activeTaskSubtab = sub;
+      ['t1', 't2', 't3'].forEach(id => {
+        const panel = document.getElementById('task-panel-' + id);
+        const btn = document.getElementById('task-subbtn-' + id);
+        if (!panel || !btn) return;
+        if (id === sub) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+      renderActiveTask();
+    }
+
+    function renderActiveTask() {
+      renderTask1();
+      renderTask2();
+      renderTask3();
+      renderMath();
+    }
+
+    function selectT1Case(idx) {
+      t1State.activeIdx = idx;
+      renderTask1();
+    }
+
+    function chooseT1Option(optIdx) {
+      const i = t1State.activeIdx;
+      if (t1State.revealed[i]) return;
+      t1State.selected[i] = optIdx;
+      renderTask1();
+    }
+
+    function confirmT1Prediction() {
+      const i = t1State.activeIdx;
+      if (t1State.selected[i] === null) return;
+      t1State.revealed[i] = true;
+      renderTask1();
+    }
+
+    function resetT1Case() {
+      const i = t1State.activeIdx;
+      t1State.selected[i] = null;
+      t1State.revealed[i] = false;
+      renderTask1();
+    }
+
+    function renderTask1() {
+      const en = currentLang === 'en';
+      const idx = t1State.activeIdx;
+      const item = t1Cases[idx];
+
+      const solvedCount = t1Cases.reduce((acc, c, i) => acc + (t1State.revealed[i] && t1State.selected[i] === c.correct ? 1 : 0), 0);
+      const scoreEl = document.getElementById('t1-score-val');
+      if (scoreEl) scoreEl.textContent = `${solvedCount} / ${t1Cases.length}`;
+
+      const selWrap = document.getElementById('t1-case-selector');
+      if (!selWrap) return;
+      selWrap.innerHTML = t1Cases.map((c, i) => {
+        const isDoneRight = t1State.revealed[i] && t1State.selected[i] === c.correct;
+        const isDoneWrong = t1State.revealed[i] && t1State.selected[i] !== c.correct;
+        const statusDot = isDoneRight
+          ? '<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>'
+          : (isDoneWrong ? '<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>' : '<span class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>');
+        const cls = i === idx
+          ? 'px-3 py-2 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-900 font-bold text-xs flex items-center justify-between gap-2 text-left transition'
+          : 'px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-between gap-2 text-left transition';
+        return `<button type="button" onclick="selectT1Case(${i})" class="${cls}"><span>${en ? c.tab_en : c.tab_pl}</span>${statusDot}</button>`;
+      }).join('');
+
+      document.getElementById('t1-case-badge').textContent = en ? item.badge_en : item.badge_pl;
+      document.getElementById('t1-case-params').innerHTML = item.params;
+      document.getElementById('t1-case-heading').textContent = en ? item.heading_en : item.heading_pl;
+      document.getElementById('t1-case-story').innerHTML = en ? item.story_en : item.story_pl;
+
+      const opts = en ? item.options_en : item.options_pl;
+      const chosen = t1State.selected[idx];
+      const isRev = t1State.revealed[idx];
+
+      document.getElementById('t1-options-wrap').innerHTML = opts.map((txt, oi) => {
+        let cls = 'w-full p-3 rounded-xl border text-left text-xs leading-relaxed transition ';
+        if (!isRev) {
+          cls += chosen === oi
+            ? 'border-brand-600 bg-brand-50 text-brand-950 font-semibold'
+            : 'border-slate-200 bg-white hover:border-brand-300 text-slate-700';
+        } else if (oi === item.correct) {
+          cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+        } else if (oi === chosen) {
+          cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+        } else {
+          cls += 'border-slate-200 bg-slate-50 text-slate-400';
+        }
+        return `<button type="button" onclick="chooseT1Option(${oi})" class="${cls}">${txt}</button>`;
+      }).join('');
+
+      const confirmBtn = document.getElementById('t1-confirm-btn');
+      confirmBtn.disabled = chosen === null || isRev;
+
+      const lockedBox = document.getElementById('t1-locked-box');
+      const resBox = document.getElementById('t1-result-box');
+
+      if (!isRev) {
+        lockedBox.classList.remove('hidden');
+        resBox.classList.add('hidden');
+      } else {
+        lockedBox.classList.add('hidden');
+        resBox.classList.remove('hidden');
+        const right = chosen === item.correct;
+        resBox.className = right
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3'
+          : 'p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-3';
+
+        const banner = document.getElementById('t1-verdict-banner');
+        banner.className = right
+          ? 'text-xs font-bold px-3 py-2 rounded-lg bg-emerald-100 text-emerald-900'
+          : 'text-xs font-bold px-3 py-2 rounded-lg bg-amber-100 text-amber-950';
+        banner.textContent = right
+          ? (en ? 'Correct prediction – your intuition matches the model.' : 'Trafna predykcja – Twoja intuicja zgadza się z modelem.')
+          : (en ? 'Not quite – compare your prediction with the exact numbers below.' : 'Nie do końca – porównaj swoją prognozę z dokładnymi obliczeniami poniżej.');
+
+        const hMetric = en ? 'Metric' : 'Wskaźnik';
+        const hBefore = en ? 'Before' : 'Przed';
+        const hAfter = en ? 'After' : 'Po';
+        const hDelta = en ? 'Change' : 'Zmiana';
+        document.getElementById('t1-table-wrap').innerHTML = `
+          <table class="w-full text-left border-collapse text-xs bg-white rounded-lg overflow-hidden border border-slate-200">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600">
+                <th class="py-1.5 px-2.5 font-semibold">${hMetric}</th>
+                <th class="py-1.5 px-2.5 font-semibold">${hBefore}</th>
+                <th class="py-1.5 px-2.5 font-semibold">${hAfter}</th>
+                <th class="py-1.5 px-2.5 font-semibold">${hDelta}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-mono text-slate-800">
+              ${item.rows.map(r => `<tr><td class="py-1.5 px-2.5 font-sans font-semibold">${r.lbl}</td><td class="py-1.5 px-2.5">${r.before}</td><td class="py-1.5 px-2.5 font-bold">${r.after}</td><td class="py-1.5 px-2.5 text-brand-800">${r.delta}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+        document.getElementById('t1-explanation').innerHTML = en ? item.exp_en : item.exp_pl;
+      }
+    }
+
+    function selectT2Mission(idx) {
+      t2State.missionIdx = idx;
+      const cfg = t2Missions[idx];
+      t2State.tool = cfg.defaultTool;
+      t2State.pMax = cfg.defaultPMax;
+      t2State.tax = cfg.defaultTax;
+      renderTask2();
+    }
+
+    function resetT2Mission() {
+      selectT2Mission(t2State.missionIdx);
+    }
+
+    function setT2Tool(tool) {
+      t2State.tool = tool;
+      renderTask2();
+    }
+
+    function onT2SliderChange() {
+      t2State.pMax = parseFloat(document.getElementById('t2-slider-pmax').value);
+      t2State.tax = parseFloat(document.getElementById('t2-slider-tax').value);
+      renderTask2();
+    }
+
+    function renderT2SVG(s, m) {
+      const svg = document.getElementById('t2-svg');
+      if (!svg) return;
+      const W = 640;
+      const H = 380;
+      const padL = 52;
+      const padR = 24;
+      const padT = 24;
+      const padB = 44;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const qMax = niceCeiling(Math.max((s.a / s.b) * 1.05, m.qC * 1.15), 20);
+      const pMaxAxis = niceCeiling(s.a * 1.1, 20);
+      const sx = q => padL + (q / qMax) * plotW;
+      const sy = p => padT + plotH - (p / pMaxAxis) * plotH;
+
+      const parts = [];
+      parts.push(`<defs><clipPath id="t2-clip"><rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}"/></clipPath></defs>`);
+      parts.push(`<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff"/>`);
+
+      for (let q = 0; q <= qMax + 0.01; q += 20) {
+        const x = sx(q);
+        parts.push(`<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="#f1f5f9" stroke-width="1"/>`);
+        parts.push(`<text x="${x}" y="${padT + plotH + 16}" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter, sans-serif">${Math.round(q)}</text>`);
+      }
+      for (let p = 0; p <= pMaxAxis + 0.01; p += 20) {
+        const y = sy(p);
+        parts.push(`<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="#f1f5f9" stroke-width="1"/>`);
+        parts.push(`<text x="${padL - 8}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="#64748b" font-family="Inter, sans-serif">${Math.round(p)}</text>`);
+      }
+
+      if (m.q > 0.05) {
+        const pDemandAtQ = s.a - s.b * m.q;
+        const csPoly = s.regMode === 'ceiling' && m.ceilingRegime === 'binding_shortage'
+          ? `${sx(0)},${sy(s.a)} ${sx(m.q)},${sy(pDemandAtQ)} ${sx(m.q)},${sy(m.p)} ${sx(0)},${sy(m.p)}`
+          : `${sx(0)},${sy(s.a)} ${sx(m.q)},${sy(m.p)} ${sx(0)},${sy(m.p)}`;
+        parts.push(`<polygon points="${csPoly}" fill="#06b6d4" fill-opacity="0.18" stroke="#0891b2" stroke-opacity="0.45" stroke-width="1" clip-path="url(#t2-clip)"/>`);
+
+        const psTop = s.regMode === 'tax' ? (m.p - s.tax) : m.p;
+        const psPoly = `${sx(0)},${sy(psTop)} ${sx(m.q)},${sy(psTop)} ${sx(m.q)},${sy(m.mc)} ${sx(0)},${sy(s.c)}`;
+        parts.push(`<polygon points="${psPoly}" fill="#10b981" fill-opacity="0.18" stroke="#059669" stroke-opacity="0.45" stroke-width="1" clip-path="url(#t2-clip)"/>`);
+
+        if (s.regMode === 'tax' && s.tax > 0) {
+          const taxPoly = `${sx(0)},${sy(m.p)} ${sx(m.q)},${sy(m.p)} ${sx(m.q)},${sy(m.p - s.tax)} ${sx(0)},${sy(m.p - s.tax)}`;
+          parts.push(`<polygon points="${taxPoly}" fill="#9333ea" fill-opacity="0.2" stroke="#7e22ce" stroke-opacity="0.55" stroke-width="1" clip-path="url(#t2-clip)"/>`);
+        }
+
+        if (m.qC > m.q + 0.05) {
+          const dwlPoly = `${sx(m.q)},${sy(pDemandAtQ)} ${sx(m.qC)},${sy(m.pC)} ${sx(m.q)},${sy(m.mc)}`;
+          parts.push(`<polygon points="${dwlPoly}" fill="#e11d48" fill-opacity="0.22" stroke="#be123c" stroke-opacity="0.55" stroke-width="1" clip-path="url(#t2-clip)"/>`);
+        }
+      }
+
+      parts.push(`<g clip-path="url(#t2-clip)">`);
+      const qInt = s.a / s.b;
+      parts.push(`<line x1="${sx(0)}" y1="${sy(s.a)}" x2="${sx(Math.min(qMax, qInt))}" y2="${sy(Math.max(0, s.a - s.b * Math.min(qMax, qInt)))}" stroke="#0e2b46" stroke-width="2.5"/>`);
+
+      const mrZeroQ = s.a / (2 * s.b);
+      if (s.regMode === 'ceiling' && s.pMax < m.pM) {
+        parts.push(`<line x1="${sx(0)}" y1="${sy(s.a)}" x2="${sx(mrZeroQ)}" y2="${sy(0)}" stroke="#00a8b5" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.55"/>`);
+        const qKink = Math.min(qMax, m.qDemandAtCap);
+        const mrAtKink = s.a - 2 * s.b * qKink;
+        parts.push(`<polyline points="${sx(0)},${sy(s.pMax)} ${sx(qKink)},${sy(s.pMax)} ${sx(qKink)},${sy(Math.max(0, mrAtKink))}" fill="none" stroke="#00a8b5" stroke-width="2.5"/>`);
+      } else {
+        parts.push(`<line x1="${sx(0)}" y1="${sy(s.a)}" x2="${sx(mrZeroQ)}" y2="${sy(0)}" stroke="#00a8b5" stroke-width="2.2"/>`);
+      }
+
+      if (s.regMode === 'tax' && s.tax > 0) {
+        parts.push(`<line x1="${sx(0)}" y1="${sy(s.c)}" x2="${sx(qMax)}" y2="${sy(s.c + s.d * qMax)}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" stroke-opacity="0.65"/>`);
+        parts.push(`<line x1="${sx(0)}" y1="${sy(s.c + s.tax)}" x2="${sx(qMax)}" y2="${sy(s.c + s.tax + s.d * qMax)}" stroke="#9333ea" stroke-width="2.5"/>`);
+      } else {
+        parts.push(`<line x1="${sx(0)}" y1="${sy(s.c)}" x2="${sx(qMax)}" y2="${sy(s.c + s.d * qMax)}" stroke="#dc2626" stroke-width="2.4"/>`);
+      }
+
+      const atcPts = [];
+      const extraTax = s.regMode === 'tax' ? s.tax : 0;
+      for (let i = 1; i <= 100; i++) {
+        const qVal = (qMax * i) / 100;
+        const atcVal = s.fc / qVal + s.c + extraTax + 0.5 * s.d * qVal;
+        if (atcVal <= pMaxAxis * 1.15) {
+          atcPts.push(`${sx(qVal).toFixed(1)},${sy(atcVal).toFixed(1)}`);
+        }
+      }
+      if (atcPts.length > 1) {
+        parts.push(`<polyline points="${atcPts.join(' ')}" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4"/>`);
+      }
+
+      if (s.regMode === 'ceiling') {
+        parts.push(`<line x1="${sx(0)}" y1="${sy(s.pMax)}" x2="${sx(qMax)}" y2="${sy(s.pMax)}" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 4"/>`);
+      }
+      parts.push(`</g>`);
+
+      parts.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.5"/>`);
+      parts.push(`<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.5"/>`);
+
+      parts.push(`<circle cx="${sx(m.qC)}" cy="${sy(m.pC)}" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.6"/>`);
+      if (m.q > 0) {
+        parts.push(`<line x1="${sx(m.q)}" y1="${sy(m.p)}" x2="${sx(m.q)}" y2="${sy(0)}" stroke="#0e2b46" stroke-width="1.3" stroke-dasharray="3 3"/>`);
+        parts.push(`<line x1="${sx(0)}" y1="${sy(m.p)}" x2="${sx(m.q)}" y2="${sy(m.p)}" stroke="#0e2b46" stroke-width="1.3" stroke-dasharray="3 3"/>`);
+        parts.push(`<circle cx="${sx(m.q)}" cy="${sy(m.p)}" r="5" fill="#0e2b46" stroke="#ffffff" stroke-width="2"/>`);
+        if (isFinite(m.atc) && m.atc <= pMaxAxis) {
+          const atcColor = m.profit < 0 ? '#e11d48' : '#d97706';
+          parts.push(`<circle cx="${sx(m.q)}" cy="${sy(m.atc)}" r="4" fill="${atcColor}" stroke="#ffffff" stroke-width="1.6"/>`);
+        }
+      }
+
+      const axisP = currentLang === 'en' ? 'Price (P)' : 'Cena (P)';
+      const axisQ = currentLang === 'en' ? 'Quantity (Q)' : 'Ilość (Q)';
+      parts.push(`<text x="${padL + 4}" y="${padT - 8}" font-size="11" font-weight="700" fill="#0e2b46" font-family="Inter, sans-serif">${axisP}</text>`);
+      parts.push(`<text x="${padL + plotW}" y="${padT + plotH + 33}" text-anchor="end" font-size="11" font-weight="700" fill="#0e2b46" font-family="Inter, sans-serif">${axisQ}</text>`);
+
+      parts.push(`<text x="${sx(qInt * 0.88) + 4}" y="${sy(s.a * 0.12) - 4}" font-size="11.5" font-weight="800" fill="#0e2b46" font-family="Inter, sans-serif">D</text>`);
+      parts.push(`<text x="${sx(mrZeroQ * 0.82) - 4}" y="${sy(s.a * 0.18) + 12}" font-size="11" font-weight="800" fill="#00a8b5" font-family="Inter, sans-serif">MR</text>`);
+      parts.push(`<text x="${sx(qMax * 0.9)}" y="${sy(Math.min(pMaxAxis * 0.92, s.c + s.d * qMax * 0.9)) - 6}" font-size="11" font-weight="800" fill="#dc2626" font-family="Inter, sans-serif">MC</text>`);
+
+      const atcEndQ = qMax * 0.84;
+      const atcEndP = s.fc / atcEndQ + s.c + extraTax + 0.5 * s.d * atcEndQ;
+      if (atcEndP < pMaxAxis * 0.94) {
+        parts.push(`<text x="${sx(atcEndQ) + 3}" y="${sy(atcEndP) - 6}" font-size="10.5" font-weight="700" fill="#d97706" font-family="Inter, sans-serif">ATC</text>`);
+      }
+      if (s.regMode === 'ceiling') {
+        parts.push(`<text x="${padL + plotW - 6}" y="${sy(s.pMax) - 6}" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb" font-family="Inter, sans-serif">P<tspan baseline-shift="sub" font-size="8">max</tspan> = ${fmt(s.pMax, 0)}</text>`);
+      }
+      if (s.regMode === 'tax' && s.tax > 0) {
+        const mctY = Math.min(pMaxAxis * 0.92, s.c + s.tax + s.d * qMax * 0.82);
+        parts.push(`<text x="${sx(qMax * 0.82)}" y="${sy(mctY) - 6}" font-size="10.5" font-weight="800" fill="#9333ea" font-family="Inter, sans-serif">MC<tspan baseline-shift="sub" font-size="8">t</tspan></text>`);
+      }
+      parts.push(`<text x="${sx(m.qC) + 6}" y="${sy(m.pC) - 6}" font-size="10.5" font-weight="700" fill="#15803d" font-family="Inter, sans-serif">E<tspan baseline-shift="sub" font-size="8">C</tspan></text>`);
+      if (m.q > 0) {
+        const subLbl = s.regMode === 'none' ? 'M' : (s.regMode === 'tax' ? 't' : 'reg');
+        parts.push(`<text x="${sx(m.q) + 7}" y="${sy(m.p) - 7}" font-size="11" font-weight="800" fill="#0e2b46" font-family="Inter, sans-serif">E<tspan baseline-shift="sub" font-size="8">${subLbl}</tspan></text>`);
+      }
+
+      svg.innerHTML = parts.join('');
+    }
+
+    function renderTask2() {
+      const en = currentLang === 'en';
+      const cfg = t2Missions[t2State.missionIdx];
+
+      [0, 1].forEach(i => {
+        const b = document.getElementById('t2-mission-btn-' + i);
+        if (!b) return;
+        b.className = i === t2State.missionIdx
+          ? 'px-3 py-1.5 rounded-lg bg-white text-brand-900 shadow-sm transition'
+          : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      });
+
+      document.getElementById('t2-mission-brief').innerHTML = en ? cfg.brief_en : cfg.brief_pl;
+
+      ['none', 'ceiling', 'tax'].forEach(t => {
+        const b = document.getElementById('t2-tool-' + t);
+        if (!b) return;
+        b.className = t === t2State.tool
+          ? 'px-2 py-1.5 rounded-lg bg-brand-50 text-brand-900 font-bold transition'
+          : 'px-2 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      });
+
+      document.getElementById('t2-ctrl-ceiling').classList.toggle('hidden', t2State.tool !== 'ceiling');
+      document.getElementById('t2-ctrl-tax').classList.toggle('hidden', t2State.tool !== 'tax');
+      document.getElementById('t2-slider-pmax').value = t2State.pMax;
+      document.getElementById('t2-slider-tax').value = t2State.tax;
+      document.getElementById('t2-val-pmax').textContent = fmt(t2State.pMax, 0);
+      document.getElementById('t2-val-tax').textContent = fmt(t2State.tax, 0);
+
+      const simState = {
+        a: cfg.a, b: cfg.b, c: cfg.c, d: cfg.d, fc: cfg.fc,
+        regMode: t2State.tool, pMax: t2State.pMax, tax: t2State.tax
+      };
+      const m = computeModel(simState);
+      const wMax = 0.5 * (cfg.a - cfg.c) * m.qC;
+
+      const atcAlert = document.getElementById('t2-atc-alert');
+      if (m.profit < 0) {
+        atcAlert.className = 'p-2.5 rounded-lg text-[11px] font-medium border bg-rose-50 border-rose-300 text-rose-900';
+        atcAlert.innerHTML = en
+          ? `Loss alert: P = ${fmt(m.p, 1)} lies below ATC = ${fmt(m.atc, 1)} (&pi; = ${fmt(m.profit, 1)}). Without subsidies the firm exits.`
+          : `Ryzyko straty: cena P = ${fmt(m.p, 1)} jest poniżej ATC = ${fmt(m.atc, 1)} (&pi; = ${fmt(m.profit, 1)}). Bez dopłat firma zamyka działalność.`;
+      } else if (m.shortage > 0.05) {
+        atcAlert.className = 'p-2.5 rounded-lg text-[11px] font-medium border bg-amber-50 border-amber-300 text-amber-900';
+        atcAlert.innerHTML = en
+          ? `Shortage alert: P<sub>max</sub> &lt; P<sub>C</sub> = ${fmt(m.pC, 1)} causes unmet demand of ${fmt(m.shortage, 1)} units.`
+          : `Ryzyko niedoboru: P<sub>max</sub> &lt; P<sub>C</sub> = ${fmt(m.pC, 1)} tworzy niedobór ${fmt(m.shortage, 1)} szt.`;
+      } else {
+        atcAlert.className = 'p-2.5 rounded-lg text-[11px] font-medium border bg-emerald-50 border-emerald-200 text-emerald-900';
+        atcAlert.innerHTML = en
+          ? `Viable operation: P = ${fmt(m.p, 1)} ≥ ATC = ${fmt(m.atc, 1)} and market clears with zero shortage.`
+          : `Stabilne działanie: P = ${fmt(m.p, 1)} ≥ ATC = ${fmt(m.atc, 1)} oraz pełne zaspokojenie popytu bez niedoboru.`;
+      }
+
+      const gDwl = m.dwl < cfg.dwlTarget;
+      const gProfit = m.profit >= 0;
+      const gNoShort = m.shortage < 0.05;
+      const allMet = gDwl && gProfit && gNoShort;
+
+      const goals = [
+        {
+          ok: gDwl,
+          txt: en ? `DWL below ${cfg.dwlTarget} (current: ${fmt(m.dwl, 1)})` : `DWL poniżej ${cfg.dwlTarget} (obecnie: ${fmt(m.dwl, 1)})`
+        },
+        {
+          ok: gProfit,
+          txt: en ? `Non-negative profit &pi; ≥ 0 / P ≥ ATC (current &pi;: ${fmt(m.profit, 1)})` : `Nieujemny zysk &pi; ≥ 0 / P ≥ ATC (obecnie &pi;: ${fmt(m.profit, 1)})`
+        },
+        {
+          ok: gNoShort,
+          txt: en ? `Zero market shortage (current: ${fmt(m.shortage, 1)})` : `Brak niedoboru rynkowego (obecnie: ${fmt(m.shortage, 1)})`
+        }
+      ];
+
+      document.getElementById('t2-goals-list').innerHTML = goals.map(g => `
+        <div class="flex items-center gap-2 ${g.ok ? 'text-emerald-800 font-semibold' : 'text-slate-600'}">
+          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${g.ok ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'}">${g.ok ? '✓' : '•'}</span>
+          <span>${g.txt}</span>
+        </div>
+      `).join('');
+
+      const succEl = document.getElementById('t2-success-banner');
+      if (allMet) {
+        succEl.classList.remove('hidden');
+        succEl.innerHTML = en
+          ? `Goal achieved – P<sub>max</sub> = ${fmt(t2State.pMax, 0)} cuts DWL to ${fmt(m.dwl, 1)} while keeping the operator solvent (&pi; = ${fmt(m.profit, 1)}).`
+          : `Cel osiągnięty – cena maksymalna P<sub>max</sub> = ${fmt(t2State.pMax, 0)} obniża DWL do ${fmt(m.dwl, 1)} przy zachowaniu rentowności firmy (&pi; = ${fmt(m.profit, 1)}).`;
+      } else {
+        succEl.classList.add('hidden');
+      }
+
+      document.getElementById('t2-wc-note').innerHTML = `W<sub>max</sub> = ${fmt(wMax, 0)}`;
+      const bars = [
+        { lbl: en ? 'Consumer surplus (CS)' : 'Nadwyżka konsumenta (CS)', val: m.cs, color: 'bg-cyan-500' },
+        { lbl: en ? 'Producer surplus (PS)' : 'Nadwyżka producenta (PS)', val: Math.max(0, m.ps), color: 'bg-emerald-500' },
+        { lbl: en ? 'Deadweight loss (DWL)' : 'Strata społeczna (DWL)', val: m.dwl, color: 'bg-rose-500' }
+      ];
+      if (t2State.tool === 'tax') {
+        bars.splice(2, 0, { lbl: en ? 'Tax revenue (T)' : 'Wpływy podatkowe (T)', val: m.taxRev, color: 'bg-purple-500' });
+      }
+      document.getElementById('t2-welfare-bars').innerHTML = bars.map(b => {
+        const pct = wMax > 0 ? Math.min(100, Math.max(0, (b.val / wMax) * 100)) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-700 font-medium">${b.lbl}</span>
+              <span class="font-mono font-bold text-slate-800">${fmt(b.val, 1)} (${fmt(pct, 0)}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${b.color} rounded-full transition-all duration-200" style="width:${pct.toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('t2-metrics-grid').innerHTML = [
+        { lbl: en ? 'Price / Output' : 'Cena / Ilość', val: `P = ${fmt(m.p, 1)} | Q = ${fmt(m.q, 1)}`, cls: 'text-brand-900' },
+        { lbl: en ? 'Profit (&pi;)' : 'Zysk (&pi;)', val: fmt(m.profit, 1), cls: m.profit >= 0 ? 'text-emerald-700' : 'text-rose-600' },
+        { lbl: 'ATC', val: fmt(m.atc, 1), cls: 'text-amber-700' },
+        { lbl: 'DWL', val: fmt(m.dwl, 1), cls: 'text-rose-600' }
+      ].map(k => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] text-slate-500 font-semibold">${k.lbl}</div>
+          <div class="text-sm font-display font-bold ${k.cls} mt-0.5">${k.val}</div>
+        </div>
+      `).join('');
+
+      renderT2SVG(simState, m);
+    }
+
+    function selectT3Case(idx) {
+      t3State.activeIdx = idx;
+      renderTask3();
+    }
+
+    function onT3Input(key, val) {
+      t3State.values[t3State.activeIdx][key] = val;
+    }
+
+    function toggleT3Hint() {
+      const i = t3State.activeIdx;
+      t3State.showHint[i] = !t3State.showHint[i];
+      renderTask3();
+    }
+
+    function checkT3Answers() {
+      const i = t3State.activeIdx;
+      const item = t3Cases[i];
+      const vals = t3State.values[i];
+      t3State.checked[i] = true;
+      const allRight = item.fields.every(f => {
+        const num = parseFloat(vals[f.key]);
+        return isFinite(num) && Math.abs(num - f.target) <= f.tol;
+      });
+      if (allRight) {
+        t3State.solved[i] = true;
+        t3State.revealed[i] = true;
+      }
+      renderTask3();
+      renderMath();
+    }
+
+    function revealT3Solution() {
+      const i = t3State.activeIdx;
+      t3State.revealed[i] = true;
+      renderTask3();
+      renderMath();
+    }
+
+    function renderTask3() {
+      const en = currentLang === 'en';
+      const idx = t3State.activeIdx;
+      const item = t3Cases[idx];
+
+      const solvedCount = t3State.solved.filter(Boolean).length;
+      const scoreEl = document.getElementById('t3-score-val');
+      if (scoreEl) scoreEl.textContent = `${solvedCount} / ${t3Cases.length}`;
+
+      const selWrap = document.getElementById('t3-case-selector');
+      if (!selWrap) return;
+      selWrap.innerHTML = t3Cases.map((c, i) => {
+        const dot = t3State.solved[i]
+          ? '<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>'
+          : '<span class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>';
+        const cls = i === idx
+          ? 'px-3 py-2 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-900 font-bold text-xs flex items-center justify-between gap-2 text-left transition'
+          : 'px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-between gap-2 text-left transition';
+        return `<button type="button" onclick="selectT3Case(${i})" class="${cls}"><span>${en ? c.tab_en : c.tab_pl}</span>${dot}</button>`;
+      }).join('');
+
+      document.getElementById('t3-case-heading').textContent = en ? item.heading_en : item.heading_pl;
+      document.getElementById('t3-case-desc').innerHTML = en ? item.desc_en : item.desc_pl;
+
+      document.getElementById('t3-clues-grid').innerHTML = item.clues.map(cl => `
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+          <div class="text-[11px] text-slate-500 font-semibold">${cl.lbl}</div>
+          <div class="text-sm font-mono font-bold text-brand-900">${cl.val}</div>
+        </div>
+      `).join('');
+
+      const vals = t3State.values[idx];
+      const isChecked = t3State.checked[idx];
+      document.getElementById('t3-inputs-wrap').innerHTML = item.fields.map(f => {
+        const raw = vals[f.key] !== undefined ? vals[f.key] : '';
+        const num = parseFloat(raw);
+        const isOk = isFinite(num) && Math.abs(num - f.target) <= f.tol;
+        let borderCls = 'border-slate-300 focus:border-brand-600';
+        if (isChecked) {
+          borderCls = isOk ? 'border-emerald-500 bg-emerald-50/50' : 'border-rose-400 bg-rose-50/40';
+        }
+        return `
+          <div class="space-y-1">
+            <label for="t3-in-${f.key}" class="block text-xs font-semibold text-slate-700">${en ? f.lbl_en : f.lbl_pl}</label>
+            <input id="t3-in-${f.key}" type="number" step="any" value="${raw}" placeholder="${f.ph}" oninput="onT3Input('${f.key}', this.value)" class="w-full px-3 py-2 rounded-xl border ${borderCls} text-xs font-mono text-slate-900 bg-white focus:outline-none">
+          </div>
+        `;
+      }).join('');
+
+      const hintBox = document.getElementById('t3-hint-box');
+      if (t3State.showHint[idx]) {
+        hintBox.classList.remove('hidden');
+        hintBox.innerHTML = en ? item.hint_en : item.hint_pl;
+      } else {
+        hintBox.classList.add('hidden');
+      }
+
+      const statusEl = document.getElementById('t3-status-banner');
+      const solEl = document.getElementById('t3-solution-body');
+
+      if (t3State.solved[idx]) {
+        statusEl.className = 'text-xs font-bold px-3 py-2 rounded-lg bg-emerald-100 text-emerald-900';
+        statusEl.textContent = en ? 'All values verified – case solved.' : 'Wszystkie wartości poprawne – przypadek rozwiązany.';
+      } else if (isChecked) {
+        statusEl.className = 'text-xs font-bold px-3 py-2 rounded-lg bg-amber-100 text-amber-950';
+        statusEl.textContent = en ? 'Some fields need adjustment – check highlighted boxes or open the hint.' : 'Część pól wymaga poprawy – sprawdź podświetlone pola lub otwórz podpowiedź.';
+      } else {
+        statusEl.className = 'text-xs text-slate-500';
+        statusEl.textContent = en ? 'Enter your calculated values and click Check answers to verify.' : 'Wpisz obliczone wartości i kliknij Sprawdź odpowiedzi, aby zweryfikować wynik.';
+      }
+
+      if (t3State.revealed[idx]) {
+        solEl.classList.remove('hidden');
+        solEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-white border border-slate-200 overflow-x-auto text-slate-800">${item.sol_math}</div>
+          <div class="p-3 rounded-xl bg-brand-50 border border-brand-200 text-brand-950 leading-relaxed">${en ? item.cmp_en : item.cmp_pl}</div>
+        `;
+      } else {
+        solEl.classList.add('hidden');
+      }
+    }
+
+    function initQuizSession() {
+      quizSession.currentIdx = 0;
+      quizSession.score = 0;
+      quizSession.finished = false;
+      quizSession.optionOrders = quizBank.map(q => fisherYatesShuffle(q.options_en.map((_, idx) => idx)));
+      quizSession.selectedOrig = quizBank.map(() => null);
+      renderQuiz();
+    }
+
+    function restartQuizSession() {
+      initQuizSession();
+    }
+
+    function selectQuizOption(origIdx) {
+      const qi = quizSession.currentIdx;
+      if (quizSession.selectedOrig[qi] !== null) return;
+      quizSession.selectedOrig[qi] = origIdx;
+      if (origIdx === quizBank[qi].correct) {
+        quizSession.score += 1;
+      }
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      if (quizSession.currentIdx < quizBank.length - 1) {
+        quizSession.currentIdx += 1;
+      } else {
+        quizSession.finished = true;
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const en = currentLang === 'en';
+      const total = quizBank.length;
+
+      const progBadge = document.getElementById('quiz-progress-badge');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const progBar = document.getElementById('quiz-progress-bar');
+      const activeView = document.getElementById('quiz-active-view');
+      const summaryView = document.getElementById('quiz-summary-view');
+      if (!progBadge || !activeView || !summaryView) return;
+
+      scoreBadge.textContent = en ? `Score: ${quizSession.score} / ${total}` : `Wynik: ${quizSession.score} / ${total}`;
+
+      if (quizSession.finished) {
+        progBadge.textContent = `${total} / ${total}`;
+        progBar.style.width = '100%';
+        activeView.classList.add('hidden');
+        summaryView.classList.remove('hidden');
+
+        const pct = Math.round((quizSession.score / total) * 100);
+        document.getElementById('quiz-final-pct').textContent = `${pct}%`;
+        document.getElementById('quiz-final-score').textContent = en
+          ? `Final score: ${quizSession.score} / ${total}`
+          : `Wynik końcowy: ${quizSession.score} / ${total}`;
+
+        let msg = '';
+        if (pct >= 85) {
+          msg = en
+            ? 'Strong command of monopoly pricing, the Lerner index, demand elasticity, and welfare regulation.'
+            : 'Bardzo dobre opanowanie wyceny monopolowej, indeksu Lernera, elastyczności popytu oraz regulacji dobrobytu.';
+        } else if (pct >= 60) {
+          msg = en
+            ? 'Solid understanding. Revisit price ceilings below P<sub>C</sub> and natural monopoly ATC behavior in the laboratory.'
+            : 'Dobre zrozumienie tematu. Warto przećwiczyć w laboratorium wpływ ceny maksymalnej poniżej P<sub>C</sub> oraz zachowanie ATC w monopolu naturalnym.';
+        } else {
+          msg = en
+            ? 'Review the intuitive and formal tracks in Concepts, then test price ceilings and unit taxes in the laboratory before retrying.'
+            : 'Przejrzyj tor intuicyjny i formalny w zakładce Pojęcia, a następnie poćwicz regulację w Laboratorium przed kolejną próbą.';
+        }
+        document.getElementById('quiz-final-message').innerHTML = msg;
+        return;
+      }
+
+      activeView.classList.remove('hidden');
+      summaryView.classList.add('hidden');
+
+      const qi = quizSession.currentIdx;
+      const q = quizBank[qi];
+      const order = quizSession.optionOrders[qi];
+      const chosenOrig = quizSession.selectedOrig[qi];
+
+      progBadge.textContent = `${qi + 1} / ${total}`;
+      progBar.style.width = `${(((qi + (chosenOrig !== null ? 1 : 0)) / total) * 100).toFixed(1)}%`;
+
+      document.getElementById('quiz-q-topic').textContent = en ? q.topic_en : q.topic_pl;
+      document.getElementById('quiz-q-text').innerHTML = en ? q.q_en : q.q_pl;
+
+      const optsTexts = en ? q.options_en : q.options_pl;
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('quiz-options-list').innerHTML = order.map((origIdx, pos) => {
+        let cls = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+        let badgeCls = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
+        if (chosenOrig === null) {
+          cls += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+          badgeCls += 'bg-slate-100 text-slate-700';
+        } else if (origIdx === q.correct) {
+          cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          badgeCls += 'bg-emerald-500 text-white';
+        } else if (origIdx === chosenOrig) {
+          cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+          badgeCls += 'bg-rose-500 text-white';
+        } else {
+          cls += 'border-slate-200 bg-slate-50 text-slate-400';
+          badgeCls += 'bg-slate-200 text-slate-500';
+        }
+        return `<button type="button" onclick="selectQuizOption(${origIdx})" class="${cls}"><span class="${badgeCls}">${letters[pos]}</span><span class="leading-relaxed">${optsTexts[origIdx]}</span></button>`;
+      }).join('');
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (chosenOrig !== null) {
+        const isRight = chosenOrig === q.correct;
+        fbBox.classList.remove('hidden');
+        fbBox.className = isRight
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+          : 'p-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-950 text-xs sm:text-sm leading-relaxed space-y-1';
+        const title = isRight
+          ? (en ? 'Correct answer' : 'Poprawna odpowiedź')
+          : (en ? 'Incorrect answer' : 'Błędna odpowiedź');
+        fbBox.innerHTML = `<div class="font-bold">${title}</div><div>${en ? q.exp_en : q.exp_pl}</div>`;
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = qi < total - 1
+          ? (en ? 'Next question →' : 'Następne pytanie →')
+          : (en ? 'View summary' : 'Zobacz podsumowanie');
+      } else {
+        fbBox.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      }
+    }
+
     function toggleLanguage() {
       currentLang = currentLang === 'en' ? 'pl' : 'en';
       document.documentElement.lang = currentLang;
@@ -1708,6 +3352,8 @@
       applyDomTranslations();
       renderIntuitionCase();
       updateLab();
+      renderActiveTask();
+      renderQuiz();
       renderMath();
     }
 
@@ -1718,6 +3364,8 @@
       syncRegControls();
       renderIntuitionCase();
       updateLab();
+      initQuizSession();
+      renderActiveTask();
       renderMath();
 
       (function initTwoTierHeader() {
