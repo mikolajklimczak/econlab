@@ -192,6 +192,22 @@ Aby zapewnić ciągłość pracy między Hubem a modułami oraz po odświeżeniu
    - Przyciski przełącznika (`1. ...`, `2. ...`, `3. ...`) wyróżniają aktywne zadanie białym tłem i kolorem brandowym (`bg-white shadow-sm text-brand-800 font-bold`), a nieaktywne neutralnym tekstem (`text-slate-600 hover:text-slate-900`). Na węższych ekranach układ `flex-col md:flex-row` przenosi przełącznik czysto pod opis i pozwala na zawijanie (`flex-wrap`) bez rozbijania układu.
    - Poniżej karty nawigacyjnej wyświetla się właściwa karta aktywnego zadania (`#task-panel-t1`, `#task-panel-t2`, itd.).
 
+### 2.7. Nagłówki kart wykresów i legendy
+
+1. **Układ i proporcje nagłówka karty wykresu**:
+   - Nagłówek karty wykresu powinien zachowywać czytelną hierarchię: etykieta kontekstu lub trybu u góry, zwięzły tytuł główny oraz krótki podtytuł opisowy poniżej.
+   - Układ powinien zapobiegać tworzeniu pustych białych przestrzeni i nadmiernemu rozciąganiu wysokości nagłówka — zalecane jest umieszczanie legendy w zwartym, poziomym pasku (`flex flex-wrap items-center gap-2`) bezpośrednio pod częścią tytułową (nad linią oddzielającą wykres) albo w proporcjonalnym kontenerze nierozciągającym nagłówka.
+   - W układach dwukolumnowych (panel sterowania + panel wykresu) górna krawędź karty wykresu powinna zaczynać się na równej wysokości z sąsiednią kolumną (jeśli nad wykresem znajduje się warunkowo ukrywany baner, należy stosować `flex flex-col gap-*` zamiast `space-y-*`, aby ukryty element nie generował pustego marginesu).
+2. **Łamanie wierszy i spacje**:
+   - Krótkie oznaczenia symboliczne, relacje i wyrażenia z operatorami (np. przedziały, kierunki zmian czy nazwy funkcji) należy chronić przed rozbijaniem na pojedyncze znaki w nowej linii (np. klasą `whitespace-nowrap`).
+   - W elementach z `inline-flex` należy unikać rozdzielania tekstu na osobne węzły z wewnętrznym `<span>`, aby układ Flexbox nie sklejał spacji przed oznaczeniem.
+3. **Zgodność legendy z wykresem**:
+   - Każdy element legendy musi wiernie odzwierciedlać odpowiadający mu element na wykresie SVG — ten sam kolor, styl linii (ciągła lub przerywana), styl punktu (wypełniony okrąg, okrąg z obwódką itp.) oraz wypełnienie i obramowanie zacieniowanych pól lub obszarów.
+   - Gdy stany lub kierunki efektów na wykresie zmieniają się dynamicznie, znaczniki legendy powinny aktualizować swoje kolory spójnie z wykresem.
+4. **Język i zwięzłość etykiet legendy**:
+   - Etykiety w legendzie powinny mieć formę krótkich, zrozumiałych opisów w obu językach (EN i PL) z pełną obsługą `econlab:lang` i `data-i18n`, bez obciążania ich złożonymi wzorami matematycznymi czy zbędnymi skrótami symbolicznymi.
+   - W tekstach opisowych należy stosować pisownię Sentence case (poza wyraźnymi odznakami kontekstowymi pisanymi wersalikami) oraz półpauzy (`–`) ze spacjami zamiast długich pauz (`—`).
+
 ---
 
 ## 3. Checklista wymagań dla nowego modułu
@@ -210,4 +226,5 @@ Przed dodaniem nowego modułu do repozytorium i wpisaniem go do Hubu zweryfikuj 
 - [ ] **Kanoniczna kolejność zakładek i rozróżnienie `Laboratory` / `Tasks`**: Zakładki zachowują kolejność `Introduction` -> zakładki teoretyczne/rozwinięcia -> `Laboratory` -> `Tasks` -> `Quiz`. Otwarty symulator ma nazwę `Laboratory / Laboratorium`, a kierowane ćwiczenia `Tasks / Zadania`.
 - [ ] **Wzorzec UI dla wielu zadań**: Jeśli zakładka `Tasks` zawiera kilka ćwiczeń, u góry znajduje się biała zaokrąglona karta nagłówkowa z tytułem i krótkim opisem po lewej oraz segmentowym przełącznikiem `1. ...`, `2. ...`, `3. ...` po prawej, a poniżej wyświetla się wyłącznie karta aktywnego zadania.
 - [ ] **Zapis stanu (`econlab:lang`)**: Wybrany język (`'en'` lub `'pl'`, domyślnie `'en'`) jest odczytywany z `localStorage` pod kluczem `'econlab:lang'` przed pierwszym renderem UI, synchronizowany z `document.documentElement.lang`, aplikowany do statycznego DOM przy starcie oraz zapisywany przy `toggleLanguage()` — każdy odczyt i zapis owinięty w `try { ... } catch (e) {}`. Ewentualny stan modułu używa klucza `econlab:module:<module-id>:state`.
+- [ ] **Nagłówki kart wykresów i legendy**: Nagłówek karty wykresu ma czytelną hierarchię bez pustych przestrzeni, krótkie oznaczenia są chronione przed łamaniem, opisowe etykiety legendy działają w EN/PL (Sentence case, bez zbędnych wzorów), a wszystkie symbole i kolory legendy są w pełni zgodne z rysunkiem SVG we wszystkich trybach wykresu.
 - [ ] **Test na lokalnym serwerze / GitHub Pages**: Zweryfikowano brak błędów w konsoli przeglądarki, poprawność przejść Hub ↔ moduł, responsywność mobile/desktop oraz działanie w obu językach.

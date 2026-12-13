@@ -796,11 +796,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1">
               <label class="text-xs font-semibold text-slate-700" data-i18n="t3_input_beta">Estimated network strength (&beta;):</label>
-              <input type="number" id="t3-guess-beta" placeholder="e.g. 100" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-brand-500">
+              <input type="number" id="t3-guess-beta" placeholder="e.g. 100" data-i18n-ph="t3_ph_beta" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-brand-500">
             </div>
             <div class="space-y-1">
               <label class="text-xs font-semibold text-slate-700" data-i18n="t3_input_z1">Historical critical mass (z<sub>1</sub> in %):</label>
-              <input type="number" id="t3-guess-z1" placeholder="e.g. 20" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-brand-500">
+              <input type="number" id="t3-guess-z1" placeholder="e.g. 20" data-i18n-ph="t3_ph_z1" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-brand-500">
             </div>
           </div>
 
@@ -1058,6 +1058,8 @@
         t3_obs_z: "Stable market share (\\(z_2\\))",
         t3_input_beta: "Estimated network strength (\\(\\beta\\)):",
         t3_input_z1: "Historical critical mass (\\(z_1\\) in %):",
+        t3_ph_beta: "e.g. 100",
+        t3_ph_z1: "e.g. 20",
         btn_check_answers: "Check calculation",
 
         quiz_title: "Examination quiz",
@@ -1236,6 +1238,8 @@
         t3_obs_z: "Stabilny udział rynkowy (\\(z_2\\))",
         t3_input_beta: "Oszacowana siła sieci (\\(\\beta\\)):",
         t3_input_z1: "Historyczna masa krytyczna (\\(z_1\\) w %):",
+        t3_ph_beta: "np. 100",
+        t3_ph_z1: "np. 20",
         btn_check_answers: "Sprawdź obliczenia",
 
         quiz_title: "Quiz egzaminacyjny",
@@ -1585,11 +1589,12 @@
       document.getElementById('svg-areas').innerHTML = areasHtml;
 
       // Axes
+      const xAxisTitle = currentLang === 'en' ? 'Adoption fraction z' : 'Udział adopcji z';
       const yAxisTitle = currentLang === 'en' ? 'Price & willingness to pay p' : 'Cena i gotowość do płacenia p';
       let axesHtml = `
         <line x1="${padLeft}" y1="${padTop + plotH}" x2="${padLeft + plotW + 15}" y2="${padTop + plotH}" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-axis)"/>
         <line x1="${padLeft}" y1="${padTop + plotH}" x2="${padLeft}" y2="${padTop - 15}" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-axis)"/>
-        <text x="${padLeft + plotW + 5}" y="${padTop + plotH + 32}" font-size="11" fill="#475569" font-weight="600" text-anchor="end">Adoption fraction z</text>
+        <text x="${padLeft + plotW + 5}" y="${padTop + plotH + 32}" font-size="11" fill="#475569" font-weight="600" text-anchor="end">${xAxisTitle}</text>
         <text x="${padLeft - 10}" y="${padTop - 12}" font-size="11" fill="#475569" font-weight="600" text-anchor="end" transform="rotate(-90, ${padLeft - 10}, ${padTop - 12})">${yAxisTitle}</text>
       `;
 
@@ -1974,7 +1979,7 @@
       let seed = willGrow ? z1 + delta : z1 - delta;
       seed = Math.max(0.04, Math.min(0.65, seed));
 
-      task1State = { beta, price, seed, willGrow: seed > z1, z1 };
+      task1State = { beta, price, seed, willGrow: seed > z1, z1, lastGuessGrow: null };
 
       document.getElementById('t1-beta').textContent = beta;
       document.getElementById('t1-price').textContent = price.toFixed(2);
@@ -1986,6 +1991,7 @@
     }
 
     function submitPrediction(userGuessGrow) {
+      task1State.lastGuessGrow = userGuessGrow;
       const fb = document.getElementById('t1-feedback');
       const isCorrect = (userGuessGrow === task1State.willGrow);
       const z1Pct = (task1State.z1 * 100).toFixed(1);
@@ -2113,7 +2119,7 @@
     }
 
     // Task 3: Market Detective
-    let task3State = { beta: 100, price: 16.0, z2: 0.80, z1: 0.20 };
+    let task3State = { beta: 100, price: 16.0, z2: 0.80, z1: 0.20, lastSubmission: null };
 
     function generateDetectiveCase() {
       const cases = [
@@ -2122,7 +2128,7 @@
         { beta: 90, price: 18.0, z2: 0.69, z1: 0.31 },
         { beta: 60, price: 9.6, z2: 0.80, z1: 0.20 }
       ];
-      task3State = cases[Math.floor(Math.random() * cases.length)];
+      task3State = { ...cases[Math.floor(Math.random() * cases.length)], lastSubmission: null };
       document.getElementById('t3-obs-p').textContent = task3State.price.toFixed(2);
       document.getElementById('t3-obs-z').textContent = `${Math.round(task3State.z2 * 100)}%`;
       document.getElementById('t3-guess-beta').value = '';
@@ -2131,9 +2137,7 @@
       fb.classList.add('hidden');
     }
 
-    function verifyDetectiveGuess() {
-      const guessBeta = parseFloat(document.getElementById('t3-guess-beta').value);
-      const guessZ1 = parseFloat(document.getElementById('t3-guess-z1').value);
+    function renderTask3Feedback(guessBeta, guessZ1) {
       const fb = document.getElementById('t3-feedback');
 
       fb.classList.remove('hidden');
@@ -2160,6 +2164,13 @@
           : `<strong>Sprawdź przekształcenie:</strong> Przekształć \\(p = \\beta z_2(1 - z_2) \\implies \\beta = \\dfrac{p}{z_2(1 - z_2)}\\). Prawidłowa wartość \\(\\beta\\) to ${task3State.beta}, a \\(z_1\\) wynosiło ${z1TruePct.toFixed(1)}%.`;
       }
       renderMath(fb);
+    }
+
+    function verifyDetectiveGuess() {
+      const guessBeta = parseFloat(document.getElementById('t3-guess-beta').value);
+      const guessZ1 = parseFloat(document.getElementById('t3-guess-z1').value);
+      task3State.lastSubmission = { guessBeta, guessZ1 };
+      renderTask3Feedback(guessBeta, guessZ1);
     }
 
     const rawQuizQuestions = [
@@ -2409,6 +2420,7 @@
       currentQuestionIndex: 0,
       score: 0,
       answered: false,
+      isFinished: false,
       userAnswers: {},
       questions: []
     };
@@ -2434,6 +2446,7 @@
       });
       quizSession.currentQuestionIndex = 0;
       quizSession.score = 0;
+      quizSession.isFinished = false;
       quizSession.userAnswers = {};
       renderCurrentQuizQuestion();
     }
@@ -2534,6 +2547,7 @@
     }
 
     function showQuizSummary() {
+      quizSession.isFinished = true;
       document.getElementById('quiz-card').classList.add('hidden');
       const sumCard = document.getElementById('quiz-summary-card');
       sumCard.classList.remove('hidden');
@@ -2567,6 +2581,13 @@
         }
       });
 
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (translations[currentLang][key]) {
+          el.placeholder = translations[currentLang][key];
+        }
+      });
+
       const labelMode = document.getElementById('val-pricing-mode');
       if (labelMode) {
         if (labState.pricingMode === 'fixed') {
@@ -2592,7 +2613,17 @@
 
       updateLabSimulation();
       updateT2Promo();
-      renderCurrentQuizQuestion();
+      if (task1State && task1State.lastGuessGrow !== null && task1State.lastGuessGrow !== undefined) {
+        submitPrediction(task1State.lastGuessGrow);
+      }
+      if (task3State && task3State.lastSubmission) {
+        renderTask3Feedback(task3State.lastSubmission.guessBeta, task3State.lastSubmission.guessZ1);
+      }
+      if (quizSession.isFinished) {
+        showQuizSummary();
+      } else {
+        renderCurrentQuizQuestion();
+      }
 
       renderMath();
     }

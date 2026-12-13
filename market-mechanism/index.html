@@ -3079,19 +3079,43 @@ function renderQuizQuestion() {
   container.innerHTML = '';
 
   const feedback = document.getElementById('quiz-feedback');
-  feedback.classList.add('hidden');
-  document.getElementById('quiz-next-btn').classList.add('hidden');
+  const nextBtn = document.getElementById('quiz-next-btn');
+  const hasAnswered = answered && selectedAnswerIndex !== null;
+  const isCorrect = hasAnswered && (selectedAnswerIndex === qData.correct);
 
   options.forEach((optText, index) => {
     const btn = document.createElement('button');
-    btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-xs font-medium text-slate-800 transition flex items-center justify-between";
+    if (hasAnswered) {
+      btn.disabled = true;
+      if (index === qData.correct) {
+        btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs font-bold text-emerald-900 flex items-center justify-between";
+      } else if (index === selectedAnswerIndex && !isCorrect) {
+        btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs font-bold text-rose-900 flex items-center justify-between";
+      } else {
+        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-xs text-slate-400 opacity-60 flex items-center justify-between";
+      }
+    } else {
+      btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-xs font-medium text-slate-800 transition flex items-center justify-between";
+      btn.onclick = () => selectQuizAnswer(index);
+    }
     btn.innerHTML = `
       <span>${optText}</span>
       <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-400">${String.fromCharCode(65 + index)}</span>
     `;
-    btn.onclick = () => selectQuizAnswer(index);
     container.appendChild(btn);
   });
+
+  if (hasAnswered) {
+    feedback.classList.remove('hidden');
+    feedback.className = isCorrect
+      ? "p-4 rounded-xl text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900"
+      : "p-4 rounded-xl text-xs leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
+    feedback.innerHTML = `<strong>${isCorrect ? (isEn ? 'Correct!' : 'Świetnie! Poprawna odpowiedź.') : (isEn ? 'Incorrect.' : 'Niestety błąd.')}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
+    nextBtn.classList.remove('hidden');
+  } else {
+    feedback.classList.add('hidden');
+    nextBtn.classList.add('hidden');
+  }
 }
 
 function selectQuizAnswer(selectedIndex) {
