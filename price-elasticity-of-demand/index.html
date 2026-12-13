@@ -771,29 +771,40 @@
         <!-- Interactive Dual SVG Container -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col items-center">
           
-          <div class="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 mb-2 pb-2.5 border-b border-slate-100">
-            <div class="min-w-0">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="graph_top_tag">
-                Interactive dual synchronized diagram
+          <div class="w-full mb-3 pb-3.5 border-b border-slate-100 text-left">
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80" data-i18n="point_graph_badge">
+                LABORATORY • POINT ELASTICITY
               </span>
-              <h2 id="current-graph-status-title" class="text-sm sm:text-base font-bold text-slate-800 mt-0.5 leading-snug" data-i18n="graph_main_title">
-                Demand curve P(Q) & total revenue parabola TR(Q)
-              </h2>
             </div>
-            
+            <h2 id="current-graph-status-title" class="text-base sm:text-lg font-display font-bold text-slate-900 leading-snug" data-i18n="graph_main_title">
+              Demand curve <span class="whitespace-nowrap">P(Q)</span> &amp; total revenue parabola <span class="whitespace-nowrap">TR(Q)</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="point_graph_sub">
+              Relationship between price, quantity, and total revenue at operating <span class="whitespace-nowrap">point A</span>
+            </p>
+
             <!-- Legend Indicators -->
-            <div class="flex items-center gap-3 text-xs font-medium flex-wrap sm:justify-end shrink-0">
-              <span class="flex items-center gap-1.5 whitespace-nowrap">
-                <span class="w-3 h-0.5 bg-blue-600 inline-block rounded"></span>
-                <span data-i18n="leg_demand">Demand (D)</span>
+            <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] font-medium text-slate-700">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm whitespace-nowrap">
+                <span class="w-3 h-0.5 bg-brand-600 inline-block rounded-full"></span>
+                <span data-i18n="leg_demand_elastic">Elastic demand</span>
               </span>
-              <span class="flex items-center gap-1.5 whitespace-nowrap">
-                <span class="w-3 h-0.5 bg-emerald-600 inline-block rounded"></span>
-                <span data-i18n="leg_revenue">Total revenue (TR)</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm whitespace-nowrap">
+                <span class="w-3 h-0.5 bg-amber-600 inline-block rounded-full"></span>
+                <span data-i18n="leg_demand_inelastic">Inelastic demand</span>
               </span>
-              <span class="flex items-center gap-1.5 whitespace-nowrap">
-                <span class="w-2.5 h-2.5 rounded-full bg-brand-700 inline-block"></span>
-                <span data-i18n="leg_point">Operating point A</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm whitespace-nowrap">
+                <span class="w-3 h-0.5 bg-emerald-600 inline-block rounded-full"></span>
+                <span data-i18n="leg_revenue">Revenue</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm whitespace-nowrap">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-900 border border-white ring-2 ring-brand-500 inline-block"></span>
+                <span data-i18n="leg_point">Point</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm whitespace-nowrap">
+                <span class="w-3 h-2.5 rounded-sm bg-brand-600/15 border border-brand-600 inline-block"></span>
+                <span data-i18n="leg_tr_area">Total revenue</span>
               </span>
             </div>
           </div>
@@ -1093,43 +1104,49 @@
         </div>
 
         <!-- Right Column: Edge Alert, SVG Diagram, KPIs, Commentary & KaTeX -->
-        <div class="lg:col-span-8 space-y-5">
+        <div class="lg:col-span-8 flex flex-col gap-5">
 
           <!-- Edge-case / Didactic Warning Banner -->
           <div id="arc-edge-banner" class="hidden rounded-2xl p-4 border text-xs leading-relaxed"></div>
 
           <!-- Dual SVG Visualization & KPI Card -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col items-center">
-            <div class="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 mb-2 pb-2.5 border-b border-slate-100">
-              <div class="min-w-0">
-                <span class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-700" data-i18n="arc_graph_tag">
-                  Midpoint chord &amp; revenue decomposition
+            <div class="w-full mb-3 pb-3.5 border-b border-slate-100 text-left">
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80" data-i18n="arc_graph_tag">
+                  LABORATORY • ARC ELASTICITY
                 </span>
-                <h3 id="arc-graph-title" class="text-sm sm:text-base font-bold text-slate-800 mt-0.5 leading-snug" data-i18n="arc_graph_title_curve">
-                  Demand chord A → B &amp; total revenue TR(Q)
-                </h3>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200/80 whitespace-nowrap" data-i18n="arc_graph_segment">
+                  Segment A → B
+                </span>
               </div>
+              <h3 id="arc-graph-title" class="text-base sm:text-lg font-display font-bold text-slate-900 leading-snug" data-i18n="arc_graph_title_curve">
+                Total revenue decomposition on segment <span class="whitespace-nowrap">A → B</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="arc_graph_sub">
+                Synchronized chart: demand chord &amp; change in total revenue <span class="whitespace-nowrap">TR(Q)</span>
+              </p>
 
               <!-- Legend -->
-              <div class="flex items-center gap-3 text-[11px] font-medium flex-wrap sm:justify-end shrink-0">
-                <span class="flex items-center gap-1.5 whitespace-nowrap">
-                  <span class="w-3 h-0.5 bg-emerald-600 inline-block rounded"></span>
-                  <span data-i18n="arc_leg_chord">Chord AB</span>
+              <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px] font-medium text-slate-700">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm whitespace-nowrap">
+                  <span class="w-3 h-0.5 bg-emerald-600 inline-block rounded-full"></span>
+                  <span data-i18n="arc_leg_chord">Chord</span>
                 </span>
-                <span class="flex items-center gap-1.5 whitespace-nowrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm whitespace-nowrap">
                   <span class="w-2.5 h-2.5 rounded-full bg-white border-2 border-emerald-600 inline-block"></span>
-                  <span data-i18n="arc_leg_mid">Midpoint M</span>
+                  <span data-i18n="arc_leg_mid">Midpoint</span>
                 </span>
-                <span class="flex items-center gap-1.5 whitespace-nowrap">
-                  <span class="w-2.5 h-2.5 rounded-sm bg-slate-300 border border-slate-400 inline-block"></span>
-                  <span data-i18n="arc_leg_common">Common TR</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 shadow-sm whitespace-nowrap">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-slate-300/80 border border-slate-400 inline-block"></span>
+                  <span data-i18n="arc_leg_common">Common revenue</span>
                 </span>
-                <span class="flex items-center gap-1.5 whitespace-nowrap">
-                  <span id="arc-leg-price-swatch" class="w-2.5 h-2.5 rounded-sm bg-emerald-400/50 border border-emerald-600 inline-block"></span>
+                <span id="arc-leg-price-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-600/60 text-emerald-900 shadow-sm whitespace-nowrap">
+                  <span id="arc-leg-price-swatch" class="text-emerald-700 font-bold text-xs leading-none">+</span>
                   <span id="arc-leg-price-lbl" data-i18n="arc_leg_price">Price effect</span>
                 </span>
-                <span class="flex items-center gap-1.5 whitespace-nowrap">
-                  <span id="arc-leg-qty-swatch" class="w-2.5 h-2.5 rounded-sm bg-rose-400/45 border border-rose-600 inline-block"></span>
+                <span id="arc-leg-qty-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-600/60 text-rose-900 shadow-sm whitespace-nowrap">
+                  <span id="arc-leg-qty-swatch" class="text-rose-700 font-bold text-xs leading-none">−</span>
                   <span id="arc-leg-qty-lbl" data-i18n="arc_leg_qty">Quantity effect</span>
                 </span>
               </div>
@@ -2141,11 +2158,14 @@
         sim_btn_hike: "Test +10% hike",
         sim_initial_msg: "Click a shock button above to test consumer volume and revenue change.",
 
-        graph_top_tag: "Interactive dual synchronized diagram",
-        graph_main_title: "Demand curve P(Q) & total revenue parabola TR(Q)",
-        leg_demand: "Demand (D)",
-        leg_revenue: "Total revenue (TR)",
-        leg_point: "Operating point A",
+        point_graph_badge: "LABORATORY • POINT ELASTICITY",
+        graph_main_title: "Demand curve <span class=\"whitespace-nowrap\">P(Q)</span> & total revenue parabola <span class=\"whitespace-nowrap\">TR(Q)</span>",
+        point_graph_sub: "Relationship between price, quantity, and total revenue at operating <span class=\"whitespace-nowrap\">point A</span>",
+        leg_demand_elastic: "Elastic demand",
+        leg_demand_inelastic: "Inelastic demand",
+        leg_revenue: "Revenue",
+        leg_point: "Point",
+        leg_tr_area: "Total revenue",
 
         metric_ped_title: "Point elasticity (PED<sub>point</sub>)",
         metric_regime_title: "Demand classification",
@@ -2189,12 +2209,14 @@
         arc_swap_hint: "Test symmetry: PED<sub>arc</sub> stays identical while PED<sub>raw</sub> changes.",
         arc_btn_reset: "Reset Lab 2",
 
-        arc_graph_tag: "Midpoint chord & revenue decomposition",
-        arc_graph_title_curve: "Demand chord A → B & total revenue TR(Q)",
-        arc_graph_title_raw: "Observed points A → B & total revenue comparison",
-        arc_leg_chord: "Chord AB",
-        arc_leg_mid: "Midpoint M",
-        arc_leg_common: "Common TR",
+        arc_graph_tag: "LABORATORY • ARC ELASTICITY",
+        arc_graph_segment: "Segment A → B",
+        arc_graph_title_curve: "Total revenue decomposition on segment <span class=\"whitespace-nowrap\">A → B</span>",
+        arc_graph_title_raw: "Observed points <span class=\"whitespace-nowrap\">A → B</span> & total revenue decomposition",
+        arc_graph_sub: "Synchronized chart: demand chord & change in total revenue <span class=\"whitespace-nowrap\">TR(Q)</span>",
+        arc_leg_chord: "Chord",
+        arc_leg_mid: "Midpoint",
+        arc_leg_common: "Common revenue",
         arc_leg_price: "Price effect",
         arc_leg_qty: "Quantity effect",
 
@@ -2490,11 +2512,14 @@
         sim_btn_hike: "Test podwyżki +10%",
         sim_initial_msg: "Kliknij jeden z przycisków szoku powyżej, aby przetestować reakcję wolumenu i przychodu.",
 
-        graph_top_tag: "Zsynchronizowany wykres podwójny",
-        graph_main_title: "Krzywa popytu P(Q) i parabola przychodu TR(Q)",
-        leg_demand: "Popyt (D)",
-        leg_revenue: "Przychód całkowity (TR)",
-        leg_point: "Punkt roboczy A",
+        point_graph_badge: "LABORATORIUM • ELASTYCZNOŚĆ PUNKTOWA",
+        graph_main_title: "Krzywa popytu <span class=\"whitespace-nowrap\">P(Q)</span> i parabola utargu <span class=\"whitespace-nowrap\">TR(Q)</span>",
+        point_graph_sub: "Zależność ceny, ilości i utargu całkowitego dla punktu <span class=\"whitespace-nowrap\">operacyjnego A</span>",
+        leg_demand_elastic: "Popyt elastyczny",
+        leg_demand_inelastic: "Popyt nieelastyczny",
+        leg_revenue: "Utarg",
+        leg_point: "Punkt",
+        leg_tr_area: "Utarg całkowity",
 
         metric_ped_title: "Elastyczność punktowa (PED<sub>pkt</sub>)",
         metric_regime_title: "Klasyfikacja popytu",
@@ -2538,12 +2563,14 @@
         arc_swap_hint: "Test symetrii: PED<sub>łuk</sub> nie zmienia się, a PED<sub>baz</sub> zależy od punktu startowego.",
         arc_btn_reset: "Resetuj Lab 2",
 
-        arc_graph_tag: "Cięciwa punktu środkowego i rozbicie przychodu",
-        arc_graph_title_curve: "Odcinek popytu A → B i przychód całkowity TR(Q)",
-        arc_graph_title_raw: "Obserwacje A → B i porównanie przychodu całkowitego",
-        arc_leg_chord: "Cięciwa AB",
-        arc_leg_mid: "Punkt środkowy M",
-        arc_leg_common: "Obszar wspólny",
+        arc_graph_tag: "LABORATORIUM • ELASTYCZNOŚĆ ŁUKOWA",
+        arc_graph_segment: "Odcinek A → B",
+        arc_graph_title_curve: "Dekompozycja utargu całkowitego na odcinku <span class=\"whitespace-nowrap\">A → B</span>",
+        arc_graph_title_raw: "Obserwacje <span class=\"whitespace-nowrap\">A → B</span> i dekompozycja utargu całkowitego",
+        arc_graph_sub: "Zsynchronizowany wykres: cięciwa popytu oraz zmiana utargu całkowitego <span class=\"whitespace-nowrap\">TR(Q)</span>",
+        arc_leg_chord: "Cięciwa",
+        arc_leg_mid: "Punkt środkowy",
+        arc_leg_common: "Utarg wspólny",
         arc_leg_price: "Efekt ceny",
         arc_leg_qty: "Efekt ilości",
 
@@ -3889,6 +3916,8 @@
       }
 
       // Update dynamic legend swatches for price vs quantity effect
+      const pricePill = document.getElementById('arc-leg-price-pill');
+      const qtyPill = document.getElementById('arc-leg-qty-pill');
       const priceSwatch = document.getElementById('arc-leg-price-swatch');
       const qtySwatch = document.getElementById('arc-leg-qty-swatch');
       const priceLbl = document.getElementById('arc-leg-price-lbl');
@@ -3898,20 +3927,34 @@
         const pLoss = m.priceEffect < 0;
         const qGain = m.qtyEffect > 0;
         const qLoss = m.qtyEffect < 0;
+        if (pricePill) {
+          pricePill.className = pGain
+            ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-600/60 text-emerald-900 shadow-sm whitespace-nowrap'
+            : pLoss
+              ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-600/60 text-rose-900 shadow-sm whitespace-nowrap'
+              : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-700 shadow-sm whitespace-nowrap';
+        }
+        if (qtyPill) {
+          qtyPill.className = qGain
+            ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-600/60 text-emerald-900 shadow-sm whitespace-nowrap'
+            : qLoss
+              ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-600/60 text-rose-900 shadow-sm whitespace-nowrap'
+              : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-700 shadow-sm whitespace-nowrap';
+        }
         priceSwatch.className = pGain
-          ? 'w-2.5 h-2.5 rounded-sm bg-emerald-400/50 border border-emerald-600 inline-block'
+          ? 'text-emerald-700 font-bold text-xs leading-none'
           : pLoss
-            ? 'w-2.5 h-2.5 rounded-sm bg-rose-400/45 border border-rose-600 inline-block'
-            : 'w-2.5 h-2.5 rounded-sm bg-slate-200 border border-slate-400 inline-block';
+            ? 'text-rose-700 font-bold text-xs leading-none'
+            : 'text-slate-500 font-bold text-xs leading-none';
+        priceSwatch.textContent = pGain ? '+' : (pLoss ? '−' : '•');
         qtySwatch.className = qGain
-          ? 'w-2.5 h-2.5 rounded-sm bg-emerald-400/50 border border-emerald-600 inline-block'
+          ? 'text-emerald-700 font-bold text-xs leading-none'
           : qLoss
-            ? 'w-2.5 h-2.5 rounded-sm bg-rose-400/45 border border-rose-600 inline-block'
-            : 'w-2.5 h-2.5 rounded-sm bg-slate-200 border border-slate-400 inline-block';
-        const pSign = pGain ? ' (+)' : (pLoss ? ' (−)' : '');
-        const qSign = qGain ? ' (+)' : (qLoss ? ' (−)' : '');
-        priceLbl.textContent = (isEn ? 'Price effect' : 'Efekt ceny') + pSign;
-        qtyLbl.textContent = (isEn ? 'Quantity effect' : 'Efekt ilości') + qSign;
+            ? 'text-rose-700 font-bold text-xs leading-none'
+            : 'text-slate-500 font-bold text-xs leading-none';
+        qtySwatch.textContent = qGain ? '+' : (qLoss ? '−' : '•');
+        priceLbl.textContent = isEn ? 'Price effect' : 'Efekt ceny';
+        qtyLbl.textContent = isEn ? 'Quantity effect' : 'Efekt ilości';
       }
 
       // KPI tiles
