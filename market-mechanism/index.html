@@ -1032,37 +1032,50 @@
 
     <!-- TAB 4: QUIZ -->
     <section id="view-quiz" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
         
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="quiz_tag">Knowledge check</span>
-            <h2 class="text-xl font-bold text-slate-900" data-i18n="quiz_title">Microeconomics exam practice</h2>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_title">Microeconomics exam practice</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">Questions on market equilibrium, curve shifts, price regulations, and welfare.</p>
           </div>
-          <div class="text-right">
-            <span class="text-xs text-slate-400" data-i18n="quiz_score_label">Your score:</span>
-            <div class="text-lg font-mono font-bold text-brand-700" id="quiz-score">0 / 8</div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-step" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 8</span>
+            <span id="quiz-score" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">Score: 0 / 8</span>
           </div>
         </div>
 
-        <div class="py-6 space-y-5">
-          <div class="flex items-center gap-2">
-            <span id="quiz-step" class="text-xs font-bold px-2 py-1 rounded bg-brand-100 text-brand-900">Question 1/8</span>
-            <span id="quiz-category" class="text-xs text-slate-400">Demand &amp; supply</span>
-          </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
 
-          <p id="quiz-question-text" class="text-base font-semibold text-slate-800 leading-snug"></p>
+        <div id="quiz-active-view" class="space-y-4">
+          <div class="space-y-2">
+            <div id="quiz-category" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md">Demand and supply</div>
+            <h3 id="quiz-question-text" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
 
           <div id="quiz-options-container" class="space-y-2.5"></div>
 
-          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-xs leading-relaxed border"></div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="quiz_btn_reset">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition"></button>
+          </div>
         </div>
 
-        <div class="border-t border-slate-100 pt-4 flex justify-between items-center">
-          <button onclick="resetQuiz()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold" data-i18n="quiz_btn_reset">Restart quiz</button>
-          <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-md shadow-brand-100">
-            <span data-i18n="quiz_btn_next">Next question →</span>
-          </button>
+        <div id="quiz-summary-view" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-final-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_done_title">Quiz completed</h3>
+            <p class="text-sm font-bold text-brand-800" id="quiz-final-score">Final score: 0 / 8</p>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed" id="quiz-final-message"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="quiz_retry_full_btn">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_go_lab">Go to laboratory</button>
+          </div>
         </div>
 
       </div>
@@ -1282,10 +1295,14 @@ const translations = {
     fact3_desc: "Co dzieje się na rynku aut?",
     quiz_tag: "Weryfikacja wiedzy",
     quiz_title: "Trening egzaminacyjny z mikroekonomii",
+    quiz_sub: "Pytania dotyczące równowagi rynkowej, przesunięć krzywych, regulacji cenowych i dobrobytu.",
     quiz_score_label: "Twój wynik:",
-    quiz_category: "Popyt & podaż",
-    quiz_btn_reset: "Rozpocznij od nowa",
+    quiz_category: "Popyt i podaż",
+    quiz_btn_reset: "Rozpocznij od nowa (losuj)",
     quiz_btn_next: "Następne pytanie →",
+    quiz_done_title: "Quiz zakończony",
+    quiz_retry_full_btn: "Rozwiąż ponownie (nowe losowanie)",
+    quiz_go_lab: "Przejdź do laboratorium",
     footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.",
     status_equilibrium: "Równowaga rynkowa: Popyt = Podaż",
     status_shortage: "Niedobór rynkowy (nadwyżka popytu Q<sub>D</sub> > Q<sub>S</sub>)",
@@ -1486,10 +1503,14 @@ const translations = {
     fact3_desc: "What happens in the car market?",
     quiz_tag: "Knowledge check",
     quiz_title: "Microeconomics exam practice",
+    quiz_sub: "Questions on market equilibrium, curve shifts, price regulations, and welfare.",
     quiz_score_label: "Your score:",
-    quiz_category: "Demand & supply",
-    quiz_btn_reset: "Restart quiz",
+    quiz_category: "Demand and supply",
+    quiz_btn_reset: "Restart and reshuffle",
     quiz_btn_next: "Next question →",
+    quiz_done_title: "Quiz completed",
+    quiz_retry_full_btn: "Take quiz again (reshuffle)",
+    quiz_go_lab: "Go to laboratory",
     footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved.",
     status_equilibrium: "Market equilibrium: Demand = Supply",
     status_shortage: "Market shortage (excess demand Q<sub>D</sub> > Q<sub>S</sub>)",
@@ -3040,8 +3061,8 @@ function shuffleArray(arr) {
 }
 
 function initializeQuizSession() {
-  activeQuizQuestions = quizQuestions.map(q => {
-    const indices = shuffleArray([0, 1, 2, 3]);
+  activeQuizQuestions = shuffleArray(quizQuestions).map(q => {
+    const indices = shuffleArray(q.options_en.map((_, i) => i));
     return {
       ...q,
       options_pl: indices.map(i => q.options_pl[i]),
@@ -3061,17 +3082,23 @@ function renderQuizQuestion() {
   }
 
   const isEn = currentLang === 'en';
+  const total = activeQuizQuestions.length;
   const qData = activeQuizQuestions[currentQuestionIndex];
   if (!qData) return;
 
-  document.getElementById('quiz-step').textContent = isEn
-    ? `Question ${currentQuestionIndex + 1}/${activeQuizQuestions.length}`
-    : `Pytanie ${currentQuestionIndex + 1}/${activeQuizQuestions.length}`;
+  document.getElementById('quiz-summary-view').classList.add('hidden');
+  document.getElementById('quiz-active-view').classList.remove('hidden');
+
+  const hasAnswered = answered && selectedAnswerIndex !== null;
+  document.getElementById('quiz-step').textContent = `${currentQuestionIndex + 1} / ${total}`;
+  document.getElementById('quiz-score').textContent = isEn
+    ? `Score: ${score} / ${total}`
+    : `Wynik: ${score} / ${total}`;
+  document.getElementById('quiz-progress-bar').style.width = `${(((currentQuestionIndex + (hasAnswered ? 1 : 0)) / total) * 100).toFixed(1)}%`;
 
   const categoryEl = document.getElementById('quiz-category');
-  if (categoryEl) categoryEl.textContent = isEn ? "Demand & supply" : "Popyt & podaż";
+  if (categoryEl) categoryEl.textContent = isEn ? "Demand and supply" : "Popyt i podaż";
 
-  document.getElementById('quiz-score').textContent = `${score} / ${activeQuizQuestions.length}`;
   document.getElementById('quiz-question-text').innerHTML = isEn ? qData.q_en : qData.q_pl;
 
   const options = isEn ? qData.options_en : qData.options_pl;
@@ -3080,38 +3107,52 @@ function renderQuizQuestion() {
 
   const feedback = document.getElementById('quiz-feedback');
   const nextBtn = document.getElementById('quiz-next-btn');
-  const hasAnswered = answered && selectedAnswerIndex !== null;
   const isCorrect = hasAnswered && (selectedAnswerIndex === qData.correct);
+  const letters = ['A', 'B', 'C', 'D'];
 
   options.forEach((optText, index) => {
     const btn = document.createElement('button');
-    if (hasAnswered) {
+    btn.type = 'button';
+    let cls = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+    let badgeCls = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
+
+    if (!hasAnswered) {
+      cls += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+      badgeCls += 'bg-slate-100 text-slate-700';
+      btn.onclick = () => selectQuizAnswer(index);
+    } else {
       btn.disabled = true;
       if (index === qData.correct) {
-        btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs font-bold text-emerald-900 flex items-center justify-between";
-      } else if (index === selectedAnswerIndex && !isCorrect) {
-        btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs font-bold text-rose-900 flex items-center justify-between";
+        cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+        badgeCls += 'bg-emerald-500 text-white';
+      } else if (index === selectedAnswerIndex) {
+        cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+        badgeCls += 'bg-rose-500 text-white';
       } else {
-        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-xs text-slate-400 opacity-60 flex items-center justify-between";
+        cls += 'border-slate-200 bg-slate-50 text-slate-400';
+        badgeCls += 'bg-slate-200 text-slate-500';
       }
-    } else {
-      btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-xs font-medium text-slate-800 transition flex items-center justify-between";
-      btn.onclick = () => selectQuizAnswer(index);
     }
-    btn.innerHTML = `
-      <span>${optText}</span>
-      <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-400">${String.fromCharCode(65 + index)}</span>
-    `;
+
+    btn.className = cls;
+    btn.innerHTML = `<span class="${badgeCls}">${letters[index]}</span><span class="leading-relaxed">${optText}</span>`;
     container.appendChild(btn);
   });
 
   if (hasAnswered) {
     feedback.classList.remove('hidden');
     feedback.className = isCorrect
-      ? "p-4 rounded-xl text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900"
-      : "p-4 rounded-xl text-xs leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
-    feedback.innerHTML = `<strong>${isCorrect ? (isEn ? 'Correct!' : 'Świetnie! Poprawna odpowiedź.') : (isEn ? 'Incorrect.' : 'Niestety błąd.')}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
+      ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+      : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
+    const title = isCorrect
+      ? (isEn ? 'Correct answer' : 'Poprawna odpowiedź')
+      : (isEn ? 'Incorrect answer' : 'Błędna odpowiedź');
+    feedback.innerHTML = `<div class="font-bold">${title}</div><div>${isEn ? qData.explanation_en : qData.explanation_pl}</div>`;
+
     nextBtn.classList.remove('hidden');
+    nextBtn.textContent = currentQuestionIndex < total - 1
+      ? (isEn ? 'Next question →' : 'Następne pytanie →')
+      : (isEn ? 'View summary' : 'Zobacz podsumowanie');
   } else {
     feedback.classList.add('hidden');
     nextBtn.classList.add('hidden');
@@ -3123,38 +3164,16 @@ function selectQuizAnswer(selectedIndex) {
   answered = true;
   selectedAnswerIndex = selectedIndex;
 
-  const isEn = currentLang === 'en';
   const qData = activeQuizQuestions[currentQuestionIndex];
-  const buttons = document.querySelectorAll('#quiz-options-container button');
-  const feedback = document.getElementById('quiz-feedback');
-  const isCorrect = (selectedIndex === qData.correct);
-
-  if (isCorrect) {
+  if (selectedIndex === qData.correct) {
     score++;
-    document.getElementById('quiz-score').textContent = `${score} / ${activeQuizQuestions.length}`;
   }
 
-  buttons.forEach((btn, idx) => {
-    btn.disabled = true;
-    if (idx === qData.correct) {
-      btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs font-bold text-emerald-900 flex items-center justify-between";
-    } else if (idx === selectedIndex && !isCorrect) {
-      btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs font-bold text-rose-900 flex items-center justify-between";
-    } else {
-      btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-xs text-slate-400 opacity-60 flex items-center justify-between";
-    }
-  });
-
-  feedback.classList.remove('hidden');
-  feedback.className = isCorrect
-    ? "p-4 rounded-xl text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900"
-    : "p-4 rounded-xl text-xs leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
-  feedback.innerHTML = `<strong>${isCorrect ? (isEn ? 'Correct!' : 'Świetnie! Poprawna odpowiedź.') : (isEn ? 'Incorrect.' : 'Niestety błąd.')}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-
-  document.getElementById('quiz-next-btn').classList.remove('hidden');
+  renderQuizQuestion();
 }
 
 function nextQuizQuestion() {
+  if (!answered) return;
   currentQuestionIndex++;
   answered = false;
   selectedAnswerIndex = null;
@@ -3167,27 +3186,25 @@ function nextQuizQuestion() {
 
 function showQuizCompletion() {
   const isEn = currentLang === 'en';
-  const container = document.getElementById('quiz-options-container');
-  const feedback = document.getElementById('quiz-feedback');
   const total = activeQuizQuestions.length || quizQuestions.length;
+  const pct = Math.round((score / total) * 100);
 
-  document.getElementById('quiz-question-text').textContent = isEn
-    ? `Quiz completed! Your final score: ${score} of ${total}`
-    : `Gratulacje! Ukończono quiz z wynikiem: ${score} z ${total}`;
+  document.getElementById('quiz-step').textContent = `${total} / ${total}`;
+  document.getElementById('quiz-score').textContent = isEn
+    ? `Score: ${score} / ${total}`
+    : `Wynik: ${score} / ${total}`;
+  document.getElementById('quiz-progress-bar').style.width = '100%';
 
-  container.innerHTML = `
-    <div class="p-6 bg-brand-50 border border-brand-200 rounded-2xl text-center space-y-3">
-      <div class="text-4xl font-extrabold text-brand-800">${Math.round((score / total) * 100)}%</div>
-      <p class="text-xs text-slate-600">
-        ${score === total
-          ? (isEn ? "Mastery level! You fully comprehend market shifts vs movements." : "Poziom mistrzowski! Znakomicie rozumiesz mechanizmy rynkowe i przesunięcia krzywych.")
-          : (isEn ? "Good practice! Review the Laboratory and Tasks tabs and try again." : "Dobra próba! Przejrzyj zakładkę 'Zadania' i powtórz quiz.")
-        }
-      </p>
-    </div>
-  `;
-  feedback.classList.add('hidden');
-  document.getElementById('quiz-next-btn').classList.add('hidden');
+  document.getElementById('quiz-active-view').classList.add('hidden');
+  document.getElementById('quiz-summary-view').classList.remove('hidden');
+
+  document.getElementById('quiz-final-pct').textContent = `${pct}%`;
+  document.getElementById('quiz-final-score').textContent = isEn
+    ? `Final score: ${score} / ${total}`
+    : `Wynik końcowy: ${score} / ${total}`;
+  document.getElementById('quiz-final-message').textContent = score === total
+    ? (isEn ? "Mastery level! You fully comprehend market shifts vs movements." : "Poziom mistrzowski! Znakomicie rozumiesz mechanizmy rynkowe i przesunięcia krzywych.")
+    : (isEn ? "Good practice! Review the Laboratory and Tasks tabs and try again." : "Dobra próba! Przejrzyj zakładki Laboratorium oraz Zadania i powtórz quiz.");
 }
 
 function resetQuiz() {

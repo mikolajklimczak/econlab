@@ -1795,74 +1795,57 @@
     <!-- Tab 5: Quiz -->
     <section id="view-quiz" class="hidden space-y-6">
       
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
         
         <!-- Quiz Header Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <span id="quiz-category" class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="quiz_cat">
-              Price elasticity & revenue strategy
-            </span>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5" data-i18n="quiz_title">
-              Exam quiz: PED & market mechanisms
-            </h2>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_title">Exam quiz: PED and market mechanisms</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">Questions on price elasticity of demand, total revenue, and market determinants.</p>
           </div>
           
-          <div class="flex items-center gap-3">
-            <span id="quiz-step" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700"></span>
-            <span id="quiz-score" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
-            <button type="button" onclick="restartQuiz()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition" title="Restart quiz">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-              </svg>
-            </button>
+          <div class="flex items-center gap-2">
+            <span id="quiz-step" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 20</span>
+            <span id="quiz-score" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">Score: 0 / 20</span>
           </div>
         </div>
 
         <!-- Progress bar -->
-        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-          <div id="quiz-progress-bar" class="bg-brand-700 h-2 rounded-full transition-all duration-300" style="width: 5%;"></div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
         </div>
 
         <!-- Question Body Area -->
         <div id="quiz-question-container" class="space-y-4">
-          <h3 id="quiz-question-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
-          </h3>
+          <div class="space-y-2">
+            <div id="quiz-category" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md" data-i18n="quiz_cat">Price elasticity and revenue strategy</div>
+            <h3 id="quiz-question-text" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
 
           <!-- Options Container -->
-          <div id="quiz-options-container" class="space-y-2.5 pt-2">
-          </div>
+          <div id="quiz-options-container" class="space-y-2.5"></div>
 
           <!-- Didactic Feedback Container -->
-          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed border space-y-1">
-          </div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
 
-          <!-- Next Question Button -->
-          <div class="pt-2 flex justify-end">
-            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl text-xs shadow transition flex items-center gap-2">
-              <span data-i18n="quiz_btn_next">Next question</span>
-              <span>→</span>
-            </button>
+          <!-- Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="restartQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="quiz_restart_btn">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition"></button>
           </div>
         </div>
 
         <!-- Completion Screen Container -->
-        <div id="quiz-completion-container" class="hidden py-8 text-center space-y-4">
-          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-bold">
-            ✓
+        <div id="quiz-completion-container" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-final-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_comp_title">Quiz completed</h3>
+            <p class="text-sm font-bold text-brand-800" id="quiz-final-score">Final score: 0 / 20</p>
+            <p id="quiz-final-score-text" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed"></p>
           </div>
-          <h3 class="text-2xl font-extrabold text-slate-900" data-i18n="quiz_comp_title">
-            Quiz completed!
-          </h3>
-          <p id="quiz-final-score-text" class="text-sm text-slate-600 max-w-md mx-auto">
-          </p>
-          <div class="pt-4 flex justify-center gap-3">
-            <button onclick="restartQuiz()" class="px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl text-xs shadow transition">
-              <span data-i18n="quiz_btn_retry">Retake quiz (new shuffle)</span>
-            </button>
-            <button onclick="switchTab('lab')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
-              <span data-i18n="quiz_btn_review">Review laboratory</span>
-            </button>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="restartQuiz()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="quiz_btn_retry">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_btn_review">Review laboratory</button>
           </div>
         </div>
 
@@ -2361,11 +2344,13 @@
         mini_g4_hint: "Click to inspect behavioral drivers",
         mini_default_text: "Click on any good above to reveal its detailed microeconomic and behavioral elasticity profile.",
 
-        quiz_cat: "Price elasticity & revenue strategy",
-        quiz_title: "Exam quiz: PED & market mechanisms",
+        quiz_cat: "Price elasticity and revenue strategy",
+        quiz_title: "Exam quiz: PED and market mechanisms",
+        quiz_sub: "Questions on price elasticity of demand, total revenue, and market determinants.",
+        quiz_restart_btn: "Restart and reshuffle",
         quiz_btn_next: "Next question",
-        quiz_comp_title: "Quiz completed!",
-        quiz_btn_retry: "Retake quiz (new shuffle)",
+        quiz_comp_title: "Quiz completed",
+        quiz_btn_retry: "Take quiz again (reshuffle)",
         quiz_btn_review: "Review laboratory",
         footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved.",
       },
@@ -2717,8 +2702,10 @@
 
         quiz_cat: "Cenowa elastyczność popytu i strategie przychodu",
         quiz_title: "Quiz egzaminacyjny: cenowa elastyczność popytu i strategie przychodu",
+        quiz_sub: "Pytania dotyczące cenowej elastyczności popytu, przychodu całkowitego i determinant rynkowych.",
+        quiz_restart_btn: "Rozpocznij od nowa (losuj)",
         quiz_btn_next: "Następne pytanie",
-        quiz_comp_title: "Quiz zakończony!",
+        quiz_comp_title: "Quiz zakończony",
         quiz_btn_retry: "Rozwiąż ponownie (nowe losowanie)",
         quiz_btn_review: "Wróć do laboratorium",
         footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
@@ -5763,8 +5750,8 @@
     }
 
     function initializeQuizSession() {
-      activeQuizQuestions = quizQuestions.map(q => {
-        const indices = shuffleArray([0, 1, 2, 3]);
+      activeQuizQuestions = shuffleArray(quizQuestions).map(q => {
+        const indices = shuffleArray(q.options_en.map((_, i) => i));
         return {
           ...q,
           options_pl: indices.map(i => q.options_pl[i]),
@@ -5789,22 +5776,21 @@
       }
 
       const isEn = currentLang === 'en';
+      const total = activeQuizQuestions.length;
       const qData = activeQuizQuestions[currentQuestionIndex];
       if (!qData) return;
 
       document.getElementById('quiz-completion-container').classList.add('hidden');
       document.getElementById('quiz-question-container').classList.remove('hidden');
 
-      document.getElementById('quiz-step').textContent = isEn 
-        ? `Question ${currentQuestionIndex + 1}/${activeQuizQuestions.length}`
-        : `Pytanie ${currentQuestionIndex + 1}/${activeQuizQuestions.length}`;
+      document.getElementById('quiz-step').textContent = `${currentQuestionIndex + 1} / ${total}`;
 
       document.getElementById('quiz-score').textContent = isEn
-        ? `Score: ${score} / ${activeQuizQuestions.length}`
-        : `Wynik: ${score} / ${activeQuizQuestions.length}`;
+        ? `Score: ${score} / ${total}`
+        : `Wynik: ${score} / ${total}`;
 
-      const progressPct = ((currentQuestionIndex + 1) / activeQuizQuestions.length) * 100;
-      document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+      const progressPct = ((currentQuestionIndex + (answered ? 1 : 0)) / total) * 100;
+      document.getElementById('quiz-progress-bar').style.width = `${progressPct.toFixed(1)}%`;
 
       document.getElementById('quiz-question-text').innerHTML = isEn ? qData.q_en : qData.q_pl;
 
@@ -5813,46 +5799,57 @@
       container.innerHTML = '';
 
       const feedback = document.getElementById('quiz-feedback');
-      feedback.classList.add('hidden');
-      document.getElementById('quiz-next-btn').classList.add('hidden');
-
-      const wasAnswered = answered;
-      const prevSelected = selectedAnswerIndex;
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const letters = ['A', 'B', 'C', 'D'];
+      const hasAnswered = answered && selectedAnswerIndex !== null;
 
       options.forEach((optText, index) => {
         const btn = document.createElement('button');
-        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-xs sm:text-sm font-medium text-slate-800 transition flex items-center justify-between";
-        btn.innerHTML = `
-          <span class="pr-2 leading-relaxed">${optText}</span>
-          <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-400 shrink-0">${String.fromCharCode(65 + index)}</span>
-        `;
-        btn.onclick = () => selectQuizAnswer(index);
+        btn.type = 'button';
+        let cls = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+        let badgeCls = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
+
+        if (!hasAnswered) {
+          cls += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+          badgeCls += 'bg-slate-100 text-slate-700';
+          btn.onclick = () => selectQuizAnswer(index);
+        } else {
+          btn.disabled = true;
+          if (index === qData.correct) {
+            cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+            badgeCls += 'bg-emerald-500 text-white';
+          } else if (index === selectedAnswerIndex) {
+            cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+            badgeCls += 'bg-rose-500 text-white';
+          } else {
+            cls += 'border-slate-200 bg-slate-50 text-slate-400';
+            badgeCls += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `<span class="${badgeCls}">${letters[index]}</span><span class="leading-relaxed">${optText}</span>`;
         container.appendChild(btn);
       });
 
-      if (wasAnswered && prevSelected !== null) {
-        const isCorrect = (prevSelected === qData.correct);
-        const buttons = container.querySelectorAll('button');
-        buttons.forEach((btn, idx) => {
-          btn.disabled = true;
-          if (idx === qData.correct) {
-            btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900 flex items-center justify-between";
-          } else if (idx === prevSelected && !isCorrect) {
-            btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-bold text-rose-900 flex items-center justify-between";
-          } else {
-            btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-xs sm:text-sm text-slate-400 opacity-60 flex items-center justify-between";
-          }
-        });
-
+      if (hasAnswered) {
+        const isCorrect = (selectedAnswerIndex === qData.correct);
         feedback.classList.remove('hidden');
-        if (isCorrect) {
-          feedback.className = "p-4 rounded-xl text-xs sm:text-sm leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900";
-          feedback.innerHTML = `<strong>${isEn ? 'Correct!' : 'Świetnie! Poprawna odpowiedź.'}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-        } else {
-          feedback.className = "p-4 rounded-xl text-xs sm:text-sm leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
-          feedback.innerHTML = `<strong>${isEn ? 'Incorrect.' : 'Niestety błąd.'}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-        }
-        document.getElementById('quiz-next-btn').classList.remove('hidden');
+        feedback.className = isCorrect
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+          : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
+        const title = isCorrect
+          ? (isEn ? 'Correct answer' : 'Poprawna odpowiedź')
+          : (isEn ? 'Incorrect answer' : 'Błędna odpowiedź');
+        feedback.innerHTML = `<div class="font-bold">${title}</div><div>${isEn ? qData.explanation_en : qData.explanation_pl}</div>`;
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = currentQuestionIndex < total - 1
+          ? (isEn ? 'Next question →' : 'Następne pytanie →')
+          : (isEn ? 'View summary' : 'Zobacz podsumowanie');
+      } else {
+        feedback.classList.add('hidden');
+        nextBtn.classList.add('hidden');
       }
 
       renderMathFormulas(document.getElementById('view-quiz'));
@@ -5863,44 +5860,16 @@
       answered = true;
       selectedAnswerIndex = selectedIndex;
 
-      const isEn = currentLang === 'en';
       const qData = activeQuizQuestions[currentQuestionIndex];
-      const buttons = document.querySelectorAll('#quiz-options-container button');
-      const feedback = document.getElementById('quiz-feedback');
-      const isCorrect = (selectedIndex === qData.correct);
-
-      if (isCorrect) {
+      if (selectedIndex === qData.correct) {
         score++;
-        document.getElementById('quiz-score').textContent = isEn
-          ? `Score: ${score} / ${activeQuizQuestions.length}`
-          : `Wynik: ${score} / ${activeQuizQuestions.length}`;
       }
 
-      buttons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === qData.correct) {
-          btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900 flex items-center justify-between";
-        } else if (idx === selectedIndex && !isCorrect) {
-          btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-bold text-rose-900 flex items-center justify-between";
-        } else {
-          btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-xs sm:text-sm text-slate-400 opacity-60 flex items-center justify-between";
-        }
-      });
-
-      feedback.classList.remove('hidden');
-      if (isCorrect) {
-        feedback.className = "p-4 rounded-xl text-xs sm:text-sm leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900";
-        feedback.innerHTML = `<strong>${isEn ? 'Correct!' : 'Świetnie! Poprawna odpowiedź.'}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-      } else {
-        feedback.className = "p-4 rounded-xl text-xs sm:text-sm leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
-        feedback.innerHTML = `<strong>${isEn ? 'Incorrect.' : 'Niestety błąd.'}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-      }
-
-      document.getElementById('quiz-next-btn').classList.remove('hidden');
-      renderMathFormulas(feedback);
+      renderQuizQuestion();
     }
 
     function nextQuizQuestion() {
+      if (!answered) return;
       currentQuestionIndex++;
       answered = false;
       selectedAnswerIndex = null;
@@ -5913,24 +5882,36 @@
 
     function showQuizCompletion() {
       const isEn = currentLang === 'en';
+      const total = activeQuizQuestions.length;
+      document.getElementById('quiz-step').textContent = `${total} / ${total}`;
+      document.getElementById('quiz-score').textContent = isEn
+        ? `Score: ${score} / ${total}`
+        : `Wynik: ${score} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = '100%';
+
       document.getElementById('quiz-question-container').classList.add('hidden');
       const completionContainer = document.getElementById('quiz-completion-container');
       completionContainer.classList.remove('hidden');
 
-      const pct = Math.round((score / activeQuizQuestions.length) * 100);
+      const pct = Math.round((score / total) * 100);
+      document.getElementById('quiz-final-pct').textContent = `${pct}%`;
+      document.getElementById('quiz-final-score').textContent = isEn
+        ? `Final score: ${score} / ${total}`
+        : `Wynik końcowy: ${score} / ${total}`;
+
       let feedback = "";
       if (pct >= 85) {
         feedback = isEn 
-          ? `Outstanding! You scored ${score} out of ${activeQuizQuestions.length} (${pct}%). You demonstrate a strong command of price elasticity determinants and corporate revenue optimization.`
-          : `Znakomicie! Twój wynik to ${score} z ${activeQuizQuestions.length} (${pct}%). Doskonale rozumiesz mikroekonomiczne mechanizmy elastyczności cenowej popytu i strategie przychodu.`;
+          ? `Outstanding! You demonstrate a strong command of price elasticity determinants and corporate revenue optimization.`
+          : `Znakomicie! Doskonale rozumiesz mikroekonomiczne mechanizmy elastyczności cenowej popytu i strategie przychodu.`;
       } else if (pct >= 60) {
         feedback = isEn
-          ? `Good work! You scored ${score} out of ${activeQuizQuestions.length} (${pct}%). You understand the core principles, but review the non-price determinants and time horizon dilemmas.`
-          : `Dobra robota! Uzyskałeś ${score} z ${activeQuizQuestions.length} (${pct}%). Posiadasz solidną bazę, ale warto powtórzyć determinanty pozacenowe oraz dylemat horyzontu czasowego.`;
+          ? `Good work! You understand the core principles, but review the non-price determinants and time horizon dilemmas.`
+          : `Dobra robota! Posiadasz solidną bazę, ale warto powtórzyć determinanty pozacenowe oraz dylemat horyzontu czasowego.`;
       } else {
         feedback = isEn
-          ? `You scored ${score} out of ${activeQuizQuestions.length} (${pct}%). We recommend revisiting the Laboratory and the Slope vs elasticity distinction tab before retaking the test.`
-          : `Twój wynik to ${score} z ${activeQuizQuestions.length} (${pct}%). Zalecamy powrót do Laboratorium oraz zakładki Nachylenie a elastyczność w celu utrwalenia intuicji.`;
+          ? `We recommend revisiting the Laboratory and the Slope vs elasticity distinction tab before retaking the quiz.`
+          : `Zalecamy powrót do Laboratorium oraz zakładki Nachylenie a elastyczność w celu utrwalenia intuicji.`;
       }
 
       document.getElementById('quiz-final-score-text').innerHTML = feedback;

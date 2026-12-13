@@ -812,50 +812,52 @@
     </section>
 
     <section id="tab-quiz" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-bold text-slate-800" data-i18n="quiz_title">Examination quiz</h2>
-          <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">12 questions on network taxonomy, critical mass dynamics, standalone utility, and pricing strategies.</p>
-        </div>
-        <div class="text-right">
-          <div class="text-xs text-slate-500 font-medium" data-i18n="quiz_score_prefix">Your score</div>
-          <div id="quiz-score-display" class="font-mono text-lg font-bold text-brand-700">0 / 12</div>
-        </div>
-      </div>
-
-      <!-- QUESTION CONTAINER -->
-      <div id="quiz-card" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <span id="quiz-q-number" class="text-xs font-bold text-brand-800 uppercase tracking-wider">Question 1 of 12</span>
-          <span id="quiz-q-category" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Taxonomy</span>
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_title">Examination quiz</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">12 questions on network taxonomy, critical mass dynamics, standalone utility, and pricing strategies.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-q-number" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 12</span>
+            <span id="quiz-score-display" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">Score: 0 / 12</span>
+          </div>
         </div>
 
-        <div id="quiz-q-text" class="text-sm font-semibold text-slate-800 leading-snug">
-          Question text will appear here.
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
         </div>
 
-        <div id="quiz-options-container" class="space-y-2.5"></div>
+        <!-- QUESTION CONTAINER -->
+        <div id="quiz-card" class="space-y-4">
+          <div class="space-y-2">
+            <div id="quiz-q-category" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md">Taxonomy</div>
+            <h3 id="quiz-q-text" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
 
-        <div id="quiz-feedback-box" class="hidden p-4 rounded-xl text-xs leading-relaxed"></div>
+          <div id="quiz-options-container" class="space-y-2.5"></div>
 
-        <div class="flex justify-between items-center pt-2">
-          <button id="quiz-prev-btn" onclick="navigateQuiz(-1)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition" data-i18n="btn_prev">Previous</button>
-          <button id="quiz-next-btn" onclick="navigateQuiz(1)" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition" data-i18n="btn_next">Next question</button>
+          <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="restartQuizSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="btn_restart_inline">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="navigateQuiz(1)" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="btn_next">Next question →</button>
+          </div>
         </div>
-      </div>
 
-      <!-- QUIZ RESULT SUMMARY -->
-      <div id="quiz-summary-card" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm text-center space-y-4">
-        <div class="inline-block p-3 rounded-full bg-brand-50 text-brand-700">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
+        <!-- QUIZ RESULT SUMMARY -->
+        <div id="quiz-summary-card" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-final-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_complete_title">Quiz completed</h3>
+            <p id="quiz-final-score" class="text-sm font-bold text-brand-800">Final score: 0 / 12</p>
+            <p id="quiz-final-message" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="restartQuizSession()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="btn_restart_quiz">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_go_lab">Go to laboratory</button>
+          </div>
         </div>
-        <h3 class="text-xl font-bold text-slate-800" data-i18n="quiz_complete_title">Quiz completed</h3>
-        <p class="text-xs text-slate-500 max-w-sm mx-auto" data-i18n="quiz_complete_desc">Review your final understanding of network effects and critical mass dynamics.</p>
-        <div id="quiz-final-score" class="font-mono text-4xl font-extrabold text-brand-700">10 / 12</div>
-        <div id="quiz-final-message" class="text-xs text-slate-600 font-medium"></div>
-        <button onclick="restartQuizSession()" class="mt-2 px-5 py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold rounded-xl transition shadow-sm" data-i18n="btn_restart_quiz">Restart quiz</button>
       </div>
     </section>
 
@@ -1066,10 +1068,12 @@
         quiz_sub: "12 questions on network taxonomy, critical mass dynamics, standalone utility, and pricing strategies.",
         quiz_score_prefix: "Your score",
         btn_prev: "Previous",
-        btn_next: "Next question",
+        btn_next: "Next question →",
+        btn_restart_inline: "Restart and reshuffle",
         quiz_complete_title: "Quiz completed",
         quiz_complete_desc: "Review your final understanding of network effects and critical mass dynamics.",
-        btn_restart_quiz: "Restart quiz",
+        btn_restart_quiz: "Take quiz again (reshuffle)",
+        quiz_go_lab: "Go to laboratory",
         footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved."
       },
       pl: {
@@ -1246,10 +1250,12 @@
         quiz_sub: "12 pytań dotyczących taksonomii sieci, masy krytycznej, wartości autonomicznej i strategii cenowych.",
         quiz_score_prefix: "Twój wynik",
         btn_prev: "Poprzednie",
-        btn_next: "Następne pytanie",
+        btn_next: "Następne pytanie →",
+        btn_restart_inline: "Rozpocznij od nowa (losuj)",
         quiz_complete_title: "Quiz zakończony",
         quiz_complete_desc: "Podsumowanie znajomości modeli efektów sieciowych i masy krytycznej.",
-        btn_restart_quiz: "Rozpocznij quiz od nowa",
+        btn_restart_quiz: "Rozwiąż ponownie (nowe losowanie)",
+        quiz_go_lab: "Przejdź do laboratorium",
         footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
       }
     };
@@ -2192,7 +2198,8 @@
           "Podażowa korzyść skali"
         ],
         explanation_en: "In direct network effects, the value of the service for a participant depends on how many other people in the very same user group use it.",
-        explanation_pl: "W bezpośrednich efektach sieciowych wartość usługi dla użytkownika zależy od liczby uczestników należących do tej samej grupy."
+        explanation_pl: "W bezpośrednich efektach sieciowych wartość usługi dla użytkownika zależy od liczby uczestników należących do tej samej grupy.",
+        correct: 0
       },
       {
         cat_en: "Taxonomy",
@@ -2212,7 +2219,8 @@
           "Odzwierciedla to przeciążenie serwerów pobierania plików"
         ],
         explanation_en: "Indirect network effects occur when adopting the primary platform stimulates the market for complementary third-party software and accessories.",
-        explanation_pl: "Pośrednie efekty sieciowe zachodzą wtedy, gdy adopcja platformy bazowej stymuluje rynek komplementarnych aplikacji i akcesoriów."
+        explanation_pl: "Pośrednie efekty sieciowe zachodzą wtedy, gdy adopcja platformy bazowej stymuluje rynek komplementarnych aplikacji i akcesoriów.",
+        correct: 0
       },
       {
         cat_en: "Standalone utility",
@@ -2232,7 +2240,8 @@
           "Powoduje utratę stabilności przez punkt wysokiej równowagi"
         ],
         explanation_en: "When \\(u_0 \\ge p\\), consumers obtain net positive surplus even when network size is zero, so \\(z_1 = 0\\) and the startup trap is eliminated.",
-        explanation_pl: "Gdy \\(u_0 \\ge p\\), konsumenci uzyskują dodatnią nadwyżkę nawet przy zerze użytkowników w sieci, więc \\(z_1 = 0\\) i pułapka startowa znika."
+        explanation_pl: "Gdy \\(u_0 \\ge p\\), konsumenci uzyskują dodatnią nadwyżkę nawet przy zerze użytkowników w sieci, więc \\(z_1 = 0\\) i pułapka startowa znika.",
+        correct: 0
       },
       {
         cat_en: "Pricing strategy",
@@ -2252,7 +2261,8 @@
           "Zrównywaniu przychodu krańcowego z przeciętnym kosztem stałym"
         ],
         explanation_en: "By adjusting \\(p(z) < g(z)\\), realized demand always exceeds current network size, driving continuous positive adoption steps toward maturity.",
-        explanation_pl: "Utrzymanie \\(p(z) < g(z)\\) sprawia, że popyt przewyższa bieżący rozmiar sieci, generując dodatnie kroki wzrostu aż do dojrzałości."
+        explanation_pl: "Utrzymanie \\(p(z) < g(z)\\) sprawia, że popyt przewyższa bieżący rozmiar sieci, generując dodatnie kroki wzrostu aż do dojrzałości.",
+        correct: 0
       },
       {
         cat_en: "Model mechanics",
@@ -2272,7 +2282,8 @@
           "Firma celowo ogranicza dostęp w celu wywołania sztucznej rzadkości"
         ],
         explanation_en: "While network benefits scale with \\(z\\), expanding market share requires convincing consumers with lower autonomous valuations \\(r(x) = a(1 - x)\\).",
-        explanation_pl: "Choć korzyści sieciowe rosną wraz z \\(z\\), zwiększanie zasięgu wymaga przekonania konsumentów o coraz niższej wycenie bazowej \\(r(x) = a(1 - x)\\)."
+        explanation_pl: "Choć korzyści sieciowe rosną wraz z \\(z\\), zwiększanie zasięgu wymaga przekonania konsumentów o coraz niższej wycenie bazowej \\(r(x) = a(1 - x)\\).",
+        correct: 0
       },
       {
         cat_en: "Equilibria",
@@ -2292,7 +2303,8 @@
           "Konsumenci koordynują wybór w wysokiej równowadze, aby obniżyć koszty"
         ],
         explanation_en: "When price exceeds maximum willingness to pay, the price line lies entirely above the curve, making adoption impossible.",
-        explanation_pl: "Gdy cena przewyższa szczytową gotowość do płacenia, linia ceny przebiega całkowicie ponad krzywą, uniemożliwiając adopcję."
+        explanation_pl: "Gdy cena przewyższa szczytową gotowość do płacenia, linia ceny przebiega całkowicie ponad krzywą, uniemożliwiając adopcję.",
+        correct: 0
       },
       {
         cat_en: "Stability",
@@ -2312,7 +2324,8 @@
           "Koszt krańcowy zrównuje się z przychodem przeciętnym tylko w tym punkcie"
         ],
         explanation_en: "At \\(z_1\\), downward deviations reduce willingness to pay below price (collapse), while upward deviations trigger positive feedback.",
-        explanation_pl: "W punkcie \\(z_1\\) odchylenie w dół obniża gotowość do płacenia poniżej ceny (upadek), a odchylenie w górę uruchamia sprzężenie dodatnie."
+        explanation_pl: "W punkcie \\(z_1\\) odchylenie w dół obniża gotowość do płacenia poniżej ceny (upadek), a odchylenie w górę uruchamia sprzężenie dodatnie.",
+        correct: 0
       },
       {
         cat_en: "Metcalfe",
@@ -2332,7 +2345,8 @@
           "Wszyscy uczestnicy sieci przypisują identyczną wartość każdemu kontaktowi"
         ],
         explanation_en: "Metcalfe assumes every link is equally valuable. In reality, human social capacity is limited and new links represent weaker ties.",
-        explanation_pl: "Metcalfe zakłada jednakową wartość każdego połączenia. W rzeczywistości pojemność relacyjna człowieka jest ograniczona, a dalsze kontakty to słabe więzi."
+        explanation_pl: "Metcalfe zakłada jednakową wartość każdego połączenia. W rzeczywistości pojemność relacyjna człowieka jest ograniczona, a dalsze kontakty to słabe więzi.",
+        correct: 0
       },
       {
         cat_en: "Comparative statics",
@@ -2352,7 +2366,8 @@
           "Masa krytyczna \\(z_1\\) spada do zera, a \\(z_2\\) pozostaje bez zmian"
         ],
         explanation_en: "Higher prices narrow the viable adoption corridor: the discriminant shrinks, moving \\(z_1\\) up and \\(z_2\\) down.",
-        explanation_pl: "Wyższa cena zawęża korytarz adopcji: wyróżnik maleje, co podnosi próg \\(z_1\\) i obniża docelowy udział \\(z_2\\)."
+        explanation_pl: "Wyższa cena zawęża korytarz adopcji: wyróżnik maleje, co podnosi próg \\(z_1\\) i obniża docelowy udział \\(z_2\\).",
+        correct: 0
       },
       {
         cat_en: "Strategy",
@@ -2372,7 +2387,8 @@
           "Ponieważ cyfrowe fotografie wywołują silne negatywne efekty krzyżowe"
         ],
         explanation_en: "Standalone photo-editing utility gave immediate personal value to users with zero followers, solving the start-up problem.",
-        explanation_pl: "Autonomiczna użyteczność edycji zdjęć dawała wartość bez znajomych w aplikacji, rozwiązując problem startowy."
+        explanation_pl: "Autonomiczna użyteczność edycji zdjęć dawała wartość bez znajomych w aplikacji, rozwiązując problem startowy.",
+        correct: 0
       },
       {
         cat_en: "Network strength",
@@ -2392,7 +2408,8 @@
           "Parabola gotowości do płacenia spłaszcza się w stronę zera"
         ],
         explanation_en: "A higher \\(\\beta\\) scales up the parabola, lowering the start-up barrier \\(z_1\\) and broadening the stable high equilibrium \\(z_2\\).",
-        explanation_pl: "Wyższy współczynnik \\(\\beta\\) podnosi całą parabolę, co obniża próg startowy \\(z_1\\) i powiększa docelowy rynek \\(z_2\\)."
+        explanation_pl: "Wyższy współczynnik \\(\\beta\\) podnosi całą parabolę, co obniża próg startowy \\(z_1\\) i powiększa docelowy rynek \\(z_2\\).",
+        correct: 0
       },
       {
         cat_en: "Taxonomy",
@@ -2412,7 +2429,8 @@
           "Wykupienie wyłącznych praw do transmisji sportowych przez serwis streamingowy"
         ],
         explanation_en: "Congestion on a single-tier network directly degrades performance for participants in the same user group.",
-        explanation_pl: "Przeciążenie jednopoziomowej sieci bezpośrednio obniża użyteczność usługi dla członków tej samej grupy użytkowników."
+        explanation_pl: "Przeciążenie jednopoziomowej sieci bezpośrednio obniża użyteczność usługi dla członków tej samej grupy użytkowników.",
+        correct: 0
       }
     ];
 
@@ -2425,13 +2443,18 @@
       questions: []
     };
 
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function initializeQuizSession() {
-      quizSession.questions = rawQuizQuestions.map(q => {
-        const indices = [0, 1, 2, 3];
-        for (let i = indices.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [indices[i], indices[j]] = [indices[j], indices[i]];
-        }
+      quizSession.questions = shuffleArray(rawQuizQuestions).map(q => {
+        const indices = shuffleArray(q.options_en.map((_, i) => i));
         return {
           cat_en: q.cat_en,
           cat_pl: q.cat_pl,
@@ -2439,7 +2462,7 @@
           q_pl: q.q_pl,
           options_en: indices.map(i => q.options_en[i]),
           options_pl: indices.map(i => q.options_pl[i]),
-          correctIndex: indices.indexOf(0),
+          correctIndex: indices.indexOf(q.correct),
           explanation_en: q.explanation_en,
           explanation_pl: q.explanation_pl
         };
@@ -2452,6 +2475,7 @@
     }
 
     function renderCurrentQuizQuestion() {
+      const en = currentLang === 'en';
       const qIdx = quizSession.currentQuestionIndex;
       const q = quizSession.questions[qIdx];
       const total = quizSession.questions.length;
@@ -2459,71 +2483,77 @@
       document.getElementById('quiz-summary-card').classList.add('hidden');
       document.getElementById('quiz-card').classList.remove('hidden');
 
-      document.getElementById('quiz-q-number').textContent = currentLang === 'en'
-        ? `Question ${qIdx + 1} of ${total}`
-        : `Pytanie ${qIdx + 1} z ${total}`;
-      document.getElementById('quiz-q-category').textContent = currentLang === 'en' ? q.cat_en : q.cat_pl;
-      document.getElementById('quiz-q-text').textContent = currentLang === 'en' ? q.q_en : q.q_pl;
-      document.getElementById('quiz-score-display').textContent = `${quizSession.score} / ${total}`;
+      const hasAnswered = quizSession.userAnswers[qIdx] !== undefined;
+      const savedAnswer = quizSession.userAnswers[qIdx];
+
+      document.getElementById('quiz-q-number').textContent = `${qIdx + 1} / ${total}`;
+      document.getElementById('quiz-score-display').textContent = en
+        ? `Score: ${quizSession.score} / ${total}`
+        : `Wynik: ${quizSession.score} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${(((qIdx + (hasAnswered ? 1 : 0)) / total) * 100).toFixed(1)}%`;
+
+      document.getElementById('quiz-q-category').textContent = en ? q.cat_en : q.cat_pl;
+      document.getElementById('quiz-q-text').innerHTML = en ? q.q_en : q.q_pl;
 
       const optsContainer = document.getElementById('quiz-options-container');
       optsContainer.innerHTML = '';
 
       const letters = ['A', 'B', 'C', 'D'];
-      const hasAnswered = quizSession.userAnswers[qIdx] !== undefined;
-      const savedAnswer = quizSession.userAnswers[qIdx];
-
-      const optionsList = currentLang === 'en' ? q.options_en : q.options_pl;
+      const optionsList = en ? q.options_en : q.options_pl;
 
       optionsList.forEach((optText, i) => {
-        let btnClasses = "w-full p-3 rounded-xl border text-left text-xs font-medium flex items-center justify-between transition ";
+        let btnClasses = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+        let badgeClasses = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
         if (!hasAnswered) {
-          btnClasses += "border-slate-200 bg-white hover:border-brand-400 hover:bg-slate-50 text-slate-800";
+          btnClasses += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+          badgeClasses += 'bg-slate-100 text-slate-700';
+        } else if (i === q.correctIndex) {
+          btnClasses += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          badgeClasses += 'bg-emerald-500 text-white';
+        } else if (i === savedAnswer.selectedIndex) {
+          btnClasses += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+          badgeClasses += 'bg-rose-500 text-white';
         } else {
-          if (i === q.correctIndex) {
-            btnClasses += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
-          } else if (i === savedAnswer.selectedIndex) {
-            btnClasses += "border-rose-500 bg-rose-50 text-rose-950 font-semibold";
-          } else {
-            btnClasses += "border-slate-200 bg-slate-50 text-slate-400 opacity-60";
-          }
+          btnClasses += 'border-slate-200 bg-slate-50 text-slate-400';
+          badgeClasses += 'bg-slate-200 text-slate-500';
         }
 
         const optBtn = document.createElement('button');
+        optBtn.type = 'button';
         optBtn.className = btnClasses;
         optBtn.disabled = hasAnswered;
         optBtn.onclick = () => selectQuizAnswer(i);
-        optBtn.innerHTML = `
-          <span>${optText}</span>
-          <span class="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[10px] shrink-0 font-bold ml-2">${letters[i]}</span>
-        `;
+        optBtn.innerHTML = `<span class="${badgeClasses}">${letters[i]}</span><span class="leading-relaxed">${optText}</span>`;
         optsContainer.appendChild(optBtn);
       });
 
       const fbBox = document.getElementById('quiz-feedback-box');
+      const nextBtn = document.getElementById('quiz-next-btn');
       if (hasAnswered) {
         fbBox.classList.remove('hidden');
-        if (savedAnswer.isCorrect) {
-          fbBox.className = "p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-xl text-xs leading-relaxed";
-          fbBox.innerHTML = `<strong>${currentLang === 'en' ? 'Correct!' : 'Poprawnie!'}</strong> ${currentLang === 'en' ? q.explanation_en : q.explanation_pl}`;
-        } else {
-          fbBox.className = "p-3.5 bg-rose-50 border border-rose-200 text-rose-950 rounded-xl text-xs leading-relaxed";
-          fbBox.innerHTML = `<strong>${currentLang === 'en' ? 'Incorrect.' : 'Błędna odpowiedź.'}</strong> ${currentLang === 'en' ? q.explanation_en : q.explanation_pl}`;
-        }
+        fbBox.className = savedAnswer.isCorrect
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+          : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
+        const title = savedAnswer.isCorrect
+          ? (en ? 'Correct answer' : 'Poprawna odpowiedź')
+          : (en ? 'Incorrect answer' : 'Błędna odpowiedź');
+        fbBox.innerHTML = `<div class="font-bold">${title}</div><div>${en ? q.explanation_en : q.explanation_pl}</div>`;
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = (qIdx === total - 1)
+          ? (en ? 'View summary' : 'Zobacz podsumowanie')
+          : (en ? 'Next question →' : 'Następne pytanie →');
       } else {
         fbBox.classList.add('hidden');
+        nextBtn.classList.add('hidden');
       }
 
-      document.getElementById('quiz-prev-btn').disabled = (qIdx === 0);
-      document.getElementById('quiz-next-btn').textContent = (qIdx === total - 1)
-        ? (currentLang === 'en' ? 'Finish quiz' : 'Zakończ quiz')
-        : (currentLang === 'en' ? 'Next question' : 'Następne pytanie');
-
-      renderMath(document.getElementById('quiz-card'));
+      renderMath(document.getElementById('tab-quiz'));
     }
 
     function selectQuizAnswer(index) {
       const qIdx = quizSession.currentQuestionIndex;
+      if (quizSession.userAnswers[qIdx] !== undefined) return;
       const q = quizSession.questions[qIdx];
       const isCorrect = (index === q.correctIndex);
 
@@ -2536,7 +2566,9 @@
 
     function navigateQuiz(delta) {
       const total = quizSession.questions.length;
-      const nextIdx = quizSession.currentQuestionIndex + delta;
+      const qIdx = quizSession.currentQuestionIndex;
+      if (delta > 0 && quizSession.userAnswers[qIdx] === undefined) return;
+      const nextIdx = qIdx + delta;
       if (nextIdx < 0) return;
       if (nextIdx >= total) {
         showQuizSummary();
@@ -2547,22 +2579,33 @@
     }
 
     function showQuizSummary() {
+      const en = currentLang === 'en';
       quizSession.isFinished = true;
+      const total = quizSession.questions.length;
+      const pct = Math.round((quizSession.score / total) * 100);
+
+      document.getElementById('quiz-q-number').textContent = `${total} / ${total}`;
+      document.getElementById('quiz-score-display').textContent = en
+        ? `Score: ${quizSession.score} / ${total}`
+        : `Wynik: ${quizSession.score} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = '100%';
+
       document.getElementById('quiz-card').classList.add('hidden');
       const sumCard = document.getElementById('quiz-summary-card');
       sumCard.classList.remove('hidden');
 
-      const total = quizSession.questions.length;
-      document.getElementById('quiz-final-score').textContent = `${quizSession.score} / ${total}`;
+      document.getElementById('quiz-final-pct').textContent = `${pct}%`;
+      document.getElementById('quiz-final-score').textContent = en
+        ? `Final score: ${quizSession.score} / ${total}`
+        : `Wynik końcowy: ${quizSession.score} / ${total}`;
 
-      const pct = (quizSession.score / total) * 100;
       let msg = "";
       if (pct >= 85) {
-        msg = currentLang === 'en' ? "Excellent grasp of network dynamics, critical mass, and bootstrapping strategies." : "Znakomite opanowanie dynamiki sieci, masy krytycznej oraz strategii pokonywania progu startowego.";
+        msg = en ? "Excellent grasp of network dynamics, critical mass, and bootstrapping strategies." : "Znakomite opanowanie dynamiki sieci, masy krytycznej oraz strategii pokonywania progu startowego.";
       } else if (pct >= 60) {
-        msg = currentLang === 'en' ? "Good understanding. Review standalone utility and dynamic pricing paths." : "Dobre zrozumienie tematu. Przejrzyj wpływ wartości autonomicznej i rampy dynamicznej.";
+        msg = en ? "Good understanding. Review standalone utility and dynamic pricing paths." : "Dobre zrozumienie tematu. Przejrzyj wpływ wartości autonomicznej i rampy dynamicznej.";
       } else {
-        msg = currentLang === 'en' ? "Explore the intuitive track and laboratory simulations before retesting." : "Przeanalizuj tor intuicyjny i poćwicz na symulatorze laboratoryjnym przed ponownym podejściem.";
+        msg = en ? "Explore the intuitive track and laboratory simulations before retesting." : "Przeanalizuj tor intuicyjny i poćwicz na symulatorze laboratoryjnym przed ponownym podejściem.";
       }
       document.getElementById('quiz-final-message').textContent = msg;
     }

@@ -1377,41 +1377,50 @@
     </section>
 
     <section id="view-quiz" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
         
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <span class="text-xs font-bold text-brand-700 uppercase tracking-wider" data-i18n="quiz_tag">Weryfikacja wiedzy</span>
-            <h2 class="text-xl font-bold text-slate-900" data-i18n="quiz_title">Pytania testowe: wyznaczanie rynku właściwego</h2>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_title">Practice questions: relevant market identification</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">Questions on the SSNIP test, critical vs actual loss, diversion ratios, and market definition.</p>
           </div>
-          <div class="text-right">
-            <span class="text-xs text-slate-400" data-i18n="quiz_score_label">Twój wynik:</span>
-            <div class="text-lg font-mono font-bold text-brand-700" id="quiz-score">0 / 0</div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-step" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 16</span>
+            <span id="quiz-score" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">Score: 0 / 16</span>
           </div>
         </div>
 
-        <div class="py-6 space-y-5">
-          <div class="flex items-center gap-2">
-            <span id="quiz-step" class="text-xs font-bold px-2 py-1 rounded bg-brand-100 text-brand-900">Pytanie 1/16</span>
-            <span id="quiz-category" class="text-xs text-slate-400">Rynek właściwy &amp; SSNIP</span>
-          </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
 
-          <p id="quiz-question-text" class="text-base font-semibold text-slate-800 leading-snug">
-            Ładowanie pytania...
-          </p>
+        <div id="quiz-active-view" class="space-y-4">
+          <div class="space-y-2">
+            <div id="quiz-category" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md">Relevant market and SSNIP</div>
+            <h3 id="quiz-question-text" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
 
           <div id="quiz-options-container" class="space-y-2.5"></div>
 
-          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-xs leading-relaxed border"></div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="quiz_btn_reset">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition"></button>
+          </div>
         </div>
 
-        <div class="border-t border-slate-100 pt-4 flex justify-between items-center">
-          <button onclick="resetQuiz()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold" data-i18n="quiz_btn_reset">
-            Rozpocznij od nowa
-          </button>
-          <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-md shadow-brand-100">
-            <span data-i18n="quiz_btn_next">Następne pytanie →</span>
-          </button>
+        <div id="quiz-summary-view" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-final-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_done_title">Quiz completed</h3>
+            <p class="text-sm font-bold text-brand-800" id="quiz-final-score">Final score: 0 / 16</p>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed" id="quiz-final-message"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="quiz_retry_full_btn">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_go_tasks">Go to tasks</button>
+          </div>
         </div>
 
       </div>
@@ -3647,8 +3656,8 @@
   }
 
   function initializeQuizSession() {
-    activeQuizQuestions = rawQuizQuestions.map(q => {
-      const indices = shuffleArray([0, 1, 2, 3]);
+    activeQuizQuestions = shuffleArray(rawQuizQuestions).map(q => {
+      const indices = shuffleArray(q.options_en.map((_, i) => i));
       return {
         ...q,
         options_pl: indices.map(i => q.options_pl[i]),
@@ -3669,24 +3678,35 @@
     }
 
     const isEn = currentLang === 'en';
+    const total = activeQuizQuestions.length;
     const qData = activeQuizQuestions[currentQuestionIndex];
     if (!qData) return;
 
+    const activeView = document.getElementById('quiz-active-view');
+    const summaryView = document.getElementById('quiz-summary-view');
+    if (activeView) activeView.classList.remove('hidden');
+    if (summaryView) summaryView.classList.add('hidden');
+
+    const hasAnswered = answered && selectedAnswerIndex !== null;
+
     const stepEl = document.getElementById('quiz-step');
     if (stepEl) {
-      stepEl.textContent = isEn 
-        ? `Question ${currentQuestionIndex + 1}/${activeQuizQuestions.length}`
-        : `Pytanie ${currentQuestionIndex + 1}/${activeQuizQuestions.length}`;
-    }
-
-    const categoryEl = document.getElementById('quiz-category');
-    if (categoryEl) {
-      categoryEl.textContent = isEn ? "Relevant market & SSNIP" : "Rynek właściwy & SSNIP";
+      stepEl.textContent = `${currentQuestionIndex + 1} / ${total}`;
     }
 
     const scoreEl = document.getElementById('quiz-score');
     if (scoreEl) {
-      scoreEl.textContent = `${score} / ${activeQuizQuestions.length}`;
+      scoreEl.textContent = isEn ? `Score: ${score} / ${total}` : `Wynik: ${score} / ${total}`;
+    }
+
+    const progBar = document.getElementById('quiz-progress-bar');
+    if (progBar) {
+      progBar.style.width = `${(((currentQuestionIndex + (hasAnswered ? 1 : 0)) / total) * 100).toFixed(1)}%`;
+    }
+
+    const categoryEl = document.getElementById('quiz-category');
+    if (categoryEl) {
+      categoryEl.textContent = isEn ? "Relevant market and SSNIP" : "Rynek właściwy i SSNIP";
     }
 
     const qTextEl = document.getElementById('quiz-question-text');
@@ -3700,49 +3720,59 @@
     container.innerHTML = '';
 
     const feedback = document.getElementById('quiz-feedback');
-    if (feedback) feedback.classList.add('hidden');
     const nextBtn = document.getElementById('quiz-next-btn');
-    if (nextBtn) nextBtn.classList.add('hidden');
-
-    const wasAnswered = answered;
-    const prevSelected = selectedAnswerIndex;
+    const letters = ['A', 'B', 'C', 'D'];
 
     options.forEach((optText, index) => {
       const btn = document.createElement('button');
-      btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-white text-xs font-medium text-slate-800 transition flex items-center justify-between";
-      btn.innerHTML = `
-        <span class="pr-2 leading-relaxed">${optText}</span>
-        <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-400 shrink-0">${String.fromCharCode(65 + index)}</span>
-      `;
-      btn.onclick = () => selectQuizAnswer(index);
+      btn.type = 'button';
+      let cls = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+      let badgeCls = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
+
+      if (!hasAnswered) {
+        cls += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+        badgeCls += 'bg-slate-100 text-slate-700';
+        btn.onclick = () => selectQuizAnswer(index);
+      } else {
+        btn.disabled = true;
+        if (index === qData.correct) {
+          cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          badgeCls += 'bg-emerald-500 text-white';
+        } else if (index === selectedAnswerIndex) {
+          cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+          badgeCls += 'bg-rose-500 text-white';
+        } else {
+          cls += 'border-slate-200 bg-slate-50 text-slate-400';
+          badgeCls += 'bg-slate-200 text-slate-500';
+        }
+      }
+
+      btn.className = cls;
+      btn.innerHTML = `<span class="${badgeCls}">${letters[index]}</span><span class="leading-relaxed">${optText}</span>`;
       container.appendChild(btn);
     });
 
-    if (wasAnswered && prevSelected !== null) {
-      const isCorrect = (prevSelected === qData.correct);
-      const buttons = container.querySelectorAll('button');
-      buttons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === qData.correct) {
-          btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs font-bold text-emerald-900 flex items-center justify-between";
-        } else if (idx === prevSelected && !isCorrect) {
-          btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs font-bold text-rose-900 flex items-center justify-between";
-        } else {
-          btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-xs text-slate-400 opacity-60 flex items-center justify-between";
-        }
-      });
-
+    if (hasAnswered) {
+      const isCorrect = (selectedAnswerIndex === qData.correct);
       if (feedback) {
         feedback.classList.remove('hidden');
-        if (isCorrect) {
-          feedback.className = "p-4 rounded-xl text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900";
-          feedback.innerHTML = `<strong>${isEn ? 'Correct answer.' : 'Prawidłowa odpowiedź.'}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-        } else {
-          feedback.className = "p-4 rounded-xl text-xs leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
-          feedback.innerHTML = `<strong>${isEn ? 'Incorrect answer.' : 'Niepoprawna odpowiedź.'}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-        }
+        feedback.className = isCorrect
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+          : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
+        const title = isCorrect
+          ? (isEn ? 'Correct answer' : 'Poprawna odpowiedź')
+          : (isEn ? 'Incorrect answer' : 'Błędna odpowiedź');
+        feedback.innerHTML = `<div class="font-bold">${title}</div><div>${isEn ? qData.explanation_en : qData.explanation_pl}</div>`;
       }
-      if (nextBtn) nextBtn.classList.remove('hidden');
+      if (nextBtn) {
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = currentQuestionIndex < total - 1
+          ? (isEn ? 'Next question →' : 'Następne pytanie →')
+          : (isEn ? 'View summary' : 'Zobacz podsumowanie');
+      }
+    } else {
+      if (feedback) feedback.classList.add('hidden');
+      if (nextBtn) nextBtn.classList.add('hidden');
     }
   }
 
@@ -3751,45 +3781,16 @@
     answered = true;
     selectedAnswerIndex = selectedIndex;
 
-    const isEn = currentLang === 'en';
     const qData = activeQuizQuestions[currentQuestionIndex];
-    const buttons = document.querySelectorAll('#quiz-options-container button');
-    const feedback = document.getElementById('quiz-feedback');
-    const isCorrect = (selectedIndex === qData.correct);
-
-    if (isCorrect) {
+    if (selectedIndex === qData.correct) {
       score++;
-      const scoreEl = document.getElementById('quiz-score');
-      if (scoreEl) scoreEl.textContent = `${score} / ${activeQuizQuestions.length}`;
     }
 
-    buttons.forEach((btn, idx) => {
-      btn.disabled = true;
-      if (idx === qData.correct) {
-        btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs font-bold text-emerald-900 flex items-center justify-between";
-      } else if (idx === selectedIndex && !isCorrect) {
-        btn.className = "w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs font-bold text-rose-900 flex items-center justify-between";
-      } else {
-        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-xs text-slate-400 opacity-60 flex items-center justify-between";
-      }
-    });
-
-    if (feedback) {
-      feedback.classList.remove('hidden');
-      if (isCorrect) {
-        feedback.className = "p-4 rounded-xl text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emerald-900";
-        feedback.innerHTML = `<strong>${isEn ? 'Correct answer.' : 'Prawidłowa odpowiedź.'}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-      } else {
-        feedback.className = "p-4 rounded-xl text-xs leading-relaxed border bg-rose-50 border-rose-200 text-rose-900";
-        feedback.innerHTML = `<strong>${isEn ? 'Incorrect answer.' : 'Niepoprawna odpowiedź.'}</strong> ${isEn ? qData.explanation_en : qData.explanation_pl}`;
-      }
-    }
-
-    const nextBtn = document.getElementById('quiz-next-btn');
-    if (nextBtn) nextBtn.classList.remove('hidden');
+    renderQuizQuestion();
   }
 
   function nextQuizQuestion() {
+    if (!answered) return;
     currentQuestionIndex++;
     answered = false;
     selectedAnswerIndex = null;
@@ -3802,34 +3803,35 @@
 
   function showQuizCompletion() {
     const isEn = currentLang === 'en';
-    const container = document.getElementById('quiz-options-container');
-    const feedback = document.getElementById('quiz-feedback');
     const total = activeQuizQuestions.length || rawQuizQuestions.length;
     const pct = Math.round((score / total) * 100);
 
-    const qTextEl = document.getElementById('quiz-question-text');
-    if (qTextEl) {
-      qTextEl.textContent = isEn 
-        ? `Quiz finished. Your score: ${score} of ${total}`
-        : `Koniec pytań. Twój wynik: ${score} z ${total}`;
-    }
+    const stepEl = document.getElementById('quiz-step');
+    if (stepEl) stepEl.textContent = `${total} / ${total}`;
+    const scoreEl = document.getElementById('quiz-score');
+    if (scoreEl) scoreEl.textContent = isEn ? `Score: ${score} / ${total}` : `Wynik: ${score} / ${total}`;
+    const progBar = document.getElementById('quiz-progress-bar');
+    if (progBar) progBar.style.width = '100%';
 
-    if (container) {
-      container.innerHTML = `
-        <div class="p-6 bg-brand-50 border border-brand-200 rounded-2xl text-center space-y-3">
-          <div class="text-4xl font-extrabold text-brand-800 font-mono">${pct}%</div>
-          <p class="text-xs text-slate-600">
-            ${score === total 
-              ? (isEn ? "All answers correct." : "Wszystkie odpowiedzi poprawne.")
-              : (isEn ? "Review the concepts tab and try again." : "Przejrzyj zakładkę pojęć i spróbuj ponownie.")
-            }
-          </p>
-        </div>
-      `;
+    const activeView = document.getElementById('quiz-active-view');
+    const summaryView = document.getElementById('quiz-summary-view');
+    if (activeView) activeView.classList.add('hidden');
+    if (summaryView) summaryView.classList.remove('hidden');
+
+    const pctEl = document.getElementById('quiz-final-pct');
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    const finalScoreEl = document.getElementById('quiz-final-score');
+    if (finalScoreEl) {
+      finalScoreEl.textContent = isEn
+        ? `Final score: ${score} / ${total}`
+        : `Wynik końcowy: ${score} / ${total}`;
     }
-    if (feedback) feedback.classList.add('hidden');
-    const nextBtn = document.getElementById('quiz-next-btn');
-    if (nextBtn) nextBtn.classList.add('hidden');
+    const msgEl = document.getElementById('quiz-final-message');
+    if (msgEl) {
+      msgEl.textContent = score === total
+        ? (isEn ? "All answers correct. Strong command of SSNIP and relevant market definition." : "Wszystkie odpowiedzi poprawne. Bardzo dobre opanowanie testu SSNIP i wyznaczania rynku właściwego.")
+        : (isEn ? "Review the concepts and tasks tabs and try again." : "Przejrzyj zakładki pojęć oraz zadań i spróbuj ponownie.");
+    }
   }
 
   function resetQuiz() {
@@ -4180,9 +4182,13 @@
       mini_q4_p: "Co wyznacza zasięg geograficzny?",
       quiz_tag: "Weryfikacja wiedzy",
       quiz_title: "Pytania testowe: wyznaczanie rynku właściwego",
+      quiz_sub: "Pytania dotyczące testu SSNIP, straty krytycznej i rzeczywistej, wskaźników odpływu i definicji rynku.",
       quiz_score_label: "Twój wynik:",
-      quiz_btn_reset: "Rozpocznij od nowa",
+      quiz_btn_reset: "Rozpocznij od nowa (losuj)",
       quiz_btn_next: "Następne pytanie →",
+      quiz_done_title: "Quiz zakończony",
+      quiz_retry_full_btn: "Rozwiąż ponownie (nowe losowanie)",
+      quiz_go_tasks: "Przejdź do zadań",
       footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
     },
     "en": {
@@ -4477,9 +4483,13 @@
       mini_q4_p: "What governs the geographic scope?",
       quiz_tag: "Knowledge check",
       quiz_title: "Practice questions: relevant market identification",
+      quiz_sub: "Questions on the SSNIP test, critical vs actual loss, diversion ratios, and market definition.",
       quiz_score_label: "Your score:",
-      quiz_btn_reset: "Restart",
+      quiz_btn_reset: "Restart and reshuffle",
       quiz_btn_next: "Next question →",
+      quiz_done_title: "Quiz completed",
+      quiz_retry_full_btn: "Take quiz again (reshuffle)",
+      quiz_go_tasks: "Go to tasks",
       footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved."
     }
   };

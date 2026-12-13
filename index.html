@@ -228,6 +228,12 @@
     } catch (e) {}
     document.documentElement.lang = currentLang;
     let currentViewMode = 'grid';
+    try {
+      const savedView = localStorage.getItem('econlab:hub:view');
+      if (savedView === 'grid' || savedView === 'list') {
+        currentViewMode = savedView;
+      }
+    } catch (e) {}
 
     const appsData = [
       {
@@ -660,10 +666,10 @@
       applyFilters();
     }
 
-    function setViewMode(mode) {
-      currentViewMode = mode;
+    function syncViewModeButtons(mode) {
       const gridBtn = document.getElementById('viewGridBtn');
       const listBtn = document.getElementById('viewListBtn');
+      if (!gridBtn || !listBtn) return;
 
       if (mode === 'grid') {
         gridBtn.className = 'p-1.5 rounded-lg bg-white shadow-sm text-brand-700 transition';
@@ -672,7 +678,14 @@
         listBtn.className = 'p-1.5 rounded-lg bg-white shadow-sm text-brand-700 transition';
         gridBtn.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition';
       }
+    }
 
+    function setViewMode(mode) {
+      currentViewMode = mode === 'list' ? 'list' : 'grid';
+      try {
+        localStorage.setItem('econlab:hub:view', currentViewMode);
+      } catch (e) {}
+      syncViewModeButtons(currentViewMode);
       applyFilters();
     }
 
@@ -706,6 +719,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyDomTranslations();
+      syncViewModeButtons(currentViewMode);
       applyFilters();
 
       const header = document.getElementById('site-header');

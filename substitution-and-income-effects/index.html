@@ -573,32 +573,50 @@
     </section>
 
     <!-- TAB 5: QUIZ -->
-    <section id="tab-quiz" class="hidden">
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-3xl mx-auto">
-        <div id="quiz-active-view">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
-            <div class="flex items-center gap-2">
-              <span id="quiz-counter" class="text-xs font-bold bg-brand-50 text-brand-800 px-2.5 py-1 rounded-lg">Question 1/8</span>
-              <span id="quiz-category" class="text-xs font-medium text-slate-500">Hicksian method</span>
-            </div>
-            <div id="quiz-score-badge" class="font-mono text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-lg">Score: 0 / 8</div>
+    <section id="tab-quiz" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quizTitle">Knowledge quiz</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quizSub">8 questions on Hicksian decomposition, inferior goods, the Giffen paradox, and Slutsky compensation.</p>
           </div>
-
-          <h2 id="quiz-question-text" class="font-display text-base sm:text-lg font-bold text-slate-800 mb-4 leading-snug"></h2>
-          <div id="quiz-options-list" class="space-y-2.5"></div>
-
-          <div id="quiz-explanation" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
-
-          <div class="mt-5 flex justify-end">
-            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition-colors" data-i18n="btnNextQ">Next question</button>
+          <div class="flex items-center gap-2">
+            <span id="quiz-counter" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 8</span>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">Score: 0 / 8</span>
           </div>
         </div>
 
-        <div id="quiz-result-view" class="hidden text-center py-6 space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-700" data-i18n="quizDoneTag">Assessment complete</div>
-          <div id="quiz-final-pct" class="font-mono text-4xl font-extrabold text-brand-800">100%</div>
-          <p id="quiz-final-summary" class="text-sm text-slate-600 max-w-md mx-auto"></p>
-          <button onclick="initializeQuizSession()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition-colors" data-i18n="btnRestartQuiz">Start new session</button>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div id="quiz-active-view" class="space-y-4">
+          <div class="space-y-2">
+            <div id="quiz-category" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md">Hicksian method</div>
+            <h3 id="quiz-question-text" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options-list" class="space-y-2.5"></div>
+
+          <div id="quiz-explanation" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="initializeQuizSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="btnRestartInline">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="btnNextQ">Next question →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result-view" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-final-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quizDoneTag">Quiz completed</h3>
+            <p class="text-sm font-bold text-brand-800" id="quiz-final-score">Final score: 0 / 8</p>
+            <p id="quiz-final-summary" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="initializeQuizSession()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="btnRestartQuiz">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quizGoLab">Go to laboratory</button>
+          </div>
         </div>
       </div>
     </section>
@@ -727,9 +745,13 @@
         mfBtn1: "2. Price of instant noodles falls (inferior good)",
         mfBtn2: "3. Perfect complements (left and right shoes)",
         mfBtn3: "4. Quasilinear utility for good <span data-katex=\"X\" data-katex-display=\"false\">X</span>",
-        btnNextQ: "Next question",
-        quizDoneTag: "Assessment complete",
-        btnRestartQuiz: "Start new session",
+        quizTitle: "Knowledge quiz",
+        quizSub: "8 questions on Hicksian decomposition, inferior goods, the Giffen paradox, and Slutsky compensation.",
+        btnRestartInline: "Restart and reshuffle",
+        btnNextQ: "Next question →",
+        quizDoneTag: "Quiz completed",
+        btnRestartQuiz: "Take quiz again (reshuffle)",
+        quizGoLab: "Go to laboratory",
         footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved."
       },
       pl: {
@@ -833,9 +855,13 @@
         mfBtn1: "2. Spadek ceny zup błyskawicznych (dobro podrzędne)",
         mfBtn2: "3. Dobra doskonale komplementarne (lewy i prawy but)",
         mfBtn3: "4. Użyteczność quasi-liniowa względem dobra <span data-katex=\"X\" data-katex-display=\"false\">X</span>",
-        btnNextQ: "Następne pytanie",
-        quizDoneTag: "Test zakończony",
-        btnRestartQuiz: "Rozpocznij nowy zestaw",
+        quizTitle: "Quiz sprawdzający",
+        quizSub: "8 pytań dotyczących dekompozycji Hicksa, dóbr podrzędnych, paradoksu Giffena i kompensacji Słuckiego.",
+        btnRestartInline: "Rozpocznij od nowa (losuj)",
+        btnNextQ: "Następne pytanie →",
+        quizDoneTag: "Quiz zakończony",
+        btnRestartQuiz: "Rozwiąż ponownie (nowe losowanie)",
+        quizGoLab: "Przejdź do laboratorium",
         footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
       }
     };
@@ -878,7 +904,8 @@
           "Relacja cenowa między dobrami <span data-katex=\"X\" data-katex-display=\"false\">X</span> i <span data-katex=\"Y\" data-katex-display=\"false\">Y</span>"
         ],
         exp_en: "Hicks adjusts nominal income to <span data-katex=\"M_H\" data-katex-display=\"false\">M_H</span> so the compensated budget line <span data-katex=\"BL_H\" data-katex-display=\"false\">BL_H</span> remains tangent to the original indifference curve <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> under the new prices.",
-        exp_pl: "Hicks koryguje dochód nominalny do poziomu <span data-katex=\"M_H\" data-katex-display=\"false\">M_H</span> tak, aby linia kompensacyjna <span data-katex=\"BL_H\" data-katex-display=\"false\">BL_H</span> pozostała styczna do wyjściowej krzywej obojętności <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> przy nowych cenach."
+        exp_pl: "Hicks koryguje dochód nominalny do poziomu <span data-katex=\"M_H\" data-katex-display=\"false\">M_H</span> tak, aby linia kompensacyjna <span data-katex=\"BL_H\" data-katex-display=\"false\">BL_H</span> pozostała styczna do wyjściowej krzywej obojętności <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> przy nowych cenach.",
+        correct: 0
       },
       {
         cat_en: "Direction of effects",
@@ -898,7 +925,8 @@
           "Równy zeru, gdy dobro jest dobrem Giffena"
         ],
         exp_en: "Because indifference curves are convex, a flatter budget line (lower <span data-katex=\"P_X\" data-katex-display=\"false\">P_X</span>) always moves the tangency point along <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> toward a larger quantity of good <span data-katex=\"X\" data-katex-display=\"false\">X</span>.",
-        exp_pl: "Z wypukłości krzywych obojętności wynika, że bardziej płaska linia budżetowa (niższa cena <span data-katex=\"P_X\" data-katex-display=\"false\">P_X</span>) zawsze przesuwa punkt styczności na <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> w stronę większej ilości dobra <span data-katex=\"X\" data-katex-display=\"false\">X</span>."
+        exp_pl: "Z wypukłości krzywych obojętności wynika, że bardziej płaska linia budżetowa (niższa cena <span data-katex=\"P_X\" data-katex-display=\"false\">P_X</span>) zawsze przesuwa punkt styczności na <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> w stronę większej ilości dobra <span data-katex=\"X\" data-katex-display=\"false\">X</span>.",
+        correct: 0
       },
       {
         cat_en: "Inferior goods",
@@ -918,7 +946,8 @@
           "Ujemny efekt dochodowy silniejszy od efektu substytucyjnego"
         ],
         exp_en: "Lower price raises real income, which reduces demand for an inferior good (<span data-katex=\"\\Delta X_D < 0\" data-katex-display=\"false\">\\Delta X_D &lt; 0</span>), but the positive substitution effect dominates (<span data-katex=\"\\Delta X_S > |\\Delta X_D|\" data-katex-display=\"false\">\\Delta X_S &gt; |\\Delta X_D|</span>).",
-        exp_pl: "Spadek ceny zwiększa realny dochód, co obniża popyt na dobro podrzędne (<span data-katex=\"\\Delta X_D < 0\" data-katex-display=\"false\">\\Delta X_D &lt; 0</span>), ale dodatni efekt substytucyjny przeważa (<span data-katex=\"\\Delta X_S > |\\Delta X_D|\" data-katex-display=\"false\">\\Delta X_S &gt; |\\Delta X_D|</span>)."
+        exp_pl: "Spadek ceny zwiększa realny dochód, co obniża popyt na dobro podrzędne (<span data-katex=\"\\Delta X_D < 0\" data-katex-display=\"false\">\\Delta X_D &lt; 0</span>), ale dodatni efekt substytucyjny przeważa (<span data-katex=\"\\Delta X_S > |\\Delta X_D|\" data-katex-display=\"false\">\\Delta X_S &gt; |\\Delta X_D|</span>).",
+        correct: 0
       },
       {
         cat_en: "Budget geometry",
@@ -938,7 +967,8 @@
           "Łączącą punkt przecięcia z osią pionową <span data-katex=\"BL_1\" data-katex-display=\"false\">BL_1</span> z punktem na osi poziomej <span data-katex=\"BL_2\" data-katex-display=\"false\">BL_2</span>"
         ],
         exp_en: "<span data-katex=\"BL_H\" data-katex-display=\"false\">BL_H</span> reflects the new relative prices (same slope as <span data-katex=\"BL_2\" data-katex-display=\"false\">BL_2</span>) while keeping utility fixed at <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> (tangency to <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span>).",
-        exp_pl: "Linia <span data-katex=\"BL_H\" data-katex-display=\"false\">BL_H</span> odzwierciedla nową relację cen (identyczne nachylenie jak <span data-katex=\"BL_2\" data-katex-display=\"false\">BL_2</span>) przy zachowaniu wyjściowego poziomu użyteczności <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> (styczność do <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span>)."
+        exp_pl: "Linia <span data-katex=\"BL_H\" data-katex-display=\"false\">BL_H</span> odzwierciedla nową relację cen (identyczne nachylenie jak <span data-katex=\"BL_2\" data-katex-display=\"false\">BL_2</span>) przy zachowaniu wyjściowego poziomu użyteczności <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> (styczność do <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span>).",
+        correct: 0
       },
       {
         cat_en: "Giffen paradox",
@@ -958,7 +988,8 @@
           "<span data-katex=\"\\Delta X_S > 0\" data-katex-display=\"false\">\\Delta X_S &gt; 0</span> oraz <span data-katex=\"\\Delta X_D > 0\" data-katex-display=\"false\">\\Delta X_D &gt; 0</span> przy dochodowej elastyczności powyżej 1"
         ],
         exp_en: "A Giffen good is an extreme inferior good whose negative income effect outweighs the positive substitution effect, causing a positively sloped demand curve.",
-        exp_pl: "Dobro Giffena to skrajne dobro podrzędne, dla którego ujemny efekt dochodowy przewyższa dodatni efekt substytucyjny, prowadząc do dodatnio nachylonej krzywej popytu."
+        exp_pl: "Dobro Giffena to skrajne dobro podrzędne, dla którego ujemny efekt dochodowy przewyższa dodatni efekt substytucyjny, prowadząc do dodatnio nachylonej krzywej popytu.",
+        correct: 0
       },
       {
         cat_en: "Special preferences",
@@ -978,7 +1009,8 @@
           "Nieskończony, gdyż konsument kupuje wyłącznie dobro <span data-katex=\"X\" data-katex-display=\"false\">X</span>"
         ],
         exp_en: "When indifference curves have a right-angle kink, rotating the budget line around <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> leaves the optimal tangency at the exact same vertex <span data-katex=\"A = B\" data-katex-display=\"false\">A = B</span>.",
-        exp_pl: "Gdy krzywe obojętności mają załamanie pod kątem prostym, obrót linii budżetowej wokół <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> pozostawia punkt optymalny dokładnie w tym samym wierzchołku <span data-katex=\"A = B\" data-katex-display=\"false\">A = B</span>."
+        exp_pl: "Gdy krzywe obojętności mają załamanie pod kątem prostym, obrót linii budżetowej wokół <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> pozostawia punkt optymalny dokładnie w tym samym wierzchołku <span data-katex=\"A = B\" data-katex-display=\"false\">A = B</span>.",
+        correct: 0
       },
       {
         cat_en: "Hicks vs Slutsky",
@@ -998,7 +1030,8 @@
           "Obie metody zawsze wyznaczają identyczny koszyk pośredni <span data-katex=\"B\" data-katex-display=\"false\">B</span>"
         ],
         exp_en: "Because bundle <span data-katex=\"A\" data-katex-display=\"false\">A</span> was optimal at old prices, a line through <span data-katex=\"A\" data-katex-display=\"false\">A</span> with new prices cuts <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> and allows reaching a strictly higher indifference curve than <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span>.",
-        exp_pl: "Ponieważ koszyk <span data-katex=\"A\" data-katex-display=\"false\">A</span> był optymalny przy starych cenach, linia przechodząca przez <span data-katex=\"A\" data-katex-display=\"false\">A</span> z nowym nachyleniem przecina <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> i pozwala osiągnąć nieco wyższą użyteczność."
+        exp_pl: "Ponieważ koszyk <span data-katex=\"A\" data-katex-display=\"false\">A</span> był optymalny przy starych cenach, linia przechodząca przez <span data-katex=\"A\" data-katex-display=\"false\">A</span> z nowym nachyleniem przecina <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span> i pozwala osiągnąć nieco wyższą użyteczność.",
+        correct: 0
       },
       {
         cat_en: "Compensating variation",
@@ -1018,7 +1051,8 @@
           "<span data-katex=\"M_H > M\" data-katex-display=\"false\">M_H &gt; M</span> wyłącznie wtedy, gdy dobro <span data-katex=\"X\" data-katex-display=\"false\">X</span> jest dobrem podrzędnym"
         ],
         exp_en: "A price fall expands the budget set; to return the consumer to the initial indifference curve <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span>, income must be reduced (<span data-katex=\"M_H < M\" data-katex-display=\"false\">M_H &lt; M</span>).",
-        exp_pl: "Spadek ceny rozszerza zbiór budżetowy; aby cofnąć konsumenta na początkową krzywą obojętności <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span>, należy zmniejszyć dochód (<span data-katex=\"M_H < M\" data-katex-display=\"false\">M_H &lt; M</span>)."
+        exp_pl: "Spadek ceny rozszerza zbiór budżetowy; aby cofnąć konsumenta na początkową krzywą obojętności <span data-katex=\"U_1\" data-katex-display=\"false\">U_1</span>, należy zmniejszyć dochód (<span data-katex=\"M_H < M\" data-katex-display=\"false\">M_H &lt; M</span>).",
+        correct: 0
       }
     ];
 
@@ -1619,8 +1653,8 @@
 
     function initializeQuizSession() {
       quizSession = shuffleArray(rawQuizQuestions).map(q => {
-        const indices = shuffleArray([0, 1, 2, 3]);
-        const correctShuffledIdx = indices.indexOf(0);
+        const indices = shuffleArray(q.opts_en.map((_, i) => i));
+        const correctShuffledIdx = indices.indexOf(q.correct);
         return {
           ...q,
           shuffledIndices: indices,
@@ -1643,55 +1677,65 @@
         return;
       }
 
+      const en = currentLang === 'en';
       const item = quizSession[currentQIndex];
       const total = quizSession.length;
-      const counterLabel = currentLang === 'en' ? `Question ${currentQIndex + 1}/${total}` : `Pytanie ${currentQIndex + 1}/${total}`;
-      const scoreLabel = currentLang === 'en' ? `Your score: ${quizScore} / ${total}` : `Twój wynik: ${quizScore} / ${total}`;
 
-      document.getElementById('quiz-counter').textContent = counterLabel;
-      document.getElementById('quiz-category').textContent = currentLang === 'en' ? item.cat_en : item.cat_pl;
-      document.getElementById('quiz-score-badge').textContent = scoreLabel;
-      document.getElementById('quiz-question-text').innerHTML = currentLang === 'en' ? item.q_en : item.q_pl;
+      document.getElementById('quiz-result-view').classList.add('hidden');
+      document.getElementById('quiz-active-view').classList.remove('hidden');
 
-      const optsSource = currentLang === 'en' ? item.opts_en : item.opts_pl;
+      document.getElementById('quiz-counter').textContent = `${currentQIndex + 1} / ${total}`;
+      document.getElementById('quiz-category').textContent = en ? item.cat_en : item.cat_pl;
+      document.getElementById('quiz-score-badge').textContent = en
+        ? `Score: ${quizScore} / ${total}`
+        : `Wynik: ${quizScore} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${(((currentQIndex + (item.answered ? 1 : 0)) / total) * 100).toFixed(1)}%`;
+      document.getElementById('quiz-question-text').innerHTML = en ? item.q_en : item.q_pl;
+
+      const optsSource = en ? item.opts_en : item.opts_pl;
       const letters = ['A', 'B', 'C', 'D'];
       const listEl = document.getElementById('quiz-options-list');
 
       listEl.innerHTML = item.shuffledIndices.map((origIdx, dispIdx) => {
-        let style = 'border-slate-200 hover:border-brand-300 hover:bg-slate-50 text-slate-700';
-        let badgeStyle = 'bg-slate-100 text-slate-600';
+        let cls = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+        let badgeCls = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
 
-        if (item.answered) {
-          if (dispIdx === item.correctIdx) {
-            style = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
-            badgeStyle = 'bg-emerald-600 text-white';
-          } else if (dispIdx === item.selectedIdx) {
-            style = 'border-rose-500 bg-rose-50 text-rose-950';
-            badgeStyle = 'bg-rose-600 text-white';
-          } else {
-            style = 'border-slate-200 opacity-60 text-slate-500';
-          }
+        if (!item.answered) {
+          cls += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+          badgeCls += 'bg-slate-100 text-slate-700';
+        } else if (dispIdx === item.correctIdx) {
+          cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          badgeCls += 'bg-emerald-500 text-white';
+        } else if (dispIdx === item.selectedIdx) {
+          cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+          badgeCls += 'bg-rose-500 text-white';
+        } else {
+          cls += 'border-slate-200 bg-slate-50 text-slate-400';
+          badgeCls += 'bg-slate-200 text-slate-500';
         }
 
         const disabledAttr = item.answered ? 'disabled' : '';
-        return `
-          <button onclick="selectQuizAnswer(${dispIdx})" ${disabledAttr} class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${style}">
-            <span class="text-xs sm:text-sm leading-snug">${optsSource[origIdx]}</span>
-            <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${badgeStyle}">${letters[dispIdx]}</span>
-          </button>
-        `;
+        return `<button type="button" onclick="selectQuizAnswer(${dispIdx})" ${disabledAttr} class="${cls}"><span class="${badgeCls}">${letters[dispIdx]}</span><span class="leading-relaxed">${optsSource[origIdx]}</span></button>`;
       }).join('');
 
       const expEl = document.getElementById('quiz-explanation');
       const nextBtn = document.getElementById('quiz-next-btn');
 
       if (item.answered) {
-        expEl.innerHTML = currentLang === 'en' ? item.exp_en : item.exp_pl;
+        const isRight = item.selectedIdx === item.correctIdx;
         expEl.classList.remove('hidden');
+        expEl.className = isRight
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+          : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
+        const title = isRight
+          ? (en ? 'Correct answer' : 'Poprawna odpowiedź')
+          : (en ? 'Incorrect answer' : 'Błędna odpowiedź');
+        expEl.innerHTML = `<div class="font-bold">${title}</div><div>${en ? item.exp_en : item.exp_pl}</div>`;
+
         nextBtn.classList.remove('hidden');
         nextBtn.textContent = currentQIndex === total - 1
-          ? (currentLang === 'en' ? 'Finish quiz' : 'Zakończ quiz')
-          : (currentLang === 'en' ? 'Next question' : 'Następne pytanie');
+          ? (en ? 'View summary' : 'Zobacz podsumowanie')
+          : (en ? 'Next question →' : 'Następne pytanie →');
       } else {
         expEl.classList.add('hidden');
         nextBtn.classList.add('hidden');
@@ -1711,6 +1755,8 @@
     }
 
     function nextQuizQuestion() {
+      const item = quizSession[currentQIndex];
+      if (!item || !item.answered) return;
       currentQIndex++;
       if (currentQIndex >= quizSession.length) {
         showQuizCompletion();
@@ -1720,12 +1766,22 @@
     }
 
     function showQuizCompletion() {
-      document.getElementById('quiz-active-view').classList.add('hidden');
-      document.getElementById('quiz-result-view').classList.remove('hidden');
+      const en = currentLang === 'en';
       const total = quizSession.length;
       const pct = Math.round((quizScore / total) * 100);
+      document.getElementById('quiz-counter').textContent = `${total} / ${total}`;
+      document.getElementById('quiz-score-badge').textContent = en
+        ? `Score: ${quizScore} / ${total}`
+        : `Wynik: ${quizScore} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = '100%';
+
+      document.getElementById('quiz-active-view').classList.add('hidden');
+      document.getElementById('quiz-result-view').classList.remove('hidden');
       document.getElementById('quiz-final-pct').textContent = `${pct}%`;
-      document.getElementById('quiz-final-summary').textContent = currentLang === 'en'
+      document.getElementById('quiz-final-score').textContent = en
+        ? `Final score: ${quizScore} / ${total}`
+        : `Wynik końcowy: ${quizScore} / ${total}`;
+      document.getElementById('quiz-final-summary').textContent = en
         ? `You answered ${quizScore} out of ${total} questions correctly.`
         : `Udzielono poprawnych odpowiedzi na ${quizScore} z ${total} pytań.`;
     }

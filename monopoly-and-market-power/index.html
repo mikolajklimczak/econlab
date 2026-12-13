@@ -877,7 +877,7 @@
         </div>
 
         <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 8%;"></div>
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
         </div>
 
         <div id="quiz-active-view" class="space-y-4">
@@ -2636,6 +2636,7 @@
       currentIdx: 0,
       score: 0,
       finished: false,
+      questionOrder: [],
       optionOrders: [],
       selectedOrig: []
     };
@@ -3213,8 +3214,11 @@
       quizSession.currentIdx = 0;
       quizSession.score = 0;
       quizSession.finished = false;
-      quizSession.optionOrders = quizBank.map(q => fisherYatesShuffle(q.options_en.map((_, idx) => idx)));
-      quizSession.selectedOrig = quizBank.map(() => null);
+      quizSession.questionOrder = fisherYatesShuffle(quizBank.map((_, idx) => idx));
+      quizSession.optionOrders = quizSession.questionOrder.map(bankIdx =>
+        fisherYatesShuffle(quizBank[bankIdx].options_en.map((_, idx) => idx))
+      );
+      quizSession.selectedOrig = quizSession.questionOrder.map(() => null);
       renderQuiz();
     }
 
@@ -3225,15 +3229,18 @@
     function selectQuizOption(origIdx) {
       const qi = quizSession.currentIdx;
       if (quizSession.selectedOrig[qi] !== null) return;
+      const q = quizBank[quizSession.questionOrder[qi]];
       quizSession.selectedOrig[qi] = origIdx;
-      if (origIdx === quizBank[qi].correct) {
+      if (origIdx === q.correct) {
         quizSession.score += 1;
       }
       renderQuiz();
     }
 
     function nextQuizQuestion() {
-      if (quizSession.currentIdx < quizBank.length - 1) {
+      const qi = quizSession.currentIdx;
+      if (quizSession.selectedOrig[qi] === null) return;
+      if (qi < quizSession.questionOrder.length - 1) {
         quizSession.currentIdx += 1;
       } else {
         quizSession.finished = true;
@@ -3288,7 +3295,7 @@
       summaryView.classList.add('hidden');
 
       const qi = quizSession.currentIdx;
-      const q = quizBank[qi];
+      const q = quizBank[quizSession.questionOrder[qi]];
       const order = quizSession.optionOrders[qi];
       const chosenOrig = quizSession.selectedOrig[qi];
 
@@ -3316,7 +3323,7 @@
           cls += 'border-slate-200 bg-slate-50 text-slate-400';
           badgeCls += 'bg-slate-200 text-slate-500';
         }
-        return `<button type="button" onclick="selectQuizOption(${origIdx})" class="${cls}"><span class="${badgeCls}">${letters[pos]}</span><span class="leading-relaxed">${optsTexts[origIdx]}</span></button>`;
+        return `<button type="button" ${chosenOrig !== null ? 'disabled' : ''} onclick="selectQuizOption(${origIdx})" class="${cls}"><span class="${badgeCls}">${letters[pos]}</span><span class="leading-relaxed">${optsTexts[origIdx]}</span></button>`;
       }).join('');
 
       const fbBox = document.getElementById('quiz-feedback-box');
@@ -3327,7 +3334,7 @@
         fbBox.classList.remove('hidden');
         fbBox.className = isRight
           ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
-          : 'p-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-950 text-xs sm:text-sm leading-relaxed space-y-1';
+          : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
         const title = isRight
           ? (en ? 'Correct answer' : 'Poprawna odpowiedź')
           : (en ? 'Incorrect answer' : 'Błędna odpowiedź');

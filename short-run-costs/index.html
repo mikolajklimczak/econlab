@@ -826,40 +826,49 @@
     </section>
 
     <!-- VIEW 5: QUIZ -->
-    <section id="view-quiz" class="hidden max-w-3xl mx-auto">
-      <div id="quiz-card" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
+    <section id="view-quiz" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <span id="quiz-progress" class="text-xs font-semibold text-brand-700">Question 1 of 12</span>
-            <h2 class="text-lg font-bold text-slate-900" data-i18n="quiz_title">Short-run production &amp; cost quiz</h2>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_title">Short-run production and cost quiz</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">12 questions on diminishing returns, cost curves, break-even, and shutdown conditions.</p>
           </div>
-          <div id="quiz-score-badge" class="px-3 py-1 rounded-full bg-slate-100 text-xs font-bold text-slate-700">Score: 0 / 12</div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 12</span>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">Score: 0 / 12</span>
+          </div>
         </div>
 
-        <p id="quiz-question" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed"></p>
-        <div id="quiz-options" class="space-y-2.5"></div>
-        <div id="quiz-explanation" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
 
-        <div class="pt-2 flex items-center justify-between">
-          <button type="button" onclick="restartQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition" data-i18n="quiz_restart">Restart quiz</button>
-          <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-xs sm:text-sm font-bold text-white shadow-sm transition" data-i18n="quiz_next">Next question &rarr;</button>
-        </div>
-      </div>
+        <div id="quiz-card" class="space-y-4">
+          <div class="space-y-2">
+            <div id="quiz-q-topic" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md" data-i18n="quiz_topic">Short-run production and costs</div>
+            <h3 id="quiz-question" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
 
-      <div id="quiz-summary" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-50 text-brand-700 mx-auto">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
+          <div id="quiz-options" class="space-y-2.5"></div>
+          <div id="quiz-explanation" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="restartQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="quiz_restart">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="quiz_next">Next question →</button>
+          </div>
         </div>
-        <h2 class="font-display text-xl font-bold text-slate-900" data-i18n="quiz_summary_title">Quiz completed</h2>
-        <div class="flex items-baseline justify-center gap-3">
-          <span id="quiz-summary-score" class="font-mono text-3xl font-extrabold text-brand-700">0 / 12</span>
-          <span id="quiz-summary-pct" class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800 font-mono text-sm font-bold">0%</span>
-        </div>
-        <p id="quiz-summary-message" class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed"></p>
-        <div class="pt-2">
-          <button type="button" onclick="restartQuiz()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-xs sm:text-sm font-bold text-white shadow-sm transition" data-i18n="quiz_restart">Restart quiz</button>
+
+        <div id="quiz-summary" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-summary-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_summary_title">Quiz completed</h3>
+            <p class="text-sm font-bold text-brand-800" id="quiz-summary-score">Final score: 0 / 12</p>
+            <p id="quiz-summary-message" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="restartQuiz()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="quiz_retry_full">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_go_lab">Go to laboratory</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1048,10 +1057,14 @@
         dict_2: "average fixed, variable, and total cost",
         dict_3: "marginal cost of one extra unit",
         dict_4: "optimal output and economic profit",
-        quiz_title: "Short-run production &amp; cost quiz",
-        quiz_restart: "Restart quiz",
-        quiz_next: "Next question &rarr;",
-        quiz_finish: "View summary &rarr;",
+        quiz_title: "Short-run production and cost quiz",
+        quiz_sub: "12 questions on diminishing returns, cost curves, break-even, and shutdown conditions.",
+        quiz_topic: "Short-run production and costs",
+        quiz_restart: "Restart and reshuffle",
+        quiz_retry_full: "Take quiz again (reshuffle)",
+        quiz_go_lab: "Go to laboratory",
+        quiz_next: "Next question →",
+        quiz_finish: "View summary",
         quiz_summary_title: "Quiz completed",
         footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved."
       },
@@ -1205,10 +1218,14 @@
         dict_3: "koszt krańcowy dodatkowej jednostki",
         dict_4: "optymalna produkcja i zysk ekonomiczny",
         quiz_title: "Quiz: krótkookresowa produkcja i koszty",
-        quiz_restart: "Zacznij od nowa",
-        quiz_next: "Następne pytanie &rarr;",
-        quiz_finish: "Zobacz podsumowanie &rarr;",
-        quiz_summary_title: "Quiz ukończony",
+        quiz_sub: "12 pytań dotyczących malejących przychodów, krzywych kosztów, progu rentowności i zamknięcia.",
+        quiz_topic: "Krótkookresowa produkcja i koszty",
+        quiz_restart: "Rozpocznij od nowa (losuj)",
+        quiz_retry_full: "Rozwiąż ponownie (nowe losowanie)",
+        quiz_go_lab: "Przejdź do laboratorium",
+        quiz_next: "Następne pytanie →",
+        quiz_finish: "Zobacz podsumowanie",
+        quiz_summary_title: "Quiz zakończony",
         footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
       }
     };
@@ -2140,7 +2157,8 @@
           "Koszt krańcowy pozostaje stały dla każdego poziomu produkcji"
         ],
         exp_en: "In the short run, at least one input is fixed, generating fixed costs (FC) independent of output Q.",
-        exp_pl: "W krótkim okresie co najmniej jeden czynnik wytwórczy jest stały, co generuje koszty stałe (FC) niezależne od produkcji Q."
+        exp_pl: "W krótkim okresie co najmniej jeden czynnik wytwórczy jest stały, co generuje koszty stałe (FC) niezależne od produkcji Q.",
+        correct: 0
       },
       {
         q_en: "In the chair workshop, hiring workers 1 through 4 increases marginal product MP<sub>L</sub>. How does marginal cost MC respond?",
@@ -2158,7 +2176,8 @@
           "MC równa się przeciętnemu kosztowi stałemu do momentu pojawienia się malejących przychodów"
         ],
         exp_en: "Because MC = w / MP<sub>L</sub>, rising marginal product during specialization lowers marginal cost.",
-        exp_pl: "Ponieważ MC = w / MP<sub>L</sub>, rosnący produkt krańcowy w fazie specjalizacji obniża koszt krańcowy."
+        exp_pl: "Ponieważ MC = w / MP<sub>L</sub>, rosnący produkt krańcowy w fazie specjalizacji obniża koszt krańcowy.",
+        correct: 0
       },
       {
         q_en: "If factory rent increases (ΔFC > 0), which cost curves shift?",
@@ -2176,7 +2195,8 @@
           "Przesuwa się wyłącznie TC, natomiast przeciętny koszt całkowity nie ulega zmianie"
         ],
         exp_en: "Fixed cost does not vary with Q, so dFC/dQ = 0; MC and AVC are unaffected.",
-        exp_pl: "Koszt stały nie zależy od Q, więc dFC/dQ = 0 – krzywe MC i AVC pozostają nietknięte."
+        exp_pl: "Koszt stały nie zależy od Q, więc dFC/dQ = 0 – krzywe MC i AVC pozostają nietknięte.",
+        correct: 0
       },
       {
         q_en: "Where does the marginal cost curve (MC) intersect average total cost (ATC)?",
@@ -2194,7 +2214,8 @@
           "Na osi pionowej dla Q = 0"
         ],
         exp_en: "When MC < ATC, ATC falls; when MC > ATC, ATC rises. Therefore MC crosses ATC at its minimum.",
-        exp_pl: "Gdy MC < ATC, krzywa ATC opada; gdy MC > ATC, krzywa ATC rośnie. Dlatego MC przecina ATC w jej minimum."
+        exp_pl: "Gdy MC < ATC, krzywa ATC opada; gdy MC > ATC, krzywa ATC rośnie. Dlatego MC przecina ATC w jej minimum.",
+        correct: 0
       },
       {
         q_en: "Why does the vertical gap between ATC and AVC narrow as output Q grows?",
@@ -2212,7 +2233,8 @@
           "Ponieważ koszty stałe zamieniają się w koszty zmienne powyżej progu rentowności"
         ],
         exp_en: "Since ATC = AFC + AVC, the vertical distance between ATC and AVC is always AFC = FC / Q.",
-        exp_pl: "Ponieważ ATC = AFC + AVC, pionowa odległość między ATC a AVC jest zawsze równa AFC = FC / Q."
+        exp_pl: "Ponieważ ATC = AFC + AVC, pionowa odległość między ATC a AVC jest zawsze równa AFC = FC / Q.",
+        correct: 0
       },
       {
         q_en: "When should a competitive firm continue operating at an economic loss in the short run?",
@@ -2230,7 +2252,8 @@
           "Nigdy, ponieważ każda strata ekonomiczna wymaga natychmiastowego zamknięcia"
         ],
         exp_en: "If P > AVC, operating yields a positive contribution margin (P − AVC) × Q toward unavoidable fixed costs.",
-        exp_pl: "Jeśli P > AVC, produkcja generuje dodatnią marżę pokrycia (P − AVC) × Q na rzecz nieuniknionych kosztów stałych."
+        exp_pl: "Jeśli P > AVC, produkcja generuje dodatnią marżę pokrycia (P − AVC) × Q na rzecz nieuniknionych kosztów stałych.",
+        correct: 0
       },
       {
         q_en: "Given TC(Q) = 100 + 6Q + 0.5Q², what is the marginal cost function MC(Q)?",
@@ -2248,7 +2271,8 @@
           "MC(Q) = 100/Q + 6 + 0,5Q"
         ],
         exp_en: "Differentiating TC(Q) gives dTC/dQ = 6 + 2(0.5)Q = 6 + Q.",
-        exp_pl: "Pochodna funkcji TC(Q) względem Q wynosi dTC/dQ = 6 + 2(0,5)Q = 6 + Q."
+        exp_pl: "Pochodna funkcji TC(Q) względem Q wynosi dTC/dQ = 6 + 2(0,5)Q = 6 + Q.",
+        correct: 0
       },
       {
         q_en: "Why are discrete marginal cost values plotted at midpoint quantities Q<sub>avg</sub> = (Q<sub>t−1</sub> + Q<sub>t</sub>)/2?",
@@ -2266,7 +2290,8 @@
           "Ponieważ płace podwajają się przy przejściu od nieparzystej do parzystej wielkości produkcji"
         ],
         exp_en: "Midpoint plotting eliminates discrete right-shift bias so geometric intersections match continuous cost theory.",
-        exp_pl: "Wykreślenie w punkcie środkowym usuwa dyskretne przesunięcie w prawo i zapewnia przecięcie z AVC oraz ATC w minimach."
+        exp_pl: "Wykreślenie w punkcie środkowym usuwa dyskretne przesunięcie w prawo i zapewnia przecięcie z AVC oraz ATC w minimach.",
+        correct: 0
       },
       {
         q_en: "What happens when a wage hike increases variable costs in the chair workshop?",
@@ -2284,7 +2309,8 @@
           "Całkowity koszt stały rośnie proporcjonalnie do liczby wyprodukowanych krzeseł"
         ],
         exp_en: "Higher variable input prices raise the marginal cost of every unit, shifting MC up and reducing Q*.",
-        exp_pl: "Wyższa cena czynnika zmiennego podnosi koszt krańcowy każdej jednostki, przesuwając MC w górę i obniżając Q*."
+        exp_pl: "Wyższa cena czynnika zmiennego podnosi koszt krańcowy każdej jednostki, przesuwając MC w górę i obniżając Q*.",
+        correct: 0
       },
       {
         q_en: "How does economic profit differ from accounting profit?",
@@ -2302,7 +2328,8 @@
           "Zysk ekonomiczny jest zawsze wyższy od księgowego, gdy występują koszty stałe"
         ],
         exp_en: "Economic cost includes implicit opportunity costs, making economic profit lower than accounting profit whenever implicit costs exist.",
-        exp_pl: "Koszt ekonomiczny obejmuje niejawne koszty alternatywne, więc zysk ekonomiczny jest niższy od księgowego."
+        exp_pl: "Koszt ekonomiczny obejmuje niejawne koszty alternatywne, więc zysk ekonomiczny jest niższy od księgowego.",
+        correct: 0
       },
       {
         q_en: "In Level 1 (TC = FC + aQ + bQ² with a, b > 0), where does AVC reach its minimum?",
@@ -2320,7 +2347,8 @@
           "Przy produkcji, dla której koszt krańcowy wynosi zero"
         ],
         exp_en: "Because VC = aQ + bQ², AVC = a + bQ increases linearly starting from a at Q = 0.",
-        exp_pl: "Ponieważ VC = aQ + bQ², funkcja AVC = a + bQ rośnie liniowo od poziomu a dla Q = 0."
+        exp_pl: "Ponieważ VC = aQ + bQ², funkcja AVC = a + bQ rośnie liniowo od poziomu a dla Q = 0.",
+        correct: 0
       },
       {
         q_en: "Which curve represents a competitive firm's short-run supply curve?",
@@ -2338,7 +2366,8 @@
           "Część krzywej przeciętnego kosztu zmiennego (AVC) poniżej minimum ATC"
         ],
         exp_en: "For any P ≥ min AVC, the firm produces where P = MC; for P < min AVC, optimal supply is Q = 0.",
-        exp_pl: "Dla każdej ceny P ≥ min AVC firma produkuje tam, gdzie P = MC, a poniżej min AVC podaż wynosi Q = 0."
+        exp_pl: "Dla każdej ceny P ≥ min AVC firma produkuje tam, gdzie P = MC, a poniżej min AVC podaż wynosi Q = 0.",
+        correct: 0
       }
     ];
 
@@ -2359,9 +2388,11 @@
     }
 
     function initQuiz() {
-      quizState = quizQuestions.map(q => {
-        const perm = shuffle(4);
-        return { ...q, perm, correctIdx: perm.indexOf(0) };
+      const qOrder = shuffle(quizQuestions.length);
+      quizState = qOrder.map(qi => {
+        const q = quizQuestions[qi];
+        const perm = shuffle(q.opts_en.length);
+        return { ...q, perm, correctIdx: perm.indexOf(q.correct) };
       });
       quizIdx = 0;
       quizScore = 0;
@@ -2376,27 +2407,41 @@
     }
 
     function renderQuiz() {
+      const en = currentLang === 'en';
       const total = quizState.length;
       const quizCard = document.getElementById('quiz-card');
       const quizSummary = document.getElementById('quiz-summary');
+      const progBadge = document.getElementById('quiz-progress');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const progBar = document.getElementById('quiz-progress-bar');
+
+      if (scoreBadge) {
+        scoreBadge.textContent = en
+          ? `Score: ${quizScore} / ${total}`
+          : `Wynik: ${quizScore} / ${total}`;
+      }
 
       if (quizFinished) {
+        if (progBadge) progBadge.textContent = `${total} / ${total}`;
+        if (progBar) progBar.style.width = '100%';
         if (quizCard) quizCard.classList.add('hidden');
         if (quizSummary) quizSummary.classList.remove('hidden');
         const pct = total > 0 ? Math.round((quizScore / total) * 100) : 0;
-        document.getElementById('quiz-summary-score').textContent = `${quizScore} / ${total}`;
         document.getElementById('quiz-summary-pct').textContent = `${pct}%`;
+        document.getElementById('quiz-summary-score').textContent = en
+          ? `Final score: ${quizScore} / ${total}`
+          : `Wynik końcowy: ${quizScore} / ${total}`;
         let msg = '';
         if (pct >= 85) {
-          msg = currentLang === 'en'
+          msg = en
             ? 'Excellent work! You have a strong command of short-run production, cost curves, and shutdown conditions.'
             : 'Świetny wynik! Znakomicie rozumiesz krótkookresową produkcję, krzywe kosztów oraz próg zamknięcia.';
         } else if (pct >= 60) {
-          msg = currentLang === 'en'
+          msg = en
             ? 'Good progress! Review the relationship between MC, AVC, and ATC in the Laboratory and try again.'
             : 'Dobry wynik! Przejrzyj w Laboratorium zależności między MC, AVC i ATC, a następnie spróbuj ponownie.';
         } else {
-          msg = currentLang === 'en'
+          msg = en
             ? 'Keep practicing! Revisit the Concepts, Laboratory, and Tasks tabs before taking the quiz again.'
             : 'Warto jeszcze poćwiczyć! Wróć do zakładek Pojęcia, Laboratorium oraz Zadania i rozwiąż quiz ponownie.';
         }
@@ -2409,37 +2454,49 @@
       if (quizSummary) quizSummary.classList.add('hidden');
 
       const item = quizState[quizIdx];
-      document.getElementById('quiz-progress').textContent = currentLang === 'en'
-        ? `Question ${quizIdx + 1} of ${total}`
-        : `Pytanie ${quizIdx + 1} z ${total}`;
-      document.getElementById('quiz-score-badge').textContent = currentLang === 'en'
-        ? `Score: ${quizScore} / ${total}`
-        : `Wynik: ${quizScore} / ${total}`;
+      if (progBadge) progBadge.textContent = `${quizIdx + 1} / ${total}`;
+      if (progBar) {
+        progBar.style.width = `${(((quizIdx + (quizAnswered ? 1 : 0)) / total) * 100).toFixed(1)}%`;
+      }
 
-      document.getElementById('quiz-question').innerHTML = currentLang === 'en' ? item.q_en : item.q_pl;
-      const opts = currentLang === 'en' ? item.opts_en : item.opts_pl;
+      document.getElementById('quiz-question').innerHTML = en ? item.q_en : item.q_pl;
+      const opts = en ? item.opts_en : item.opts_pl;
+      const letters = ['A', 'B', 'C', 'D'];
 
       document.getElementById('quiz-options').innerHTML = item.perm.map((origIdx, dispIdx) => {
-        let cls = "w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-medium transition ";
+        let cls = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+        let badgeCls = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
         if (!quizAnswered) {
-          cls += "border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-slate-800";
+          cls += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+          badgeCls += 'bg-slate-100 text-slate-700';
         } else if (dispIdx === item.correctIdx) {
-          cls += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+          cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          badgeCls += 'bg-emerald-500 text-white';
         } else if (dispIdx === quizChoice) {
-          cls += "border-rose-500 bg-rose-50 text-rose-950";
+          cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+          badgeCls += 'bg-rose-500 text-white';
         } else {
-          cls += "border-slate-200 bg-slate-50 text-slate-400";
+          cls += 'border-slate-200 bg-slate-50 text-slate-400';
+          badgeCls += 'bg-slate-200 text-slate-500';
         }
-        return `<button type="button" ${quizAnswered ? 'disabled' : ''} onclick="answerQuiz(${dispIdx})" class="${cls}">${opts[origIdx]}</button>`;
+        return `<button type="button" ${quizAnswered ? 'disabled' : ''} onclick="answerQuiz(${dispIdx})" class="${cls}"><span class="${badgeCls}">${letters[dispIdx]}</span><span class="leading-relaxed">${opts[origIdx]}</span></button>`;
       }).join('');
 
       const exp = document.getElementById('quiz-explanation');
       const nextBtn = document.getElementById('quiz-next-btn');
       if (quizAnswered) {
+        const isRight = quizChoice === item.correctIdx;
         exp.classList.remove('hidden');
-        exp.innerHTML = currentLang === 'en' ? item.exp_en : item.exp_pl;
+        exp.className = isRight
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+          : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
+        const title = isRight
+          ? (en ? 'Correct answer' : 'Poprawna odpowiedź')
+          : (en ? 'Incorrect answer' : 'Błędna odpowiedź');
+        exp.innerHTML = `<div class="font-bold">${title}</div><div>${en ? item.exp_en : item.exp_pl}</div>`;
+
         nextBtn.classList.remove('hidden');
-        nextBtn.innerHTML = quizIdx < total - 1
+        nextBtn.textContent = quizIdx < total - 1
           ? translations[currentLang].quiz_next
           : translations[currentLang].quiz_finish;
       } else {
@@ -2459,6 +2516,7 @@
     }
 
     function nextQuizQuestion() {
+      if (!quizAnswered) return;
       if (quizIdx < quizState.length - 1) {
         quizIdx += 1;
         quizAnswered = false;
