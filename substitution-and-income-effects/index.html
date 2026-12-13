@@ -152,7 +152,7 @@
 
     <div id="header-tier-2" class="bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
-        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Tabs">
+        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Main navigation" data-i18n-aria="aria_main_nav">
           <button type="button" onclick="switchTab('intro')" id="nav-btn-intro" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap" data-i18n="tabIntro">Introduction</button>
           <button type="button" onclick="switchTab('concepts')" id="nav-btn-concepts" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabConcepts">Concepts</button>
           <button type="button" onclick="switchTab('lab')" id="nav-btn-lab" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabLab">Laboratory</button>
@@ -160,7 +160,7 @@
           <button type="button" onclick="switchTab('quiz')" id="nav-btn-quiz" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tabQuiz">Quiz</button>
         </nav>
 
-        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" aria-label="Switch language / Zmień język" title="Switch language / Zmień język (EN / PL)">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" aria-label="Switch language / Zmień język" title="Switch language / Zmień język (EN / PL)">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
           </svg>
@@ -271,15 +271,15 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-3">
               <h2 class="font-display text-base font-bold text-slate-800" data-i18n="controlsTitle">Model parameters</h2>
-              <button onclick="resetSim()" class="text-xs font-semibold text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-lg transition-colors" data-i18n="btnReset">Defaults</button>
+              <button type="button" onclick="resetSim()" class="text-xs font-semibold text-brand-700 hover:text-brand-900 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-lg transition-colors" data-i18n="btnReset">Defaults</button>
             </div>
 
             <div class="mb-4">
               <label class="block text-xs font-semibold text-slate-600 mb-2" data-i18n="goodTypeLabel">Nature of good X</label>
               <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                <button id="btn-normal" onclick="setGoodType('normal')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all bg-white text-brand-700 shadow-sm" data-i18n="btnNormal">Normal</button>
-                <button id="btn-inferior" onclick="setGoodType('inferior')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-i18n="btnInferior">Inferior</button>
-                <button id="btn-giffen" onclick="setGoodType('giffen')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-i18n="btnGiffen">Giffen*</button>
+                <button type="button" id="btn-normal" onclick="setGoodType('normal')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all bg-white text-brand-700 shadow-sm" data-i18n="btnNormal">Normal</button>
+                <button type="button" id="btn-inferior" onclick="setGoodType('inferior')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-i18n="btnInferior">Inferior</button>
+                <button type="button" id="btn-giffen" onclick="setGoodType('giffen')" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900" data-i18n="btnGiffen">Giffen*</button>
               </div>
             </div>
 
@@ -351,19 +351,19 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <h3 class="font-display text-sm font-bold text-slate-800 mb-2.5" data-i18n="presetsTitle">Quick scenarios</h3>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="loadTaskPreset('normal', 120, 6, 3, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
+              <button type="button" onclick="loadTaskPreset('normal', 120, 6, 3, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
                 <div class="text-xs font-bold text-slate-800" data-i18n="pre1Title">Price drop 50%</div>
                 <div class="text-[11px] text-slate-500" data-i18n="pre1Sub">Normal good</div>
               </button>
-              <button onclick="loadTaskPreset('normal', 120, 4, 8, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
+              <button type="button" onclick="loadTaskPreset('normal', 120, 4, 8, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
                 <div class="text-xs font-bold text-slate-800" data-i18n="pre2Title">Price hike 100%</div>
                 <div class="text-[11px] text-slate-500" data-i18n="pre2Sub">Normal good</div>
               </button>
-              <button onclick="loadTaskPreset('inferior', 120, 8, 4, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
+              <button type="button" onclick="loadTaskPreset('inferior', 120, 8, 4, 4, false)" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 transition-colors">
                 <div class="text-xs font-bold text-slate-800" data-i18n="pre3Title">Opposing effects</div>
                 <div class="text-[11px] text-slate-500" data-i18n="pre3Sub">Inferior good</div>
               </button>
-              <button onclick="loadTaskPreset('giffen', 100, 6, 3, 4, false)" class="p-2.5 text-left rounded-xl border border-amber-200 bg-amber-50/40 hover:bg-amber-50 transition-colors">
+              <button type="button" onclick="loadTaskPreset('giffen', 100, 6, 3, 4, false)" class="p-2.5 text-left rounded-xl border border-amber-200 bg-amber-50/40 hover:bg-amber-50 transition-colors">
                 <div class="text-xs font-bold text-amber-900" data-i18n="pre4Title">Giffen paradox*</div>
                 <div class="text-[11px] text-amber-700" data-i18n="pre4Sub">Demand reversal</div>
               </button>
@@ -386,7 +386,7 @@
             </div>
 
             <div class="w-full bg-slate-50/60 border border-slate-200 rounded-xl p-2">
-              <svg id="hicksSvg" viewBox="0 0 680 420" class="w-full h-auto block" role="img" aria-label="Hicksian decomposition SVG chart">
+              <svg id="hicksSvg" viewBox="0 0 680 420" class="w-full h-auto block" role="img" aria-label="Hicksian decomposition SVG chart" data-i18n-aria="aria_hicks_svg">
                 <defs>
                   <marker id="arrow-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
@@ -467,8 +467,8 @@
             Select a normal good with nominal income <span data-katex="M = 120" data-katex-display="false">M = 120</span>, <span data-katex="P_{X1} = 6.0" data-katex-display="false">P_{X1} = 6.0</span>, <span data-katex="P_{X2} = 3.0" data-katex-display="false">P_{X2} = 3.0</span>, and <span data-katex="P_Y = 4.0" data-katex-display="false">P_Y = 4.0</span>. Identify the coordinates of bundles <span data-katex="A" data-katex-display="false">A</span>, <span data-katex="B" data-katex-display="false">B</span>, and <span data-katex="C" data-katex-display="false">C</span>. What share of the total increase in good <span data-katex="X" data-katex-display="false">X</span> comes from the substitution effect versus the income effect?
           </p>
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="loadTaskPreset('normal', 120, 6, 3, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
-            <button onclick="toggleAnswer('ans-1')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
+            <button type="button" onclick="loadTaskPreset('normal', 120, 6, 3, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
+            <button type="button" onclick="toggleAnswer('ans-1')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
           </div>
           <div id="ans-1" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="t1Ans">
             Initial equilibrium: <span data-katex="A = (10.00;\, 15.00)" data-katex-display="false">A = (10.00; 15.00)</span>. After <span data-katex="P_X" data-katex-display="false">P_X</span> drops to <span data-katex="3.0" data-katex-display="false">3.0</span>, the Hicksian compensated bundle is <span data-katex="B = (14.14;\, 10.61)" data-katex-display="false">B = (14.14; 10.61)</span>, and the final equilibrium is <span data-katex="C = (20.00;\, 15.00)" data-katex-display="false">C = (20.00; 15.00)</span>. The total effect equals <span data-katex="\Delta X_C = +10.00" data-katex-display="false">\Delta X_C = +10.00</span> units, consisting of <span data-katex="\Delta X_S = +4.14" data-katex-display="false">\Delta X_S = +4.14</span> (41.4%) from substitution and <span data-katex="\Delta X_D = +5.86" data-katex-display="false">\Delta X_D = +5.86</span> (58.6%) from higher real income.
@@ -484,8 +484,8 @@
             Switch the good type to inferior with <span data-katex="M = 120" data-katex-display="false">M = 120</span>, <span data-katex="P_{X1} = 8.0" data-katex-display="false">P_{X1} = 8.0</span>, <span data-katex="P_{X2} = 4.0" data-katex-display="false">P_{X2} = 4.0</span>, and <span data-katex="P_Y = 4.0" data-katex-display="false">P_Y = 4.0</span>. Explain why bundle <span data-katex="C" data-katex-display="false">C</span> lies to the left of bundle <span data-katex="B" data-katex-display="false">B</span> even though final consumption <span data-katex="X_C" data-katex-display="false">X_C</span> exceeds initial consumption <span data-katex="X_A" data-katex-display="false">X_A</span>.
           </p>
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="loadTaskPreset('inferior', 120, 8, 4, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
-            <button onclick="toggleAnswer('ans-2')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
+            <button type="button" onclick="loadTaskPreset('inferior', 120, 8, 4, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
+            <button type="button" onclick="toggleAnswer('ans-2')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
           </div>
           <div id="ans-2" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="t2Ans">
             Lower <span data-katex="P_X" data-katex-display="false">P_X</span> generates a positive substitution effect (<span data-katex="X_B > X_A" data-katex-display="false">X_B &gt; X_A</span>). Simultaneously, higher real purchasing power induces the consumer to shift away from the inferior good toward good <span data-katex="Y" data-katex-display="false">Y</span> (<span data-katex="X_C < X_B" data-katex-display="false">X_C &lt; X_B</span>). Because the substitution effect outweighs the negative income effect (<span data-katex="|\Delta X_D| < \Delta X_S" data-katex-display="false">|\Delta X_D| &lt; \Delta X_S</span>), net quantity demanded rises (<span data-katex="X_C > X_A" data-katex-display="false">X_C &gt; X_A</span>).
@@ -501,8 +501,8 @@
             Load the Giffen good case (<span data-katex="M = 100" data-katex-display="false">M = 100</span>, <span data-katex="P_{X1} = 6.0" data-katex-display="false">P_{X1} = 6.0</span>, <span data-katex="P_{X2} = 3.0" data-katex-display="false">P_{X2} = 3.0</span>, <span data-katex="P_Y = 4.0" data-katex-display="false">P_Y = 4.0</span>). Compare the horizontal positions of <span data-katex="A" data-katex-display="false">A</span>, <span data-katex="B" data-katex-display="false">B</span>, and <span data-katex="C" data-katex-display="false">C</span>. Which structural conditions would be required for this theoretical paradox to emerge?
           </p>
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="loadTaskPreset('giffen', 100, 6, 3, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
-            <button onclick="toggleAnswer('ans-3')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
+            <button type="button" onclick="loadTaskPreset('giffen', 100, 6, 3, 4, true)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-700 hover:bg-brand-800 text-white transition-colors" data-i18n="btnLoadPreset">Load into laboratory</button>
+            <button type="button" onclick="toggleAnswer('ans-3')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors" data-i18n="btnShowAns">Show solution</button>
           </div>
           <div id="ans-3" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed" data-i18n="t3Ans">
             In the hypothetical Giffen case, bundle <span data-katex="C" data-katex-display="false">C</span> lies to the left of initial bundle <span data-katex="A" data-katex-display="false">A</span> (<span data-katex="X_C < X_A" data-katex-display="false">X_C &lt; X_A</span>). The negative income effect exceeds the positive substitution effect in absolute magnitude (<span data-katex="|\Delta X_D| > \Delta X_S" data-katex-display="false">|\Delta X_D| &gt; \Delta X_S</span>). Theoretically, this requires a strongly inferior staple good that absorbs a large share of the household budget and lacks close substitutes.
@@ -563,10 +563,10 @@
         <h3 class="font-display text-base font-bold text-slate-800 mb-1" data-i18n="microCheckTitle">Intuition micro-check</h3>
         <p class="text-xs text-slate-500 mb-4" data-i18n="microCheckSub">Click a scenario to inspect the classification of substitution and income effects.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <button onclick="showMiniFact(0)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn0">1. Price of coffee rises (normal good)</button>
-          <button onclick="showMiniFact(1)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn1">2. Price of instant noodles falls (inferior good)</button>
-          <button onclick="showMiniFact(2)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn2">3. Perfect complements (left and right shoes)</button>
-          <button onclick="showMiniFact(3)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn3">4. Quasilinear utility for good X</button>
+          <button type="button" onclick="showMiniFact(0)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn0">1. Price of coffee rises (normal good)</button>
+          <button type="button" onclick="showMiniFact(1)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn1">2. Price of instant noodles falls (inferior good)</button>
+          <button type="button" onclick="showMiniFact(2)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn2">3. Perfect complements (left and right shoes)</button>
+          <button type="button" onclick="showMiniFact(3)" class="p-3 text-left rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-xs font-semibold text-slate-800 transition-colors" data-i18n="mfBtn3">4. Quasilinear utility for good X</button>
         </div>
         <div id="mini-fact-box" class="hidden mt-4 p-4 rounded-xl bg-brand-50 border border-brand-200 text-xs sm:text-sm text-brand-900 leading-relaxed"></div>
       </div>
@@ -625,7 +625,7 @@
 
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
-      <span data-i18n="footer_text">EconLab — Interactive Economics Simulator for Students. All rights reserved.</span>
+      <span data-i18n="footer_text">EconLab – Interactive Economics Simulator for Students. All rights reserved.</span>
     </div>
   </footer>
 
@@ -752,7 +752,9 @@
         quizDoneTag: "Quiz completed",
         btnRestartQuiz: "Take quiz again (reshuffle)",
         quizGoLab: "Go to laboratory",
-        footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved."
+        footer_text: "EconLab – Interactive Economics Simulator for Students. All rights reserved.",
+        aria_main_nav: "Main navigation",
+        aria_hicks_svg: "Hicksian decomposition SVG chart"
       },
       pl: {
         back_to_hub: "← Powrót do Hubu",
@@ -786,7 +788,7 @@
         caseInferiorDesc: "Wyższy dochód realny obniża popyt na dobro <span data-katex=\"X\" data-katex-display=\"false\">X</span>, więc efekt dochodowy jest ujemny, ale słabszy od dodatniego efektu substytucyjnego.",
         caseGiffenTitle: "Dobro Giffena*",
         caseGiffenDesc: "Teoretyczny przypadek graniczny, w którym silny ujemny efekt dochodowy przewyższa dodatni efekt substytucyjny, obniżając popyt przy spadku ceny.",
-        giffenNote: "*Zastrzeżenie metodologiczne: dobra Giffena są w mikroekonomii konstrukcją teoretyczną. W literaturze brakuje jednoznacznych dowodów empirycznych na trwałe występowanie tego zjawiska na rynkach — pojęcie wyznacza teoretyczną granicę prawa popytu.",
+        giffenNote: "*Zastrzeżenie metodologiczne: dobra Giffena są w mikroekonomii konstrukcją teoretyczną. W literaturze brakuje jednoznacznych dowodów empirycznych na trwałe występowanie tego zjawiska na rynkach – pojęcie wyznacza teoretyczną granicę prawa popytu.",
         controlsTitle: "Parametry modelu",
         btnReset: "Domyślne",
         goodTypeLabel: "Charakter dobra X",
@@ -862,7 +864,9 @@
         quizDoneTag: "Quiz zakończony",
         btnRestartQuiz: "Rozwiąż ponownie (nowe losowanie)",
         quizGoLab: "Przejdź do laboratorium",
-        footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
+        footer_text: "EconLab – Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.",
+        aria_main_nav: "Nawigacja główna",
+        aria_hicks_svg: "Wykres dekompozycji metodą Hicksa"
       }
     };
 
@@ -1130,6 +1134,18 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key] !== undefined) {
           el.innerHTML = dict[key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (dict[key] !== undefined) {
+          el.setAttribute('title', dict[key]);
+        }
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (dict[key] !== undefined) {
+          el.setAttribute('aria-label', dict[key]);
         }
       });
       renderMathFormulas();

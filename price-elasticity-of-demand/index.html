@@ -120,13 +120,13 @@
     <div id="header-tier-1" class="border-b border-slate-100" style="transition: opacity 0.22s ease, visibility 0.22s ease;">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
-          <button type="button" onclick="switchTab('intro')" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab Home" title="EconLab">
+          <button type="button" onclick="switchTab('intro')" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab home" data-i18n-aria="aria_home" title="EconLab">
             <img src="../econlab_poziomo_v2.png" alt="EconLab Logo" class="h-7 sm:h-8 w-auto object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
           </button>
           <span class="h-5 w-px bg-slate-200 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
           <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-brand-700 transition-colors whitespace-nowrap">← Back to Hub</a>
           <span class="text-slate-300 text-sm select-none" aria-hidden="true">/</span>
-          <p class="text-xs sm:text-sm font-bold text-slate-800 leading-tight" data-i18n="subtitle">Price elasticity of demand (PED) & total revenue</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-800 leading-tight" data-i18n="subtitle">Price elasticity of demand</p>
         </div>
 
         <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-500">
@@ -147,7 +147,7 @@
 
     <div id="header-tier-2" class="bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
-        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Main navigation">
+        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Main navigation" data-i18n-aria="aria_main_nav">
           <button type="button" id="tab-intro" onclick="switchTab('intro')" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap">
             <span data-i18n="nav_intro">Introduction</span>
           </button>
@@ -165,7 +165,7 @@
           </button>
         </nav>
 
-        <button type="button" id="lang-btn" onclick="toggleLanguage()" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język" class="px-3 py-1.5 bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
           </svg>
@@ -680,7 +680,7 @@
 
         <!-- Standalone Reset Simulator Box -->
         <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-          <button onclick="resetLabToDefault()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-800 hover:text-brand-800 font-bold rounded-xl border border-slate-200 transition text-xs flex items-center justify-center gap-2 active:scale-[0.99]">
+          <button type="button" onclick="resetLabToDefault()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-800 hover:text-brand-800 font-bold rounded-xl border border-slate-200 transition text-xs flex items-center justify-center gap-2 active:scale-[0.99]">
             <svg class="w-3.5 h-3.5 text-brand-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
             </svg>
@@ -697,7 +697,7 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <button onclick="applyPreset('unit')" class="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50 hover:bg-emerald-50/40 text-left transition space-y-0.5">
+            <button type="button" onclick="applyPreset('unit')" class="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50 hover:bg-emerald-50/40 text-left transition space-y-0.5">
               <div class="font-bold text-slate-900 flex items-center justify-between">
                 <span data-i18n="preset1_h">Unit elasticity</span>
                 <span data-katex="|PED|=1" data-katex-display="false" class="text-[10px] text-emerald-700 font-bold">|PED| = 1</span>
@@ -705,7 +705,7 @@
               <p class="text-[11px] text-slate-500" data-i18n="preset1_sub">Max total revenue (TR)</p>
             </button>
 
-            <button onclick="applyPreset('high_elastic')" class="p-2.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/50 text-left transition space-y-0.5">
+            <button type="button" onclick="applyPreset('high_elastic')" class="p-2.5 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/50 text-left transition space-y-0.5">
               <div class="font-bold text-slate-900 flex items-center justify-between">
                 <span data-i18n="preset2_h">Big-ticket rival good</span>
                 <span data-katex="|PED|>2" data-katex-display="false" class="text-[10px] text-brand-800 font-bold">|PED| &gt; 2</span>
@@ -713,7 +713,7 @@
               <p class="text-[11px] text-slate-500" data-i18n="preset2_sub">Many substitutes, large budget share</p>
             </button>
 
-            <button onclick="applyPreset('low_inelastic')" class="p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-amber-50/40 text-left transition space-y-0.5">
+            <button type="button" onclick="applyPreset('low_inelastic')" class="p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-amber-50/40 text-left transition space-y-0.5">
               <div class="font-bold text-slate-900 flex items-center justify-between">
                 <span data-i18n="preset3_h">Minor staple item</span>
                 <span data-katex="|PED|<0.5" data-katex-display="false" class="text-[10px] text-amber-700 font-bold">|PED| &lt; 0.5</span>
@@ -721,7 +721,7 @@
               <p class="text-[11px] text-slate-500" data-i18n="preset3_sub">Few substitutes, negligible share</p>
             </button>
 
-            <button onclick="applyPreset('perfect_inelastic')" class="p-2.5 rounded-xl border border-slate-200 hover:border-rose-400 bg-slate-50 hover:bg-rose-50/40 text-left transition space-y-0.5">
+            <button type="button" onclick="applyPreset('perfect_inelastic')" class="p-2.5 rounded-xl border border-slate-200 hover:border-rose-400 bg-slate-50 hover:bg-rose-50/40 text-left transition space-y-0.5">
               <div class="font-bold text-slate-900 flex items-center justify-between">
                 <span data-i18n="preset4_h">Perfect inelastic</span>
                 <span data-katex="|PED|=0" data-katex-display="false" class="text-[10px] text-rose-700 font-bold">|PED| = 0</span>
@@ -750,10 +750,10 @@
           </p>
 
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="simulatePriceShock(-10)" class="py-2 px-3 bg-white hover:bg-brand-100 text-brand-900 font-bold rounded-xl border border-brand-300 transition text-center shadow-sm">
+            <button type="button" onclick="simulatePriceShock(-10)" class="py-2 px-3 bg-white hover:bg-brand-100 text-brand-900 font-bold rounded-xl border border-brand-300 transition text-center shadow-sm">
               <span data-i18n="sim_btn_cut">Test −10% cut</span>
             </button>
-            <button onclick="simulatePriceShock(10)" class="py-2 px-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl transition text-center shadow-sm">
+            <button type="button" onclick="simulatePriceShock(10)" class="py-2 px-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl transition text-center shadow-sm">
               <span data-i18n="sim_btn_hike">Test +10% hike</span>
             </button>
           </div>
@@ -1367,7 +1367,7 @@
             </span>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed" data-i18n="dist_firm_intro">
-            Substitutability is not defined inside a pre-existing market—rather, <strong>substitutability defines the boundary of the relevant market itself</strong>. Economists distinguish between two distinct layers of substitution:
+            Substitutability is not defined inside a pre-existing market – rather, <strong>substitutability defines the boundary of the relevant market itself</strong>. Economists distinguish between two distinct layers of substitution:
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed">
             <div class="p-3.5 bg-white rounded-xl border border-slate-200 space-y-1.5">
@@ -1553,7 +1553,7 @@
                 <div class="space-y-1.5">
                   <label for="t1-ped-input" class="block text-xs font-bold text-slate-800" data-i18n="t1_ped_label">1. Enter arc elasticity (PED<sub>arc</sub>, tolerance &plusmn;0.03):</label>
                   <div class="flex items-center gap-2">
-                    <input type="text" id="t1-ped-input" inputmode="decimal" oninput="onT1InputChange()" placeholder="-0.67" class="w-36 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-mono font-semibold text-slate-900" aria-label="Arc elasticity input">
+                    <input type="text" id="t1-ped-input" inputmode="decimal" oninput="onT1InputChange()" placeholder="-0.67" class="w-36 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-mono font-semibold text-slate-900" aria-label="Arc elasticity input" data-i18n-aria="aria_t1_ped_input">
                     <span class="text-[11px] text-slate-500" data-i18n="t1_ped_hint">Include the minus sign (e.g. -0.67)</span>
                   </div>
                 </div>
@@ -1632,14 +1632,14 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div class="lg:col-span-6 space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50/40 overflow-hidden p-2">
-                  <svg id="t2-jump-svg" viewBox="0 0 420 270" class="w-full h-auto block" role="img" aria-label="Price jump experiment diagram"></svg>
+                  <svg id="t2-jump-svg" viewBox="0 0 420 270" class="w-full h-auto block" role="img" aria-label="Price jump experiment diagram" data-i18n-aria="aria_t2_jump_svg"></svg>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                   <div class="flex justify-between items-center text-xs">
                     <label for="t2-jump-slider" class="font-semibold text-slate-700" data-i18n="t2_slider_label">Price hike size (&Delta;P):</label>
                     <span id="t2-jump-val" class="font-mono font-bold text-emerald-700">+20</span>
                   </div>
-                  <input type="range" id="t2-jump-slider" min="2" max="40" step="2" value="20" oninput="onT2JumpChange()" class="custom-range range-emerald" aria-label="Price hike size delta P">
+                  <input type="range" id="t2-jump-slider" min="2" max="40" step="2" value="20" oninput="onT2JumpChange()" class="custom-range range-emerald" aria-label="Price hike size delta P" data-i18n-aria="aria_t2_jump_slider">
                   <div class="flex justify-between text-[10px] text-slate-400 font-mono">
                     <span>&Delta;P = 2</span>
                     <span>&Delta;P = 20</span>
@@ -1858,7 +1858,7 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
-      <span data-i18n="footer_text">EconLab — Interactive Economics Simulator for Students. All rights reserved.</span>
+      <span data-i18n="footer_text">EconLab – Interactive Economics Simulator for Students. All rights reserved.</span>
     </div>
   </footer>
 
@@ -2001,7 +2001,7 @@
     const translations = {
       en: {
         back_to_hub: "← Back to Hub",
-        subtitle: "Price elasticity of demand (PED) & total revenue",
+        subtitle: "Price elasticity of demand",
         author_label: "Author:",
         ai_support: "AI support: Gemini",
         nav_intro: "Introduction",
@@ -2316,7 +2316,7 @@
 
         dist_firm_title: "What is substitutability? Within-market vs across-market substitution",
         dist_firm_badge: "Relevant market boundary",
-        dist_firm_intro: "Substitutability is not defined inside a pre-existing market—rather, <strong>substitutability defines the boundary of the relevant market itself</strong>. Economists distinguish between two distinct layers of substitution:",
+        dist_firm_intro: "Substitutability is not defined inside a pre-existing market – rather, <strong>substitutability defines the boundary of the relevant market itself</strong>. Economists distinguish between two distinct layers of substitution:",
         dist_firm_single_h: "A. Intra-market substitutability (close substitutes & single firm demand)",
         dist_firm_single_p: 'Measures how easily buyers switch between competing varieties or brands serving the <strong>same core need</strong> (e.g., Pepsi vs. Coca-Cola, or competing airlines on the same route). Because these goods are close replacements, they form a single relevant market. High intra-market substitutability makes an individual firm\'s demand curve flatter and highly elastic (<span data-katex="|PED_{\\text{firm}}| > 1" data-katex-display="false">|PED<sub>firm</sub>| &gt; 1</span>).',
         dist_firm_market_h: "B. Inter-market substitutability (outside options & market-wide demand)",
@@ -2352,12 +2352,17 @@
         quiz_comp_title: "Quiz completed",
         quiz_btn_retry: "Take quiz again (reshuffle)",
         quiz_btn_review: "Review laboratory",
-        footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved.",
+        footer_text: "EconLab – Interactive Economics Simulator for Students. All rights reserved.",
+        aria_home: "EconLab home",
+        aria_main_nav: "Main navigation",
+        aria_t1_ped_input: "Arc elasticity input",
+        aria_t2_jump_svg: "Price jump experiment diagram",
+        aria_t2_jump_slider: "Price hike size delta P"
       },
 
       pl: {
         back_to_hub: "← Powrót do Hubu",
-        subtitle: "Cenowa elastyczność popytu (PED) i przychód całkowity",
+        subtitle: "Cenowa elastyczność popytu",
         author_label: "Autor:",
         ai_support: "Wsparcie AI: Gemini",
         nav_intro: "Wprowadzenie",
@@ -2413,7 +2418,7 @@
         intro_det_title: "Pozacenowe determinanty elastyczności popytu na rynku właściwym",
         intro_det_sub: "Mikroekonomiczne i behawioralne źródła wrażliwości cenowej konsumentów",
         intro_det_badge: "Czynniki behawioralne",
-        intro_det_intro: "Dlaczego elastyczność popytu diametralnie różni się między lekiem ratującym życie, solą kuchenną, lotem wakacyjnym a samochodem luksusowym? Wrażliwość cenowa nie bierze się z próżni — kształtuje ją sześć determinant rynkowych:",
+        intro_det_intro: "Dlaczego elastyczność popytu diametralnie różni się między lekiem ratującym życie, solą kuchenną, lotem wakacyjnym a samochodem luksusowym? Wrażliwość cenowa nie bierze się z próżni – kształtuje ją sześć determinant rynkowych:",
 
         det1_h: "1. Dostępność i bliskość substytutów na rynku",
         det1_p: "Najsilniejsza determinanta elastyczności. Jeśli na rynku dostępnych jest wiele bliskich zamienników, podwyżka ceny wywołuje masowy odpływ klientów do konkurencji (wysoka elastyczność). Brak substytutów więzi nabywcę (niska elastyczność).",
@@ -2498,13 +2503,13 @@
         sim_initial_msg: "Kliknij jeden z przycisków szoku powyżej, aby przetestować reakcję wolumenu i przychodu.",
 
         point_graph_badge: "LABORATORIUM • ELASTYCZNOŚĆ PUNKTOWA",
-        graph_main_title: "Krzywa popytu <span class=\"whitespace-nowrap\">P(Q)</span> i parabola utargu <span class=\"whitespace-nowrap\">TR(Q)</span>",
-        point_graph_sub: "Zależność ceny, ilości i utargu całkowitego dla punktu <span class=\"whitespace-nowrap\">operacyjnego A</span>",
+        graph_main_title: "Krzywa popytu <span class=\"whitespace-nowrap\">P(Q)</span> i parabola przychodu <span class=\"whitespace-nowrap\">TR(Q)</span>",
+        point_graph_sub: "Zależność ceny, ilości i przychodu całkowitego dla punktu <span class=\"whitespace-nowrap\">operacyjnego A</span>",
         leg_demand_elastic: "Popyt elastyczny",
         leg_demand_inelastic: "Popyt nieelastyczny",
-        leg_revenue: "Utarg",
+        leg_revenue: "Przychód",
         leg_point: "Punkt",
-        leg_tr_area: "Utarg całkowity",
+        leg_tr_area: "Przychód całkowity",
 
         metric_ped_title: "Elastyczność punktowa (PED<sub>pkt</sub>)",
         metric_regime_title: "Klasyfikacja popytu",
@@ -2550,12 +2555,12 @@
 
         arc_graph_tag: "LABORATORIUM • ELASTYCZNOŚĆ ŁUKOWA",
         arc_graph_segment: "Odcinek A → B",
-        arc_graph_title_curve: "Dekompozycja utargu całkowitego na odcinku <span class=\"whitespace-nowrap\">A → B</span>",
-        arc_graph_title_raw: "Obserwacje <span class=\"whitespace-nowrap\">A → B</span> i dekompozycja utargu całkowitego",
-        arc_graph_sub: "Zsynchronizowany wykres: cięciwa popytu oraz zmiana utargu całkowitego <span class=\"whitespace-nowrap\">TR(Q)</span>",
+        arc_graph_title_curve: "Dekompozycja przychodu całkowitego na odcinku <span class=\"whitespace-nowrap\">A → B</span>",
+        arc_graph_title_raw: "Obserwacje <span class=\"whitespace-nowrap\">A → B</span> i dekompozycja przychodu całkowitego",
+        arc_graph_sub: "Zsynchronizowany wykres: cięciwa popytu oraz zmiana przychodu całkowitego <span class=\"whitespace-nowrap\">TR(Q)</span>",
         arc_leg_chord: "Cięciwa",
         arc_leg_mid: "Punkt środkowy",
-        arc_leg_common: "Utarg wspólny",
+        arc_leg_common: "Przychód wspólny",
         arc_leg_price: "Efekt ceny",
         arc_leg_qty: "Efekt ilości",
 
@@ -2708,7 +2713,12 @@
         quiz_comp_title: "Quiz zakończony",
         quiz_btn_retry: "Rozwiąż ponownie (nowe losowanie)",
         quiz_btn_review: "Wróć do laboratorium",
-        footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
+        footer_text: "EconLab – Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.",
+        aria_home: "Strona główna EconLab",
+        aria_main_nav: "Nawigacja główna",
+        aria_t1_ped_input: "Pole elastyczności łukowej",
+        aria_t2_jump_svg: "Wykres eksperymentu skoku ceny",
+        aria_t2_jump_slider: "Wielkość podwyżki ceny delta P"
       }
     };
 
@@ -3024,6 +3034,20 @@
         const key = el.getAttribute('data-i18n-katex');
         if (translations[currentLang] && translations[currentLang][key]) {
           el.setAttribute('data-katex', translations[currentLang][key]);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (translations[currentLang] && translations[currentLang][key]) {
+          el.setAttribute('title', translations[currentLang][key]);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (translations[currentLang] && translations[currentLang][key]) {
+          el.setAttribute('aria-label', translations[currentLang][key]);
         }
       });
 
@@ -5937,6 +5961,18 @@
         const key = el.getAttribute('data-i18n-katex');
         if (translations[currentLang] && translations[currentLang][key]) {
           el.setAttribute('data-katex', translations[currentLang][key]);
+        }
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (translations[currentLang] && translations[currentLang][key]) {
+          el.setAttribute('title', translations[currentLang][key]);
+        }
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (translations[currentLang] && translations[currentLang][key]) {
+          el.setAttribute('aria-label', translations[currentLang][key]);
         }
       });
       initializeQuizSession();

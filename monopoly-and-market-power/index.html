@@ -108,7 +108,7 @@
     <div id="header-tier-1" class="border-b border-slate-100" style="transition: opacity 0.22s ease, visibility 0.22s ease;">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
-          <button type="button" onclick="switchTab('intro')" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab Home" title="EconLab">
+          <button type="button" onclick="switchTab('intro')" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab home" data-i18n-aria="aria_home" title="EconLab">
             <img src="../econlab_poziomo_v2.png" alt="EconLab Logo" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';" class="h-7 sm:h-8 w-auto object-contain">
           </button>
           <span class="h-5 w-px bg-slate-200 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
@@ -135,7 +135,7 @@
 
     <div id="header-tier-2" class="bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
-        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Main navigation">
+        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Main navigation" data-i18n-aria="aria_main_nav">
           <button type="button" id="nav-btn-intro" onclick="switchTab('intro')" class="tab-btn px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap" data-i18n="tab_intro">Introduction</button>
           <button type="button" id="nav-btn-concepts" onclick="switchTab('concepts')" class="tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tab_concepts">Concepts</button>
           <button type="button" id="nav-btn-lab" onclick="switchTab('lab')" class="tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tab_lab">Laboratory</button>
@@ -454,7 +454,7 @@
                 <label for="slider-a" class="font-medium text-slate-700" data-i18n="lbl_a">Demand intercept (a)</label>
                 <span id="val-a" class="font-mono font-bold text-brand-900">100</span>
               </div>
-              <input type="range" id="slider-a" min="60" max="140" step="1" value="100" oninput="onParamChange()" class="custom-range range-navy" aria-label="Demand intercept a">
+              <input type="range" id="slider-a" min="60" max="140" step="1" value="100" oninput="onParamChange()" class="custom-range range-navy" aria-label="Demand intercept a" data-i18n-aria="aria_slider_a">
             </div>
 
             <div class="space-y-1">
@@ -462,7 +462,7 @@
                 <label for="slider-b" class="font-medium text-slate-700" data-i18n="lbl_b">Demand slope (b)</label>
                 <span id="val-b" class="font-mono font-bold text-brand-700">1.0</span>
               </div>
-              <input type="range" id="slider-b" min="0.5" max="2.0" step="0.1" value="1.0" oninput="onParamChange()" class="custom-range range-brand" aria-label="Demand slope b">
+              <input type="range" id="slider-b" min="0.5" max="2.0" step="0.1" value="1.0" oninput="onParamChange()" class="custom-range range-brand" aria-label="Demand slope b" data-i18n-aria="aria_slider_b">
             </div>
           </div>
 
@@ -477,7 +477,7 @@
                 <label for="slider-c" class="font-medium text-slate-700" data-i18n="lbl_c">Base marginal cost (c)</label>
                 <span id="val-c" class="font-mono font-bold text-rose-700">20</span>
               </div>
-              <input type="range" id="slider-c" min="10" max="50" step="1" value="20" oninput="onParamChange()" class="custom-range range-rose" aria-label="Base marginal cost c">
+              <input type="range" id="slider-c" min="10" max="50" step="1" value="20" oninput="onParamChange()" class="custom-range range-rose" aria-label="Base marginal cost c" data-i18n-aria="aria_slider_c">
             </div>
 
             <div class="space-y-1">
@@ -485,7 +485,7 @@
                 <label for="slider-d" class="font-medium text-slate-700" data-i18n="lbl_d">MC slope (d)</label>
                 <span id="val-d" class="font-mono font-bold text-rose-700">0.5</span>
               </div>
-              <input type="range" id="slider-d" min="0" max="1.0" step="0.1" value="0.5" oninput="onParamChange()" class="custom-range range-rose" aria-label="Marginal cost slope d">
+              <input type="range" id="slider-d" min="0" max="1.0" step="0.1" value="0.5" oninput="onParamChange()" class="custom-range range-rose" aria-label="Marginal cost slope d" data-i18n-aria="aria_slider_d">
             </div>
 
             <div class="space-y-1">
@@ -493,7 +493,7 @@
                 <label for="slider-fc" class="font-medium text-slate-700" data-i18n="lbl_fc">Fixed cost (FC)</label>
                 <span id="val-fc" class="font-mono font-bold text-amber-700">200</span>
               </div>
-              <input type="range" id="slider-fc" min="0" max="1200" step="50" value="200" oninput="onParamChange()" class="custom-range range-amber" aria-label="Fixed cost FC">
+              <input type="range" id="slider-fc" min="0" max="1200" step="50" value="200" oninput="onParamChange()" class="custom-range range-amber" aria-label="Fixed cost FC" data-i18n-aria="aria_slider_fc">
             </div>
           </div>
 
@@ -510,7 +510,7 @@
                 <label for="slider-pmax" class="font-medium text-slate-700" data-i18n="lbl_pmax">Price ceiling (P<sub>max</sub>)</label>
                 <span id="val-pmax" class="font-mono font-bold text-blue-700">55</span>
               </div>
-              <input type="range" id="slider-pmax" min="10" max="130" step="1" value="55" oninput="onParamChange()" class="custom-range range-blue" aria-label="Price ceiling Pmax">
+              <input type="range" id="slider-pmax" min="10" max="130" step="1" value="55" oninput="onParamChange()" class="custom-range range-blue" aria-label="Price ceiling Pmax" data-i18n-aria="aria_slider_pmax">
               <div id="ceiling-status-pill" class="text-[11px] px-2.5 py-1.5 rounded-lg border font-medium"></div>
             </div>
 
@@ -519,7 +519,7 @@
                 <label for="slider-tax" class="font-medium text-slate-700" data-i18n="lbl_tax">Unit tax (t)</label>
                 <span id="val-tax" class="font-mono font-bold text-purple-700">10</span>
               </div>
-              <input type="range" id="slider-tax" min="0" max="40" step="1" value="10" oninput="onParamChange()" class="custom-range range-purple" aria-label="Unit tax t">
+              <input type="range" id="slider-tax" min="0" max="40" step="1" value="10" oninput="onParamChange()" class="custom-range range-purple" aria-label="Unit tax t" data-i18n-aria="aria_slider_tax">
               <div id="tax-status-pill" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-purple-50 border border-purple-200 text-purple-900 font-medium"></div>
             </div>
 
@@ -543,21 +543,21 @@
 
         <div class="lg:col-span-8 space-y-4">
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-2.5">
               <div>
                 <h2 class="text-base font-display font-bold text-slate-900" data-i18n="lab_chart_title">Monopoly equilibrium and welfare diagram</h2>
                 <p id="lab-chart-subtitle" class="text-xs text-slate-500"></p>
               </div>
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-slate-600">
-                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-brand-900 inline-block"></span>D</span>
-                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-brand-600 inline-block"></span>MR</span>
-                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-600 inline-block"></span>MC</span>
-                <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 border-t-2 border-dashed border-amber-600 inline-block"></span>ATC</span>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-slate-100 text-[11px] font-medium text-slate-600">
+                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-brand-900 inline-block shrink-0"></span><span data-i18n="leg_d">Demand (D)</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-brand-600 inline-block shrink-0"></span><span data-i18n="leg_mr">Marginal revenue (MR)</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-red-600 inline-block shrink-0"></span><span data-i18n="leg_mc">Marginal cost (MC)</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0 border-t-2 border-dashed border-amber-600 inline-block shrink-0"></span><span data-i18n="leg_atc">Average total cost (ATC)</span></span>
               </div>
             </div>
 
             <div class="w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-50/40">
-              <svg id="monopoly-svg" viewBox="0 0 680 430" class="w-full h-auto block" role="img" aria-label="Monopoly equilibrium diagram"></svg>
+              <svg id="monopoly-svg" viewBox="0 0 680 430" class="w-full h-auto block" role="img" aria-label="Monopoly equilibrium diagram" data-i18n-aria="aria_monopoly_svg"></svg>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
@@ -710,7 +710,7 @@
                     <label for="t2-slider-pmax" class="font-medium text-slate-700" data-i18n="lbl_pmax">Price ceiling (P<sub>max</sub>)</label>
                     <span id="t2-val-pmax" class="font-mono font-bold text-blue-700">45</span>
                   </div>
-                  <input type="range" id="t2-slider-pmax" min="10" max="100" step="1" value="45" oninput="onT2SliderChange()" class="custom-range range-blue" aria-label="Task 2 price ceiling Pmax">
+                  <input type="range" id="t2-slider-pmax" min="10" max="100" step="1" value="45" oninput="onT2SliderChange()" class="custom-range range-blue" aria-label="Task 2 price ceiling Pmax" data-i18n-aria="aria_t2_pmax">
                 </div>
 
                 <div id="t2-ctrl-tax" class="hidden space-y-1.5 pt-1">
@@ -718,7 +718,7 @@
                     <label for="t2-slider-tax" class="font-medium text-slate-700" data-i18n="lbl_tax">Unit tax (t)</label>
                     <span id="t2-val-tax" class="font-mono font-bold text-purple-700">10</span>
                   </div>
-                  <input type="range" id="t2-slider-tax" min="0" max="40" step="1" value="10" oninput="onT2SliderChange()" class="custom-range range-purple" aria-label="Task 2 unit tax t">
+                  <input type="range" id="t2-slider-tax" min="0" max="40" step="1" value="10" oninput="onT2SliderChange()" class="custom-range range-purple" aria-label="Task 2 unit tax t" data-i18n-aria="aria_t2_tax">
                 </div>
 
                 <div id="t2-atc-alert" class="p-2.5 rounded-lg text-[11px] font-medium border"></div>
@@ -741,7 +741,7 @@
 
             <div class="lg:col-span-7 space-y-3">
               <div class="rounded-xl border border-slate-200 bg-slate-50/40 overflow-hidden p-2">
-                <svg id="t2-svg" viewBox="0 0 640 380" class="w-full h-auto block" role="img" aria-label="Regulation and welfare diagram"></svg>
+                <svg id="t2-svg" viewBox="0 0 640 380" class="w-full h-auto block" role="img" aria-label="Regulation and welfare diagram" data-i18n-aria="aria_t2_svg"></svg>
               </div>
               <div id="t2-metrics-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
             </div>
@@ -1080,6 +1080,10 @@
         toggle_welfare: "Show welfare areas (CS, PS, DWL)",
         toggle_comp: "Show competitive benchmark (P = MC)",
         lab_chart_title: "Monopoly equilibrium and welfare diagram",
+        leg_d: "Demand (D)",
+        leg_mr: "Marginal revenue (MR)",
+        leg_mc: "Marginal cost (MC)",
+        leg_atc: "Average total cost (ATC)",
         leg_cs: "Consumer surplus (CS)",
         leg_ps: "Producer surplus (PS)",
         leg_dwl: "Deadweight loss (DWL)",
@@ -1149,7 +1153,20 @@
         quiz_restart_btn: "Restart and reshuffle",
         quiz_done_title: "Quiz completed",
         quiz_retry_full_btn: "Take quiz again (reshuffle)",
-        placeholder_go_lab: "Go to laboratory"
+        placeholder_go_lab: "Go to laboratory",
+        aria_home: "EconLab home",
+        aria_main_nav: "Main navigation",
+        aria_slider_a: "Demand intercept a",
+        aria_slider_b: "Demand slope b",
+        aria_slider_c: "Base marginal cost c",
+        aria_slider_d: "Marginal cost slope d",
+        aria_slider_fc: "Fixed cost FC",
+        aria_slider_pmax: "Price ceiling Pmax",
+        aria_slider_tax: "Unit tax t",
+        aria_monopoly_svg: "Monopoly equilibrium diagram",
+        aria_t2_pmax: "Task 2 price ceiling Pmax",
+        aria_t2_tax: "Task 2 unit tax t",
+        aria_t2_svg: "Regulation and welfare diagram"
       },
       pl: {
         back_to_hub: "← Powrót do Hubu",
@@ -1281,6 +1298,10 @@
         toggle_welfare: "Pokaż obszary dobrobytu (CS, PS, DWL)",
         toggle_comp: "Pokaż konkurencję doskonałą (P = MC)",
         lab_chart_title: "Równowaga monopolowa i dobrobyt społeczny",
+        leg_d: "Popyt (D)",
+        leg_mr: "Utarg krańcowy (MR)",
+        leg_mc: "Koszt krańcowy (MC)",
+        leg_atc: "Koszt przeciętny (ATC)",
         leg_cs: "Nadwyżka konsumenta (CS)",
         leg_ps: "Nadwyżka producenta (PS)",
         leg_dwl: "Zbędna strata społeczna (DWL)",
@@ -1350,7 +1371,20 @@
         quiz_restart_btn: "Powtórz i przetasuj",
         quiz_done_title: "Quiz zakończony",
         quiz_retry_full_btn: "Rozwiąż quiz ponownie (nowa kolejność)",
-        placeholder_go_lab: "Przejdź do laboratorium"
+        placeholder_go_lab: "Przejdź do laboratorium",
+        aria_home: "Strona główna EconLab",
+        aria_main_nav: "Nawigacja główna",
+        aria_slider_a: "Wyraz wolny popytu a",
+        aria_slider_b: "Nachylenie popytu b",
+        aria_slider_c: "Bazowy koszt krańcowy c",
+        aria_slider_d: "Nachylenie kosztu krańcowego d",
+        aria_slider_fc: "Koszt stały FC",
+        aria_slider_pmax: "Cena maksymalna Pmax",
+        aria_slider_tax: "Podatek jednostkowy t",
+        aria_monopoly_svg: "Wykres równowagi monopolu",
+        aria_t2_pmax: "Zadanie 2 – cena maksymalna Pmax",
+        aria_t2_tax: "Zadanie 2 – podatek jednostkowy t",
+        aria_t2_svg: "Wykres regulacji i dobrobytu"
       }
     };
 
@@ -2078,6 +2112,18 @@
         const key = el.getAttribute('data-i18n');
         if (translations[currentLang][key]) {
           el.innerHTML = translations[currentLang][key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (translations[currentLang][key]) {
+          el.setAttribute('title', translations[currentLang][key]);
+        }
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (translations[currentLang][key]) {
+          el.setAttribute('aria-label', translations[currentLang][key]);
         }
       });
     }

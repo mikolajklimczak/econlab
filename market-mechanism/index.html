@@ -161,7 +161,7 @@
           </button>
         </nav>
 
-        <button type="button" id="lang-btn" onclick="toggleLanguage()" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język" class="px-3 py-1.5 bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
           </svg>
@@ -369,7 +369,7 @@
               <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider" data-i18n="params_title">Market equation parameters</h2>
               <p class="text-[11px] text-slate-500" data-i18n="params_subtitle">Baseline equilibrium (pre-shock)</p>
             </div>
-            <button onclick="resetBaselineParams()" class="text-[11px] text-brand-700 hover:text-brand-900 font-semibold" data-i18n="btn_defaults">Defaults</button>
+            <button type="button" onclick="resetBaselineParams()" class="text-[11px] text-brand-700 hover:text-brand-900 font-semibold" data-i18n="btn_defaults">Defaults</button>
           </div>
 
           <!-- Formula display badges -->
@@ -440,14 +440,14 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider" data-i18n="presets_title">Quick scenarios</h2>
-            <button onclick="resetModel()" class="text-xs text-brand-700 hover:text-brand-900 font-semibold flex items-center gap-1">
+            <button type="button" onclick="resetModel()" class="text-xs text-brand-700 hover:text-brand-900 font-semibold flex items-center gap-1">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
               <span data-i18n="btn_reset">Reset</span>
             </button>
           </div>
 
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button onclick="applyPreset('demand_up')" class="preset-btn p-2.5 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-100/70 text-blue-900 font-medium text-left transition flex flex-col justify-between">
+            <button type="button" onclick="applyPreset('demand_up')" class="preset-btn p-2.5 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-100/70 text-blue-900 font-medium text-left transition flex flex-col justify-between">
               <div class="font-bold flex items-center justify-between">
                 <span data-i18n="d_up_title">Increase in demand</span>
                 <span class="text-blue-600">D ↑</span>
@@ -455,7 +455,7 @@
               <span class="text-[11px] text-blue-700/80 mt-1" data-i18n="d_up_sub">Shift to the right</span>
             </button>
 
-            <button onclick="applyPreset('demand_down')" class="preset-btn p-2.5 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-100/70 text-blue-900 font-medium text-left transition flex flex-col justify-between">
+            <button type="button" onclick="applyPreset('demand_down')" class="preset-btn p-2.5 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-100/70 text-blue-900 font-medium text-left transition flex flex-col justify-between">
               <div class="font-bold flex items-center justify-between">
                 <span data-i18n="d_down_title">Decrease in demand</span>
                 <span class="text-blue-600">D ↓</span>
@@ -463,7 +463,7 @@
               <span class="text-[11px] text-blue-700/80 mt-1" data-i18n="d_down_sub">Shift to the left</span>
             </button>
 
-            <button onclick="applyPreset('supply_up')" class="preset-btn p-2.5 rounded-xl border border-green-200 bg-green-50/50 hover:bg-green-100/70 text-green-900 font-medium text-left transition flex flex-col justify-between">
+            <button type="button" onclick="applyPreset('supply_up')" class="preset-btn p-2.5 rounded-xl border border-green-200 bg-green-50/50 hover:bg-green-100/70 text-green-900 font-medium text-left transition flex flex-col justify-between">
               <div class="font-bold flex items-center justify-between">
                 <span data-i18n="s_up_title">Increase in supply</span>
                 <span class="text-green-600">S ↑</span>
@@ -471,7 +471,7 @@
               <span class="text-[11px] text-green-700/80 mt-1" data-i18n="s_up_sub">Shift to the right</span>
             </button>
 
-            <button onclick="applyPreset('supply_down')" class="preset-btn p-2.5 rounded-xl border border-green-200 bg-green-50/50 hover:bg-green-100/70 text-green-900 font-medium text-left transition flex flex-col justify-between">
+            <button type="button" onclick="applyPreset('supply_down')" class="preset-btn p-2.5 rounded-xl border border-green-200 bg-green-50/50 hover:bg-green-100/70 text-green-900 font-medium text-left transition flex flex-col justify-between">
               <div class="font-bold flex items-center justify-between">
                 <span data-i18n="s_down_title">Decrease in supply</span>
                 <span class="text-green-600">S ↓</span>
@@ -665,7 +665,7 @@
                 <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2 py-0.5 rounded" data-i18n="t1_badge">Task 1 • Predictive challenge</span>
                 <h3 class="text-base font-bold text-slate-900 mt-1" data-i18n="t1_title">Simultaneous market shocks</h3>
               </div>
-              <button onclick="nextTask1Case()" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-800 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1">
+              <button type="button" onclick="nextTask1Case()" class="text-xs bg-brand-50 hover:bg-brand-100 text-brand-800 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1">
                 <span data-i18n="t1_next_case">Next case</span>
                 <span>→</span>
               </button>
@@ -689,10 +689,10 @@
               <div class="space-y-1.5">
                 <label class="text-xs font-bold text-slate-800 block" data-i18n="t1_q1_label">1. Qualitative analysis: which variable has an unambiguous direction of change regardless of shock magnitudes?</label>
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                  <button id="t1-cert-p" onclick="setTask1Pred('cert', 'P')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">
+                  <button type="button" id="t1-cert-p" onclick="setTask1Pred('cert', 'P')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">
                     <span data-i18n="t1_opt_pe">Equilibrium price (P<sub>E</sub>)</span>
                   </button>
-                  <button id="t1-cert-q" onclick="setTask1Pred('cert', 'Q')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">
+                  <button type="button" id="t1-cert-q" onclick="setTask1Pred('cert', 'Q')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">
                     <span data-i18n="t1_opt_qe">Equilibrium quantity (Q<sub>E</sub>)</span>
                   </button>
                 </div>
@@ -701,22 +701,22 @@
               <div class="space-y-1.5">
                 <label class="text-xs font-bold text-slate-800 block" data-i18n="t1_q2_label">2. Quantitative outcome: given the exact numbers above, how will P<sub>E,1</sub> change?</label>
                 <div class="grid grid-cols-3 gap-2 text-xs">
-                  <button id="t1-p-up" onclick="setTask1Pred('pDir', 'up')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">P<sub>E</sub> ↑</button>
-                  <button id="t1-p-same" onclick="setTask1Pred('pDir', 'same')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">P<sub>E</sub> =</button>
-                  <button id="t1-p-down" onclick="setTask1Pred('pDir', 'down')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">P<sub>E</sub> ↓</button>
+                  <button type="button" id="t1-p-up" onclick="setTask1Pred('pDir', 'up')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">P<sub>E</sub> ↑</button>
+                  <button type="button" id="t1-p-same" onclick="setTask1Pred('pDir', 'same')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">P<sub>E</sub> =</button>
+                  <button type="button" id="t1-p-down" onclick="setTask1Pred('pDir', 'down')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">P<sub>E</sub> ↓</button>
                 </div>
               </div>
 
               <div class="space-y-1.5">
                 <label class="text-xs font-bold text-slate-800 block" data-i18n="t1_q3_label">3. Quantitative outcome: given the exact numbers above, how will Q<sub>E,1</sub> change?</label>
                 <div class="grid grid-cols-3 gap-2 text-xs">
-                  <button id="t1-q-up" onclick="setTask1Pred('qDir', 'up')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">Q<sub>E</sub> ↑</button>
-                  <button id="t1-q-same" onclick="setTask1Pred('qDir', 'same')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">Q<sub>E</sub> =</button>
-                  <button id="t1-q-down" onclick="setTask1Pred('qDir', 'down')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">Q<sub>E</sub> ↓</button>
+                  <button type="button" id="t1-q-up" onclick="setTask1Pred('qDir', 'up')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">Q<sub>E</sub> ↑</button>
+                  <button type="button" id="t1-q-same" onclick="setTask1Pred('qDir', 'same')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">Q<sub>E</sub> =</button>
+                  <button type="button" id="t1-q-down" onclick="setTask1Pred('qDir', 'down')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-semibold text-slate-700 transition">Q<sub>E</sub> ↓</button>
                 </div>
               </div>
 
-              <button onclick="verifyTask1Prediction()" class="w-full py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs shadow-sm transition" data-i18n="t1_btn_verify">Verify prediction &amp; reveal curves on graph</button>
+              <button type="button" onclick="verifyTask1Prediction()" class="w-full py-2.5 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs shadow-sm transition" data-i18n="t1_btn_verify">Verify prediction &amp; reveal curves on graph</button>
 
               <div id="t1-feedback-box" class="hidden p-3.5 rounded-xl text-xs leading-relaxed border"></div>
             </div>
@@ -733,7 +733,7 @@
             <div class="space-y-1.5">
               <label class="text-xs font-bold text-slate-700 block" data-i18n="t2_regime_lbl">Select government policy intervention:</label>
               <div class="grid grid-cols-1 gap-2 text-xs">
-                <button id="t2-mode-free" onclick="setTask2Policy('free')" class="p-3 rounded-xl border-2 border-brand-600 bg-brand-50/70 text-left transition flex items-center justify-between">
+                <button type="button" id="t2-mode-free" onclick="setTask2Policy('free')" class="p-3 rounded-xl border-2 border-brand-600 bg-brand-50/70 text-left transition flex items-center justify-between">
                   <div>
                     <span class="font-bold text-slate-900 block" data-i18n="t2_mode_free_h">Free market (no intervention)</span>
                     <span class="text-[11px] text-slate-500" data-i18n="t2_mode_free_p">Market clears at P<sub>E</sub> = 50, maximizing total social welfare</span>
@@ -741,7 +741,7 @@
                   <span class="font-mono font-bold text-brand-800 text-xs">P = 50</span>
                 </button>
 
-                <button id="t2-mode-ceiling" onclick="setTask2Policy('ceiling')" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-left transition flex items-center justify-between">
+                <button type="button" id="t2-mode-ceiling" onclick="setTask2Policy('ceiling')" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-left transition flex items-center justify-between">
                   <div>
                     <span class="font-bold text-slate-900 block" data-i18n="t2_mode_ceil_h">Maximum price / price ceiling (P<sub>max</sub>)</span>
                     <span class="text-[11px] text-slate-500" data-i18n="t2_mode_ceil_p">Cap to protect consumers (binding when P<sub>max</sub> &lt; P<sub>E</sub>)</span>
@@ -749,7 +749,7 @@
                   <span class="font-mono font-bold text-blue-700 text-xs">P ≤ P<sub>max</sub></span>
                 </button>
 
-                <button id="t2-mode-floor" onclick="setTask2Policy('floor')" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-left transition flex items-center justify-between">
+                <button type="button" id="t2-mode-floor" onclick="setTask2Policy('floor')" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white text-left transition flex items-center justify-between">
                   <div>
                     <span class="font-bold text-slate-900 block" data-i18n="t2_mode_floor_h">Minimum price / price floor (P<sub>min</sub>)</span>
                     <span class="text-[11px] text-slate-500" data-i18n="t2_mode_floor_p">Floor to support producers (binding when P<sub>min</sub> &gt; P<sub>E</sub>)</span>
@@ -799,7 +799,7 @@
                 <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded" data-i18n="t3_badge">Task 3 • Reverse engineering</span>
                 <h3 class="text-base font-bold text-slate-900 mt-1" data-i18n="t3_title">Market detective</h3>
               </div>
-              <button onclick="nextTask3Case()" class="text-xs bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1">
+              <button type="button" onclick="nextTask3Case()" class="text-xs bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1">
                 <span data-i18n="t3_next_case">Next mystery</span>
                 <span>→</span>
               </button>
@@ -1011,15 +1011,15 @@
           <p class="text-xs text-slate-500 mb-4" data-i18n="dist_demo_sub">Click a scenario to see how it is classified:</p>
           
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button onclick="showQuickFact(1)" class="p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-white text-left transition text-xs shadow-sm">
+            <button type="button" onclick="showQuickFact(1)" class="p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-white text-left transition text-xs shadow-sm">
               <span class="font-bold text-slate-800 block" data-i18n="fact1_q">Butter price drops by 20%</span>
               <span class="text-slate-500 mt-1 block" data-i18n="fact1_desc">What happens in the butter market?</span>
             </button>
-            <button onclick="showQuickFact(2)" class="p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-white text-left transition text-xs shadow-sm">
+            <button type="button" onclick="showQuickFact(2)" class="p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-white text-left transition text-xs shadow-sm">
               <span class="font-bold text-slate-800 block" data-i18n="fact2_q">Study: Apples prolong life expectancy</span>
               <span class="text-slate-500 mt-1 block" data-i18n="fact2_desc">What happens in the apple market?</span>
             </button>
-            <button onclick="showQuickFact(3)" class="p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-white text-left transition text-xs shadow-sm">
+            <button type="button" onclick="showQuickFact(3)" class="p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-white text-left transition text-xs shadow-sm">
               <span class="font-bold text-slate-800 block" data-i18n="fact3_q">Automation in car factories</span>
               <span class="text-slate-500 mt-1 block" data-i18n="fact3_desc">What happens in the car market?</span>
             </button>
@@ -1085,7 +1085,7 @@
 
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
-      <span data-i18n="footer_text">EconLab — Interactive Economics Simulator for Students. All rights reserved.</span>
+      <span data-i18n="footer_text">EconLab – Interactive Economics Simulator for Students. All rights reserved.</span>
     </div>
   </footer>
 
@@ -1303,7 +1303,7 @@ const translations = {
     quiz_done_title: "Quiz zakończony",
     quiz_retry_full_btn: "Rozwiąż ponownie (nowe losowanie)",
     quiz_go_lab: "Przejdź do laboratorium",
-    footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.",
+    footer_text: "EconLab – Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.",
     status_equilibrium: "Równowaga rynkowa: Popyt = Podaż",
     status_shortage: "Niedobór rynkowy (nadwyżka popytu Q<sub>D</sub> > Q<sub>S</sub>)",
     status_surplus: "Nadwyżka rynkowa (nadwyżka podaży Q<sub>S</sub> > Q<sub>D</sub>)",
@@ -1511,7 +1511,7 @@ const translations = {
     quiz_done_title: "Quiz completed",
     quiz_retry_full_btn: "Take quiz again (reshuffle)",
     quiz_go_lab: "Go to laboratory",
-    footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved.",
+    footer_text: "EconLab – Interactive Economics Simulator for Students. All rights reserved.",
     status_equilibrium: "Market equilibrium: Demand = Supply",
     status_shortage: "Market shortage (excess demand Q<sub>D</sub> > Q<sub>S</sub>)",
     status_surplus: "Market surplus (excess supply Q<sub>S</sub> > Q<sub>D</sub>)",
@@ -2350,7 +2350,7 @@ function renderTask1() {
 
   const pillsBox = document.getElementById('t1-case-pills');
   pillsBox.innerHTML = task1Cases.map((item, idx) => `
-    <button onclick="setTask1Case(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${idx === t1Index ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+    <button type="button" onclick="setTask1Case(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${idx === t1Index ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
       #${idx + 1}
     </button>
   `).join('');
@@ -2633,7 +2633,7 @@ function renderTask3() {
 
   const pillsBox = document.getElementById('t3-case-pills');
   pillsBox.innerHTML = task3Cases.map((item, idx) => `
-    <button onclick="setTask3Case(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${idx === t3Index ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+    <button type="button" onclick="setTask3Case(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${idx === t3Index ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
       #${idx + 1}
     </button>
   `).join('');
@@ -2674,7 +2674,7 @@ function renderTask3() {
         ? "w-full text-left p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-xs font-bold text-emerald-900"
         : "w-full text-left p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs font-bold text-rose-900";
     }
-    return `<button onclick="selectTask3Cause(${idx})" class="${cls}">${opt}</button>`;
+    return `<button type="button" onclick="selectTask3Cause(${idx})" class="${cls}">${opt}</button>`;
   }).join('');
 
   document.getElementById('task-graph-subtitle').textContent = isEn ? "Task 3 • Reverse engineering (Market detective)" : "Zadanie 3 • Odwrócona inżynieria (Detektyw rynkowy)";
@@ -2810,7 +2810,7 @@ function drawTaskSVG(opts) {
       const yReg = pToY(wm.regPrice);
       const strokeCol = wm.isBinding ? '#dc2626' : '#64748b';
       projG.innerHTML += `<line x1="${svgConfig.originX}" y1="${yReg}" x2="${qToX(95)}" y2="${yReg}" stroke="${strokeCol}" stroke-width="2.5" stroke-dasharray="6,4" />`;
-      lblG.innerHTML += `<text x="${qToX(96)}" y="${yReg + 4}" font-size="11" font-weight="bold" fill="${strokeCol}">${wm.policy === 'ceiling' ? 'P_max' : 'P_min'} = ${wm.regPrice}</text>`;
+      lblG.innerHTML += `<text x="${qToX(96)}" y="${yReg + 4}" font-size="11" font-weight="bold" fill="${strokeCol}">P<tspan baseline-shift="sub" font-size="8">${wm.policy === 'ceiling' ? 'max' : 'min'}</tspan> = ${wm.regPrice}</text>`;
     }
   }
 

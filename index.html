@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EconLab — Interactive Economics Simulations Hub</title>
+  <title>EconLab – Interactive Economics Simulations Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -46,7 +46,7 @@
     <div id="header-tier-1" class="border-b border-slate-100" style="transition: opacity 0.22s ease, visibility 0.22s ease;">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
-          <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab Home" title="EconLab">
+          <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="shrink-0 flex items-center hover:opacity-95 transition focus:outline-none" aria-label="EconLab home" data-i18n-aria="aria_home" title="EconLab">
             <img src="econlab_poziomo_v2.png" alt="EconLab Logo" class="h-7 sm:h-8 w-auto object-contain" onerror="this.onerror=null;this.src='https://placehold.co/240x60/ffffff/0e2b46?text=EconLab';">
           </button>
           <span class="h-5 w-px bg-slate-200 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
@@ -72,7 +72,7 @@
     <!-- Tier 2: Sticky Subject Bar & Language Switch -->
     <div id="header-tier-2" class="bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-12 py-1.5 flex items-center justify-between gap-3">
-        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Subject navigation">
+        <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-[13px] overflow-x-auto min-w-0" aria-label="Subject navigation" data-i18n-aria="aria_subject_nav">
           <button type="button" id="hub-tab-all" onclick="selectCategoryTab('all')" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 font-semibold transition whitespace-nowrap" data-i18n="nav_cat_all">All subjects</button>
           <button type="button" id="hub-tab-micro" onclick="selectCategoryTab('micro')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="nav_cat_micro">Microeconomics</button>
           <button type="button" id="hub-tab-io" onclick="selectCategoryTab('io')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="nav_cat_io">Industrial organization</button>
@@ -170,10 +170,10 @@
 
         <!-- View Toggle (Grid / List) -->
         <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
-          <button id="viewGridBtn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-white shadow-sm text-brand-700 transition" title="Grid view">
+          <button type="button" id="viewGridBtn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-white shadow-sm text-brand-700 transition" title="Grid view" aria-label="Grid view" data-i18n-title="view_grid" data-i18n-aria="view_grid">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
           </button>
-          <button id="viewListBtn" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition" title="List view">
+          <button type="button" id="viewListBtn" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 transition" title="List view" aria-label="List view" data-i18n-title="view_list" data-i18n-aria="view_list">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
@@ -204,7 +204,7 @@
       </div>
       <h3 class="text-base font-semibold text-slate-800 mb-1" data-i18n="empty_title">No simulations match your filter</h3>
       <p class="text-xs text-slate-500 max-w-sm mx-auto mb-4" data-i18n="empty_desc">Try broadening your search query or reset your subject category filter.</p>
-      <button onclick="resetFilters()" class="px-4 py-2 bg-brand-50 text-brand-800 border border-brand-200 rounded-xl text-xs font-semibold hover:bg-brand-100 transition" data-i18n="empty_reset_btn">
+      <button type="button" onclick="resetFilters()" class="px-4 py-2 bg-brand-50 text-brand-800 border border-brand-200 rounded-xl text-xs font-semibold hover:bg-brand-100 transition" data-i18n="empty_reset_btn">
         Reset filters
       </button>
     </div>
@@ -213,7 +213,7 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
-      <span data-i18n="footer_text">EconLab — Interactive Economics Simulator for Students. All rights reserved.</span>
+      <span data-i18n="footer_text">EconLab – Interactive Economics Simulator for Students. All rights reserved.</span>
     </div>
   </footer>
 
@@ -261,15 +261,15 @@
         difficulty: 1,
         order: 2,
         title_en: 'Price elasticity of demand',
-        title_pl: 'Elastyczność cenowa popytu',
+        title_pl: 'Cenowa elastyczność popytu',
         badge_en: 'Elasticity & revenue',
-        badge_pl: 'Elastyczność a utarg',
+        badge_pl: 'Elastyczność a przychód',
         desc_en: 'Decomposition of price elasticity of demand (|Ep|), point versus arc formulations, revenue optimization, and consumer responsiveness.',
-        desc_pl: 'Dekompozycja cenowej elastyczności popytu (|Ep|), formuła punktowa i łukowa, optymalizacja utargu całkowitego oraz reakcje konsumentów.',
+        desc_pl: 'Dekompozycja cenowej elastyczności popytu (|Ep|), formuła punktowa i łukowa, optymalizacja przychodu całkowitego oraz reakcje konsumentów.',
         tags: ['|Ep|', 'Total revenue', 'Arc & point', 'Slope vs elasticity'],
-        tags_pl: ['|Ep|', 'Utarg całkowity (TR)', 'Łukowa i punktowa', 'Nachylenie a elastyczność'],
+        tags_pl: ['|Ep|', 'Przychód całkowity (TR)', 'Łukowa i punktowa', 'Nachylenie a elastyczność'],
         features_en: ['Revenue graph pairing', 'Threshold simulator', '12-question quiz'],
-        features_pl: ['Sprzężony wykres utargu', 'Symulator progowy', 'Quiz 12 pytań'],
+        features_pl: ['Sprzężony wykres przychodu', 'Symulator progowy', 'Quiz 12 pytań'],
         accentColor: 'teal'
       },
       {
@@ -315,7 +315,7 @@
         difficulty: 3,
         order: 5,
         title_en: 'Relevant market identification',
-        title_pl: 'Identyfikacja rynku właściwego',
+        title_pl: 'Wyznaczanie rynku właściwego',
         badge_en: 'Competition policy & SSNIP',
         badge_pl: 'Polityka konkurencji i test SSNIP',
         desc_en: 'SSNIP test simulation, critical versus actual loss comparison (CL vs AL), demand diversion mapping, and monopolist merger boundaries.',
@@ -332,7 +332,7 @@
         category: 'digital',
         difficulty: 2,
         order: 6,
-        title_en: 'Direct network effects & critical mass',
+        title_en: 'Direct network effects and critical mass',
         title_pl: 'Bezpośrednie efekty sieciowe i masa krytyczna',
         badge_en: 'Platform economics & Rohlfs model',
         badge_pl: 'Ekonomia platform i model Rohlfsa',
@@ -396,14 +396,18 @@
         empty_title: 'No simulations match your filter',
         empty_desc: 'Try broadening your search query or reset your subject category filter.',
         empty_reset_btn: 'Reset filters',
-        footer_text: 'EconLab — Interactive Economics Simulator for Students. All rights reserved.',
+        footer_text: 'EconLab – Interactive Economics Simulator for Students. All rights reserved.',
         launch_btn: 'Launch lab',
         cat_badge_micro: 'Microeconomics',
         cat_badge_io: 'Industrial organization',
         cat_badge_digital: 'Digital economy',
         diff_1: 'Introductory',
         diff_2: 'Intermediate',
-        diff_3: 'Advanced'
+        diff_3: 'Advanced',
+        aria_home: 'EconLab home',
+        aria_subject_nav: 'Subject navigation',
+        view_grid: 'Grid view',
+        view_list: 'List view'
       },
       pl: {
         subtitle: 'Interaktywne laboratorium ekonomii',
@@ -436,14 +440,18 @@
         empty_title: 'Brak symulacji spełniających kryteria',
         empty_desc: 'Zmień wyszukiwaną frazę lub zresetuj filtr kategorii przedmiotowej.',
         empty_reset_btn: 'Resetuj filtry',
-        footer_text: 'EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.',
+        footer_text: 'EconLab – Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone.',
         launch_btn: 'Otwórz laboratorium',
         cat_badge_micro: 'Mikroekonomia',
         cat_badge_io: 'Rynki i konkurencja',
         cat_badge_digital: 'Gospodarka cyfrowa',
         diff_1: 'Podstawowy',
         diff_2: 'Średniozaawansowany',
-        diff_3: 'Zaawansowany'
+        diff_3: 'Zaawansowany',
+        aria_home: 'Strona główna EconLab',
+        aria_subject_nav: 'Nawigacja po przedmiotach',
+        view_grid: 'Widok siatki',
+        view_list: 'Widok listy'
       }
     };
 
@@ -704,6 +712,20 @@
         const key = el.getAttribute('data-i18n-ph');
         if (t[key]) {
           el.setAttribute('placeholder', t[key]);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (t[key]) {
+          el.setAttribute('title', t[key]);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (t[key]) {
+          el.setAttribute('aria-label', t[key]);
         }
       });
     }

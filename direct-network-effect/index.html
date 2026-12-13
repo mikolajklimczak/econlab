@@ -114,7 +114,7 @@
           <span class="h-5 w-px bg-slate-200 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
           <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-brand-700 transition-colors whitespace-nowrap">← Back to Hub</a>
           <span class="text-slate-300 text-sm select-none" aria-hidden="true">/</span>
-          <div class="text-xs sm:text-sm font-bold text-slate-800 leading-tight" data-i18n="subtitle">Network effects and critical mass</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-800 leading-tight" data-i18n="subtitle">Direct network effects and critical mass</div>
         </div>
 
         <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-500">
@@ -143,7 +143,7 @@
           <button type="button" id="nav-btn-quiz" onclick="switchTab('quiz')" class="tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-medium transition whitespace-nowrap" data-i18n="tab_quiz">Quiz</button>
         </nav>
 
-        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język">
+        <button type="button" id="lang-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-slate-700 hover:text-brand-700 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0" title="Switch language / Zmień język (EN / PL)" aria-label="Switch language / Zmień język">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
           </svg>
@@ -163,8 +163,8 @@
           In digital markets, product value depends on how many other people use it. When this relational value exceeds the price, self-reinforcing adoption takes over.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <button onclick="switchTab('concepts')" class="px-4 py-2 bg-white text-brand-900 text-xs sm:text-sm font-semibold rounded-xl hover:bg-brand-50 transition shadow-sm" data-i18n="intro_cta_concepts">Explore concepts</button>
-          <button onclick="switchTab('lab')" class="px-4 py-2 bg-brand-500/25 text-white border border-white/30 text-xs sm:text-sm font-semibold rounded-xl hover:bg-white/20 transition" data-i18n="intro_cta_lab">Open laboratory</button>
+          <button type="button" onclick="switchTab('concepts')" class="px-4 py-2 bg-white text-brand-900 text-xs sm:text-sm font-semibold rounded-xl hover:bg-brand-50 transition shadow-sm" data-i18n="intro_cta_concepts">Explore concepts</button>
+          <button type="button" onclick="switchTab('lab')" class="px-4 py-2 bg-brand-500/25 text-white border border-white/30 text-xs sm:text-sm font-semibold rounded-xl hover:bg-white/20 transition" data-i18n="intro_cta_lab">Open laboratory</button>
         </div>
       </div>
 
@@ -233,8 +233,8 @@
           <p class="text-xs text-slate-500 mt-0.5" data-i18n="concepts_sub">Choose between the qualitative mechanism and the formal model from Katz & Shapiro.</p>
         </div>
         <div class="bg-slate-100 p-1 rounded-xl flex text-xs font-semibold shrink-0">
-          <button id="concepts-track-btn-intuitive" onclick="switchConceptsTrack('intuitive')" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition" data-i18n="track_intuitive">Intuitive track</button>
-          <button id="concepts-track-btn-formal" onclick="switchConceptsTrack('formal')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="track_formal">Formal track</button>
+          <button type="button" id="concepts-track-btn-intuitive" onclick="switchConceptsTrack('intuitive')" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition" data-i18n="track_intuitive">Intuitive track</button>
+          <button type="button" id="concepts-track-btn-formal" onclick="switchConceptsTrack('formal')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="track_formal">Formal track</button>
         </div>
       </div>
 
@@ -341,27 +341,27 @@
             <p class="text-xs text-slate-500" data-i18n="micro_sub">Click any scenario to diagnose the underlying network effect or strategy.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            <button onclick="revealIntuitionCheck(1)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
+            <button type="button" onclick="revealIntuitionCheck(1)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
               <div class="text-xs font-bold text-slate-800" data-i18n="micro1_title">Signal messenger</div>
               <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="micro1_sub">Friends installing the app</div>
             </button>
-            <button onclick="revealIntuitionCheck(2)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
+            <button type="button" onclick="revealIntuitionCheck(2)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
               <div class="text-xs font-bold text-slate-800" data-i18n="micro2_title">Conference Wi-Fi</div>
               <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="micro2_sub">Crowded room streaming video</div>
             </button>
-            <button onclick="revealIntuitionCheck(3)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
+            <button type="button" onclick="revealIntuitionCheck(3)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
               <div class="text-xs font-bold text-slate-800" data-i18n="micro3_title">PlayStation catalog</div>
               <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="micro3_sub">Game studio support</div>
             </button>
-            <button onclick="revealIntuitionCheck(4)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
+            <button type="button" onclick="revealIntuitionCheck(4)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
               <div class="text-xs font-bold text-slate-800" data-i18n="micro4_title">Uber drivers and riders</div>
               <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="micro4_sub">Two distinct user groups</div>
             </button>
-            <button onclick="revealIntuitionCheck(5)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
+            <button type="button" onclick="revealIntuitionCheck(5)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
               <div class="text-xs font-bold text-slate-800" data-i18n="micro5_title">Early Instagram filters</div>
               <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="micro5_sub">Single-player photo editing</div>
             </button>
-            <button onclick="revealIntuitionCheck(6)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
+            <button type="button" onclick="revealIntuitionCheck(6)" class="text-left p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 transition">
               <div class="text-xs font-bold text-slate-800" data-i18n="micro6_title">PayPal signup cash bonus</div>
               <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="micro6_sub">Negative price adoption subsidy</div>
             </button>
@@ -452,7 +452,7 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
               <h2 class="text-sm font-bold text-slate-800" data-i18n="lab_params_header">Network parameters</h2>
-              <button onclick="resetLabToDefaults()" class="text-xs font-semibold text-brand-700 hover:text-brand-900" data-i18n="btn_defaults">Defaults</button>
+              <button type="button" onclick="resetLabToDefaults()" class="text-xs font-semibold text-brand-700 hover:text-brand-900" data-i18n="btn_defaults">Defaults</button>
             </div>
 
             <!-- SLIDER BETA -->
@@ -514,8 +514,8 @@
                 <span id="val-pricing-mode" class="text-[11px] font-bold text-brand-800">Fixed price</span>
               </div>
               <div class="grid grid-cols-2 gap-2 text-xs">
-                <button id="btn-mode-fixed" onclick="setPricingMode('fixed')" class="py-1.5 px-2 rounded-lg font-semibold bg-brand-50 border border-brand-200 text-brand-800" data-i18n="mode_fixed">Fixed</button>
-                <button id="btn-mode-dynamic" onclick="setPricingMode('dynamic')" class="py-1.5 px-2 rounded-lg font-semibold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100" data-i18n="mode_dynamic">Dynamic ramp</button>
+                <button type="button" id="btn-mode-fixed" onclick="setPricingMode('fixed')" class="py-1.5 px-2 rounded-lg font-semibold bg-brand-50 border border-brand-200 text-brand-800" data-i18n="mode_fixed">Fixed</button>
+                <button type="button" id="btn-mode-dynamic" onclick="setPricingMode('dynamic')" class="py-1.5 px-2 rounded-lg font-semibold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100" data-i18n="mode_dynamic">Dynamic ramp</button>
               </div>
             </div>
           </div>
@@ -524,19 +524,19 @@
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-2.5">
             <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider" data-i18n="lab_presets_header">Scenario presets</h3>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="applyPreset('trap')" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-rose-400 bg-slate-50 hover:bg-rose-50/40 text-xs transition">
+              <button type="button" onclick="applyPreset('trap')" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-rose-400 bg-slate-50 hover:bg-rose-50/40 text-xs transition">
                 <div class="font-bold text-slate-800" data-i18n="preset_trap_title">Start-up trap</div>
                 <div class="text-[10px] text-slate-500 mt-0.5">\(u_0=0, z_0 < z_1\)</div>
               </button>
-              <button onclick="applyPreset('freemium')" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50 hover:bg-emerald-50/40 text-xs transition">
+              <button type="button" onclick="applyPreset('freemium')" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50 hover:bg-emerald-50/40 text-xs transition">
                 <div class="font-bold text-slate-800" data-i18n="preset_free_title">Freemium jump</div>
                 <div class="text-[10px] text-slate-500 mt-0.5">\(p = 0\)</div>
               </button>
-              <button onclick="applyPreset('utility')" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-purple-400 bg-slate-50 hover:bg-purple-50/40 text-xs transition">
+              <button type="button" onclick="applyPreset('utility')" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-purple-400 bg-slate-50 hover:bg-purple-50/40 text-xs transition">
                 <div class="font-bold text-slate-800" data-i18n="preset_utility_title">Standalone utility</div>
                 <div class="text-[10px] text-slate-500 mt-0.5">\(u_0=8.0, p=7.0\)</div>
               </button>
-              <button onclick="applyPreset('dynamic')" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/50 text-xs transition">
+              <button type="button" onclick="applyPreset('dynamic')" class="p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/50 text-xs transition">
                 <div class="font-bold text-slate-800" data-i18n="preset_dyn_title">Dynamic ramp-up</div>
                 <div class="text-[10px] text-slate-500 mt-0.5">\(p(z) < g(z)\)</div>
               </button>
@@ -550,12 +550,12 @@
               <span id="dyn-step-counter" class="text-xs font-mono font-semibold text-slate-500">t = 0</span>
             </div>
             <div class="flex gap-2">
-              <button id="btn-run-dyn" onclick="toggleDynamicsAnimation()" class="flex-1 py-2 px-3 bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+              <button type="button" id="btn-run-dyn" onclick="toggleDynamicsAnimation()" class="flex-1 py-2 px-3 bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
                 <svg id="dyn-play-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"/></svg>
                 <span id="dyn-play-text" data-i18n="btn_run_sim">Run simulation</span>
               </button>
-              <button onclick="stepDynamicsForward()" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition" data-i18n="btn_step">Step</button>
-              <button onclick="resetDynamicsToStart()" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition" data-i18n="btn_reset">Reset</button>
+              <button type="button" onclick="stepDynamicsForward()" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition" data-i18n="btn_step">Step</button>
+              <button type="button" onclick="resetDynamicsToStart()" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition" data-i18n="btn_reset">Reset</button>
             </div>
             <div id="dyn-status-message" class="text-[11px] p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 leading-tight">
               Ready to simulate dynamic adjustment.
@@ -661,7 +661,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-brand-800 uppercase tracking-wider" data-i18n="task1_tag">Prediction challenge</span>
-            <button onclick="generateNewPredictionTask()" class="text-xs font-semibold text-slate-600 hover:text-brand-700 underline" data-i18n="btn_new_scenario">New scenario</button>
+            <button type="button" onclick="generateNewPredictionTask()" class="text-xs font-semibold text-slate-600 hover:text-brand-700 underline" data-i18n="btn_new_scenario">New scenario</button>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed" data-i18n="task1_intro">
             A new communication app launches on a university campus. Based on market parameters below, predict whether the seed user base will trigger spontaneous growth or fade into extinction.
@@ -684,11 +684,11 @@
           <div class="space-y-2">
             <label class="text-xs font-bold text-slate-700" data-i18n="t1_question">What will happen to the network without intervention?</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button onclick="submitPrediction(false)" id="t1-btn-fail" class="p-3 text-left rounded-xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/30 transition text-xs">
+              <button type="button" onclick="submitPrediction(false)" id="t1-btn-fail" class="p-3 text-left rounded-xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/30 transition text-xs">
                 <div class="font-bold text-slate-800" data-i18n="t1_opt_fail">Collapse to zero users</div>
                 <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="t1_opt_fail_sub">Seed base is below critical mass (z<sub>start</sub> &lt; z<sub>1</sub>)</div>
               </button>
-              <button onclick="submitPrediction(true)" id="t1-btn-grow" class="p-3 text-left rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/30 transition text-xs">
+              <button type="button" onclick="submitPrediction(true)" id="t1-btn-grow" class="p-3 text-left rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/30 transition text-xs">
                 <div class="font-bold text-slate-800" data-i18n="t1_opt_grow">Grow to high equilibrium</div>
                 <div class="text-[11px] text-slate-500 mt-0.5" data-i18n="t1_opt_grow_sub">Seed base exceeds critical mass (z<sub>start</sub> &gt; z<sub>1</sub>)</div>
               </button>
@@ -704,7 +704,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider" data-i18n="task2_tag">Strategic bootstrapping</span>
-            <button onclick="resetTask2()" class="text-xs font-semibold text-slate-600 hover:text-brand-700 underline" data-i18n="btn_reset">Reset</button>
+            <button type="button" onclick="resetTask2()" class="text-xs font-semibold text-slate-600 hover:text-brand-700 underline" data-i18n="btn_reset">Reset</button>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed" data-i18n="task2_intro">
             A venture has \(\beta = 50\), target regular price \(p = 8.00\), and starts with only \(z_0 = 4\%\). At \(p = 8.00\), critical mass is \(z_1 = 20.0\%\). Compare two growth strategies: burn budget on temporary price subsidies, or invest upfront in standalone utility (\(u_0\)).
@@ -731,7 +731,7 @@
                   <span class="text-slate-500">Subsidy cash burned:</span>
                   <span id="t2-cash-burned" class="font-mono font-bold text-amber-600">0.00</span>
                 </div>
-                <button onclick="runT2SubsidyRound()" class="w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition" data-i18n="btn_t2_round">Run 1 promo round</button>
+                <button type="button" onclick="runT2SubsidyRound()" class="w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition" data-i18n="btn_t2_round">Run 1 promo round</button>
               </div>
             </div>
 
@@ -751,7 +751,7 @@
                   <span class="text-slate-500">R&D cost:</span>
                   <span class="font-mono font-bold text-purple-600">15.00 fixed</span>
                 </div>
-                <button onclick="applyT2UtilityInvestment()" id="t2-btn-utility" class="w-full py-2 px-3 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl transition" data-i18n="btn_t2_invest">Build standalone utility</button>
+                <button type="button" onclick="applyT2UtilityInvestment()" id="t2-btn-utility" class="w-full py-2 px-3 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl transition" data-i18n="btn_t2_invest">Build standalone utility</button>
               </div>
             </div>
           </div>
@@ -762,7 +762,7 @@
               <span class="text-slate-600">Current adoption \(z_t\):</span>
               <span id="t2-status-z" class="font-mono font-bold text-blue-600 ml-1">4.0%</span>
             </div>
-            <button onclick="testT2CommercialLaunch()" class="py-2 px-4 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-xl transition" data-i18n="btn_t2_launch">Launch at regular price (\(p = 8.00\))</button>
+            <button type="button" onclick="testT2CommercialLaunch()" class="py-2 px-4 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-xl transition" data-i18n="btn_t2_launch">Launch at regular price (\(p = 8.00\))</button>
           </div>
 
           <div id="t2-feedback" class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 leading-relaxed">
@@ -776,7 +776,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-purple-700 uppercase tracking-wider" data-i18n="task3_tag">Market detective</span>
-            <button onclick="generateDetectiveCase()" class="text-xs font-semibold text-slate-600 hover:text-brand-700 underline" data-i18n="btn_new_case">New case</button>
+            <button type="button" onclick="generateDetectiveCase()" class="text-xs font-semibold text-slate-600 hover:text-brand-700 underline" data-i18n="btn_new_case">New case</button>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed" data-i18n="task3_intro">
             A mature enterprise platform has stabilized at a known market share and subscription price. Use the equilibrium condition to deduce the underlying network strength &beta; and find historical critical mass z<sub>1</sub>.
@@ -804,7 +804,7 @@
             </div>
           </div>
 
-          <button onclick="verifyDetectiveGuess()" class="py-2.5 px-4 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl shadow-sm transition" data-i18n="btn_check_answers">Check calculation</button>
+          <button type="button" onclick="verifyDetectiveGuess()" class="py-2.5 px-4 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl shadow-sm transition" data-i18n="btn_check_answers">Check calculation</button>
 
           <div id="t3-feedback" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
         </div>
@@ -865,7 +865,7 @@
 
   <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
-      <span data-i18n="footer_text">EconLab — Interactive Economics Simulator for Students. All rights reserved.</span>
+      <span data-i18n="footer_text">EconLab – Interactive Economics Simulator for Students. All rights reserved.</span>
     </div>
   </footer>
 
@@ -896,7 +896,7 @@
     const translations = {
       en: {
         back_to_hub: "← Back to Hub",
-        subtitle: "Network effects and critical mass",
+        subtitle: "Direct network effects and critical mass",
         author_label: "Author:",
         ai_support: "AI support: Gemini",
         tab_intro: "Introduction",
@@ -1074,11 +1074,11 @@
         quiz_complete_desc: "Review your final understanding of network effects and critical mass dynamics.",
         btn_restart_quiz: "Take quiz again (reshuffle)",
         quiz_go_lab: "Go to laboratory",
-        footer_text: "EconLab — Interactive Economics Simulator for Students. All rights reserved."
+        footer_text: "EconLab – Interactive Economics Simulator for Students. All rights reserved."
       },
       pl: {
         back_to_hub: "← Powrót do Hubu",
-        subtitle: "Efekty sieciowe i masa krytyczna",
+        subtitle: "Bezpośrednie efekty sieciowe i masa krytyczna",
         author_label: "Autor:",
         ai_support: "Wsparcie AI: Gemini",
         tab_intro: "Wprowadzenie",
@@ -1256,7 +1256,7 @@
         quiz_complete_desc: "Podsumowanie znajomości modeli efektów sieciowych i masy krytycznej.",
         btn_restart_quiz: "Rozwiąż ponownie (nowe losowanie)",
         quiz_go_lab: "Przejdź do laboratorium",
-        footer_text: "EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
+        footer_text: "EconLab – Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."
       }
     };
 
