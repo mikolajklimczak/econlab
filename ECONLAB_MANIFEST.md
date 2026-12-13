@@ -1,4 +1,4 @@
-# EconLab — Manifest architektury i konwencji projektu
+# EconLab – Manifest architektury i konwencji projektu
 
 Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integracji i utrzymania modułów w repozytorium **EconLab** (hostowanym jako statyczna strona na GitHub Pages). Stanowi punkt odniesienia przy tworzeniu każdego nowego modułu.
 
@@ -11,7 +11,7 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
 | Nazwa | Ścieżka | Rola |
 | --- | --- | --- |
 | Hub główny | `index.html` | Strona startowa (katalog symulacji `appsData`, filtrowanie po przedmiocie, wyszukiwarka, sortowanie, przełącznik widoku siatka/lista, i18n EN/PL). |
-| Logo projektu | `econlab_poziomo_v2.png` | Poziome logo EconLab (72 217 B), wykorzystywane w nagłówku Hubu. |
+| Logo projektu | `econlab_poziomo_v2.png` | Poziome logo EconLab (16 624 B), wykorzystywane w nagłówku Hubu. |
 | Dokumentacja repozytorium | `README.md` | Dwujęzyczny (EN/PL) opis projektu, architektury i autorstwa. |
 | Licencja | `LICENSE` | Tekst licencji repozytorium. |
 
@@ -47,7 +47,7 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
    - `translations.pl.back_to_hub`: `"← Powrót do Hubu"`
    - Wzorcowy element:
      ```html
-     <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-indigo-600 transition-colors whitespace-nowrap">← Back to Hub</a>
+     <a href="../index.html" data-i18n="back_to_hub" class="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-brand-700 transition-colors whitespace-nowrap">← Back to Hub</a>
      ```
    - Link powrotny działa niezależnie od kliknięcia logo modułu, które przełącza lokalną zakładkę na `intro` (`switchTab('intro')`).
 4. **Zasoby graficzne (logo)**:
@@ -112,7 +112,7 @@ Dokument definiuje obowiązujące oraz zalecane zasady budowy, stylizacji, integ
    - **Zachowanie przy przewijaniu (scroll)**:
      - Nagłówek pozostaje w normalnym przepływie dokumentu (`position: sticky`), dzięki czemu nie nakłada się na `<main>` i nie powoduje skakania treści (`CLS = 0`).
      - Po przewinięciu w dół (`window.scrollY > 12`) skrypt `initTwoTierHeader` ustawia `header.style.top = -tier1.offsetHeight + 'px'` (aktualizowane dynamicznie przez `ResizeObserver` na `#header-tier-1`), płynnie wygasza `#header-tier-1` (`opacity` / `visibility`) i przełącza cień na `shadow-md`, dzięki czemu górna linia chowa się płynnie nad krawędzią ekranu, a dolna linia (`#header-tier-2`) pozostaje przyklejona na `top: 0` zarówno na desktopie, jak i na urządzeniach mobilnych.
-   - **Stopka (`<footer>`)**: Wspólny dla Hubu i modułów wyśrodkowany układ (`bg-white border-t border-slate-200 py-4 mt-8`, wewnątrz `max-w-7xl mx-auto px-4 text-center text-xs text-slate-400`) z elementem `<span data-i18n="footer_text">` i pełnymi tłumaczeniami EN (`"EconLab — Interactive Economics Simulator for Students. All rights reserved."`) oraz PL (`"EconLab — Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."`).
+   - **Stopka (`<footer>`)**: Wspólny dla Hubu i modułów wyśrodkowany układ (`bg-white border-t border-slate-200 py-4 mt-8`, wewnątrz `max-w-7xl mx-auto px-4 text-center text-xs text-slate-400`) z elementem `<span data-i18n="footer_text">` i pełnymi tłumaczeniami EN (`"EconLab – Interactive Economics Simulator for Students. All rights reserved."`) oraz PL (`"EconLab – Interaktywny symulator ekonomiczny dla studentów. Wszelkie prawa zastrzeżone."`).
 
 ### 2.4. Zewnętrzne biblioteki i kolejność ładowania
 
@@ -172,15 +172,17 @@ Aby zapewnić ciągłość pracy między Hubem a modułami oraz po odświeżeniu
     localStorage.setItem('econlab:lang', currentLang);
   } catch (e) {}
   ```
-- Podczas inicjalizacji widoku (`DOMContentLoaded` / `window.onload`) moduł musi zaaplikować tłumaczenia statycznych elementów DOM (`[data-i18n]`, `[data-i18n-ph]`, `[data-i18n-katex]`) zgodnie z odczytanym `currentLang` przed lub w trakcie pierwszego renderu.
+- Podczas inicjalizacji widoku (`DOMContentLoaded` / `window.onload`) moduł musi zaaplikować tłumaczenia statycznych elementów DOM (`[data-i18n]`, `[data-i18n-ph]`, `[data-i18n-title]`, `[data-i18n-aria]`, `[data-i18n-katex]`) zgodnie z odczytanym `currentLang` przed lub w trakcie pierwszego renderu.
 
 ### 2.6. Konwencje i18n i struktury zakładek
 
 1. **Inicjalizacja języka**: Domyślnie `'en'`, nadpisywane wartością `'en' | 'pl'` odczytaną z `localStorage.getItem('econlab:lang')` w bloku `try/catch` przed pierwszym renderem, z obowiązkową synchronizacją `document.documentElement.lang = currentLang` oraz aplikacją tłumaczeń DOM przy starcie strony.
-2. **Atrybuty tłumaczeń**:
+2. **Atrybuty tłumaczeń i znacznik `<title>`**:
    - Tekst: `data-i18n="klucz"`
    - Placeholder: `data-i18n-ph="klucz"`
+   - Podpowiedzi i dostępność: `data-i18n-title="klucz"` (aktualizuje atrybut `title`) oraz `data-i18n-aria="klucz"` (aktualizuje atrybut `aria-label`), obowiązkowe m.in. w przyciskach ikonowych, przyciskach restartu oraz elementach `<svg>` z `role="img"`.
    - Każdy klucz użyty w HTML musi istnieć zarówno w `translations.en`, jak i `translations.pl` oraz nie może powielać się dla różnych tekstów.
+   - **Standard `<title>`**: W Hubie i wszystkich modułach stosować jednolity dwujęzyczny format z półpauzą (`–`) ze spacjami i pisownią Sentence case: `EconLab – <Tytuł EN w Sentence case> | <Tytuł PL w Sentence case>`.
 3. **Kanoniczna kolejność zakładek**:
    - Obowiązkowa sekwencja we wszystkich modułach: `Introduction (Wprowadzenie)` -> zakładki teoretyczne, rozwinięcia i zagadnienia zaawansowane (np. `Concepts`, `Slope vs elasticity`, `Shift vs movement`, `Formulas & logic`) -> `Laboratory (Laboratorium)` -> `Tasks (Zadania)` -> `Quiz (Quiz)`.
    - Moduł może pominąć `Laboratory` albo `Tasks`, jeśli jego charakter dydaktyczny obejmuje tylko jeden z tych trybów, ale pozostałe zakładki zachowują podaną kolejność (obsługa przez `switchTab(tabId)`).
@@ -208,6 +210,32 @@ Aby zapewnić ciągłość pracy między Hubem a modułami oraz po odświeżeniu
    - Etykiety w legendzie powinny mieć formę krótkich, zrozumiałych opisów w obu językach (EN i PL) z pełną obsługą `econlab:lang` i `data-i18n`, bez obciążania ich złożonymi wzorami matematycznymi czy zbędnymi skrótami symbolicznymi.
    - W tekstach opisowych należy stosować pisownię Sentence case (poza wyraźnymi odznakami kontekstowymi pisanymi wersalikami) oraz półpauzy (`–`) ze spacjami zamiast długich pauz (`—`).
 
+### 2.8. Moduł Quiz
+
+Wszystkie moduły zawierające zakładkę `Quiz` muszą stosować jednolity układ wizualny, strukturę danych oraz mechanikę sesji (referencja: `monopoly-and-market-power/index.html`):
+
+1. **Szerokość i karta Quizu**:
+   - Główna karta Quizu jest wyśrodkowana i ograniczona szerokością `max-w-4xl mx-auto` (`bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5`).
+2. **Nagłówek, pasek postępu i liczenie procentu**:
+   - W nagłówku karty obok tytułu i krótkiego opisu znajdują się dwie odznaki: licznik postępu (`1 / N`) oraz bieżący wynik (`Score: X / N` / `Wynik: X / N`).
+   - Bezpośrednio pod nagłówkiem znajduje się graficzny pasek postępu (`w-full h-2 bg-slate-100 rounded-full overflow-hidden` z wypełnieniem `bg-brand-600 transition-all duration-300`).
+   - Procent wypełnienia paska liczony jest jako `((currentIdx + (isAnswered ? 1 : 0)) / total) * 100` (startuje od `0%` przed odpowiedzią na 1. pytanie, rośnie o `1 / N` po każdej udzielonej odpowiedzi i osiąga `100%` na ekranie podsumowania).
+3. **Układ wariantów odpowiedzi (`A–D`) i nawigacja**:
+   - Opcje odpowiedzi są przyciskami `<button type="button">` z odznaką literową `A–D` (`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0`) po lewej stronie treści wariantu.
+   - Przejście do kolejnego pytania (`Next question →` / `Następne pytanie →` lub `View summary` / `Zobacz podsumowanie`) jest ukryte lub zablokowane do momentu udzielenia odpowiedzi na bieżące pytanie.
+4. **Kolorystyka odpowiedzi i boksu wyjaśnienia**:
+   - Poprawna odpowiedź używa palety `emerald` (`border-emerald-500 bg-emerald-50 text-emerald-950`, odznaka `bg-emerald-500 text-white`).
+   - Błędna odpowiedź używa palety `rose` (`border-rose-400 bg-rose-50 text-rose-900`, odznaka `bg-rose-500 text-white`) oraz boksu wyjaśnienia `border-rose-200 bg-rose-50 text-rose-950` (nie stosować `amber` ani stylu neutralnego dla błędnej odpowiedzi).
+5. **Przycisk restartu i ekran podsumowania**:
+   - Przycisk restartu z ponownym przetasowaniem (`Restart and reshuffle` / `Restartuj i przetasuj`) jest dostępny na dole widoku aktywnego pytania w trakcie rozwiązywania Quizu.
+   - Po udzieleniu odpowiedzi na ostatnie pytanie wyświetla się dedykowany ekran podsumowania (`#quiz-summary-view`) z wynikiem procentowym, punktowym, komunikatem zwrotnym zależnym od progu wyniku (EN/PL), przyciskiem ponownego startu oraz przyciskiem powrotu do laboratorium/zadań.
+6. **Struktura banku pytań i losowanie**:
+   - Każdy obiekt pytania w banku musi zawierać jawne pole `correct` wskazujące indeks poprawnej odpowiedzi (nie należy zakładać na sztywno indeksu `0`).
+   - Sesja Quizu losuje (tasowaniem Fisher–Yates) zarówno kolejność pytań, jak i kolejność wariantów odpowiedzi dla każdego pytania.
+7. **Zachowanie stanu przy zmianie języka (`toggleLanguage()`)**:
+   - Przełączenie języka w trakcie Quizu nie może resetować sesji, blokować przycisków (soft-lock) ani cofać użytkownika z ekranu podsumowania.
+   - Funkcja `toggleLanguage()` musi ponownie wyrenderować bieżący stan Quizu: w aktywnym pytaniu odtworzyć wybraną odpowiedź, style poprawności, przetłumaczone wyjaśnienie i widoczność przycisku `Next`, a na ekranie podsumowania przetłumaczyć wynik i komunikat końcowy (oraz wywołać `renderMath()`, jeśli moduł używa KaTeX).
+
 ---
 
 ## 3. Checklista wymagań dla nowego modułu
@@ -220,11 +248,12 @@ Przed dodaniem nowego modułu do repozytorium i wpisaniem go do Hubu zweryfikuj 
 - [ ] **Tailwind, paleta `brand` i wykresy**: Skrypt `cdn.tailwindcss.com` + jednolity `tailwind.config` (`Inter`, `Outfit`, pełna skala `brand.50`–`brand.950` oparta na `#00a8b5` i `#0e2b46`) bez nieużywanego `darkMode: 'class'`. Brak klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`) — stosować `shadow-sm` i `backdrop-blur-sm`. Zachowany wysoki kontrast tekstu (`brand-700`/`800`/`900`) na jasnych tłach (`brand-50`/`100`) oraz wyraźna rozróżnialność serii/krzywych na wykresach SVG.
 - [ ] **Google Fonts i KaTeX**: Fonty ładowane przez `<link>` z `preconnect` (bez `@import` w `<style>`). Jeśli używany jest KaTeX — wersja `0.16.10` z `defer` i `crossorigin="anonymous"` (oraz `contrib/auto-render.min.js` z `onload="renderMath()"` przy auto-renderowaniu).
 - [ ] **Suwaki i dostępność**: `.custom-range` stylowane spójnie dla `-webkit-slider-thumb`, `-moz-range-thumb` i `-moz-range-track` (`18px × 18px`, `2px` białe obramowanie, domyślnie `#00a8b5`), z wariantami `.range-brand`, `.range-navy`, `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose`. Przyciski mają `type="button"` (poza formularzami) i `aria-label`/`title`.
-- [ ] **Dwupoziomowy nagłówek, scroll i stopka**: Układ `#site-header` podzielony na `#header-tier-1` (logo `<button type="button" onclick="switchTab('intro')">`, `back_to_hub`, `/`, `subtitle` oraz po prawej pill z `author_label`, ORCID `viewBox="0 0 256 256"` `text-lime-500`, `•`, `ai_support`) oraz `#header-tier-2` (czysty pasek zakładek z aktywnym `bg-brand-50 text-brand-800 font-semibold` spójnym ze `switchTab()` oraz po prawej przycisk `id="lang-btn"` `PL/EN`). Górna linia płynnie chowa się przy scrollu w dół (`initTwoTierHeader` + `ResizeObserver`), dolna pozostaje przyklejona na `top: 0` bez skakania treści. Wyśrodkowana stopka `py-4 mt-8` ma `data-i18n="footer_text"` w pełnych wariantach EN/PL (`"EconLab — ..."`).
+- [ ] **Dwupoziomowy nagłówek, scroll i stopka**: Układ `#site-header` podzielony na `#header-tier-1` (logo `<button type="button" onclick="switchTab('intro')">`, `back_to_hub`, `/`, `subtitle` oraz po prawej pill z `author_label`, ORCID `viewBox="0 0 256 256"` `text-lime-500`, `•`, `ai_support`) oraz `#header-tier-2` (czysty pasek zakładek z aktywnym `bg-brand-50 text-brand-800 font-semibold` spójnym ze `switchTab()` oraz po prawej przycisk `id="lang-btn"` `PL/EN` z `hover:bg-brand-50`). Górna linia płynnie chowa się przy scrollu w dół (`initTwoTierHeader` + `ResizeObserver`), dolna pozostaje przyklejona na `top: 0` bez skakania treści. Wyśrodkowana stopka `py-4 mt-8` ma `data-i18n="footer_text"` w pełnych wariantach EN/PL (`"EconLab – ..."`).
 - [ ] **Materiały towarzyszące (opcjonalne)**: Jeśli moduł zawiera przewodniki `.md`, używają one ścieżek względnych (np. `./index.html`) zamiast twardych URL-i GitHub Pages.
-- [ ] **Dwujęzyczność (EN/PL)**: Wszystkie teksty statyczne i dynamiczne (w tym etykiety wykresów SVG, komunikaty błędów, quiz) mają warianty EN i PL. Brak zduplikowanych kluczy `data-i18n`.
+- [ ] **Dwujęzyczność (EN/PL), `<title>` i atrybuty dostępności**: Wszystkie teksty statyczne i dynamiczne (w tym etykiety wykresów SVG, komunikaty błędów, quiz) mają warianty EN i PL. Brak zduplikowanych kluczy `data-i18n`. Znacznik `<title>` stosuje format `EconLab – <Tytuł EN w Sentence case> | <Tytuł PL w Sentence case>`, a atrybuty `title` i `aria-label` są tłumaczone przez `data-i18n-title` i `data-i18n-aria`.
 - [ ] **Kanoniczna kolejność zakładek i rozróżnienie `Laboratory` / `Tasks`**: Zakładki zachowują kolejność `Introduction` -> zakładki teoretyczne/rozwinięcia -> `Laboratory` -> `Tasks` -> `Quiz`. Otwarty symulator ma nazwę `Laboratory / Laboratorium`, a kierowane ćwiczenia `Tasks / Zadania`.
 - [ ] **Wzorzec UI dla wielu zadań**: Jeśli zakładka `Tasks` zawiera kilka ćwiczeń, u góry znajduje się biała zaokrąglona karta nagłówkowa z tytułem i krótkim opisem po lewej oraz segmentowym przełącznikiem `1. ...`, `2. ...`, `3. ...` po prawej, a poniżej wyświetla się wyłącznie karta aktywnego zadania.
+- [ ] **Standard modułu Quiz**: Karta Quizu ma szerokość `max-w-4xl mx-auto`, pasek postępu liczony od `0%` (`(currentIdx + (answered ? 1 : 0)) / total`), kwadratowe odznaki `A–D` po lewej stronie opcji, kolorystykę `rose` dla błędnych odpowiedzi, przycisk restartu w trakcie Quizu, obowiązkowy ekran podsumowania po ostatnim pytaniu, jawne pole `correct`, tasowanie pytań i wariantów oraz pełne zachowanie stanu odpowiedzi i podsumowania po `toggleLanguage()` (wraz z `renderMath()` dla KaTeX).
 - [ ] **Zapis stanu (`econlab:lang`)**: Wybrany język (`'en'` lub `'pl'`, domyślnie `'en'`) jest odczytywany z `localStorage` pod kluczem `'econlab:lang'` przed pierwszym renderem UI, synchronizowany z `document.documentElement.lang`, aplikowany do statycznego DOM przy starcie oraz zapisywany przy `toggleLanguage()` — każdy odczyt i zapis owinięty w `try { ... } catch (e) {}`. Ewentualny stan modułu używa klucza `econlab:module:<module-id>:state`.
 - [ ] **Nagłówki kart wykresów i legendy**: Nagłówek karty wykresu ma czytelną hierarchię bez pustych przestrzeni, krótkie oznaczenia są chronione przed łamaniem, opisowe etykiety legendy działają w EN/PL (Sentence case, bez zbędnych wzorów), a wszystkie symbole i kolory legendy są w pełni zgodne z rysunkiem SVG we wszystkich trybach wykresu.
 - [ ] **Test na lokalnym serwerze / GitHub Pages**: Zweryfikowano brak błędów w konsoli przeglądarki, poprawność przejść Hub ↔ moduł, responsywność mobile/desktop oraz działanie w obu językach.
