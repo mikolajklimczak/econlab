@@ -138,6 +138,11 @@ Wszystkie zależności zewnętrzne muszą być ładowane w `<head>` w spójnej k
    ```html
    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMath()"></script>
    ```
+4. **Analityka odwiedzin (GoatCounter)** — w głównym `index.html` (Hub) oraz w każdym pliku `/<module-id>/index.html` (w tym we wszystkich nowo tworzonych modułach) należy przed znacznikiem `</body>` dołączyć skrypt śledzący GoatCounter:
+   ```html
+   <script data-goatcounter="https://mikolajklimczak.goatcounter.com/count"
+           async src="//gc.zgo.at/count.js"></script>
+   ```
 
 ### 2.5. Zapis stanu w przeglądarce (`localStorage`)
 
@@ -247,6 +252,7 @@ Przed dodaniem nowego modułu do repozytorium i wpisaniem go do Hubu zweryfikuj 
 - [ ] **Ścieżki względne i powrót do Hubu**: Brak ścieżek bezwzględnych zaczynających się od `/`. W górnej linii nagłówka (`#header-tier-1`) znajduje się link powrotny `<a href="../index.html" data-i18n="back_to_hub">` z tłumaczeniem EN (`"← Back to Hub"`) i PL (`"← Powrót do Hubu"`), oddzielony ukośnikiem `/` od tytułu modułu i niezależny od przycisku/logo przełączającego zakładkę `intro`. Logo ładuje się ze wspólnego `../econlab_poziomo_v2.png` (z fallbackiem `onerror`), bez duplikowania pliku PNG w katalogu modułu.
 - [ ] **Tailwind, paleta `brand` i wykresy**: Skrypt `cdn.tailwindcss.com` + jednolity `tailwind.config` (`Inter`, `Outfit`, pełna skala `brand.50`–`brand.950` oparta na `#00a8b5` i `#0e2b46`) bez nieużywanego `darkMode: 'class'`. Brak klas z Tailwind v4 (`shadow-xs`, `shadow-2xs`, `backdrop-blur-xs`) — stosować `shadow-sm` i `backdrop-blur-sm`. Zachowany wysoki kontrast tekstu (`brand-700`/`800`/`900`) na jasnych tłach (`brand-50`/`100`) oraz wyraźna rozróżnialność serii/krzywych na wykresach SVG.
 - [ ] **Google Fonts i KaTeX**: Fonty ładowane przez `<link>` z `preconnect` (bez `@import` w `<style>`). Jeśli używany jest KaTeX — wersja `0.16.10` z `defer` i `crossorigin="anonymous"` (oraz `contrib/auto-render.min.js` z `onload="renderMath()"` przy auto-renderowaniu).
+- [ ] **Analityka GoatCounter**: Bezpośrednio przed `</body>` umieszczono skrypt `<script data-goatcounter="https://mikolajklimczak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`.
 - [ ] **Suwaki i dostępność**: `.custom-range` stylowane spójnie dla `-webkit-slider-thumb`, `-moz-range-thumb` i `-moz-range-track` (`18px × 18px`, `2px` białe obramowanie, domyślnie `#00a8b5`), z wariantami `.range-brand`, `.range-navy`, `.range-blue`, `.range-emerald`, `.range-amber`, `.range-rose`. Przyciski mają `type="button"` (poza formularzami) i `aria-label`/`title`.
 - [ ] **Dwupoziomowy nagłówek, scroll i stopka**: Układ `#site-header` podzielony na `#header-tier-1` (logo `<button type="button" onclick="switchTab('intro')">`, `back_to_hub`, `/`, `subtitle` oraz po prawej pill z `author_label`, ORCID `viewBox="0 0 256 256"` `text-lime-500`, `•`, `ai_support`) oraz `#header-tier-2` (czysty pasek zakładek z aktywnym `bg-brand-50 text-brand-800 font-semibold` spójnym ze `switchTab()` oraz po prawej przycisk `id="lang-btn"` `PL/EN` z `hover:bg-brand-50`). Górna linia płynnie chowa się przy scrollu w dół (`initTwoTierHeader` + `ResizeObserver`), dolna pozostaje przyklejona na `top: 0` bez skakania treści. Wyśrodkowana stopka `py-4 mt-8` ma `data-i18n="footer_text"` w pełnych wariantach EN/PL (`"EconLab – ..."`).
 - [ ] **Materiały towarzyszące (opcjonalne)**: Jeśli moduł zawiera przewodniki `.md`, używają one ścieżek względnych (np. `./index.html`) zamiast twardych URL-i GitHub Pages.
