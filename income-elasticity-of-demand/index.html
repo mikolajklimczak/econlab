@@ -1248,27 +1248,375 @@
     </section>
 
     <section id="view-tasks" class="hidden space-y-6">
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
-        <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-800 border border-brand-200" data-i18n="stage_b_pill">Stage B workspace</div>
-        <h2 class="text-xl font-display font-bold text-slate-900" data-i18n="tasks_stub_title">Guided practice tasks</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="tasks_stub_desc">
-          Three interactive tasks (classification and asymmetry, changing good type along an Engel curve, and Engel aggregation with portfolio forecasting) will be added in Stage B.
-        </p>
-        <div class="pt-1">
-          <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="stub_go_lab">Open laboratory</button>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="tasks_header">Guided practice tasks</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasks_sub">Practice arc elasticity, point elasticity on Engel curves, budget shares, and Engel aggregation across three exercises.</p>
+        </div>
+        <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0">
+          <button type="button" id="task-subbtn-t1" onclick="switchTaskSubtab('t1')" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition" data-i18n="task_btn_1">1. Arc elasticity</button>
+          <button type="button" id="task-subbtn-t2" onclick="switchTaskSubtab('t2')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task_btn_2">2. Point elasticity</button>
+          <button type="button" id="task-subbtn-t3" onclick="switchTaskSubtab('t3')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task_btn_3">3. Budget share &amp; aggregation</button>
+        </div>
+      </div>
+
+      <div id="task-panel-t1" class="space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap" data-i18n="t1_method_badge">[Arc]</span>
+                <h3 class="text-base sm:text-lg font-display font-bold text-slate-900" data-i18n="t1_title">Calculating arc elasticity from period data</h3>
+              </div>
+              <p class="text-xs text-slate-500" data-i18n="t1_sub">Compute midpoint income elasticity and classify the good across four empirical cases.</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900 shrink-0">
+              <span data-i18n="tasks_solved_label">Solved:</span>
+              <span id="t1-score-val" class="font-bold">0 / 4</span>
+            </div>
+          </div>
+
+          <div id="t1-case-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="t1-case-badge" class="text-[11px] font-bold uppercase tracking-wide text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md"></span>
+                  <span id="t1-case-tag" class="text-[11px] font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md"></span>
+                </div>
+                <h4 id="t1-case-heading" class="text-sm sm:text-base font-display font-bold text-slate-900"></h4>
+                <p id="t1-case-story" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                <div id="t1-case-data" class="grid grid-cols-2 gap-2.5 pt-1"></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div class="space-y-1.5">
+                    <label for="t1-ei-input" class="block text-xs font-semibold text-slate-700" data-i18n="t1_lbl_ei">Arc elasticity value (E<sub>I,arc</sub>)</label>
+                    <input type="text" inputmode="decimal" id="t1-ei-input" oninput="onT1InputChange()" placeholder="e.g. 2.08 or -0.91" data-i18n-ph="t1_ph_ei" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600">
+                    <p class="text-[11px] text-slate-500" data-i18n="t1_tol_hint">Keep the sign; tolerance is ±0.04.</p>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label for="t1-type-select" class="block text-xs font-semibold text-slate-700" data-i18n="t1_lbl_type">Classification of the good</label>
+                    <select id="t1-type-select" onchange="onT1InputChange()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600">
+                      <option value="" data-i18n="t1_opt_choose">Select good type...</option>
+                      <option value="inferior" data-i18n="t1_opt_inferior">Inferior good</option>
+                      <option value="necessity" data-i18n="t1_opt_necessity">Necessity</option>
+                      <option value="luxury" data-i18n="t1_opt_luxury">Luxury good</option>
+                      <option value="rigid" data-i18n="t1_opt_rigid">Income-rigid good</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button type="button" onclick="checkT1Case()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="tasks_check_btn">Check answer</button>
+                  <button type="button" onclick="resetT1Case()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="tasks_reset_case_btn">Clear this case</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div id="t1-locked-box" class="h-full min-h-[260px] p-5 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex flex-col items-center justify-center text-center space-y-2">
+                <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+                <p class="text-xs font-semibold text-slate-700" data-i18n="t1_locked_title">Step-by-step derivation waiting</p>
+                <p class="text-xs text-slate-500 max-w-sm leading-relaxed" data-i18n="t1_locked_desc">Enter your midpoint elasticity estimate and pick the good type, then check your answer to inspect the full algebraic solution.</p>
+              </div>
+
+              <div id="t1-result-box" class="hidden p-4 sm:p-5 rounded-xl border space-y-3.5">
+                <div id="t1-verdict-banner" class="text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-lg"></div>
+                <div id="t1-detail-checks" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+                <div id="t1-math-steps" class="space-y-2.5 text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="task-panel-t2" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-800 border border-brand-200 whitespace-nowrap" data-i18n="t2_method_badge">[Point]</span>
+                <h3 class="text-base sm:text-lg font-display font-bold text-slate-900" data-i18n="t2_title">Calculating point elasticity on an Engel curve</h3>
+              </div>
+              <p class="text-xs text-slate-500" data-i18n="t2_sub">Use the local slope and operating point to compute point elasticity and forecast a small income shock.</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-900 shrink-0">
+              <span data-i18n="tasks_solved_label">Solved:</span>
+              <span id="t2-score-val" class="font-bold">0 / 4</span>
+            </div>
+          </div>
+
+          <div id="t2-case-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="t2-case-badge" class="text-[11px] font-bold uppercase tracking-wide text-brand-800 bg-brand-100 px-2.5 py-0.5 rounded-md"></span>
+                  <span id="t2-shock-pill" class="text-[11px] font-mono font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md whitespace-nowrap"></span>
+                </div>
+                <h4 id="t2-case-heading" class="text-sm sm:text-base font-display font-bold text-slate-900"></h4>
+                <p id="t2-case-story" class="text-xs text-slate-600 leading-relaxed"></p>
+                <div id="t2-formula-box" class="p-2.5 rounded-lg bg-white border border-slate-200 text-center text-xs sm:text-sm text-brand-900 overflow-x-auto"></div>
+                <div id="t2-point-metrics" class="grid grid-cols-3 gap-2 pt-0.5"></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="space-y-1.5">
+                    <label for="t2-ei-input" class="block text-xs font-semibold text-slate-700" data-i18n="t2_lbl_ei">Point elasticity (E<sub>I,point</sub>)</label>
+                    <input type="text" inputmode="decimal" id="t2-ei-input" oninput="onT2InputChange()" placeholder="e.g. 0.80" data-i18n-ph="t2_ph_ei" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600">
+                    <p class="text-[11px] text-slate-500" data-i18n="t2_tol_ei">Tolerance: ±0.04</p>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label for="t2-shock-input" class="block text-xs font-semibold text-slate-700" id="t2-lbl-shock">Predicted %ΔQ<sub>D</sub> (%)</label>
+                    <input type="text" inputmode="decimal" id="t2-shock-input" oninput="onT2InputChange()" placeholder="e.g. +4.0" data-i18n-ph="t2_ph_shock" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600">
+                    <p class="text-[11px] text-slate-500" data-i18n="t2_tol_shock">Enter number in % (tolerance ±0.3 pp)</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="checkT2Case()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="tasks_check_btn">Check answer</button>
+                  <button type="button" onclick="resetT2Case()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="tasks_reset_case_btn">Clear this case</button>
+                </div>
+              </div>
+
+              <div id="t2-result-box" class="hidden p-4 rounded-xl border space-y-3">
+                <div id="t2-verdict-banner" class="text-xs sm:text-sm font-bold px-3 py-2 rounded-lg"></div>
+                <div id="t2-detail-checks" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+                <div id="t2-math-steps" class="space-y-2 text-xs"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-50/70 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3.5">
+              <div class="border-b border-slate-200/80 pb-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-brand-700" data-i18n="t2_chart_badge">TASK 2 • ENGEL CURVE AND TANGENT</div>
+                    <h4 class="text-sm sm:text-base font-display font-bold text-slate-900" data-i18n="t2_chart_title">Operating point <span class="whitespace-nowrap">(I<sub>0</sub>, Q<sub>0</sub>)</span> and tangent slope</h4>
+                  </div>
+                  <button type="button" onclick="snapT2ProbeToTarget()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-brand-50 border border-slate-200 hover:border-brand-300 text-xs font-semibold text-brand-800 transition whitespace-nowrap" data-i18n="t2_snap_btn">Snap probe to I<sub>0</sub></button>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 pt-0.5">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-brand-900 rounded-full"></span><span data-i18n="t2_leg_curve">Engel curve Q(I)</span></span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-600 border-2 border-white shadow-sm"></span><span data-i18n="t2_leg_target">Target point (I<sub>0</sub>, Q<sub>0</sub>)</span></span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-amber-600 rounded-full"></span><span data-i18n="t2_leg_tangent">Tangent at I<sub>0</sub></span></span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 border-2 border-white shadow-sm"></span><span data-i18n="t2_leg_probe">Interactive probe</span></span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl border border-slate-200 p-2">
+                <svg id="t2-engel-svg" viewBox="0 0 560 320" class="w-full h-auto block" role="img" aria-label="Interactive Engel curve with operating point and tangent line" data-i18n-aria="aria_t2_svg"></svg>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <label for="t2-probe-slider" class="font-semibold text-slate-700" data-i18n="t2_probe_label">Inspect slope along the curve (income probe I)</label>
+                  <span id="t2-probe-readout" class="font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200 whitespace-nowrap"></span>
+                </div>
+                <input type="range" id="t2-probe-slider" min="0" max="100" step="1" value="50" oninput="onT2ProbeInput()" class="custom-range range-blue" aria-label="Income probe on Engel curve" data-i18n-aria="aria_t2_slider">
+                <p class="text-[11px] text-slate-500 leading-relaxed" data-i18n="t2_probe_note">Move the slider to see how Q(I) and the local tangent slope dQ/dI change along the curve. Your calculation must be evaluated at the pinned point I<sub>0</sub>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="task-panel-t3" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200 whitespace-nowrap" data-i18n="t3_method_badge">[Aggregation &amp; share]</span>
+                <h3 class="text-base sm:text-lg font-display font-bold text-slate-900" data-i18n="t3_a_title">Part A – Budget share response to rising income</h3>
+              </div>
+              <p class="text-xs text-slate-500" data-i18n="t3_a_sub">Predict how each good's budget share s<sub>i</sub> = P<sub>i</sub>Q<sub>i</sub> / I changes when income rises at constant prices.</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 shrink-0">
+              <span data-i18n="t3_a_badge">Part A:</span>
+              <span id="t3a-score-val" class="font-bold">0 / 4</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-6 space-y-3">
+              <div id="t3a-regimes-list" class="space-y-2.5"></div>
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button type="button" onclick="checkT3A()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="t3_a_check_btn">Check Part A</button>
+                <button type="button" onclick="resetT3A()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="tasks_reset_case_btn">Clear this case</button>
+              </div>
+              <div id="t3a-feedback" class="hidden p-4 rounded-xl border text-xs space-y-2.5"></div>
+            </div>
+
+            <div class="lg:col-span-6 bg-slate-50/70 rounded-2xl p-4 border border-slate-200 space-y-3">
+              <div class="border-b border-slate-200/80 pb-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800" data-i18n="t3_a_chart_badge">BUDGET SHARE COMPARISON • INITIAL s<sub>0</sub> = 20%</div>
+                <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-300 border border-slate-400"></span><span data-i18n="t3_a_leg_s0">Initial share s<sub>0</sub></span></span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-brand-600"></span><span data-i18n="t3_a_leg_s1">New share s<sub>1</sub> after income rise</span></span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl border border-slate-200 p-2">
+                <svg id="t3a-bar-svg" viewBox="0 0 500 265" class="w-full h-auto block" role="img" aria-label="Comparison of budget shares before and after an income rise across four elasticity regimes" data-i18n-aria="aria_t3a_svg"></svg>
+              </div>
+
+              <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <label for="t3a-growth-slider" class="font-semibold text-slate-700" data-i18n="t3_a_slider_lbl">Simulated income growth (%ΔI at constant P<sub>i</sub>)</label>
+                  <span id="t3a-growth-val" class="font-mono font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">+20%</span>
+                </div>
+                <input type="range" id="t3a-growth-slider" min="5" max="40" step="5" value="20" oninput="onT3AGrowthChange()" class="custom-range range-amber" aria-label="Simulated income growth percentage" data-i18n-aria="aria_t3a_slider">
+                <p id="t3a-chart-hint" class="text-[11px] text-slate-500"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200 whitespace-nowrap" data-i18n="t3_method_badge">[Aggregation &amp; share]</span>
+                <h3 class="text-base sm:text-lg font-display font-bold text-slate-900" data-i18n="t3_b_title">Part B – Engel aggregation in a three-good basket</h3>
+              </div>
+              <p class="text-xs text-slate-500" data-i18n="t3_b_sub">Complete the missing income elasticity or budget share so that the weighted average equals exactly 1.00.</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 shrink-0">
+              <span data-i18n="t3_b_badge">Part B:</span>
+              <span id="t3b-score-val" class="font-bold">0 / 3</span>
+            </div>
+          </div>
+
+          <div id="t3b-case-selector" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="t3b-case-badge" class="text-[11px] font-bold uppercase tracking-wide text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-md"></span>
+                  <span class="text-[11px] font-mono font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md whitespace-nowrap">∑ s<sub>i</sub> · E<sub>I,i</sub> = 1.00</span>
+                </div>
+                <h4 id="t3b-case-heading" class="text-sm sm:text-base font-display font-bold text-slate-900"></h4>
+                <p id="t3b-case-story" class="text-xs text-slate-600 leading-relaxed"></p>
+              </div>
+
+              <div id="t3b-basket-wrap" class="overflow-x-auto"></div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="checkT3B()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="t3_b_check_btn">Check basket</button>
+                <button type="button" onclick="resetT3B()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="tasks_reset_case_btn">Clear this case</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div id="t3b-gauge-wrap" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"></div>
+              <div id="t3b-result-box" class="hidden p-4 rounded-xl border space-y-3 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-sm sm:text-base font-display font-bold text-slate-900" data-i18n="tnot_title">Notation legend</h3>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="tnot_sub">Symbols and formulas used across all three tasks</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-mono font-bold text-brand-800 text-sm" data-i18n="tnot_sym_pt">E<sub>I,point</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="tnot_pt_h">Point income elasticity</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="tnot_pt_d">Local elasticity on a continuous Engel curve: (dQ<sub>D</sub> / dI) · (I / Q<sub>D</sub>).</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-mono font-bold text-emerald-800 text-sm" data-i18n="tnot_sym_arc">E<sub>I,arc</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="tnot_arc_h">Arc income elasticity</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="tnot_arc_d">Midpoint elasticity between two periods, symmetric when direction reverses.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-mono font-bold text-slate-900 text-sm">I, Ī</div>
+            <div class="font-semibold text-slate-800" data-i18n="tnot_i_h">Consumer income</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="tnot_i_d">Period disposable income I and midpoint average Ī = (I<sub>1</sub> + I<sub>2</sub>) / 2.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-mono font-bold text-slate-900 text-sm">Q<sub>D</sub>, Q̄</div>
+            <div class="font-semibold text-slate-800" data-i18n="tnot_q_h">Quantity demanded</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="tnot_q_d">Purchased volume at fixed prices and midpoint average Q̄ = (Q<sub>1</sub> + Q<sub>2</sub>) / 2.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-mono font-bold text-blue-800 text-sm">dQ<sub>D</sub> / dI</div>
+            <div class="font-semibold text-slate-800" data-i18n="tnot_dq_h">Engel curve slope</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="tnot_dq_d">Marginal change in quantity demanded per unit change in income at point I<sub>0</sub>.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-mono font-bold text-slate-900 text-sm">P<sub>i</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="tnot_p_h">Constant price of good i</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="tnot_p_d">Market price held fixed (<em>ceteris paribus</em>) while income changes.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-mono font-bold text-amber-800 text-sm">s<sub>i</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="tnot_s_h">Budget share</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="tnot_s_d">Share of total income spent on good i: s<sub>i</sub> = P<sub>i</sub>Q<sub>i</sub> / I (where ∑ s<sub>i</sub> = 1).</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-mono font-bold text-amber-900 text-sm">∑ s<sub>i</sub> E<sub>I,i</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="tnot_agg_h">Engel aggregation</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="tnot_agg_d">Budget-weighted average of all goods' income elasticities; always equals 1.00.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="view-quiz" class="hidden space-y-6">
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
-        <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-800 border border-brand-200" data-i18n="stage_b_pill">Stage B workspace</div>
-        <h2 class="text-xl font-display font-bold text-slate-900" data-i18n="quiz_stub_title">Knowledge quiz</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="quiz_stub_desc">
-          The 18-question multiple-choice quiz with Fisher–Yates shuffling and bilingual state preservation will be added in Stage B.
-        </p>
-        <div class="pt-1">
-          <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="stub_go_lab">Open laboratory</button>
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_header">Knowledge quiz</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">18 single-choice questions on income elasticity, Engel curves, budget shares, and applications.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 18</span>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">Score: 0 / 18</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div id="quiz-active-view" class="space-y-4">
+          <div class="space-y-2">
+            <div id="quiz-q-topic" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md"></div>
+            <h3 id="quiz-q-text" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options-list" class="space-y-2.5"></div>
+
+          <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="restartQuizSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="quiz_restart_btn">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition"></button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-view" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-final-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_done_title">Quiz completed</h3>
+            <p class="text-sm font-bold text-brand-800" id="quiz-final-score">Final score: 0 / 18</p>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed" id="quiz-final-message"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="restartQuizSession()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="quiz_retry_full_btn">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('tasks')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_go_tasks_btn">Go to tasks</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_go_lab_btn">Open laboratory</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1342,6 +1690,10 @@
         aria_arc_i2: "Final income I2",
         aria_arc_p: "Constant price P0",
         aria_arc_svg: "Synchronized Engel chord and market demand shift for arc elasticity",
+        aria_t2_svg: "Interactive Engel curve with operating point and tangent line",
+        aria_t2_slider: "Income probe on Engel curve",
+        aria_t3a_svg: "Comparison of budget shares before and after an income rise across four elasticity regimes",
+        aria_t3a_slider: "Simulated income growth percentage",
 
         badge_ei_point: "E<sub>I,point</sub>",
         badge_ei_arc: "E<sub>I,arc</sub>",
@@ -1622,12 +1974,90 @@
         not_q: "Quantity demanded and midpoint quantity average Q̄ = (Q<sub>1</sub> + Q<sub>2</sub>) / 2.",
         not_ps: "Constant unit price P<sub>0</sub>, budget share s = P<sub>0</sub>Q / I, and budget share change Δs = s<sub>2</sub> − s<sub>1</sub> (in percentage points).",
 
-        stage_b_pill: "Stage B workspace",
-        tasks_stub_title: "Guided practice tasks",
-        tasks_stub_desc: "Three interactive tasks (classification and asymmetry, changing good type along an Engel curve, and Engel aggregation with portfolio forecasting) will be added in Stage B.",
-        quiz_stub_title: "Knowledge quiz",
-        quiz_stub_desc: "The 18-question multiple-choice quiz with Fisher–Yates shuffling and bilingual state preservation will be added in Stage B.",
-        stub_go_lab: "Open laboratory"
+        tasks_header: "Guided practice tasks",
+        tasks_sub: "Practice arc elasticity, point elasticity on Engel curves, budget shares, and Engel aggregation across three exercises.",
+        task_btn_1: "1. Arc elasticity",
+        task_btn_2: "2. Point elasticity",
+        task_btn_3: "3. Budget share &amp; aggregation",
+        tasks_solved_label: "Solved:",
+        tasks_check_btn: "Check answer",
+        tasks_reset_case_btn: "Clear this case",
+
+        t1_method_badge: "[Arc]",
+        t1_title: "Calculating arc elasticity from period data",
+        t1_sub: "Compute midpoint income elasticity and classify the good across four empirical cases.",
+        t1_lbl_ei: "Arc elasticity value (E<sub>I,arc</sub>)",
+        t1_ph_ei: "e.g. 2.08 or -0.91",
+        t1_tol_hint: "Keep the sign; tolerance is ±0.04.",
+        t1_lbl_type: "Classification of the good",
+        t1_opt_choose: "Select good type...",
+        t1_opt_inferior: "Inferior good",
+        t1_opt_necessity: "Necessity",
+        t1_opt_luxury: "Luxury good",
+        t1_opt_rigid: "Income-rigid good",
+        t1_locked_title: "Step-by-step derivation waiting",
+        t1_locked_desc: "Enter your midpoint elasticity estimate and pick the good type, then check your answer to inspect the full algebraic solution.",
+
+        t2_method_badge: "[Point]",
+        t2_title: "Calculating point elasticity on an Engel curve",
+        t2_sub: "Use the local slope and operating point to compute point elasticity and forecast a small income shock.",
+        t2_lbl_ei: "Point elasticity (E<sub>I,point</sub>)",
+        t2_ph_ei: "e.g. 0.80",
+        t2_tol_ei: "Tolerance: ±0.04",
+        t2_ph_shock: "e.g. +4.0",
+        t2_tol_shock: "Enter number in % (tolerance ±0.3 pp)",
+        t2_chart_badge: "TASK 2 • ENGEL CURVE AND TANGENT",
+        t2_chart_title: "Operating point <span class=\"whitespace-nowrap\">(I<sub>0</sub>, Q<sub>0</sub>)</span> and tangent slope",
+        t2_snap_btn: "Snap probe to I<sub>0</sub>",
+        t2_leg_curve: "Engel curve Q(I)",
+        t2_leg_target: "Target point (I<sub>0</sub>, Q<sub>0</sub>)",
+        t2_leg_tangent: "Tangent at I<sub>0</sub>",
+        t2_leg_probe: "Interactive probe",
+        t2_probe_label: "Inspect slope along the curve (income probe I)",
+        t2_probe_note: "Move the slider to see how Q(I) and the local tangent slope dQ/dI change along the curve. Your calculation must be evaluated at the pinned point I<sub>0</sub>.",
+
+        t3_method_badge: "[Aggregation &amp; share]",
+        t3_a_title: "Part A – Budget share response to rising income",
+        t3_a_sub: "Predict how each good's budget share s<sub>i</sub> = P<sub>i</sub>Q<sub>i</sub> / I changes when income rises at constant prices.",
+        t3_a_badge: "Part A:",
+        t3_a_check_btn: "Check Part A",
+        t3_a_chart_badge: "BUDGET SHARE COMPARISON • INITIAL s<sub>0</sub> = 20%",
+        t3_a_leg_s0: "Initial share s<sub>0</sub>",
+        t3_a_leg_s1: "New share s<sub>1</sub> after income rise",
+        t3_a_slider_lbl: "Simulated income growth (%ΔI at constant P<sub>i</sub>)",
+        t3_b_title: "Part B – Engel aggregation in a three-good basket",
+        t3_b_sub: "Complete the missing income elasticity or budget share so that the weighted average equals exactly 1.00.",
+        t3_b_badge: "Part B:",
+        t3_b_check_btn: "Check basket",
+
+        tnot_title: "Notation legend",
+        tnot_sub: "Symbols and formulas used across all three tasks",
+        tnot_sym_pt: "E<sub>I,point</sub>",
+        tnot_pt_h: "Point income elasticity",
+        tnot_pt_d: "Local elasticity on a continuous Engel curve: (dQ<sub>D</sub> / dI) · (I / Q<sub>D</sub>).",
+        tnot_sym_arc: "E<sub>I,arc</sub>",
+        tnot_arc_h: "Arc income elasticity",
+        tnot_arc_d: "Midpoint elasticity between two periods, symmetric when direction reverses.",
+        tnot_i_h: "Consumer income",
+        tnot_i_d: "Period disposable income I and midpoint average Ī = (I<sub>1</sub> + I<sub>2</sub>) / 2.",
+        tnot_q_h: "Quantity demanded",
+        tnot_q_d: "Purchased volume at fixed prices and midpoint average Q̄ = (Q<sub>1</sub> + Q<sub>2</sub>) / 2.",
+        tnot_dq_h: "Engel curve slope",
+        tnot_dq_d: "Marginal change in quantity demanded per unit change in income at point I<sub>0</sub>.",
+        tnot_p_h: "Constant price of good i",
+        tnot_p_d: "Market price held fixed (<em>ceteris paribus</em>) while income changes.",
+        tnot_s_h: "Budget share",
+        tnot_s_d: "Share of total income spent on good i: s<sub>i</sub> = P<sub>i</sub>Q<sub>i</sub> / I (where ∑ s<sub>i</sub> = 1).",
+        tnot_agg_h: "Engel aggregation",
+        tnot_agg_d: "Budget-weighted average of all goods' income elasticities; always equals 1.00.",
+
+        quiz_header: "Knowledge quiz",
+        quiz_sub: "18 single-choice questions on income elasticity, Engel curves, budget shares, and applications.",
+        quiz_restart_btn: "Restart and reshuffle",
+        quiz_done_title: "Quiz completed",
+        quiz_retry_full_btn: "Take quiz again (reshuffle)",
+        quiz_go_tasks_btn: "Go to tasks",
+        quiz_go_lab_btn: "Open laboratory"
       },
       pl: {
         back_to_hub: "← Powrót do Hubu",
@@ -1655,6 +2085,10 @@
         aria_arc_i2: "Dochód końcowy I2",
         aria_arc_p: "Stała cena P0",
         aria_arc_svg: "Zsynchronizowana cięciwa Engla i przesunięcie popytu dla elastyczności łukowej",
+        aria_t2_svg: "Interaktywna krzywa Engla z punktem pracy i styczną",
+        aria_t2_slider: "Suwak dochodu na krzywej Engla",
+        aria_t3a_svg: "Porównanie udziałów w budżecie przed i po wzroście dochodu dla czterech przedziałów elastyczności",
+        aria_t3a_slider: "Symulowany procentowy wzrost dochodu",
 
         badge_ei_point: "E<sub>I,pkt</sub>",
         badge_ei_arc: "E<sub>I,łuk</sub>",
@@ -1935,12 +2369,90 @@
         not_q: "Wielkość popytu oraz średnia ilość odcinka Q̄ = (Q<sub>1</sub> + Q<sub>2</sub>) / 2.",
         not_ps: "Stała cena jednostkowa P<sub>0</sub>, udział w budżecie s = P<sub>0</sub>Q / I oraz zmiana udziału Δs = s<sub>2</sub> − s<sub>1</sub> (w punktach procentowych).",
 
-        stage_b_pill: "Kontener roboczy Etapu B",
-        tasks_stub_title: "Zadania praktyczne",
-        tasks_stub_desc: "Trzy interaktywne zadania (klasyfikacja dóbr i asymetria, zmiana charakteru dobra na krzywej Engla oraz warunek dodawania Engla i prognoza portfela) zostaną wdrożone w Etapie B.",
-        quiz_stub_title: "Quiz sprawdzający",
-        quiz_stub_desc: "Quiz z 18 pytaniami jednokrotnego wyboru, tasowaniem Fishera–Yatesa i zachowaniem stanu przy zmianie języka zostanie wdrożony w Etapie B.",
-        stub_go_lab: "Przejdź do laboratorium"
+        tasks_header: "Zadania praktyczne",
+        tasks_sub: "Przećwicz elastyczność łukową, elastyczność punktową na krzywej Engla, udziały w budżecie oraz warunek dodawania Engla w trzech zadaniach.",
+        task_btn_1: "1. Elastyczność łukowa",
+        task_btn_2: "2. Elastyczność punktowa",
+        task_btn_3: "3. Udział i agregacja",
+        tasks_solved_label: "Zaliczone:",
+        tasks_check_btn: "Sprawdź odpowiedź",
+        tasks_reset_case_btn: "Wyczyść przypadek",
+
+        t1_method_badge: "[Łukowa]",
+        t1_title: "Obliczanie elastyczności łukowej z danych okresowych",
+        t1_sub: "Wyznacz elastyczność metodą punktu środkowego i określ typ dobra w czterech scenariuszach empirycznych.",
+        t1_lbl_ei: "Wartość elastyczności łukowej (E<sub>I,łuk</sub>)",
+        t1_ph_ei: "np. 2.08 lub -0.91",
+        t1_tol_hint: "Zachowaj znak; tolerancja to ±0.04.",
+        t1_lbl_type: "Typ dobra",
+        t1_opt_choose: "Wybierz typ dobra...",
+        t1_opt_inferior: "Podrzędne",
+        t1_opt_necessity: "Podstawowe",
+        t1_opt_luxury: "Luksusowe",
+        t1_opt_rigid: "Sztywne dochodowo",
+        t1_locked_title: "Wyprowadzenie krok po kroku czeka",
+        t1_locked_desc: "Wpisz wyliczoną wartość elastyczności łukowej i wybierz typ dobra, a następnie sprawdź odpowiedź, aby zobaczyć pełne wyliczenie.",
+
+        t2_method_badge: "[Punktowa]",
+        t2_title: "Obliczanie elastyczności punktowej na krzywej Engla",
+        t2_sub: "Wykorzystaj nachylenie krzywej i punkt pracy, aby obliczyć elastyczność punktową oraz prognozować reakcję na mały szok dochodowy.",
+        t2_lbl_ei: "Elastyczność punktowa (E<sub>I,pkt</sub>)",
+        t2_ph_ei: "np. 0.80",
+        t2_tol_ei: "Tolerancja: ±0.04",
+        t2_ph_shock: "np. +4.0",
+        t2_tol_shock: "Wpisz liczbę w % (tolerancja ±0.3 pkt proc.)",
+        t2_chart_badge: "ZADANIE 2 • KRZYWA ENGLA I STYCZNA",
+        t2_chart_title: "Punkt pracy <span class=\"whitespace-nowrap\">(I<sub>0</sub>, Q<sub>0</sub>)</span> i nachylenie stycznej",
+        t2_snap_btn: "Ustaw suwak na I<sub>0</sub>",
+        t2_leg_curve: "Krzywa Engla Q(I)",
+        t2_leg_target: "Punkt zadania (I<sub>0</sub>, Q<sub>0</sub>)",
+        t2_leg_tangent: "Styczna w I<sub>0</sub>",
+        t2_leg_probe: "Punkt podglądu",
+        t2_probe_label: "Sprawdź nachylenie na krzywej (podgląd dochodu I)",
+        t2_probe_note: "Przesuwaj suwak, aby zobaczyć, jak zmieniają się Q(I) oraz lokalne nachylenie dQ/dI wzdłuż krzywej. Wynik w zadaniu oblicz dla punktu I<sub>0</sub>.",
+
+        t3_method_badge: "[Agregacja i udział]",
+        t3_a_title: "Część A – Zmiana udziału w wydatkach przy wzroście dochodu",
+        t3_a_sub: "Wskaż, jak zmienia się udział dobra w budżecie s<sub>i</sub> = P<sub>i</sub>Q<sub>i</sub> / I, gdy dochód rośnie przy stałej cenie.",
+        t3_a_badge: "Część A:",
+        t3_a_check_btn: "Sprawdź część A",
+        t3_a_chart_badge: "PORÓWNANIE UDZIAŁU W BUDŻECIE • POCZĄTKOWE s<sub>0</sub> = 20%",
+        t3_a_leg_s0: "Początkowy udział s<sub>0</sub>",
+        t3_a_leg_s1: "Nowy udział s<sub>1</sub> po wzroście dochodu",
+        t3_a_slider_lbl: "Symulowany wzrost dochodu (%ΔI przy stałej cenie P<sub>i</sub>)",
+        t3_b_title: "Część B – Warunek dodawania Engla w koszyku trzech dóbr",
+        t3_b_sub: "Uzupełnij brakującą elastyczność dochodową albo udział w budżecie tak, aby średnia ważona koszyka była równa dokładnie 1.00.",
+        t3_b_badge: "Część B:",
+        t3_b_check_btn: "Sprawdź koszyk",
+
+        tnot_title: "Wykaz oznaczeń",
+        tnot_sub: "Symbole i zależności używane we wszystkich trzech zadaniach",
+        tnot_sym_pt: "E<sub>I,pkt</sub>",
+        tnot_pt_h: "Punktowa elastyczność dochodowa",
+        tnot_pt_d: "Lokalna elastyczność na ciągłej krzywej Engla: (dQ<sub>D</sub> / dI) · (I / Q<sub>D</sub>).",
+        tnot_sym_arc: "E<sub>I,łuk</sub>",
+        tnot_arc_h: "Łukowa elastyczność dochodowa",
+        tnot_arc_d: "Elastyczność punktu środkowego między dwoma okresami, symetryczna przy odwróceniu kierunku.",
+        tnot_i_h: "Dochód konsumenta",
+        tnot_i_d: "Dochód rozporządzalny I w danym okresie oraz średni dochód Ī = (I<sub>1</sub> + I<sub>2</sub>) / 2.",
+        tnot_q_h: "Wielkość popytu",
+        tnot_q_d: "Kupowana ilość przy stałej cenie oraz średnia ilość Q̄ = (Q<sub>1</sub> + Q<sub>2</sub>) / 2.",
+        tnot_dq_h: "Nachylenie krzywej Engla",
+        tnot_dq_d: "Krańcowa zmiana wielkości popytu na jednostkę przyrostu dochodu w punkcie I<sub>0</sub>.",
+        tnot_p_h: "Stała cena dobra i",
+        tnot_p_d: "Cena rynkowa utrzymywana na stałym poziomie (<em>ceteris paribus</em>) podczas zmiany dochodu.",
+        tnot_s_h: "Udział w budżecie",
+        tnot_s_d: "Część dochodu wydawana na dobro i: s<sub>i</sub> = P<sub>i</sub>Q<sub>i</sub> / I (gdzie ∑ s<sub>i</sub> = 1).",
+        tnot_agg_h: "Warunek dodawania Engla",
+        tnot_agg_d: "Średnia ważona elastyczności dochodowych wszystkich dóbr w koszyku; ma zawsze wartość 1.00.",
+
+        quiz_header: "Quiz sprawdzający",
+        quiz_sub: "18 pytań jednokrotnego wyboru z elastyczności dochodowej, krzywej Engla, udziału w budżecie i zastosowań.",
+        quiz_restart_btn: "Restartuj i przetasuj",
+        quiz_done_title: "Quiz zakończony",
+        quiz_retry_full_btn: "Rozwiąż ponownie (przetasuj)",
+        quiz_go_tasks_btn: "Przejdź do zadań",
+        quiz_go_lab_btn: "Otwórz laboratorium"
       }
     };
 
@@ -2114,6 +2626,12 @@
           el.setAttribute('aria-label', dict[key]);
         }
       });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
     }
 
     function switchTab(tabId) {
@@ -2135,6 +2653,10 @@
         renderMechanismsDiagrams();
       } else if (tabId === 'lab') {
         updateLab();
+      } else if (tabId === 'tasks') {
+        renderActiveTask();
+      } else if (tabId === 'quiz') {
+        renderQuiz();
       }
       renderMath();
     }
@@ -3032,6 +3554,1957 @@
       }
     }
 
+    function parseUserNumber(raw) {
+      if (typeof raw !== 'string') return NaN;
+      const cleaned = raw.trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-').replace(/%$/g, '');
+      if (cleaned === '' || cleaned === '-' || cleaned === '+') return NaN;
+      return Number(cleaned);
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    let activeTaskSubtab = 't1';
+
+    const t1Cases = [
+      {
+        id: 'holidays',
+        kind: 'full',
+        I1: 4000,
+        I2: 5000,
+        Q1: 20,
+        Q2: 32,
+        expectedType: 'luxury',
+        short_en: 'Foreign holidays',
+        short_pl: 'Wyjazdy zagraniczne',
+        tag_en: 'Two-period survey',
+        tag_pl: 'Dane z dwóch okresów',
+        title_en: 'Rising real income and foreign holiday bookings',
+        title_pl: 'Wzrost realnych dochodów a popyt na wyjazdy zagraniczne',
+        story_en: 'Average monthly household disposable income rises from 4000 to 5000 monetary units while tour prices stay unchanged. Bookings for foreign holiday trips per 100 households grow from 20 to 32.',
+        story_pl: 'Przeciętny miesięczny dochód rozporządzalny gospodarstw domowych rośnie z 4000 do 5000 zł przy stałych cenach wycieczek. Liczba rezerwacji wyjazdów zagranicznych na 100 gospodarstw wzrasta z 20 do 32.',
+        unit_q_en: 'trips',
+        unit_q_pl: 'wyjazdów',
+        unit_i_en: 'MU',
+        unit_i_pl: 'zł',
+        note_en: 'Because E<sub>I,arc</sub> &gt; 1, demand for foreign holidays expands more than twice as fast as income – a typical luxury good.',
+        note_pl: 'Ponieważ E<sub>I,łuk</sub> &gt; 1, popyt na wyjazdy zagraniczne rośnie ponad dwukrotnie szybciej niż dochód – to typowe dobro luksusowe.'
+      },
+      {
+        id: 'store_brands',
+        kind: 'full',
+        I1: 4500,
+        I2: 5500,
+        Q1: 48,
+        Q2: 40,
+        expectedType: 'inferior',
+        short_en: 'Discount store brands',
+        short_pl: 'Marki własne dyskontów',
+        tag_en: 'Two-period survey',
+        tag_pl: 'Dane z dwóch okresów',
+        title_en: 'Income growth and demand for discount store brands',
+        title_pl: 'Wzrost dochodów a popyt na marki własne dyskontów',
+        story_en: 'When monthly disposable income climbs from 4500 to 5500 monetary units at unchanged retail prices, monthly purchases of economy store-brand food packs fall from 48 to 40 units as buyers switch to branded products.',
+        story_pl: 'Gdy miesięczny dochód rozporządzalny rośnie z 4500 do 5500 zł przy stałych cenach detalicznych, miesięczne zakupy najtańszych marek własnych dyskontów spadają z 48 do 40 sztuk, bo konsumenci przechodzą na produkty markowe.',
+        unit_q_en: 'packs',
+        unit_q_pl: 'szt.',
+        unit_i_en: 'MU',
+        unit_i_pl: 'zł',
+        note_en: 'The negative sign (E<sub>I,arc</sub> &lt; 0) identifies an inferior good: higher income leads households to replace it with preferred substitutes.',
+        note_pl: 'Ujemny znak (E<sub>I,łuk</sub> &lt; 0) wskazuje na dobro podrzędne: wzrost dochodu skłania gospodarstwa domowe do wyboru droższych zamienników.'
+      },
+      {
+        id: 'electricity',
+        kind: 'mixed',
+        pctI: 8,
+        Q1: 244,
+        Q2: 256,
+        expectedType: 'necessity',
+        short_en: 'Mixed data: electricity',
+        short_pl: 'Dane mieszane: energia',
+        tag_en: 'Mixed data (%ΔI given)',
+        tag_pl: 'Dane mieszane (podane %ΔI)',
+        title_en: 'Wage growth percentage and household electricity volume',
+        title_pl: 'Procentowy wzrost dochodu a zużycie energii elektrycznej',
+        story_en: 'A macroeconomic report states that real household income increased by %ΔI = +8% over the year while electricity tariffs stayed fixed. Monthly consumption per household rose from 244 to 256 kWh. Compute %ΔQ<sub>D</sub> using the midpoint formula and divide by %ΔI.',
+        story_pl: 'Raport makroekonomiczny podaje, że realny dochód gospodarstw domowych wzrósł o %ΔI = +8% w skali roku przy stałej taryfie za prąd. Miesięczne zużycie energii wzrosło z 244 do 256 kWh. Wyznacz %ΔQ<sub>D</sub> metodą punktu środkowego i podziel przez %ΔI.',
+        unit_q_en: 'kWh',
+        unit_q_pl: 'kWh',
+        note_en: 'With 0 &lt; E<sub>I,arc</sub> &lt; 1, electricity is a necessity: consumption rises with income, but slower than income itself.',
+        note_pl: 'Przy 0 &lt; E<sub>I,łuk</sub> &lt; 1 energia elektryczna to dobro podstawowe: zużycie rośnie wraz z dochodem, lecz wolniej niż sam dochód.'
+      },
+      {
+        id: 'groceries',
+        kind: 'full',
+        I1: 5000,
+        I2: 5600,
+        Q1: 100,
+        Q2: 104,
+        expectedType: 'necessity',
+        short_en: 'Everyday groceries',
+        short_pl: 'Codzienna żywność',
+        tag_en: 'Moderate growth',
+        tag_pl: 'Umiarkowany wzrost',
+        title_en: 'Basic groceries during moderate income growth',
+        title_pl: 'Dobro podstawowe w okresie umiarkowanego wzrostu dochodów',
+        story_en: 'During a period of steady economic expansion, average disposable income grows from 5000 to 5600 monetary units at constant food prices. The volume of staple groceries bought per household edges up from 100 to 104 units.',
+        story_pl: 'W okresie umiarkowanego wzrostu gospodarczego przeciętny dochód rozporządzalny zwiększa się z 5000 do 5600 zł przy stałych cenach żywności. Wolumen kupowanych podstawowych produktów spożywczych rośnie ze 100 do 104 jednostek.',
+        unit_q_en: 'units',
+        unit_q_pl: 'jedn.',
+        unit_i_en: 'MU',
+        unit_i_pl: 'zł',
+        note_en: 'A small positive value (0 &lt; E<sub>I,arc</sub> &lt; 1) is characteristic of everyday necessities whose physical consumption approaches saturation.',
+        note_pl: 'Niska dodatnia wartość (0 &lt; E<sub>I,łuk</sub> &lt; 1) jest typowa dla dóbr podstawowych, których konsumpcja zbliża się do nasycenia.'
+      }
+    ];
+
+    function calcT1Exact(c) {
+      const qBar = (c.Q1 + c.Q2) / 2;
+      const pctQ = (c.Q2 - c.Q1) / qBar;
+      if (c.kind === 'mixed') {
+        const pctI = c.pctI / 100;
+        return { iBar: null, qBar, pctQ, pctI, ei: pctQ / pctI };
+      }
+      const iBar = (c.I1 + c.I2) / 2;
+      const pctI = (c.I2 - c.I1) / iBar;
+      return { iBar, qBar, pctQ, pctI, ei: pctQ / pctI };
+    }
+
+    const t1State = {
+      activeIdx: 0,
+      cases: t1Cases.map(() => ({
+        eiRaw: '',
+        goodType: '',
+        checked: false,
+        solved: false,
+        eiOk: false,
+        typeOk: false,
+        errCode: null
+      }))
+    };
+
+    const t2Cases = [
+      {
+        id: 'lin_lux',
+        f: I => -20 + 0.02 * I,
+        df: () => 0.02,
+        I0: 2000,
+        Q0: 20,
+        dqdi: 0.02,
+        ei: 2.0,
+        shockPct: 5,
+        expectedPctQ: 10.0,
+        iMin: 1100,
+        iMax: 4000,
+        qMax: 65,
+        step: 50,
+        isInvertedU: false,
+        short_en: 'Linear luxury curve',
+        short_pl: 'Liniowa: luksusowe',
+        title_en: 'Linear Engel curve with negative intercept (luxury)',
+        title_pl: 'Liniowa krzywa Engla z ujemnym wyrazem wolnym (luksusowe)',
+        story_en: 'A leisure-services Engel curve has the form Q<sub>D</sub>(I) = −20 + 0.02I. Evaluate point elasticity at I<sub>0</sub> = 2000 and forecast %ΔQ<sub>D</sub> for a +5% income shock.',
+        story_pl: 'Krzywa Engla dla usług rekreacyjnych ma postać Q<sub>D</sub>(I) = −20 + 0.02I. Oblicz elastyczność punktową dla I<sub>0</sub> = 2000 i oszacuj %ΔQ<sub>D</sub> przy szoku dochodowym +5%.',
+        formulaTex: '$$Q_D(I) = -20 + 0.02I, \\qquad \\frac{dQ_D}{dI} = 0.02$$',
+        note_en: 'Any upward-sloping linear Engel curve with a negative vertical intercept (a &lt; 0) has E<sub>I,point</sub> &gt; 1 everywhere in its positive demand domain.',
+        note_pl: 'Każda rosnąca liniowa krzywa Engla z ujemnym wyrazem wolnym (a &lt; 0) ma E<sub>I,pkt</sub> &gt; 1 w całej dodatniej dziedzinie popytu.'
+      },
+      {
+        id: 'lin_nec',
+        f: I => 30 + 0.01 * I,
+        df: () => 0.01,
+        I0: 2000,
+        Q0: 50,
+        dqdi: 0.01,
+        ei: 0.4,
+        shockPct: -5,
+        expectedPctQ: -2.0,
+        iMin: 0,
+        iMax: 4000,
+        qMax: 75,
+        step: 50,
+        isInvertedU: false,
+        short_en: 'Linear necessity curve',
+        short_pl: 'Liniowa: podstawowe',
+        title_en: 'Linear Engel curve with positive intercept (necessity)',
+        title_pl: 'Liniowa krzywa Engla z dodatnim wyrazem wolnym (podstawowe)',
+        story_en: 'Household demand for basic food follows Q<sub>D</sub>(I) = 30 + 0.01I. Compute point elasticity at I<sub>0</sub> = 2000 and predict %ΔQ<sub>D</sub> after a −5% income shock.',
+        story_pl: 'Popyt na podstawowe produkty spożywcze opisuje funkcja Q<sub>D</sub>(I) = 30 + 0.01I. Oblicz elastyczność punktową w punkcie I<sub>0</sub> = 2000 i prognozuj %ΔQ<sub>D</sub> po spadku dochodu o −5%.',
+        formulaTex: '$$Q_D(I) = 30 + 0.01I, \\qquad \\frac{dQ_D}{dI} = 0.01$$',
+        note_en: 'With a positive vertical intercept (a &gt; 0), the tangent is flatter than the ray from the origin, so 0 &lt; E<sub>I,point</sub> &lt; 1.',
+        note_pl: 'Przy dodatnim wyrazie wolnym (a &gt; 0) styczna jest bardziej płaska niż promień z początku układu, więc 0 &lt; E<sub>I,pkt</sub> &lt; 1.'
+      },
+      {
+        id: 'inv_nec',
+        f: I => -12 + 0.24 * I - 0.0004 * I * I,
+        df: I => 0.24 - 0.0008 * I,
+        I0: 200,
+        Q0: 20,
+        dqdi: 0.08,
+        ei: 0.8,
+        shockPct: 5,
+        expectedPctQ: 4.0,
+        iMin: 65,
+        iMax: 525,
+        qMax: 28,
+        step: 5,
+        isInvertedU: true,
+        short_en: 'Transition: luxury → necessity',
+        short_pl: 'Przejście: luksus → podstawowe',
+        title_en: 'Nonlinear curve after crossing from luxury to necessity',
+        title_pl: 'Krzywa nieliniowa po przejściu z dobra luksusowego w podstawowe',
+        story_en: 'Consider the inverted-U Engel curve Q<sub>D</sub>(I) = −12 + 0.24I − 0.0004I<sup>2</sup>. Below I ≈ 173 the good is a luxury. Evaluate E<sub>I,point</sub> at I<sub>0</sub> = 200 and forecast %ΔQ<sub>D</sub> for a +5% income rise.',
+        story_pl: 'Rozważ krzywą Engla o kształcie odwróconego U: Q<sub>D</sub>(I) = −12 + 0.24I − 0.0004I<sup>2</sup>. Poniżej I ≈ 173 dobro jest luksusowe. Oblicz E<sub>I,pkt</sub> w punkcie I<sub>0</sub> = 200 i prognozuj %ΔQ<sub>D</sub> dla wzrostu dochodu o +5%.',
+        formulaTex: '$$Q_D(I) = -12 + 0.24I - 0.0004I^2, \\qquad \\frac{dQ_D}{dI} = 0.24 - 0.0008I$$',
+        note_en: 'At I<sub>0</sub> = 200 the good has already crossed the E<sub>I</sub> = 1 threshold (at I ≈ 173.2) and now behaves as a necessity (E<sub>I,point</sub> = 0.80).',
+        note_pl: 'W punkcie I<sub>0</sub> = 200 dobro przekroczyło już próg E<sub>I</sub> = 1 (dla I ≈ 173.2) i działa teraz jako dobro podstawowe (E<sub>I,pkt</sub> = 0.80).'
+      },
+      {
+        id: 'inv_inf',
+        f: I => -12 + 0.24 * I - 0.0004 * I * I,
+        df: I => 0.24 - 0.0008 * I,
+        I0: 400,
+        Q0: 20,
+        dqdi: -0.08,
+        ei: -1.6,
+        shockPct: -5,
+        expectedPctQ: 8.0,
+        iMin: 65,
+        iMax: 525,
+        qMax: 28,
+        step: 5,
+        isInvertedU: true,
+        short_en: 'Transition: into inferior zone',
+        short_pl: 'Przejście: strefa podrzędna',
+        title_en: 'Same nonlinear curve in the inferior-good region',
+        title_pl: 'Ta sama krzywa nieliniowa w przedziale dobra podrzędnego',
+        story_en: 'On the same curve Q<sub>D</sub>(I) = −12 + 0.24I − 0.0004I<sup>2</sup>, demand peaks at I = 300 and then falls. Compute E<sub>I,point</sub> at I<sub>0</sub> = 400 and forecast %ΔQ<sub>D</sub> for a −5% income drop.',
+        story_pl: 'Na tej samej krzywej Q<sub>D</sub>(I) = −12 + 0.24I − 0.0004I<sup>2</sup> popyt osiąga maksimum dla I = 300, a następnie maleje. Oblicz E<sub>I,pkt</sub> w punkcie I<sub>0</sub> = 400 i prognozuj %ΔQ<sub>D</sub> dla spadku dochodu o −5%.',
+        formulaTex: '$$Q_D(I) = -12 + 0.24I - 0.0004I^2, \\qquad \\frac{dQ_D}{dI} = 0.24 - 0.0008I$$',
+        note_en: 'Because E<sub>I,point</sub> = −1.60 &lt; 0, a −5% drop in income raises quantity demanded by +8.0%: households return to the budget option during a downturn.',
+        note_pl: 'Ponieważ E<sub>I,pkt</sub> = −1.60 &lt; 0, spadek dochodu o −5% podnosi popyt o +8.0%: w okresie pogorszenia sytuacji gospodarstwa wracają do tańszego rozwiązania.'
+      }
+    ];
+
+    const t2State = {
+      activeIdx: 0,
+      cases: t2Cases.map(c => ({
+        eiRaw: '',
+        shockRaw: '',
+        probeI: c.I0,
+        checked: false,
+        solved: false,
+        eiOk: false,
+        shockOk: false,
+        errCode: null
+      }))
+    };
+
+    const t3ARegimes = [
+      {
+        id: 'inf',
+        ei: -0.5,
+        expected: 'drop_sharp',
+        color: '#e11d48',
+        badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
+        rangeHtml: 'E<sub>I</sub> &lt; 0',
+        sampleHtml: 'E<sub>I</sub> = −0.5',
+        name_en: 'Inferior good',
+        name_pl: 'Dobro podrzędne',
+        axis_top: 'E',
+        axis_sub: 'I',
+        axis_tail: ' < 0'
+      },
+      {
+        id: 'nec',
+        ei: 0.4,
+        expected: 'fall',
+        color: '#16a34a',
+        badgeCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        rangeHtml: '0 &lt; E<sub>I</sub> &lt; 1',
+        sampleHtml: 'E<sub>I</sub> = +0.4',
+        name_en: 'Necessity',
+        name_pl: 'Dobro podstawowe',
+        axis_top: '0 < E',
+        axis_sub: 'I',
+        axis_tail: ' < 1'
+      },
+      {
+        id: 'unit',
+        ei: 1.0,
+        expected: 'const',
+        color: '#d97706',
+        badgeCls: 'bg-amber-50 text-amber-900 border-amber-200',
+        rangeHtml: 'E<sub>I</sub> = 1',
+        sampleHtml: 'E<sub>I</sub> = +1.0',
+        name_en: 'Unit elastic good',
+        name_pl: 'Dobro jednostkowe',
+        axis_top: 'E',
+        axis_sub: 'I',
+        axis_tail: ' = 1'
+      },
+      {
+        id: 'lux',
+        ei: 1.8,
+        expected: 'rise',
+        color: '#00a8b5',
+        badgeCls: 'bg-brand-50 text-brand-800 border-brand-200',
+        rangeHtml: 'E<sub>I</sub> &gt; 1',
+        sampleHtml: 'E<sub>I</sub> = +1.8',
+        name_en: 'Luxury good',
+        name_pl: 'Dobro luksusowe',
+        axis_top: 'E',
+        axis_sub: 'I',
+        axis_tail: ' > 1'
+      }
+    ];
+
+    const t3BCases = [
+      {
+        id: 'missing_lux',
+        mode: 'missing_e',
+        short_en: 'Basket 1: Missing E<sub>I,3</sub> (luxury)',
+        short_pl: 'Koszyk 1: Brakujące E<sub>I,3</sub> (luksus)',
+        title_en: 'Find the missing elasticity of discretionary travel',
+        title_pl: 'Wyznacz brakującą elastyczność rekreacji i podróży',
+        story_en: 'A household spends its entire budget on three categories. Housing and food take 50% (E<sub>I,1</sub> = 0.40), services and transport take 30% (E<sub>I,2</sub> = 1.20), and recreation takes 20%. Find E<sub>I,3</sub> so that ∑ s<sub>i</sub> · E<sub>I,i</sub> = 1.00.',
+        story_pl: 'Gospodarstwo domowe dzieli cały budżet między trzy kategorie. Mieszkanie i żywność stanowią 50% (E<sub>I,1</sub> = 0.40), usługi i transport 30% (E<sub>I,2</sub> = 1.20), a rekreacja 20%. Oblicz E<sub>I,3</sub> tak, aby ∑ s<sub>i</sub> · E<sub>I,i</sub> = 1.00.',
+        items: [
+          { name_en: 'Housing &amp; food', name_pl: 'Mieszkanie i żywność', s: 0.50, e: 0.40 },
+          { name_en: 'Services &amp; transport', name_pl: 'Usługi i transport', s: 0.30, e: 1.20 },
+          { name_en: 'Recreation &amp; travel', name_pl: 'Rekreacja i podróże', s: 0.20, e: null }
+        ],
+        targetVal: 2.20,
+        tol: 0.04,
+        note_en: 'Because necessities (0.40) occupy half the budget, the remaining discretionary category must be strongly luxury (E<sub>I,3</sub> = +2.20) to pull the weighted average up to 1.00.',
+        note_pl: 'Ponieważ dobra podstawowe (0.40) zajmują połowę budżetu, kategoria dyskrecjonalna musi być silnie luksusowa (E<sub>I,3</sub> = +2.20), aby średnia ważona wyniosła 1.00.'
+      },
+      {
+        id: 'missing_inf',
+        mode: 'missing_e',
+        short_en: 'Basket 2: Missing E<sub>I,3</sub> (inferior)',
+        short_pl: 'Koszyk 2: Brakujące E<sub>I,3</sub> (podrzędne)',
+        title_en: 'When the third category must be inferior',
+        title_pl: 'Kiedy trzecia kategoria musi być dobrem podrzędnym',
+        story_en: 'Housing and groceries account for 40% of spending (E<sub>I,1</sub> = 0.60), while travel and dining account for 40% (E<sub>I,2</sub> = 2.00). The remaining 20% goes to discount store brands. Compute E<sub>I,3</sub> implied by Engel aggregation.',
+        story_pl: 'Mieszkanie i żywność stanowią 40% wydatków (E<sub>I,1</sub> = 0.60), a podróże i gastronomia 40% (E<sub>I,2</sub> = 2.00). Pozostałe 20% trafia na marki własne dyskontów. Oblicz E<sub>I,3</sub> wynikające z warunku dodawania Engla.',
+        items: [
+          { name_en: 'Housing &amp; groceries', name_pl: 'Mieszkanie i zakupy', s: 0.40, e: 0.60 },
+          { name_en: 'Travel &amp; dining out', name_pl: 'Podróże i gastronomia', s: 0.40, e: 2.00 },
+          { name_en: 'Discount store brands', name_pl: 'Marki własne dyskontów', s: 0.20, e: null }
+        ],
+        targetVal: -0.20,
+        tol: 0.04,
+        note_en: 'The first two categories already contribute 0.24 + 0.80 = 1.04 &gt; 1.00, so the third category must have negative income elasticity (E<sub>I,3</sub> = −0.20, an inferior good).',
+        note_pl: 'Pierwsze dwie kategorie dają już 0.24 + 0.80 = 1.04 &gt; 1.00, więc trzecia kategoria musi mieć ujemną elastyczność (E<sub>I,3</sub> = −0.20, dobro podrzędne).'
+      },
+      {
+        id: 'missing_share',
+        mode: 'missing_s',
+        short_en: 'Basket 3: Missing budget share s<sub>1</sub>',
+        short_pl: 'Koszyk 3: Brakujący udział s<sub>1</sub>',
+        title_en: 'Find the budget share consistent with Engel aggregation',
+        title_pl: 'Wyznacz udział w budżecie zgodny z warunkiem Engla',
+        story_en: 'Transport and services have a fixed budget share s<sub>3</sub> = 20% and E<sub>I,3</sub> = 1.00. The remaining 80% of the budget is split between Food &amp; utilities (E<sub>I,1</sub> = 0.40, share s<sub>1</sub>) and Discretionary leisure (E<sub>I,2</sub> = 1.60, share s<sub>2</sub> = 80% − s<sub>1</sub>). Enter s<sub>1</sub> in percent.',
+        story_pl: 'Transport i usługi mają stały udział w budżecie s<sub>3</sub> = 20% oraz E<sub>I,3</sub> = 1.00. Pozostałe 80% budżetu dzieli się między Żywność i media (E<sub>I,1</sub> = 0.40, udział s<sub>1</sub>) oraz Rekreację i kulturę (E<sub>I,2</sub> = 1.60, udział s<sub>2</sub> = 80% − s<sub>1</sub>). Wpisz s<sub>1</sub> w procentach.',
+        items: [
+          { name_en: 'Food &amp; utilities', name_pl: 'Żywność i media', s: null, e: 0.40 },
+          { name_en: 'Discretionary leisure', name_pl: 'Rekreacja i kultura', s: 'complement', e: 1.60 },
+          { name_en: 'Transport &amp; services', name_pl: 'Transport i usługi', s: 0.20, e: 1.00 }
+        ],
+        fixedS3: 20,
+        targetVal: 40,
+        tol: 1,
+        note_en: 'Setting s<sub>1</sub> = 40% makes s<sub>2</sub> = 40%. Then 0.40(0.40) + 0.40(1.60) + 0.20(1.00) = 0.16 + 0.64 + 0.20 = 1.00.',
+        note_pl: 'Przy s<sub>1</sub> = 40% otrzymujemy s<sub>2</sub> = 40%. Wówczas 0.40(0.40) + 0.40(1.60) + 0.20(1.00) = 0.16 + 0.64 + 0.20 = 1.00.'
+      }
+    ];
+
+    const t3State = {
+      a: {
+        growthPct: 20,
+        selections: { inf: '', nec: '', unit: '', lux: '' },
+        checked: false,
+        score: 0,
+        errCode: null
+      },
+      b: {
+        activeIdx: 0,
+        cases: t3BCases.map(() => ({
+          rawInput: '',
+          checked: false,
+          solved: false,
+          errCode: null
+        }))
+      }
+    };
+
+    function switchTaskSubtab(sub) {
+      activeTaskSubtab = sub;
+      ['t1', 't2', 't3'].forEach(k => {
+        const panel = document.getElementById('task-panel-' + k);
+        const btn = document.getElementById('task-subbtn-' + k);
+        if (!panel || !btn) return;
+        if (k === sub) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+      renderActiveTask();
+    }
+
+    function renderActiveTask() {
+      if (activeTaskSubtab === 't1') {
+        renderTask1();
+      } else if (activeTaskSubtab === 't2') {
+        renderTask2();
+      } else {
+        renderTask3();
+      }
+      renderMath();
+    }
+
+    function initTasks() {
+      renderTask1();
+      renderTask2();
+      renderTask3();
+    }
+
+    function selectT1Case(idx) {
+      t1State.activeIdx = idx;
+      renderTask1();
+      renderMath();
+    }
+
+    function onT1InputChange() {
+      const st = t1State.cases[t1State.activeIdx];
+      const eiEl = document.getElementById('t1-ei-input');
+      const tpEl = document.getElementById('t1-type-select');
+      if (eiEl) st.eiRaw = eiEl.value;
+      if (tpEl) st.goodType = tpEl.value;
+    }
+
+    function checkT1Case() {
+      const idx = t1State.activeIdx;
+      const c = t1Cases[idx];
+      const st = t1State.cases[idx];
+      onT1InputChange();
+      const val = parseUserNumber(st.eiRaw);
+      if (!isFinite(val) || !st.goodType) {
+        st.checked = true;
+        st.errCode = 'incomplete';
+        st.eiOk = false;
+        st.typeOk = false;
+        st.solved = false;
+        renderTask1();
+        renderMath();
+        return;
+      }
+      const ex = calcT1Exact(c);
+      st.errCode = null;
+      st.checked = true;
+      st.eiOk = Math.abs(val - ex.ei) <= 0.04;
+      st.typeOk = st.goodType === c.expectedType;
+      st.solved = st.eiOk && st.typeOk;
+      renderTask1();
+      renderMath();
+    }
+
+    function resetT1Case() {
+      const st = t1State.cases[t1State.activeIdx];
+      st.eiRaw = '';
+      st.goodType = '';
+      st.checked = false;
+      st.solved = false;
+      st.eiOk = false;
+      st.typeOk = false;
+      st.errCode = null;
+      renderTask1();
+    }
+
+    function getGoodTypeLabel(typeCode, en) {
+      const map = {
+        inferior: en ? 'Inferior good' : 'Podrzędne',
+        necessity: en ? 'Necessity' : 'Podstawowe',
+        luxury: en ? 'Luxury good' : 'Luksusowe',
+        rigid: en ? 'Income-rigid good' : 'Sztywne dochodowo'
+      };
+      return map[typeCode] || '';
+    }
+
+    function renderTask1() {
+      const en = currentLang === 'en';
+      const idx = t1State.activeIdx;
+      const c = t1Cases[idx];
+      const st = t1State.cases[idx];
+      const solvedCount = t1State.cases.filter(x => x.solved).length;
+
+      const scoreEl = document.getElementById('t1-score-val');
+      if (scoreEl) scoreEl.textContent = `${solvedCount} / ${t1Cases.length}`;
+
+      const selWrap = document.getElementById('t1-case-selector');
+      if (selWrap) {
+        selWrap.innerHTML = t1Cases.map((item, i) => {
+          const cst = t1State.cases[i];
+          const isAct = i === idx;
+          let cls = 'p-3 rounded-xl border text-left transition flex flex-col justify-between gap-1.5 ';
+          if (isAct) {
+            cls += 'border-emerald-500 bg-emerald-50/70 shadow-sm';
+          } else if (cst.solved) {
+            cls += 'border-emerald-200 bg-emerald-50/30 hover:border-emerald-400';
+          } else {
+            cls += 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50';
+          }
+          const statusBadge = cst.solved
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${en ? 'Solved' : 'Zaliczone'}</span>`
+            : (cst.checked && !cst.errCode
+              ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${en ? 'Retry' : 'Popraw'}</span>`
+              : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">${en ? 'Case' : 'Przypadek'} ${i + 1}</span>`);
+          return `
+            <button type="button" onclick="selectT1Case(${i})" class="${cls}">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="text-[11px] font-bold text-slate-500">#${i + 1}</span>
+                ${statusBadge}
+              </div>
+              <div class="text-xs font-bold text-slate-900 leading-snug">${en ? item.short_en : item.short_pl}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const badgeEl = document.getElementById('t1-case-badge');
+      const tagEl = document.getElementById('t1-case-tag');
+      const headEl = document.getElementById('t1-case-heading');
+      const storyEl = document.getElementById('t1-case-story');
+      const dataEl = document.getElementById('t1-case-data');
+      if (badgeEl) badgeEl.textContent = (en ? 'Case ' : 'Scenariusz ') + (idx + 1) + ' / ' + t1Cases.length;
+      if (tagEl) tagEl.textContent = en ? c.tag_en : c.tag_pl;
+      if (headEl) headEl.textContent = en ? c.title_en : c.title_pl;
+      if (storyEl) storyEl.innerHTML = en ? c.story_en : c.story_pl;
+
+      if (dataEl) {
+        if (c.kind === 'mixed') {
+          dataEl.innerHTML = `
+            <div class="p-3 rounded-lg bg-white border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">${en ? 'Income change (%ΔI)' : 'Zmiana dochodu (%ΔI)'}</div>
+              <div class="text-sm font-mono font-bold text-brand-900 mt-0.5">+${c.pctI}%</div>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">${en ? 'Quantity (Q<sub>1</sub> → Q<sub>2</sub>)' : 'Wolumen (Q<sub>1</sub> → Q<sub>2</sub>)'}</div>
+              <div class="text-sm font-mono font-bold text-slate-900 mt-0.5">${c.Q1} → ${c.Q2} ${en ? c.unit_q_en : c.unit_q_pl}</div>
+            </div>
+          `;
+        } else {
+          dataEl.innerHTML = `
+            <div class="p-3 rounded-lg bg-white border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">${en ? 'Income (I<sub>1</sub> → I<sub>2</sub>)' : 'Dochód (I<sub>1</sub> → I<sub>2</sub>)'}</div>
+              <div class="text-sm font-mono font-bold text-brand-900 mt-0.5">${c.I1} → ${c.I2} ${en ? c.unit_i_en : c.unit_i_pl}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">${en ? 'Quantity (Q<sub>1</sub> → Q<sub>2</sub>)' : 'Wielkość popytu (Q<sub>1</sub> → Q<sub>2</sub>)'}</div>
+              <div class="text-sm font-mono font-bold text-slate-900 mt-0.5">${c.Q1} → ${c.Q2} ${en ? c.unit_q_en : c.unit_q_pl}</div>
+            </div>
+          `;
+        }
+      }
+
+      const eiEl = document.getElementById('t1-ei-input');
+      const tpEl = document.getElementById('t1-type-select');
+      if (eiEl && eiEl.value !== st.eiRaw) eiEl.value = st.eiRaw;
+      if (tpEl && tpEl.value !== st.goodType) tpEl.value = st.goodType;
+
+      const lockedBox = document.getElementById('t1-locked-box');
+      const resBox = document.getElementById('t1-result-box');
+      if (!lockedBox || !resBox) return;
+
+      if (!st.checked) {
+        lockedBox.classList.remove('hidden');
+        resBox.classList.add('hidden');
+        return;
+      }
+
+      lockedBox.classList.add('hidden');
+      resBox.classList.remove('hidden');
+
+      const banner = document.getElementById('t1-verdict-banner');
+      const checks = document.getElementById('t1-detail-checks');
+      const steps = document.getElementById('t1-math-steps');
+
+      if (st.errCode === 'incomplete') {
+        resBox.className = 'p-4 sm:p-5 rounded-xl border border-amber-200 bg-amber-50/50 space-y-3';
+        banner.className = 'text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-lg bg-amber-100 text-amber-950';
+        banner.textContent = en
+          ? 'Enter a valid number for arc elasticity and choose the good type before checking.'
+          : 'Wpisz poprawną wartość liczbową elastyczności łukowej i wybierz typ dobra przed sprawdzeniem.';
+        checks.innerHTML = '';
+        steps.innerHTML = '';
+        return;
+      }
+
+      const ex = calcT1Exact(c);
+      const subArc = en ? '\\text{arc}' : '\\text{łuk}';
+      if (st.solved) {
+        resBox.className = 'p-4 sm:p-5 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3.5';
+        banner.className = 'text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-lg bg-emerald-100 text-emerald-950';
+        banner.textContent = en ? 'Correct – both elasticity and good classification match.' : 'Poprawna odpowiedź – wartość elastyczności i typ dobra są prawidłowe.';
+      } else {
+        resBox.className = 'p-4 sm:p-5 rounded-xl border border-rose-200 bg-rose-50/40 space-y-3.5';
+        banner.className = 'text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-lg bg-rose-100 text-rose-950';
+        banner.textContent = en ? 'Needs revision – review the calculation steps below and try again.' : 'Wymaga poprawy – sprawdź poniższe kroki obliczeń i popraw odpowiedź.';
+      }
+
+      checks.innerHTML = `
+        <div class="p-2.5 rounded-lg border ${st.eiOk ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+          <div class="font-bold">${en ? 'Numeric value' : 'Wartość liczbowa'}</div>
+          <div>${st.eiOk
+            ? (en ? `Correct (exact: ${fmtSigned(ex.ei, 2)})` : `Poprawna (dokładnie: ${fmtSigned(ex.ei, 2)})`)
+            : (en ? `Expected ${fmtSigned(ex.ei, 2)} (±0.04)` : `Oczekiwano ${fmtSigned(ex.ei, 2)} (±0.04)`)}</div>
+        </div>
+        <div class="p-2.5 rounded-lg border ${st.typeOk ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+          <div class="font-bold">${en ? 'Good type' : 'Typ dobra'}</div>
+          <div>${st.typeOk
+            ? (en ? `Correct (${getGoodTypeLabel(c.expectedType, en)})` : `Poprawny (${getGoodTypeLabel(c.expectedType, en)})`)
+            : (en ? `Expected: ${getGoodTypeLabel(c.expectedType, en)}` : `Oczekiwano: ${getGoodTypeLabel(c.expectedType, en)}`)}</div>
+        </div>
+      `;
+
+      const stepCards = c.kind === 'mixed'
+        ? [
+          {
+            t: en ? '1. Midpoint quantity and %ΔQ<sub>D</sub>' : '1. Średnia ilość i %ΔQ<sub>D</sub>',
+            m: `$$\\bar{Q} = \\frac{${c.Q1} + ${c.Q2}}{2} = ${fmt(ex.qBar, 1)}, \\qquad \\%\\Delta Q_D = \\frac{${c.Q2} - ${c.Q1}}{${fmt(ex.qBar, 1)}} = ${fmtSigned(ex.pctQ * 100, 2)}\\%$$`
+          },
+          {
+            t: en ? '2. Divide by given %ΔI' : '2. Podzielenie przez podane %ΔI',
+            m: `$$E_{I,${subArc}} = \\frac{\\%\\Delta Q_D}{\\%\\Delta I} = \\frac{${fmtSigned(ex.pctQ * 100, 2)}\\%}{+${c.pctI}.00\\%} = ${fmtSigned(ex.ei, 2)}$$`
+          }
+        ]
+        : [
+          {
+            t: en ? '1. Midpoint averages' : '1. Średnie punktu środkowego',
+            m: `$$\\bar{I} = \\frac{${c.I1} + ${c.I2}}{2} = ${fmt(ex.iBar, 0)}, \\qquad \\bar{Q} = \\frac{${c.Q1} + ${c.Q2}}{2} = ${fmt(ex.qBar, 1)}$$`
+          },
+          {
+            t: en ? '2. Midpoint percentage changes' : '2. Procentowe zmiany względem punktu środkowego',
+            m: `$$\\%\\Delta Q_D = \\frac{${c.Q2} - ${c.Q1}}{${fmt(ex.qBar, 1)}} = ${fmtSigned(ex.pctQ * 100, 2)}\\%, \\qquad \\%\\Delta I = \\frac{${c.I2} - ${c.I1}}{${fmt(ex.iBar, 0)}} = ${fmtSigned(ex.pctI * 100, 2)}\\%$$`
+          },
+          {
+            t: en ? '3. Arc income elasticity' : '3. Elastyczność łukowa dochodowa',
+            m: `$$E_{I,${subArc}} = \\frac{${fmtSigned(ex.pctQ * 100, 2)}\\%}{${fmtSigned(ex.pctI * 100, 2)}\\%} = ${fmtSigned(ex.ei, 2)}$$`
+          }
+        ];
+
+      steps.innerHTML = stepCards.map(s => `
+        <div class="p-3 rounded-lg bg-white border border-slate-200 overflow-x-auto">
+          <div class="font-bold text-slate-800 mb-1">${s.t}</div>
+          <div class="text-slate-700">${s.m}</div>
+        </div>
+      `).join('') + `
+        <div class="p-3 rounded-lg bg-brand-50/70 border border-brand-200 text-brand-950 leading-relaxed">
+          ${en ? c.note_en : c.note_pl}
+        </div>
+      `;
+    }
+
+    function selectT2Case(idx) {
+      t2State.activeIdx = idx;
+      renderTask2();
+      renderMath();
+    }
+
+    function onT2InputChange() {
+      const st = t2State.cases[t2State.activeIdx];
+      const eiEl = document.getElementById('t2-ei-input');
+      const shEl = document.getElementById('t2-shock-input');
+      if (eiEl) st.eiRaw = eiEl.value;
+      if (shEl) st.shockRaw = shEl.value;
+    }
+
+    function onT2ProbeInput() {
+      const idx = t2State.activeIdx;
+      const st = t2State.cases[idx];
+      const slider = document.getElementById('t2-probe-slider');
+      if (!slider) return;
+      st.probeI = Number(slider.value);
+      renderT2Svg();
+    }
+
+    function snapT2ProbeToTarget() {
+      const idx = t2State.activeIdx;
+      t2State.cases[idx].probeI = t2Cases[idx].I0;
+      const slider = document.getElementById('t2-probe-slider');
+      if (slider) slider.value = String(t2Cases[idx].I0);
+      renderT2Svg();
+    }
+
+    function checkT2Case() {
+      const idx = t2State.activeIdx;
+      const c = t2Cases[idx];
+      const st = t2State.cases[idx];
+      onT2InputChange();
+      const eiVal = parseUserNumber(st.eiRaw);
+      const shVal = parseUserNumber(st.shockRaw);
+      if (!isFinite(eiVal) || !isFinite(shVal)) {
+        st.checked = true;
+        st.errCode = 'incomplete';
+        st.eiOk = false;
+        st.shockOk = false;
+        st.solved = false;
+        renderTask2();
+        renderMath();
+        return;
+      }
+      st.errCode = null;
+      st.checked = true;
+      st.eiOk = Math.abs(eiVal - c.ei) <= 0.04;
+      st.shockOk = Math.abs(shVal - c.expectedPctQ) <= 0.3;
+      st.solved = st.eiOk && st.shockOk;
+      renderTask2();
+      renderMath();
+    }
+
+    function resetT2Case() {
+      const idx = t2State.activeIdx;
+      const st = t2State.cases[idx];
+      st.eiRaw = '';
+      st.shockRaw = '';
+      st.probeI = t2Cases[idx].I0;
+      st.checked = false;
+      st.solved = false;
+      st.eiOk = false;
+      st.shockOk = false;
+      st.errCode = null;
+      renderTask2();
+      renderMath();
+    }
+
+    function renderT2Svg() {
+      const svg = document.getElementById('t2-engel-svg');
+      const readout = document.getElementById('t2-probe-readout');
+      if (!svg) return;
+      const en = currentLang === 'en';
+      const idx = t2State.activeIdx;
+      const c = t2Cases[idx];
+      const st = t2State.cases[idx];
+
+      const W = 560;
+      const H = 320;
+      const padL = 56;
+      const padR = 24;
+      const padT = 24;
+      const padB = 44;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const xMax = c.iMax;
+      const yMax = c.qMax;
+      const sx = I => padL + (I / xMax) * plotW;
+      const sy = Q => padT + plotH - (Q / yMax) * plotH;
+
+      let out = '';
+
+      if (c.isInvertedU && st.checked) {
+        const x1 = sx(173.2);
+        const x2 = sx(300);
+        out += `<rect x="${padL}" y="${padT}" width="${Math.max(0, x1 - padL)}" height="${plotH}" fill="#ecfeff" opacity="0.65"></rect>`;
+        out += `<rect x="${x1}" y="${padT}" width="${Math.max(0, x2 - x1)}" height="${plotH}" fill="#ecfdf5" opacity="0.65"></rect>`;
+        out += `<rect x="${x2}" y="${padT}" width="${Math.max(0, padL + plotW - x2)}" height="${plotH}" fill="#fff1f2" opacity="0.65"></rect>`;
+        out += `<line x1="${x1}" y1="${padT}" x2="${x1}" y2="${padT + plotH}" stroke="#00a8b5" stroke-width="1" stroke-dasharray="4 3"></line>`;
+        out += `<line x1="${x2}" y1="${padT}" x2="${x2}" y2="${padT + plotH}" stroke="#e11d48" stroke-width="1" stroke-dasharray="4 3"></line>`;
+        out += `<text x="${(padL + x1) / 2}" y="${padT + 14}" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">E<tspan baseline-shift="sub" font-size="8">I</tspan> &gt; 1</text>`;
+        out += `<text x="${(x1 + x2) / 2}" y="${padT + 14}" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">0 &lt; E<tspan baseline-shift="sub" font-size="8">I</tspan> &lt; 1</text>`;
+        out += `<text x="${(x2 + padL + plotW) / 2}" y="${padT + 14}" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">E<tspan baseline-shift="sub" font-size="8">I</tspan> &lt; 0</text>`;
+      }
+
+      const xTicks = 4;
+      const yTicks = 4;
+      for (let i = 0; i <= xTicks; i++) {
+        const val = (xMax / xTicks) * i;
+        const x = sx(val);
+        out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="#e2e8f0" stroke-width="1"></line>`;
+        out += `<text x="${x}" y="${padT + plotH + 16}" text-anchor="middle" font-size="10" fill="#64748b">${Math.round(val)}</text>`;
+      }
+      for (let j = 0; j <= yTicks; j++) {
+        const val = (yMax / yTicks) * j;
+        const y = sy(val);
+        out += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="#e2e8f0" stroke-width="1"></line>`;
+        out += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="#64748b">${fmt(val, 0)}</text>`;
+      }
+
+      out += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.5"></line>`;
+      out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.5"></line>`;
+      out += `<text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${en ? 'Consumer income (I)' : 'Dochód konsumenta (I)'}</text>`;
+      out += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 16 ${padT + plotH / 2})">${en ? 'Quantity (Q' : 'Popyt (Q'}<tspan baseline-shift="sub" font-size="8.5">D</tspan>)</text>`;
+
+      let pathD = '';
+      const stepsN = 90;
+      for (let k = 0; k <= stepsN; k++) {
+        const I = c.iMin + ((c.iMax - c.iMin) * k) / stepsN;
+        const Q = c.f(I);
+        if (Q >= 0 && Q <= yMax) {
+          pathD += (pathD === '' ? 'M ' : ' L ') + `${sx(I).toFixed(1)} ${sy(Q).toFixed(1)}`;
+        }
+      }
+      out += `<path d="${pathD}" fill="none" stroke="#0e2b46" stroke-width="2.75" stroke-linecap="round"></path>`;
+
+      function drawTangent(Ipt, Qpt, slope, strokeColor, dashed) {
+        const span = (c.iMax - c.iMin) * 0.22;
+        const pts = [];
+        for (let t = -1; t <= 1; t += 0.05) {
+          const Ix = Ipt + t * span;
+          const Qx = Qpt + slope * (Ix - Ipt);
+          if (Ix >= 0 && Ix <= xMax && Qx >= 0 && Qx <= yMax) {
+            pts.push(`${sx(Ix).toFixed(1)},${sy(Qx).toFixed(1)}`);
+          }
+        }
+        if (pts.length >= 2) {
+          out += `<polyline points="${pts.join(' ')}" fill="none" stroke="${strokeColor}" stroke-width="${dashed ? '1.8' : '2.2'}" ${dashed ? 'stroke-dasharray="5 4"' : ''} stroke-linecap="round"></polyline>`;
+        }
+      }
+
+      if (st.checked) {
+        out += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(c.I0)}" y2="${sy(c.Q0)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3"></line>`;
+      }
+
+      drawTangent(c.I0, c.Q0, c.dqdi, '#d97706', false);
+
+      const tx = sx(c.I0);
+      const ty = sy(c.Q0);
+      out += `<line x1="${tx}" y1="${ty}" x2="${tx}" y2="${padT + plotH}" stroke="#00a8b5" stroke-width="1.2" stroke-dasharray="4 3"></line>`;
+      out += `<line x1="${padL}" y1="${ty}" x2="${tx}" y2="${ty}" stroke="#00a8b5" stroke-width="1.2" stroke-dasharray="4 3"></line>`;
+      out += `<circle cx="${tx}" cy="${ty}" r="6" fill="#00a8b5" stroke="#ffffff" stroke-width="2"></circle>`;
+      const lblShiftX = tx > padL + plotW * 0.72 ? -10 : 10;
+      const lblAnchor = tx > padL + plotW * 0.72 ? 'end' : 'start';
+      out += `<text x="${tx + lblShiftX}" y="${Math.max(padT + 18, ty - 10)}" text-anchor="${lblAnchor}" font-size="11" font-weight="700" fill="#0e7490">(I<tspan baseline-shift="sub" font-size="8.5">0</tspan> = ${c.I0}, Q<tspan baseline-shift="sub" font-size="8.5">0</tspan> = ${c.Q0})</text>`;
+
+      const probeI = Math.min(c.iMax, Math.max(c.iMin, st.probeI));
+      const probeQ = c.f(probeI);
+      const probeSlope = c.df(probeI);
+      if (Math.abs(probeI - c.I0) > 1e-6 && probeQ >= 0 && probeQ <= yMax) {
+        drawTangent(probeI, probeQ, probeSlope, '#2563eb', true);
+        out += `<circle cx="${sx(probeI)}" cy="${sy(probeQ)}" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"></circle>`;
+      }
+
+      svg.innerHTML = out;
+
+      if (readout) {
+        readout.textContent = `I = ${fmt(probeI, 0)}  |  Q = ${fmt(probeQ, 2)}  |  dQ/dI = ${fmtSigned(probeSlope, 3)}`;
+      }
+    }
+
+    function renderTask2() {
+      const en = currentLang === 'en';
+      const idx = t2State.activeIdx;
+      const c = t2Cases[idx];
+      const st = t2State.cases[idx];
+      const solvedCount = t2State.cases.filter(x => x.solved).length;
+
+      const scoreEl = document.getElementById('t2-score-val');
+      if (scoreEl) scoreEl.textContent = `${solvedCount} / ${t2Cases.length}`;
+
+      const selWrap = document.getElementById('t2-case-selector');
+      if (selWrap) {
+        selWrap.innerHTML = t2Cases.map((item, i) => {
+          const cst = t2State.cases[i];
+          const isAct = i === idx;
+          let cls = 'p-3 rounded-xl border text-left transition flex flex-col justify-between gap-1.5 ';
+          if (isAct) {
+            cls += 'border-brand-600 bg-brand-50/70 shadow-sm';
+          } else if (cst.solved) {
+            cls += 'border-emerald-200 bg-emerald-50/30 hover:border-emerald-400';
+          } else {
+            cls += 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50';
+          }
+          const statusBadge = cst.solved
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${en ? 'Solved' : 'Zaliczone'}</span>`
+            : (cst.checked && !cst.errCode
+              ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${en ? 'Retry' : 'Popraw'}</span>`
+              : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">${en ? 'Scenario' : 'Scenariusz'} ${i + 1}</span>`);
+          return `
+            <button type="button" onclick="selectT2Case(${i})" class="${cls}">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="text-[11px] font-bold text-slate-500">#${i + 1}</span>
+                ${statusBadge}
+              </div>
+              <div class="text-xs font-bold text-slate-900 leading-snug">${en ? item.short_en : item.short_pl}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const badgeEl = document.getElementById('t2-case-badge');
+      const shockPill = document.getElementById('t2-shock-pill');
+      const headEl = document.getElementById('t2-case-heading');
+      const storyEl = document.getElementById('t2-case-story');
+      const formBox = document.getElementById('t2-formula-box');
+      const metricsEl = document.getElementById('t2-point-metrics');
+      const lblShock = document.getElementById('t2-lbl-shock');
+
+      if (badgeEl) badgeEl.textContent = (en ? 'Scenario ' : 'Scenariusz ') + (idx + 1) + ' / ' + t2Cases.length;
+      if (shockPill) shockPill.textContent = (en ? 'Income shock: ' : 'Szok dochodu: ') + (c.shockPct > 0 ? `+${c.shockPct}%` : `${c.shockPct}%`);
+      if (headEl) headEl.textContent = en ? c.title_en : c.title_pl;
+      if (storyEl) storyEl.innerHTML = en ? c.story_en : c.story_pl;
+      if (formBox) formBox.textContent = c.formulaTex;
+      if (lblShock) {
+        const sStr = c.shockPct > 0 ? `+${c.shockPct}%` : `${c.shockPct}%`;
+        lblShock.innerHTML = en
+          ? `Forecast %ΔQ<sub>D</sub> for ${sStr} shock`
+          : `Prognoza %ΔQ<sub>D</sub> dla szoku ${sStr}`;
+      }
+      if (metricsEl) {
+        metricsEl.innerHTML = `
+          <div class="p-2 rounded-lg bg-white border border-slate-200 text-center">
+            <div class="text-[10px] font-semibold text-slate-500">I<sub>0</sub></div>
+            <div class="text-xs font-mono font-bold text-slate-900">${c.I0}</div>
+          </div>
+          <div class="p-2 rounded-lg bg-white border border-slate-200 text-center">
+            <div class="text-[10px] font-semibold text-slate-500">Q<sub>0</sub></div>
+            <div class="text-xs font-mono font-bold text-slate-900">${c.Q0}</div>
+          </div>
+          <div class="p-2 rounded-lg bg-white border border-slate-200 text-center">
+            <div class="text-[10px] font-semibold text-slate-500">dQ/dI</div>
+            <div class="text-xs font-mono font-bold text-amber-800">${fmtSigned(c.dqdi, 2)}</div>
+          </div>
+        `;
+      }
+
+      const eiEl = document.getElementById('t2-ei-input');
+      const shEl = document.getElementById('t2-shock-input');
+      if (eiEl && eiEl.value !== st.eiRaw) eiEl.value = st.eiRaw;
+      if (shEl && shEl.value !== st.shockRaw) shEl.value = st.shockRaw;
+
+      const slider = document.getElementById('t2-probe-slider');
+      if (slider) {
+        slider.min = String(c.iMin);
+        slider.max = String(c.iMax);
+        slider.step = String(c.step);
+        slider.value = String(st.probeI);
+      }
+
+      renderT2Svg();
+
+      const resBox = document.getElementById('t2-result-box');
+      if (!resBox) return;
+      if (!st.checked) {
+        resBox.classList.add('hidden');
+        return;
+      }
+      resBox.classList.remove('hidden');
+
+      const banner = document.getElementById('t2-verdict-banner');
+      const checks = document.getElementById('t2-detail-checks');
+      const steps = document.getElementById('t2-math-steps');
+
+      if (st.errCode === 'incomplete') {
+        resBox.className = 'p-4 rounded-xl border border-amber-200 bg-amber-50/50 space-y-2';
+        banner.className = 'text-xs sm:text-sm font-bold px-3 py-2 rounded-lg bg-amber-100 text-amber-950';
+        banner.textContent = en
+          ? 'Enter both point elasticity and the predicted percentage demand change.'
+          : 'Wpisz wartość elastyczności punktowej oraz prognozowaną procentową zmianę popytu.';
+        checks.innerHTML = '';
+        steps.innerHTML = '';
+        return;
+      }
+
+      if (st.solved) {
+        resBox.className = 'p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3';
+        banner.className = 'text-xs sm:text-sm font-bold px-3 py-2 rounded-lg bg-emerald-100 text-emerald-950';
+        banner.textContent = en ? 'Correct – point elasticity and shock forecast match.' : 'Poprawna odpowiedź – elastyczność punktowa i prognoza szoku są zgodne.';
+      } else {
+        resBox.className = 'p-4 rounded-xl border border-rose-200 bg-rose-50/40 space-y-3';
+        banner.className = 'text-xs sm:text-sm font-bold px-3 py-2 rounded-lg bg-rose-100 text-rose-950';
+        banner.textContent = en ? 'Needs revision – compare your numbers with the derivation below.' : 'Wymaga poprawy – porównaj swoje wyniki z wyprowadzeniem poniżej.';
+      }
+
+      checks.innerHTML = `
+        <div class="p-2.5 rounded-lg border ${st.eiOk ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+          <div class="font-bold">${en ? 'Point elasticity' : 'Elastyczność punktowa'}</div>
+          <div>${st.eiOk ? (en ? `Correct (${fmtSigned(c.ei, 2)})` : `Poprawna (${fmtSigned(c.ei, 2)})`) : (en ? `Expected ${fmtSigned(c.ei, 2)} (±0.04)` : `Oczekiwano ${fmtSigned(c.ei, 2)} (±0.04)`)}</div>
+        </div>
+        <div class="p-2.5 rounded-lg border ${st.shockOk ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+          <div class="font-bold">${en ? 'Shock forecast' : 'Prognoza szoku'}</div>
+          <div>${st.shockOk ? (en ? `Correct (${fmtSigned(c.expectedPctQ, 1)}%)` : `Poprawna (${fmtSigned(c.expectedPctQ, 1)}%)`) : (en ? `Expected ${fmtSigned(c.expectedPctQ, 1)}% (±0.3 pp)` : `Oczekiwano ${fmtSigned(c.expectedPctQ, 1)}% (±0.3 pkt proc.)`)}</div>
+        </div>
+      `;
+
+      const subPt = en ? '\\text{point}' : '\\text{pkt}';
+      const shTex = c.shockPct > 0 ? `+${c.shockPct}\\%` : `${c.shockPct}\\%`;
+      steps.innerHTML = `
+        <div class="p-3 rounded-lg bg-white border border-slate-200 overflow-x-auto">
+          <div class="font-bold text-slate-800 mb-1">${en ? '1. Point elasticity formula' : '1. Wzór na elastyczność punktową'}</div>
+          <div>$$E_{I,${subPt}} = \\frac{dQ_D}{dI} \\cdot \\frac{I_0}{Q_0} = (${fmt(c.dqdi, 2)}) \\cdot \\frac{${c.I0}}{${c.Q0}} = ${fmtSigned(c.ei, 2)}$$</div>
+        </div>
+        <div class="p-3 rounded-lg bg-white border border-slate-200 overflow-x-auto">
+          <div class="font-bold text-slate-800 mb-1">${en ? '2. Linear local shock forecast' : '2. Lokalna prognoza reakcji na szok'}</div>
+          <div>$$\\%\\Delta Q_D \\approx E_{I,${subPt}} \\cdot \\%\\Delta I = (${fmt(c.ei, 2)}) \\cdot (${shTex}) = ${fmtSigned(c.expectedPctQ, 1)}\\%$$</div>
+        </div>
+        <div class="p-3 rounded-lg bg-brand-50/70 border border-brand-200 text-brand-950 leading-relaxed">
+          ${en ? c.note_en : c.note_pl}
+        </div>
+      `;
+    }
+
+    function onT3ASelectChange(id, value) {
+      t3State.a.selections[id] = value;
+    }
+
+    function onT3AGrowthChange() {
+      const sl = document.getElementById('t3a-growth-slider');
+      if (!sl) return;
+      t3State.a.growthPct = Number(sl.value);
+      const valEl = document.getElementById('t3a-growth-val');
+      if (valEl) valEl.textContent = `+${t3State.a.growthPct}%`;
+      renderT3ABarSvg();
+    }
+
+    function checkT3A() {
+      const a = t3State.a;
+      const allChosen = t3ARegimes.every(r => a.selections[r.id] !== '');
+      a.checked = true;
+      if (!allChosen) {
+        a.errCode = 'incomplete';
+        a.score = 0;
+        renderTask3();
+        renderMath();
+        return;
+      }
+      a.errCode = null;
+      let sc = 0;
+      t3ARegimes.forEach(r => {
+        if (a.selections[r.id] === r.expected) sc += 1;
+      });
+      a.score = sc;
+      renderTask3();
+      renderMath();
+    }
+
+    function resetT3A() {
+      t3State.a.selections = { inf: '', nec: '', unit: '', lux: '' };
+      t3State.a.checked = false;
+      t3State.a.score = 0;
+      t3State.a.errCode = null;
+      renderTask3();
+    }
+
+    function renderT3ABarSvg() {
+      const svg = document.getElementById('t3a-bar-svg');
+      const hint = document.getElementById('t3a-chart-hint');
+      if (!svg) return;
+      const en = currentLang === 'en';
+      const a = t3State.a;
+      const revealed = a.checked && !a.errCode;
+      const g = a.growthPct / 100;
+      const s0 = 20;
+
+      const W = 500;
+      const H = 265;
+      const padL = 44;
+      const padR = 16;
+      const padT = 26;
+      const padB = 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const yMax = 30;
+      const sy = v => padT + plotH - (v / yMax) * plotH;
+
+      let out = '';
+      for (let v = 0; v <= 30; v += 10) {
+        const y = sy(v);
+        out += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="#e2e8f0" stroke-width="1"></line>`;
+        out += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="#64748b">${v}%</text>`;
+      }
+
+      const yRef = sy(s0);
+      out += `<line x1="${padL}" y1="${yRef}" x2="${padL + plotW}" y2="${yRef}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></line>`;
+      out += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.4"></line>`;
+      out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.4"></line>`;
+
+      const grpW = plotW / t3ARegimes.length;
+      const barW = 30;
+      const gap = 8;
+
+      t3ARegimes.forEach((r, idx) => {
+        const cx = padL + grpW * idx + grpW / 2;
+        const x0 = cx - barW - gap / 2;
+        const x1 = cx + gap / 2;
+        const h0 = (s0 / yMax) * plotH;
+        const y0 = padT + plotH - h0;
+
+        out += `<rect x="${x0}" y="${y0}" width="${barW}" height="${h0}" rx="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"></rect>`;
+        out += `<text x="${x0 + barW / 2}" y="${y0 - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">20%</text>`;
+
+        if (revealed) {
+          const s1 = s0 * ((1 + r.ei * g) / (1 + g));
+          const clampedS1 = Math.max(0, Math.min(yMax, s1));
+          const h1 = (clampedS1 / yMax) * plotH;
+          const y1 = padT + plotH - h1;
+          const ds = s1 - s0;
+          out += `<rect x="${x1}" y="${y1}" width="${barW}" height="${h1}" rx="4" fill="${r.color}" opacity="0.9"></rect>`;
+          out += `<text x="${x1 + barW / 2}" y="${y1 - 5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${r.color}">${fmt(s1, 1)}%</text>`;
+          out += `<text x="${cx}" y="${padT + plotH + 34}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${r.color}">${fmtSigned(ds, 1)} ${en ? 'pp' : 'pkt'}</text>`;
+        } else {
+          out += `<rect x="${x1}" y="${y0}" width="${barW}" height="${h0}" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"></rect>`;
+          out += `<text x="${x1 + barW / 2}" y="${y0 + h0 / 2 + 4}" text-anchor="middle" font-size="13" font-weight="700" fill="#94a3b8">?</text>`;
+        }
+
+        out += `<text x="${cx}" y="${padT + plotH + 17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">${r.axis_top}<tspan baseline-shift="sub" font-size="8">${r.axis_sub}</tspan>${r.axis_tail}</text>`;
+      });
+
+      svg.innerHTML = out;
+
+      if (hint) {
+        hint.innerHTML = revealed
+          ? (en
+            ? `Showing new budget shares s<sub>1</sub> after a +${a.growthPct}% income rise at constant price. Drag the slider to test larger or smaller shocks.`
+            : `Wykres pokazuje nowe udziały w budżecie s<sub>1</sub> po wzroście dochodu o +${a.growthPct}% przy stałej cenie. Przesuń suwak, aby sprawdzić inne szoki.`)
+          : (en
+            ? 'Select all four predictions on the left and click "Check Part A" to reveal the post-growth budget share bars.'
+            : 'Wybierz wszystkie cztery odpowiedzi po lewej i kliknij „Sprawdź część A”, aby odsłonić słupki nowych udziałów.');
+      }
+    }
+
+    function selectT3BCase(idx) {
+      t3State.b.activeIdx = idx;
+      renderTask3();
+      renderMath();
+    }
+
+    function onT3BInputChange(val) {
+      const idx = t3State.b.activeIdx;
+      t3State.b.cases[idx].rawInput = val;
+      if (t3BCases[idx].mode === 'missing_s') {
+        const compEl = document.getElementById('t3b-comp-share');
+        const num = parseUserNumber(val);
+        if (compEl) {
+          compEl.innerHTML = isFinite(num) ? `${fmt(80 - num, 1)}%` : '80% − s<sub>1</sub>';
+        }
+      }
+    }
+
+    function checkT3B() {
+      const idx = t3State.b.activeIdx;
+      const c = t3BCases[idx];
+      const st = t3State.b.cases[idx];
+      const inp = document.getElementById('t3b-missing-input');
+      if (inp) st.rawInput = inp.value;
+      const val = parseUserNumber(st.rawInput);
+      st.checked = true;
+      if (!isFinite(val)) {
+        st.errCode = 'incomplete';
+        st.solved = false;
+        renderTask3();
+        renderMath();
+        return;
+      }
+      if (c.mode === 'missing_s' && (val <= 0 || val >= 80)) {
+        st.errCode = 'range';
+        st.solved = false;
+        renderTask3();
+        renderMath();
+        return;
+      }
+      st.errCode = null;
+      st.solved = Math.abs(val - c.targetVal) <= c.tol;
+      renderTask3();
+      renderMath();
+    }
+
+    function resetT3B() {
+      const st = t3State.b.cases[t3State.b.activeIdx];
+      st.rawInput = '';
+      st.checked = false;
+      st.solved = false;
+      st.errCode = null;
+      renderTask3();
+      renderMath();
+    }
+
+    function renderTask3() {
+      const en = currentLang === 'en';
+
+      const a = t3State.a;
+      const aScoreEl = document.getElementById('t3a-score-val');
+      if (aScoreEl) aScoreEl.textContent = `${a.score} / 4`;
+
+      const aValEl = document.getElementById('t3a-growth-val');
+      const aSl = document.getElementById('t3a-growth-slider');
+      if (aValEl) aValEl.textContent = `+${a.growthPct}%`;
+      if (aSl) aSl.value = String(a.growthPct);
+
+      const optLabels = {
+        '': en ? 'Choose budget share change...' : 'Wybierz zmianę udziału...',
+        drop_sharp: en ? 'Drops sharply (Q falls and s falls)' : 'Spada gwałtownie (spada Q i spada s)',
+        fall: en ? 'Falls (Q rises, but slower than I)' : 'Maleje (Q rośnie, lecz wolniej niż I)',
+        const: en ? 'Stays constant (Δs = 0)' : 'Pozostaje bez zmian (Δs = 0)',
+        rise: en ? 'Rises (Q grows faster than I)' : 'Rośnie (Q rośnie szybciej niż I)'
+      };
+
+      const regList = document.getElementById('t3a-regimes-list');
+      if (regList) {
+        regList.innerHTML = t3ARegimes.map(r => {
+          const sel = a.selections[r.id];
+          let rowBorder = 'border-slate-200 bg-slate-50/70';
+          if (a.checked && !a.errCode) {
+            rowBorder = sel === r.expected
+              ? 'border-emerald-300 bg-emerald-50/40'
+              : 'border-rose-300 bg-rose-50/40';
+          }
+          const optionsHtml = Object.keys(optLabels).map(k =>
+            `<option value="${k}" ${sel === k ? 'selected' : ''}>${optLabels[k]}</option>`
+          ).join('');
+          return `
+            <div class="p-3 rounded-xl border ${rowBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded border whitespace-nowrap ${r.badgeCls}">${r.rangeHtml}</span>
+                  <span class="text-xs font-bold text-slate-800">${en ? r.name_en : r.name_pl}</span>
+                </div>
+                <div class="text-[11px] text-slate-500">${en ? 'Chart example:' : 'Przykład na wykresie:'} ${r.sampleHtml}</div>
+              </div>
+              <select onchange="onT3ASelectChange('${r.id}', this.value)" aria-label="${en ? r.name_en : r.name_pl}" class="w-full sm:w-60 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-600">
+                ${optionsHtml}
+              </select>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const aFb = document.getElementById('t3a-feedback');
+      if (aFb) {
+        if (!a.checked) {
+          aFb.classList.add('hidden');
+        } else {
+          aFb.classList.remove('hidden');
+          if (a.errCode === 'incomplete') {
+            aFb.className = 'p-4 rounded-xl border border-amber-200 bg-amber-50/60 text-amber-950 text-xs space-y-1';
+            aFb.innerHTML = `<div class="font-bold">${en ? 'Complete all four rows before checking.' : 'Uzupełnij wszystkie cztery wiersze przed sprawdzeniem.'}</div>`;
+          } else if (a.score === 4) {
+            aFb.className = 'p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 text-emerald-950 text-xs space-y-2';
+            aFb.innerHTML = `
+              <div class="font-bold">${en ? 'All four regimes correct (4 / 4)!' : 'Wszystkie cztery przedziały poprawne (4 / 4)!'}</div>
+              <div class="p-2.5 rounded-lg bg-white border border-emerald-200 overflow-x-auto text-slate-800">$$\\frac{ds_i}{dI} = \\frac{s_i}{I}(E_{I,i} - 1)$$</div>
+              <p class="leading-relaxed">${en ? 'Budget share rises only when E<sub>I,i</sub> &gt; 1. For necessities (0 &lt; E<sub>I,i</sub> &lt; 1), spending grows in absolute terms, yet its share in the budget still falls (Engel’s law).' : 'Udział w budżecie rośnie tylko wtedy, gdy E<sub>I,i</sub> &gt; 1. Dla dóbr podstawowych (0 &lt; E<sub>I,i</sub> &lt; 1) wydatki rosną kwotowo, ale ich udział w budżecie maleje (prawo Engla).'}</p>
+            `;
+          } else {
+            aFb.className = 'p-4 rounded-xl border border-rose-200 bg-rose-50/50 text-rose-950 text-xs space-y-2';
+            aFb.innerHTML = `
+              <div class="font-bold">${en ? `Score: ${a.score} / 4 – check the highlighted rows and compare with the bar chart.` : `Wynik: ${a.score} / 4 – sprawdź podświetlone wiersze i porównaj z wykresem słupkowym.`}</div>
+              <div class="p-2.5 rounded-lg bg-white border border-rose-200 overflow-x-auto text-slate-800">$$s_1 = s_0 \\cdot \\frac{1 + E_{I,i} \\cdot \\%\\Delta I}{1 + \\%\\Delta I}$$</div>
+            `;
+          }
+        }
+      }
+
+      renderT3ABarSvg();
+
+      const b = t3State.b;
+      const bIdx = b.activeIdx;
+      const bc = t3BCases[bIdx];
+      const bst = b.cases[bIdx];
+      const bSolvedCount = b.cases.filter(x => x.solved).length;
+
+      const bScoreEl = document.getElementById('t3b-score-val');
+      if (bScoreEl) bScoreEl.textContent = `${bSolvedCount} / ${t3BCases.length}`;
+
+      const bSel = document.getElementById('t3b-case-selector');
+      if (bSel) {
+        bSel.innerHTML = t3BCases.map((item, i) => {
+          const cst = b.cases[i];
+          const isAct = i === bIdx;
+          let cls = 'p-3 rounded-xl border text-left transition flex flex-col justify-between gap-1.5 ';
+          if (isAct) {
+            cls += 'border-amber-500 bg-amber-50/70 shadow-sm';
+          } else if (cst.solved) {
+            cls += 'border-emerald-200 bg-emerald-50/30 hover:border-emerald-400';
+          } else {
+            cls += 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50';
+          }
+          const badge = cst.solved
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${en ? 'Solved' : 'Zaliczone'}</span>`
+            : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">#${i + 1}</span>`;
+          return `
+            <button type="button" onclick="selectT3BCase(${i})" class="${cls}">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="text-[11px] font-bold text-slate-500">${en ? 'Basket' : 'Koszyk'} ${i + 1}</span>
+                ${badge}
+              </div>
+              <div class="text-xs font-bold text-slate-900 leading-snug">${en ? item.short_en : item.short_pl}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const bBadge = document.getElementById('t3b-case-badge');
+      const bHead = document.getElementById('t3b-case-heading');
+      const bStory = document.getElementById('t3b-case-story');
+      if (bBadge) bBadge.textContent = (en ? 'Basket ' : 'Koszyk ') + (bIdx + 1) + ' / ' + t3BCases.length;
+      if (bHead) bHead.textContent = en ? bc.title_en : bc.title_pl;
+      if (bStory) bStory.innerHTML = en ? bc.story_en : bc.story_pl;
+
+      const bWrap = document.getElementById('t3b-basket-wrap');
+      if (bWrap) {
+        const parsedLive = parseUserNumber(bst.rawInput);
+        const rowsHtml = bc.items.map((item, rIdx) => {
+          let shareCell = '';
+          let elCell = '';
+          if (item.s === null) {
+            shareCell = `<div class="inline-flex items-center gap-1"><input type="text" inputmode="decimal" id="t3b-missing-input" value="${bst.rawInput.replace(/"/g, '&quot;')}" oninput="onT3BInputChange(this.value)" placeholder="${en ? 'e.g. 40' : 'np. 40'}" class="w-20 px-2 py-1 rounded-lg border-2 border-amber-400 bg-amber-50/40 font-mono text-xs font-bold text-slate-900 focus:outline-none focus:border-amber-600"><span class="font-mono text-xs font-bold text-slate-600">%</span></div>`;
+          } else if (item.s === 'complement') {
+            const compTxt = isFinite(parsedLive) ? `${fmt(80 - parsedLive, 1)}%` : '80% − s<sub>1</sub>';
+            shareCell = `<span id="t3b-comp-share" class="font-mono font-semibold text-amber-900">${compTxt}</span>`;
+          } else {
+            shareCell = `<span class="font-mono font-semibold text-slate-800">${Math.round(item.s * 100)}% (${fmt(item.s, 2)})</span>`;
+          }
+
+          if (item.e === null) {
+            elCell = `<input type="text" inputmode="decimal" id="t3b-missing-input" value="${bst.rawInput.replace(/"/g, '&quot;')}" oninput="onT3BInputChange(this.value)" placeholder="${en ? 'e.g. 2.20' : 'np. 2.20'}" class="w-24 px-2 py-1 rounded-lg border-2 border-amber-400 bg-amber-50/40 font-mono text-xs font-bold text-slate-900 focus:outline-none focus:border-amber-600">`;
+          } else {
+            elCell = `<span class="font-mono font-semibold text-slate-800">${fmt(item.e, 2)}</span>`;
+          }
+
+          return `
+            <tr class="border-b border-slate-100 last:border-b-0">
+              <td class="py-2.5 pr-3 font-semibold text-slate-800">${rIdx + 1}. ${en ? item.name_en : item.name_pl}</td>
+              <td class="py-2.5 px-3">${shareCell}</td>
+              <td class="py-2.5 pl-3">${elCell}</td>
+            </tr>
+          `;
+        }).join('');
+
+        bWrap.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3 font-semibold">${en ? 'Spending category' : 'Kategoria wydatków'}</th>
+                <th class="py-2 px-3 font-semibold">${en ? 'Budget share (s<sub>i</sub>)' : 'Udział w budżecie (s<sub>i</sub>)'}</th>
+                <th class="py-2 pl-3 font-semibold">${en ? 'Income elasticity (E<sub>I,i</sub>)' : 'Elastyczność (E<sub>I,i</sub>)'}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      const gaugeWrap = document.getElementById('t3b-gauge-wrap');
+      if (gaugeWrap) {
+        const val = parseUserNumber(bst.rawInput);
+        let weightedSum = null;
+        if (bst.checked && !bst.errCode && isFinite(val)) {
+          if (bc.mode === 'missing_e') {
+            weightedSum = bc.items[0].s * bc.items[0].e + bc.items[1].s * bc.items[1].e + bc.items[2].s * val;
+          } else {
+            const s1 = val / 100;
+            const s2 = (80 - val) / 100;
+            weightedSum = s1 * bc.items[0].e + s2 * bc.items[1].e + bc.items[2].s * bc.items[2].e;
+          }
+        }
+        const pctWidth = weightedSum === null ? 0 : Math.max(0, Math.min(100, (weightedSum / 1.5) * 100));
+        const targetPos = (1.0 / 1.5) * 100;
+        const barCol = bst.solved ? 'bg-emerald-500' : (weightedSum !== null ? 'bg-rose-500' : 'bg-slate-300');
+        gaugeWrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-slate-800">${en ? 'Engel aggregation check' : 'Kontrola warunku dodawania Engla'}</span>
+            <span class="font-mono font-bold ${bst.solved ? 'text-emerald-700' : 'text-slate-700'}">∑ s<sub>i</sub> E<sub>I,i</sub> = ${weightedSum === null ? '?' : fmt(weightedSum, 2)}</span>
+          </div>
+          <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full ${barCol} transition-all duration-300" style="width: ${pctWidth.toFixed(1)}%;"></div>
+            <div class="absolute top-0 bottom-0 w-0.5 bg-brand-900" style="left: ${targetPos.toFixed(1)}%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span>0.00</span>
+            <span class="font-bold text-brand-900">${en ? 'Target: 1.00' : 'Cel: 1.00'}</span>
+            <span>1.50</span>
+          </div>
+        `;
+      }
+
+      const bRes = document.getElementById('t3b-result-box');
+      if (!bRes) return;
+      if (!bst.checked) {
+        bRes.classList.add('hidden');
+        return;
+      }
+      bRes.classList.remove('hidden');
+
+      if (bst.errCode === 'incomplete') {
+        bRes.className = 'p-4 rounded-xl border border-amber-200 bg-amber-50/60 text-amber-950 text-xs';
+        bRes.innerHTML = `<div class="font-bold">${en ? 'Enter a numeric value in the highlighted basket cell before checking.' : 'Wpisz wartość liczbową w wyróżnionym polu koszyka przed sprawdzeniem.'}</div>`;
+        return;
+      }
+      if (bst.errCode === 'range') {
+        bRes.className = 'p-4 rounded-xl border border-amber-200 bg-amber-50/60 text-amber-950 text-xs';
+        bRes.innerHTML = `<div class="font-bold">${en ? 'Enter a share s<sub>1</sub> strictly between 0% and 80% so that s<sub>2</sub> remains positive.' : 'Wpisz udział s<sub>1</sub> z przedziału od 0% do 80%, aby udział s<sub>2</sub> był dodatni.'}</div>`;
+        return;
+      }
+
+      const eqTex = bc.mode === 'missing_e'
+        ? (bIdx === 0
+          ? '$$0.50(0.40) + 0.30(1.20) + 0.20 E_{I,3} = 1 \\implies 0.56 + 0.20 E_{I,3} = 1 \\implies E_{I,3} = +2.20$$'
+          : '$$0.40(0.60) + 0.40(2.00) + 0.20 E_{I,3} = 1 \\implies 1.04 + 0.20 E_{I,3} = 1 \\implies E_{I,3} = -0.20$$')
+        : '$$0.40 s_1 + 1.60(0.80 - s_1) + 0.20(1.00) = 1 \\implies 1.48 - 1.20 s_1 = 1 \\implies s_1 = 0.40 = 40\\%$$';
+
+      if (bst.solved) {
+        bRes.className = 'p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 space-y-2.5 text-xs';
+        bRes.innerHTML = `
+          <div class="font-bold text-emerald-950">${en ? 'Correct – the basket satisfies Engel aggregation!' : 'Poprawna odpowiedź – koszyk spełnia warunek dodawania Engla!'}</div>
+          <div class="p-2.5 rounded-lg bg-white border border-emerald-200 overflow-x-auto text-slate-800">${eqTex}</div>
+          <p class="text-emerald-950 leading-relaxed">${en ? bc.note_en : bc.note_pl}</p>
+        `;
+      } else {
+        const expStr = bc.mode === 'missing_s' ? `${bc.targetVal}% (±1 pp)` : `${fmtSigned(bc.targetVal, 2)} (±0.04)`;
+        bRes.className = 'p-4 rounded-xl border border-rose-200 bg-rose-50/50 space-y-2.5 text-xs';
+        bRes.innerHTML = `
+          <div class="font-bold text-rose-950">${en ? `Incorrect – expected ${expStr}.` : `Błędna wartość – oczekiwano ${expStr}.`}</div>
+          <div class="p-2.5 rounded-lg bg-white border border-rose-200 overflow-x-auto text-slate-800">${eqTex}</div>
+          <p class="text-rose-950 leading-relaxed">${en ? bc.note_en : bc.note_pl}</p>
+        `;
+      }
+    }
+
+    const quizBank = [
+      {
+        topic_en: 'Definition & sign',
+        topic_pl: 'Definicja i znak',
+        q_en: 'When real household income increases by 10% at constant prices and quantity demanded of a good falls by 6%, what is the good’s income elasticity and type?',
+        q_pl: 'Gdy realny dochód gospodarstw domowych rośnie o 10% przy stałych cenach, a wielkość popytu na pewne dobro spada o 6%, jaka jest jego elastyczność dochodowa i kategoria?',
+        options_en: [
+          'E<sub>I</sub> = +0.60, a necessity',
+          'E<sub>I</sub> = −0.60, an inferior good',
+          'E<sub>I</sub> = −1.67, a luxury good',
+          'E<sub>I</sub> = +1.67, a normal good'
+        ],
+        options_pl: [
+          'E<sub>I</sub> = +0.60, dobro podstawowe',
+          'E<sub>I</sub> = −0.60, dobro podrzędne',
+          'E<sub>I</sub> = −1.67, dobro luksusowe',
+          'E<sub>I</sub> = +1.67, dobro normalne'
+        ],
+        correct: 1,
+        exp_en: 'E<sub>I</sub> = %ΔQ<sub>D</sub> / %ΔI = (−6%) / (+10%) = −0.60. Any good with E<sub>I</sub> &lt; 0 is an inferior good.',
+        exp_pl: 'E<sub>I</sub> = %ΔQ<sub>D</sub> / %ΔI = (−6%) / (+10%) = −0.60. Każde dobro o E<sub>I</sub> &lt; 0 jest dobrem podrzędnym.'
+      },
+      {
+        topic_en: 'Classification of normal goods',
+        topic_pl: 'Podział dóbr normalnych',
+        q_en: 'An empirical study estimates E<sub>I</sub> = +0.42 for household drinking water and bread. How are these goods classified?',
+        q_pl: 'Badanie empiryczne szacuje E<sub>I</sub> = +0.42 dla pieczywa i wody pitnej. Jak klasyfikujemy te dobra?',
+        options_en: [
+          'Normal necessities: quantity demanded rises with income, but slower than income',
+          'Inferior goods: quantity demanded falls when income grows',
+          'Luxury goods: quantity demanded grows faster than income',
+          'Income-rigid goods: quantity demanded never changes with income'
+        ],
+        options_pl: [
+          'Dobra normalne podstawowe: popyt rośnie wraz z dochodem, lecz wolniej niż dochód',
+          'Dobra podrzędne: popyt maleje wraz ze wzrostem dochodu',
+          'Dobra luksusowe: popyt rośnie szybciej niż dochód',
+          'Dobra sztywne dochodowo: popyt nie reaguje na dochód'
+        ],
+        correct: 0,
+        exp_en: 'Values in the interval 0 &lt; E<sub>I</sub> &lt; 1 identify normal necessities: positive demand growth that lags behind percentage income growth.',
+        exp_pl: 'Wartości z przedziału 0 &lt; E<sub>I</sub> &lt; 1 oznaczają dobra normalne podstawowe: dodatni wzrost popytu wolniejszy od procentowego wzrostu dochodu.'
+      },
+      {
+        topic_en: 'Boundary values',
+        topic_pl: 'Przypadki graniczne',
+        q_en: 'Which statement accurately describes the two boundary values E<sub>I</sub> = 0 and E<sub>I</sub> = 1?',
+        q_pl: 'Które stwierdzenie trafnie opisuje wartości graniczne E<sub>I</sub> = 0 oraz E<sub>I</sub> = 1?',
+        options_en: [
+          'At E<sub>I</sub> = 0 the good is a luxury, while at E<sub>I</sub> = 1 it becomes inferior',
+          'At E<sub>I</sub> = 0 quantity demanded does not react to income, while at E<sub>I</sub> = 1 demand rises in exact proportion to income',
+          'At E<sub>I</sub> = 0 budget share stays constant, while at E<sub>I</sub> = 1 budget share drops to zero',
+          'Both E<sub>I</sub> = 0 and E<sub>I</sub> = 1 indicate that the good violates the law of demand'
+        ],
+        options_pl: [
+          'Dla E<sub>I</sub> = 0 dobro jest luksusowe, a dla E<sub>I</sub> = 1 staje się podrzędne',
+          'Dla E<sub>I</sub> = 0 popyt nie reaguje na zmianę dochodu, a dla E<sub>I</sub> = 1 rośnie dokładnie proporcjonalnie do dochodu',
+          'Dla E<sub>I</sub> = 0 udział w budżecie jest stały, a dla E<sub>I</sub> = 1 spada do zera',
+          'Obie wartości oznaczają złamanie prawa popytu'
+        ],
+        correct: 1,
+        exp_en: 'E<sub>I</sub> = 0 means income-rigid (neutral) demand (such as table salt), whereas E<sub>I</sub> = 1 is the exact threshold between necessities and luxuries where budget share remains unchanged.',
+        exp_pl: 'E<sub>I</sub> = 0 oznacza popyt sztywny dochodowo (np. sól kuchenna), natomiast E<sub>I</sub> = 1 to próg między dobrami podstawowymi a luksusowymi, przy którym udział w budżecie pozostaje stały.'
+      },
+      {
+        topic_en: 'Price vs income elasticity',
+        topic_pl: 'Elastyczność cenowa a dochodowa',
+        q_en: 'How does an income change differ from an own-price change on a standard market demand diagram P(Q)?',
+        q_pl: 'Czym na standardowym wykresie popytu rynkowego P(Q) różni się zmiana dochodu od zmiany ceny własnej dobra?',
+        options_en: [
+          'An own-price change shifts the entire demand curve, whereas an income change causes a movement along it',
+          'Both changes shift the demand curve rightward whenever the good is normal',
+          'An own-price change causes a movement along a fixed demand curve, whereas an income change shifts the entire curve right (E<sub>I</sub> &gt; 0) or left (E<sub>I</sub> &lt; 0)',
+          'The algebraic sign matters only for price elasticity and is ignored for income elasticity'
+        ],
+        options_pl: [
+          'Zmiana ceny własnej przesuwa całą krzywą popytu, a zmiana dochodu powoduje ruch wzdłuż niej',
+          'Obie zmiany przesuwają krzywą popytu w prawo dla każdego dobra normalnego',
+          'Zmiana ceny własnej daje ruch wzdłuż krzywej popytu, a zmiana dochodu przesuwa całą krzywą w prawo (E<sub>I</sub> &gt; 0) lub w lewo (E<sub>I</sub> &lt; 0)',
+          'Znak elastyczności ma znaczenie wyłącznie dla elastyczności cenowej, a dla dochodowej jest pomijany'
+        ],
+        correct: 2,
+        exp_en: 'Income is a shift factor of P(Q): higher income shifts demand right for normal goods and left for inferior goods. For E<sub>I</sub>, keeping the sign is essential.',
+        exp_pl: 'Dochód jest czynnikiem pozacenowym przesuwającym krzywą P(Q): wyższy dochód przesuwa popyt w prawo dla dóbr normalnych i w lewo dla podrzędnych. Znak E<sub>I</sub> decyduje o typie dobra.'
+      },
+      {
+        topic_en: 'Point vs arc elasticity',
+        topic_pl: 'Punktowa a łukowa',
+        q_en: 'When is arc (midpoint) income elasticity preferred over point income elasticity?',
+        q_pl: 'Kiedy elastyczność łukowa (punktu środkowego) jest właściwszym wyborem niż elastyczność punktowa?',
+        options_en: [
+          'When you have a continuous analytical demand function and examine an infinitesimal income change',
+          'When you only know the derivative dQ<sub>D</sub>/dI at one income level',
+          'When you want the elasticity to change depending on whether income rises or falls',
+          'When you compare two discrete period observations separated by a large, finite income jump'
+        ],
+        options_pl: [
+          'Gdy dysponujesz ciągłą funkcją popytu i badasz marginalną zmianę dochodu',
+          'Gdy znasz wyłącznie pochodną dQ<sub>D</sub>/dI w jednym punkcie dochodu',
+          'Gdy chcesz, aby wynik zależał od kierunku zmiany dochodu',
+          'Gdy porównujesz dwie obserwacje okresowe oddzielone dużym, skończonym skokiem dochodu'
+        ],
+        correct: 3,
+        exp_en: 'Arc elasticity uses midpoint averages between two observed states (I<sub>1</sub>, Q<sub>1</sub>) and (I<sub>2</sub>, Q<sub>2</sub>), avoiding base-choice distortion over finite intervals.',
+        exp_pl: 'Elastyczność łukowa korzysta ze średnich punktu środkowego między dwiema obserwacjami (I<sub>1</sub>, Q<sub>1</sub>) i (I<sub>2</sub>, Q<sub>2</sub>), eliminując zniekształcenie wyboru bazy na skończonym odcinku.'
+      },
+      {
+        topic_en: 'Direction symmetry',
+        topic_pl: 'Symetria kierunku',
+        q_en: 'Income moves from 4000 to 5000 (state A → B) and later drops back from 5000 to 4000 (state B → A) along the same quantities. What happens to E<sub>I,arc</sub> and plain base-state E<sub>I,base</sub>?',
+        q_pl: 'Dochód rośnie z 4000 do 5000 (stan A → B), a później wraca z 5000 do 4000 (stan B → A) przy tych samych wielkościach popytu. Co dzieje się z E<sub>I,łuk</sub> i zwykłym wzorem bazowym E<sub>I,baz</sub>?',
+        options_en: [
+          'E<sub>I,arc</sub> stays identical in both directions, while plain E<sub>I,base</sub> changes because the denominator base switches',
+          'Both E<sub>I,arc</sub> and E<sub>I,base</sub> change sign when the direction reverses',
+          'Plain E<sub>I,base</sub> stays identical, while E<sub>I,arc</sub> doubles',
+          'Neither measure changes because ΔQ/ΔI is constant'
+        ],
+        options_pl: [
+          'E<sub>I,łuk</sub> pozostaje identyczna w obu kierunkach, a zwykła E<sub>I,baz</sub> zmienia wartość przez zmianę podstawy w mianowniku',
+          'Zarówno E<sub>I,łuk</sub>, jak i E<sub>I,baz</sub> zmieniają znak przy odwróceniu kierunku',
+          'Zwykła E<sub>I,baz</sub> pozostaje identyczna, a E<sub>I,łuk</sub> rośnie dwukrotnie',
+          'Żadna z miar się nie zmienia, ponieważ iloraz ΔQ/ΔI jest stały'
+        ],
+        correct: 0,
+        exp_en: 'Because the midpoint formula divides by averages Ī and Q̄, reversing A ↔ B negates both numerator and denominator, leaving E<sub>I,arc</sub> unchanged.',
+        exp_pl: 'Wzór punktu środkowego dzieli przez średnie Ī oraz Q̄, więc zamiana A ↔ B zmienia znak licznika i mianownika jednocześnie, zachowując tę samą wartość E<sub>I,łuk</sub>.'
+      },
+      {
+        topic_en: 'Arc calculation',
+        topic_pl: 'Obliczenia łukowe',
+        q_en: 'Household income rises from I<sub>1</sub> = 4000 to I<sub>2</sub> = 5000, and quantity demanded rises from Q<sub>1</sub> = 20 to Q<sub>2</sub> = 30. What is the midpoint arc elasticity E<sub>I,arc</sub>?',
+        q_pl: 'Dochód gospodarstwa rośnie z I<sub>1</sub> = 4000 do I<sub>2</sub> = 5000, a wielkość popytu z Q<sub>1</sub> = 20 do Q<sub>2</sub> = 30. Ile wynosi elastyczność łukowa E<sub>I,łuk</sub>?',
+        options_en: [
+          '+1.25',
+          '+1.50',
+          '+1.80',
+          '+2.00'
+        ],
+        options_pl: [
+          '+1.25',
+          '+1.50',
+          '+1.80',
+          '+2.00'
+        ],
+        correct: 2,
+        exp_en: 'Midpoints are Ī = 4500 and Q̄ = 25. Thus %ΔQ<sub>D</sub> = 10/25 = +40.0%, %ΔI = 1000/4500 = +22.22%, and E<sub>I,arc</sub> = 40% / 22.22% = +1.80.',
+        exp_pl: 'Średnie wynoszą Ī = 4500 oraz Q̄ = 25. Stąd %ΔQ<sub>D</sub> = 10/25 = +40.0%, %ΔI = 1000/4500 = +22.22%, a E<sub>I,łuk</sub> = 40% / 22.22% = +1.80.'
+      },
+      {
+        topic_en: 'Point calculation',
+        topic_pl: 'Obliczenia punktowe',
+        q_en: 'An Engel curve is given by Q<sub>D</sub>(I) = 20 + 0.01I. What is the point income elasticity E<sub>I,point</sub> at I = 2000?',
+        q_pl: 'Krzywa Engla ma postać Q<sub>D</sub>(I) = 20 + 0.01I. Ile wynosi punktowa elastyczność dochodowa E<sub>I,pkt</sub> w punkcie I = 2000?',
+        options_en: [
+          '+0.25',
+          '+0.50',
+          '+1.00',
+          '+2.00'
+        ],
+        options_pl: [
+          '+0.25',
+          '+0.50',
+          '+1.00',
+          '+2.00'
+        ],
+        correct: 1,
+        exp_en: 'At I = 2000, Q<sub>D</sub> = 20 + 0.01(2000) = 40 and dQ<sub>D</sub>/dI = 0.01. Therefore E<sub>I,point</sub> = 0.01 × (2000 / 40) = +0.50.',
+        exp_pl: 'Dla I = 2000 mamy Q<sub>D</sub> = 20 + 0.01(2000) = 40 oraz dQ<sub>D</sub>/dI = 0.01. Zatem E<sub>I,pkt</sub> = 0.01 × (2000 / 40) = +0.50.'
+      },
+      {
+        topic_en: 'Engel curve geometry',
+        topic_pl: 'Geometria krzywej Engla',
+        q_en: 'What shape does the Engel curve Q<sub>D</sub>(I) have for a good whose income elasticity is strictly negative over a given income interval?',
+        q_pl: 'Jaki kształt ma krzywa Engla Q<sub>D</sub>(I) dla dobra, którego elastyczność dochodowa jest ujemna w danym przedziale dochodu?',
+        options_en: [
+          'A steep convex curve rising from the origin',
+          'A straight ray passing through the origin with positive slope',
+          'A horizontal line with slope zero',
+          'A downward-sloping curve where dQ<sub>D</sub>/dI &lt; 0'
+        ],
+        options_pl: [
+          'Stroma krzywa wypukła rosnąca od początku układu',
+          'Prosta wychodząca z początku układu o dodatnim nachyleniu',
+          'Linia pozioma o nachyleniu równym zero',
+          'Krzywa opadająca, dla której dQ<sub>D</sub>/dI &lt; 0'
+        ],
+        correct: 3,
+        exp_en: 'Since I &gt; 0 and Q<sub>D</sub> &gt; 0, the sign of E<sub>I,point</sub> = (dQ<sub>D</sub>/dI)·(I/Q<sub>D</sub>) matches the slope dQ<sub>D</sub>/dI. Negative E<sub>I</sub> means a downward-sloping Engel curve.',
+        exp_pl: 'Ponieważ I &gt; 0 oraz Q<sub>D</sub> &gt; 0, znak E<sub>I,pkt</sub> = (dQ<sub>D</sub>/dI)·(I/Q<sub>D</sub>) jest zgodny ze znakiem nachylenia dQ<sub>D</sub>/dI. Ujemna E<sub>I</sub> oznacza opadającą krzywą Engla.'
+      },
+      {
+        topic_en: 'Common misconception',
+        topic_pl: 'Częsty błąd pojęciowy',
+        q_en: 'Why is it inaccurate in economics to define an inferior good simply as a "broken or low-quality product"?',
+        q_pl: 'Dlaczego w ekonomii niepoprawne jest definiowanie dobra podrzędnego po prostu jako „produktu złej jakości lub zepsutego”?',
+        options_en: [
+          'Because inferiority is a behavioral relationship to income: a useful, safe good becomes inferior when wealthier consumers replace it with preferred substitutes',
+          'Because inferior goods always have higher prices than luxury goods',
+          'Because inferior goods can never be purchased by middle-income households',
+          'Because inferior goods have E<sub>I</sub> &gt; 1 during economic booms'
+        ],
+        options_pl: [
+          'Ponieważ podrzędność to relacja behawioralna względem dochodu: użyteczne, sprawne dobro jest podrzędne, gdy zamożniejsi konsumenci zastępują je preferowanym substytutem',
+          'Ponieważ dobra podrzędne mają zawsze wyższą cenę niż dobra luksusowe',
+          'Ponieważ dóbr podrzędnych nie kupują gospodarstwa o średnich dochodach',
+          'Ponieważ dobra podrzędne mają E<sub>I</sub> &gt; 1 w czasie boomu gospodarczego'
+        ],
+        correct: 0,
+        exp_en: 'Public buses or discount groceries provide real utility and meet quality standards; they are economically inferior only if demand for them declines when buyers can afford preferred alternatives.',
+        exp_pl: 'Komunikacja miejska czy marki własne dyskontów dostarczają realnej użyteczności i spełniają normy jakości; są podrzędne ekonomicznie tylko dlatego, że przy wyższym dochodzie konsumenci zamieniają je na preferowane opcje.'
+      },
+      {
+        topic_en: 'Income path dependence',
+        topic_pl: 'Zmienność wzdłuż ścieżki dochodu',
+        q_en: 'Can the exact same product act as a luxury at low income, a necessity at middle income, and an inferior good at high income?',
+        q_pl: 'Czy to samo dobro może być luksusowe przy niskim dochodzie, podstawowe przy średnim i podrzędne przy wysokim dochodzie?',
+        options_en: [
+          'No – every product has one permanent, fixed elasticity category',
+          'Yes – elasticity depends on the household’s income level along a nonlinear Engel curve',
+          'Only if the product’s market price changes at the same time',
+          'Only for goods with zero budget share'
+        ],
+        options_pl: [
+          'Nie – każdy produkt ma jedną stałą, wrodzoną kategorię elastyczności',
+          'Tak – elastyczność zależy od poziomu dochodu konsumenta na nieliniowej krzywej Engla',
+          'Tylko wtedy, gdy równocześnie zmienia się cena rynkowa tego dobra',
+          'Wyłącznie dla dóbr o zerowym udziale w budżecie'
+        ],
+        correct: 1,
+        exp_en: 'On an inverted-U Engel curve, E<sub>I</sub> is not an intrinsic physical property of a good: it shifts from E<sub>I</sub> &gt; 1 to 0 &lt; E<sub>I</sub> &lt; 1 and eventually to E<sub>I</sub> &lt; 0 as income rises.',
+        exp_pl: 'Na krzywej Engla w kształcie odwróconego U wartość E<sub>I</sub> nie jest wrodzoną cechą towaru: wraz ze wzrostem dochodu przechodzi z E<sub>I</sub> &gt; 1 do 0 &lt; E<sub>I</sub> &lt; 1, a potem do E<sub>I</sub> &lt; 0.'
+      },
+      {
+        topic_en: 'Budget share & Engel’s law',
+        topic_pl: 'Udział w wydatkach i prawo Engla',
+        q_en: 'Household income rises by 15% while all prices stay fixed. For a necessity with E<sub>I</sub> = +0.50, what happens to its absolute expenditure (P<sub>i</sub>Q<sub>i</sub>) and its budget share (s<sub>i</sub> = P<sub>i</sub>Q<sub>i</sub> / I)?',
+        q_pl: 'Dochód gospodarstwa rośnie o 15% przy stałych cenach. Co dzieje się dla dobra podstawowego (E<sub>I</sub> = +0.50) z wydatkami kwotowymi (P<sub>i</sub>Q<sub>i</sub>) oraz udziałem w budżecie (s<sub>i</sub> = P<sub>i</sub>Q<sub>i</sub> / I)?',
+        options_en: [
+          'Both absolute expenditure and budget share increase',
+          'Both absolute expenditure and budget share decrease',
+          'Absolute expenditure rises, while budget share s<sub>i</sub> falls',
+          'Absolute expenditure stays constant, while budget share s<sub>i</sub> rises'
+        ],
+        options_pl: [
+          'Rosną zarówno wydatki kwotowe, jak i udział w budżecie',
+          'Maleją zarówno wydatki kwotowe, jak i udział w budżecie',
+          'Wydatki kwotowe rosną, natomiast udział w budżecie s<sub>i</sub> maleje',
+          'Wydatki kwotowe pozostają stałe, a udział w budżecie s<sub>i</sub> rośnie'
+        ],
+        correct: 2,
+        exp_en: 'With E<sub>I</sub> = +0.50, quantity and spending rise by about 7.5%, which is slower than the 15% rise in total income – so the share s<sub>i</sub> declines (Engel’s law).',
+        exp_pl: 'Przy E<sub>I</sub> = +0.50 ilość i wydatki rosną o ok. 7.5%, czyli wolniej niż 15-procentowy wzrost dochodu – dlatego udział s<sub>i</sub> spada (prawo Engla).'
+      },
+      {
+        topic_en: 'Engel aggregation',
+        topic_pl: 'Warunek dodawania Engla',
+        q_en: 'A consumer spends their full income on two goods: food (budget share s<sub>1</sub> = 0.40, E<sub>I,1</sub> = 0.50) and non-food goods (s<sub>2</sub> = 0.60). By Engel aggregation (∑ s<sub>i</sub> E<sub>I,i</sub> = 1), what must E<sub>I,2</sub> equal?',
+        q_pl: 'Konsument wydaje cały dochód na dwa dobra: żywność (udział s<sub>1</sub> = 0.40, E<sub>I,1</sub> = 0.50) oraz pozostałe dobra (s<sub>2</sub> = 0.60). Z warunku dodawania Engla (∑ s<sub>i</sub> E<sub>I,i</sub> = 1) ile musi wynosić E<sub>I,2</sub>?',
+        options_en: [
+          '0.50',
+          '0.80',
+          '1.00',
+          '1.33'
+        ],
+        options_pl: [
+          '0.50',
+          '0.80',
+          '1.00',
+          '1.33'
+        ],
+        correct: 3,
+        exp_en: 'From 0.40(0.50) + 0.60 E<sub>I,2</sub> = 1.00, we get 0.20 + 0.60 E<sub>I,2</sub> = 1.00, so E<sub>I,2</sub> = 0.80 / 0.60 ≈ 1.33. Not all goods in a budget can be necessities at once.',
+        exp_pl: 'Z równania 0.40(0.50) + 0.60 E<sub>I,2</sub> = 1.00 otrzymujemy 0.20 + 0.60 E<sub>I,2</sub> = 1.00, czyli E<sub>I,2</sub> = 0.80 / 0.60 ≈ 1.33. Nie wszystkie dobra w koszyku mogą być jednocześnie podstawowe.'
+      },
+      {
+        topic_en: 'Slutsky equation',
+        topic_pl: 'Równanie Słuckiego',
+        q_en: 'In elasticity form, the Slutsky equation is E<sub>p,i</sub> = E<sub>p,i</sub><sup>Hicks</sup> − s<sub>i</sub> E<sub>I,i</sub>. Under what conditions can the income effect weaken or reverse a downward-sloping demand reaction to price?',
+        q_pl: 'W postaci elastyczności równanie Słuckiego ma formę E<sub>p,i</sub> = E<sub>p,i</sub><sup>Hicks</sup> − s<sub>i</sub> E<sub>I,i</sub>. W jakich warunkach efekt dochodowy osłabia lub odwraca ujemną reakcję popytu na wzrost ceny?',
+        options_en: [
+          'When the good is strongly inferior (E<sub>I,i</sub> &lt; 0) and accounts for a large budget share s<sub>i</sub>',
+          'When the good is a luxury (E<sub>I,i</sub> &gt; 1) with a tiny budget share s<sub>i</sub> ≈ 0',
+          'When the good is income-neutral (E<sub>I,i</sub> = 0)',
+          'Whenever the Hicksian substitution effect is positive'
+        ],
+        options_pl: [
+          'Gdy dobro jest silnie podrzędne (E<sub>I,i</sub> &lt; 0) i ma duży udział w budżecie s<sub>i</sub>',
+          'Gdy dobro jest luksusowe (E<sub>I,i</sub> &gt; 1) i ma znikomy udział w budżecie s<sub>i</sub> ≈ 0',
+          'Gdy dobro jest neutralne dochodowo (E<sub>I,i</sub> = 0)',
+          'Zawsze wtedy, gdy efekt substytucyjny Hicksa jest dodatni'
+        ],
+        correct: 0,
+        exp_en: 'When E<sub>I,i</sub> &lt; 0, the term −s<sub>i</sub> E<sub>I,i</sub> is positive and opposes the negative substitution effect E<sub>p,i</sub><sup>Hicks</sup>; if s<sub>i</sub> is large enough, it can even produce a Giffen good.',
+        exp_pl: 'Gdy E<sub>I,i</sub> &lt; 0, składnik −s<sub>i</sub> E<sub>I,i</sub> jest dodatni i działa przeciwnie do ujemnego efektu substytucyjnego E<sub>p,i</sub><sup>Hicks</sup>; przy dużym s<sub>i</sub> może prowadzić do paradoksu Giffena.'
+      },
+      {
+        topic_en: 'Business cycle & inflation',
+        topic_pl: 'Cykl koniunkturalny i inflacja',
+        q_en: 'During a recession combined with high inflation that erodes real wages, which retail segment is most likely to experience rising unit sales?',
+        q_pl: 'Podczas recesji połączonej z wysoką inflacją obniżającą realne płace, w którym segmencie rynku najbardziej prawdopodobny jest wzrost wolumenu sprzedaży?',
+        options_en: [
+          'International luxury resorts (E<sub>I</sub> = +2.4)',
+          'Discount private-label staples (E<sub>I</sub> = −0.7)',
+          'Fine-dining restaurants (E<sub>I</sub> = +1.8)',
+          'Premium consumer electronics (E<sub>I</sub> = +1.5)'
+        ],
+        options_pl: [
+          'Zagraniczne kurorty luksusowe (E<sub>I</sub> = +2.4)',
+          'Dyskontowe marki własne żywności (E<sub>I</sub> = −0.7)',
+          'Restauracje klasy premium (E<sub>I</sub> = +1.8)',
+          'Elektronika użytkowa z najwyższej półki (E<sub>I</sub> = +1.5)'
+        ],
+        correct: 1,
+        exp_en: 'When %ΔI &lt; 0, goods with E<sub>I</sub> &lt; 0 experience %ΔQ<sub>D</sub> &gt; 0 as budget-constrained households trade down to economy alternatives.',
+        exp_pl: 'Gdy %ΔI &lt; 0, dobra o E<sub>I</sub> &lt; 0 notują %ΔQ<sub>D</sub> &gt; 0, ponieważ gospodarstwa z niższym realnym dochodem przechodzą na tańsze substytuty.'
+      },
+      {
+        topic_en: 'Portfolio & market strategy',
+        topic_pl: 'Asortyment i strategia rynkowa',
+        q_en: 'Why do large consumer-goods firms often maintain both an economy/necessity product line and a premium line within the same portfolio?',
+        q_pl: 'Dlaczego duże firmy dóbr konsumpcyjnych utrzymują w portfelu jednocześnie linię ekonomiczną lub podstawową oraz linię premium?',
+        options_en: [
+          'To ensure all products have identical income elasticity equal to zero',
+          'Because Engel’s law forbids firms from selling luxury products alone',
+          'To stabilize total revenue across the business cycle: necessities cushion recessions while premium lines capture fast growth in booms',
+          'To eliminate the need to monitor consumer income when entering new countries'
+        ],
+        options_pl: [
+          'Aby wszystkie produkty miały jednakową elastyczność dochodową równą zero',
+          'Ponieważ prawo Engla zabrania firmom sprzedawania wyłącznie dóbr luksusowych',
+          'Aby stabilizować łączne przychody w cyklu koniunkturalnym: dobra podstawowe chronią w recesji, a linie premium napędzają wzrost w koniunkturze',
+          'Aby nie musieć badać dochodów konsumentów przy wejściu na nowe rynki'
+        ],
+        correct: 2,
+        exp_en: 'Combining low-E<sub>I</sub> or negative-E<sub>I</sub> lines with high-E<sub>I</sub> premium lines reduces revenue volatility over expansions and contractions.',
+        exp_pl: 'Łączenie linii o niskiej lub ujemnej E<sub>I</sub> z liniami premium o wysokiej E<sub>I</sub> ogranicza wahania przychodów między fazą ekspansji i spowolnienia.'
+      },
+      {
+        topic_en: 'Fiscal policy & transfers',
+        topic_pl: 'Podatki pośrednie i transfery',
+        q_en: 'Why is raising VAT on basic food and home heating (0 &lt; E<sub>I</sub> &lt; 1) generally considered regressive across income groups?',
+        q_pl: 'Dlaczego podwyżka VAT na podstawową żywność i ogrzewanie (0 &lt; E<sub>I</sub> &lt; 1) jest uznawana za regresywną względem dochodu?',
+        options_en: [
+          'Because low-income households never pay VAT on necessities',
+          'Because high-income households spend a larger share of their income on basic food',
+          'Because VAT increases only affect goods with E<sub>I</sub> &gt; 1',
+          'Because low-income households devote a larger budget share s<sub>i</sub> to necessities, so the tax absorbs a higher percentage of their income'
+        ],
+        options_pl: [
+          'Ponieważ gospodarstwa o niskich dochodach nie płacą VAT od dóbr podstawowych',
+          'Ponieważ zamożne gospodarstwa wydają większą część dochodu na podstawową żywność',
+          'Ponieważ zmiana VAT dotyczy wyłącznie dóbr o E<sub>I</sub> &gt; 1',
+          'Ponieważ gospodarstwa o niższych dochodach mają większy udział wydatków s<sub>i</sub> na dobra podstawowe, więc podatek zabiera większy odsetek ich dochodu'
+        ],
+        correct: 3,
+        exp_en: 'By Engel’s law, necessities (0 &lt; E<sub>I</sub> &lt; 1) have a higher budget share s<sub>i</sub> in poorer households, making indirect taxes on them take a larger share of low incomes.',
+        exp_pl: 'Zgodnie z prawem Engla dobra podstawowe (0 &lt; E<sub>I</sub> &lt; 1) mają wyższy udział w budżecie s<sub>i</sub> u mniej zamożnych gospodarstw, więc podatek pośredni obciąża je silniej procentowo.'
+      },
+      {
+        topic_en: 'Forecasting & permanent income',
+        topic_pl: 'Prognozowanie i dochód trwały',
+        q_en: 'According to Friedman’s permanent income hypothesis, why can empirical estimates based on a one-off temporary bonus understate true long-run income elasticity E<sub>I</sub>?',
+        q_pl: 'Dlaczego w świetle hipotezy dochodu trwałego Friedmana szacunki E<sub>I</sub> oparte na jednorazowej premii mogą zaniżać długookresową elastyczność dochodową?',
+        options_en: [
+          'Households save much of a transitory windfall and adjust consumption much less than after a permanent rise in expected income',
+          'Households spend more than 100% of a temporary bonus on inferior goods',
+          'Temporary income changes always cause prices to double simultaneously',
+          'Forecasting formula %ΔQ<sub>D</sub> ≈ E<sub>I</sub> · %ΔI works only when income falls'
+        ],
+        options_pl: [
+          'Gospodarstwa oszczędzają dużą część jednorazowego wpływu i słabiej zmieniają konsumpcję niż przy trwałym wzroście dochodu',
+          'Gospodarstwa wydają ponad 100% jednorazowej premii na dobra podrzędne',
+          'Jednorazowe zmiany dochodu zawsze podwajają ceny rynkowe w tym samym momencie',
+          'Wzór prognozy %ΔQ<sub>D</sub> ≈ E<sub>I</sub> · %ΔI działa wyłącznie przy spadku dochodu'
+        ],
+        correct: 0,
+        exp_en: 'Consumption smoothing implies a muted short-run reaction to transitory shocks; mixing current noisy income with permanent income creates attenuation bias in estimated E<sub>I</sub>.',
+        exp_pl: 'Wygładzanie konsumpcji sprawia, że reakcja na przejściowy szok jest słaba; użycie bieżącego dochodu zamiast trwałego zaniża oszacowaną elastyczność E<sub>I</sub>.'
+      }
+    ];
+
+    const quizSession = {
+      currentIdx: 0,
+      score: 0,
+      finished: false,
+      questionOrder: [],
+      optionOrders: [],
+      selectedOrig: []
+    };
+
+    function initQuizSession() {
+      quizSession.currentIdx = 0;
+      quizSession.score = 0;
+      quizSession.finished = false;
+      quizSession.questionOrder = fisherYatesShuffle(quizBank.map((_, idx) => idx));
+      quizSession.optionOrders = quizSession.questionOrder.map(bankIdx =>
+        fisherYatesShuffle(quizBank[bankIdx].options_en.map((_, idx) => idx))
+      );
+      quizSession.selectedOrig = quizSession.questionOrder.map(() => null);
+      renderQuiz();
+      renderMath();
+    }
+
+    function restartQuizSession() {
+      initQuizSession();
+    }
+
+    function selectQuizOption(origIdx) {
+      const qi = quizSession.currentIdx;
+      if (quizSession.selectedOrig[qi] !== null) return;
+      const q = quizBank[quizSession.questionOrder[qi]];
+      quizSession.selectedOrig[qi] = origIdx;
+      if (origIdx === q.correct) {
+        quizSession.score += 1;
+      }
+      renderQuiz();
+      renderMath();
+    }
+
+    function nextQuizQuestion() {
+      const qi = quizSession.currentIdx;
+      if (quizSession.selectedOrig[qi] === null) return;
+      if (qi < quizSession.questionOrder.length - 1) {
+        quizSession.currentIdx += 1;
+      } else {
+        quizSession.finished = true;
+      }
+      renderQuiz();
+      renderMath();
+    }
+
+    function renderQuiz() {
+      const en = currentLang === 'en';
+      const total = quizBank.length;
+
+      const progBadge = document.getElementById('quiz-progress-badge');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const progBar = document.getElementById('quiz-progress-bar');
+      const activeView = document.getElementById('quiz-active-view');
+      const summaryView = document.getElementById('quiz-summary-view');
+      if (!progBadge || !activeView || !summaryView || quizSession.questionOrder.length === 0) return;
+
+      scoreBadge.textContent = en ? `Score: ${quizSession.score} / ${total}` : `Wynik: ${quizSession.score} / ${total}`;
+
+      if (quizSession.finished) {
+        progBadge.textContent = `${total} / ${total}`;
+        progBar.style.width = '100%';
+        activeView.classList.add('hidden');
+        summaryView.classList.remove('hidden');
+
+        const pct = Math.round((quizSession.score / total) * 100);
+        document.getElementById('quiz-final-pct').textContent = `${pct}%`;
+        document.getElementById('quiz-final-score').textContent = en
+          ? `Final score: ${quizSession.score} / ${total}`
+          : `Wynik końcowy: ${quizSession.score} / ${total}`;
+
+        let msg = '';
+        if (pct >= 85) {
+          msg = en
+            ? 'Strong command of income elasticity, point and arc formulas, Engel curves, budget shares, and policy applications.'
+            : 'Bardzo dobre opanowanie elastyczności dochodowej, wzorów punktowych i łukowych, krzywej Engla, udziału w budżecie oraz zastosowań.';
+        } else if (pct >= 60) {
+          msg = en
+            ? 'Good grasp of core relationships. Revisit Engel aggregation, the Slutsky equation, and the inverted-U path in Tasks or Laboratory.'
+            : 'Dobre zrozumienie podstawowych zależności. Warto utrwalić warunek dodawania Engla, równanie Słuckiego i krzywą odwróconego U w Zadaniach lub Laboratorium.';
+        } else {
+          msg = en
+            ? 'Review the Introduction and Deeper mechanisms tabs, then practice arc and point calculations in Tasks before trying again.'
+            : 'Przejrzyj zakładki Wprowadzenie i Pogłębione mechanizmy, a następnie przećwicz obliczenia w Zadaniach przed kolejną próbą.';
+        }
+        document.getElementById('quiz-final-message').innerHTML = msg;
+        return;
+      }
+
+      activeView.classList.remove('hidden');
+      summaryView.classList.add('hidden');
+
+      const qi = quizSession.currentIdx;
+      const q = quizBank[quizSession.questionOrder[qi]];
+      const order = quizSession.optionOrders[qi];
+      const chosenOrig = quizSession.selectedOrig[qi];
+
+      progBadge.textContent = `${qi + 1} / ${total}`;
+      progBar.style.width = `${(((qi + (chosenOrig !== null ? 1 : 0)) / total) * 100).toFixed(1)}%`;
+
+      document.getElementById('quiz-q-topic').textContent = en ? q.topic_en : q.topic_pl;
+      document.getElementById('quiz-q-text').innerHTML = en ? q.q_en : q.q_pl;
+
+      const optsTexts = en ? q.options_en : q.options_pl;
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('quiz-options-list').innerHTML = order.map((origIdx, pos) => {
+        let cls = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+        let badgeCls = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
+        if (chosenOrig === null) {
+          cls += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+          badgeCls += 'bg-slate-100 text-slate-700';
+        } else if (origIdx === q.correct) {
+          cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          badgeCls += 'bg-emerald-500 text-white';
+        } else if (origIdx === chosenOrig) {
+          cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+          badgeCls += 'bg-rose-500 text-white';
+        } else {
+          cls += 'border-slate-200 bg-slate-50 text-slate-400';
+          badgeCls += 'bg-slate-200 text-slate-500';
+        }
+        return `<button type="button" ${chosenOrig !== null ? 'disabled' : ''} onclick="selectQuizOption(${origIdx})" class="${cls}"><span class="${badgeCls}">${letters[pos]}</span><span class="leading-relaxed">${optsTexts[origIdx]}</span></button>`;
+      }).join('');
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (chosenOrig !== null) {
+        const isRight = chosenOrig === q.correct;
+        fbBox.classList.remove('hidden');
+        fbBox.className = isRight
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+          : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
+        const title = isRight
+          ? (en ? 'Correct answer' : 'Poprawna odpowiedź')
+          : (en ? 'Incorrect answer' : 'Błędna odpowiedź');
+        fbBox.innerHTML = `<div class="font-bold">${title}</div><div>${en ? q.exp_en : q.exp_pl}</div>`;
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = qi < total - 1
+          ? (en ? 'Next question →' : 'Następne pytanie →')
+          : (en ? 'View summary' : 'Zobacz podsumowanie');
+      } else {
+        fbBox.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      }
+    }
+
     function toggleLanguage() {
       currentLang = currentLang === 'en' ? 'pl' : 'en';
       document.documentElement.lang = currentLang;
@@ -3042,6 +5515,8 @@
       renderMechanismsDiagrams();
       updatePointLab();
       updateArcLab();
+      renderActiveTask();
+      renderQuiz();
       renderMath();
     }
 
@@ -3053,6 +5528,8 @@
       renderMechanismsDiagrams();
       updatePointLab();
       updateArcLab();
+      initTasks();
+      initQuizSession();
       renderMath();
 
       (function initTwoTierHeader() {

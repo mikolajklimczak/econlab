@@ -199,39 +199,37 @@ W prawej kolumnie (`lg:col-span-8`) student obserwuje jednocześnie **dwa powią
 
 ### 2.5. Zakładka 5: Tasks / Zadania (3 zadania interaktywne)
 
-U góry zakładki znajduje się karta przełącznika segmentowego 3 zadań (wzorowana na `monopoly-and-market-power/index.html`). Każde zadanie posiada wyraźną plakietkę metody (`[Łukowa]`, `[Punktowa vs Łukowa]`, `[Budżet i prognoza]`).
+U góry zakładki znajduje się biała karta nagłówkowa z przełącznikiem segmentowym 3 zadań (wzorowana na `monopoly-and-market-power/index.html`). Każde zadanie posiada wyraźną plakietkę metody (`[Łukowa]` w kolorze `emerald`, `[Punktowa]` w kolorze `brand`, `[Agregacja i udział]` w kolorze `amber`).
 
-#### Zadanie 1 `[Łukowa]` — Klasyfikacja dóbr i pułapka asymetrii dochodu
+#### Zadanie 1 `[Łukowa]` – Obliczanie elastyczności łukowej z danych okresowych
 
-* **Mechanizm:** Student analizuje 4 realistyczne zestawy danych z badań budżetów gospodarstw domowych lub raportów sprzedaży z dwóch okresów (przełączane karty 1–4 z licznikiem postępu):
+* **Mechanizm:** Student analizuje 4 realistyczne scenariusze (przełączane karty 1–4 ze statusem ukończenia i licznikiem `0 / 4`):
 
-  1. Wzrost dochodu rozporządzalnego z `4000` do `5000` zł i wzrost wydatków/ilości na usługi turystyczne z `20` do `32` jednostek (dobro luksusowe, $E_{I,\text{łuk}} > 1$).
+  1. Wzrost realnych dochodów (`4000 → 5000`) i popyt na wyjazdy zagraniczne (`20 → 32`, dobro luksusowe, $E_{I,\text{łuk}} \approx +2.08$).
 
-  2. Spadek realnego dochodu w okresie inflacji (`6000` $\to$ `5100` zł) i wzrost zakupu produktów marki własnej dyskontu (`40` $\to$ `46` szt.) — rozpoznanie dobra podrzędnego ($E_{I,\text{łuk}} < 0$).
+  2. Wzrost dochodów (`4500 → 5500`) i spadek popytu na marki własne dyskontów (`48 → 40`, dobro podrzędne, $E_{I,\text{łuk}} \approx -0.91$).
 
-  3. Dane mieszane: prognozowany wzrost realnych płac o `$\%\Delta I = +8\%$` oraz wzrost popytu na energię elektryczną w gospodarstwach domowych z `250` do `256` kWh (dobro podstawowe, $0 < E_{I,\text{łuk}} < 1$).
+  3. Dane mieszane: podany procentowy wzrost dochodu $\%\Delta I = +8\%$ oraz zmiana zużycia energii elektrycznej (`244 → 256` kWh, student wyznacza $\%\Delta Q_D$ metodą punktu środkowego i dzieli przez $\%\Delta I$, otrzymując $E_{I,\text{łuk}} = +0.60$, dobro podstawowe).
 
-  4. Test asymetrii kierunku: odwrócenie kierunku zmiany z przypadku 1 (`5000` $\to$ `4000` zł) — student weryfikuje niezmienność $E_{I,\text{łuk}}$ względem zwykłego procentu $E_{I,\text{baz}}$.
+  4. Dobro podstawowe w okresie umiarkowanego wzrostu dochodów (`5000 → 5600`, codzienna żywność `100 → 104`, $E_{I,\text{łuk}} \approx +0.35$).
 
-* **Zadanie studenta:** Wyznacza wartość $E_{I,\text{łuk}}$ (wpis liczbowy z tolerancją $\pm 0.03$), wybiera klasyfikację dobra z listy rozwijanej (luksusowe / podstawowe / podrzędne / neutralne) oraz wskazuje kierunek zmiany udziału w budżecie $s$. Po zatwierdzeniu widzi pełne rozwiązanie krok po kroku w KaTeX.
+* **Zadanie studenta:** Wpisuje wartość liczbową $E_{I,\text{łuk}}$ (tolerancja $\pm 0.04$) oraz wybiera typ dobra (`Podrzędne`, `Podstawowe`, `Luksusowe`, `Sztywne dochodowo`). Po sprawdzeniu wyświetla się pełne wyliczenie krok po kroku w KaTeX.
 
-#### Zadanie 2 `[Punktowa vs Łukowa]` — Ścieżka dochodu i zmiana charakteru dobra
+#### Zadanie 2 `[Punktowa]` – Obliczanie elastyczności punktowej na krzywej Engla
 
-* **Mechanizm:** Interaktywne ćwiczenie łączące krzywą Engla z doborem właściwej miary:
+* **Mechanizm:** Interaktywny wykres SVG krzywej Engla $Q_D(I)$ z podświetlonym punktem pracy $(I_0, Q_0)$, styczną w tym punkcie oraz suwakiem podglądu nachylenia $dQ_D/dI$ wzdłuż krzywej.
 
-  * **Część A — Śledzenie ścieżki dochodu (wykres SVG + suwak):** Dana jest nieliniowa krzywa Engla $Q(I)$ (np. transport publiczny lub odzież budżetowa), która najpierw rośnie wypukle, potem wklęśle, a przy wysokich dochodach opada. Student przesuwa suwak dochodu i musi zlokalizować na wykresie 3 przedziały, w których to samo dobro jest kolejno: *luksusowe*, *podstawowe* oraz *podrzędne*, zatwierdzając swój wybór na podstawie bieżącego odczytu $E_{I,\text{pkt}}$.
+* **4 scenariusze obliczeniowe:** liniowa krzywa dobra luksusowego ($E_{I,\text{pkt}} = 2.00$), liniowa krzywa dobra podstawowego ($E_{I,\text{pkt}} = 0.40$) oraz dwa punkty na nieliniowej krzywej odwróconego U (przejście z dobra luksusowego w podstawowe przy $I_0 = 200$, $E_{I,\text{pkt}} = 0.80$ oraz strefa dobra podrzędnego przy $I_0 = 400$, $E_{I,\text{pkt}} = -1.60$).
 
-  * **Część B — Diagnostyka metody (4 krótkie scenariusze):** Student przyporządkowuje 4 sytuacje analityczne do metody punktowej albo łukowej (np. „masz oszacowaną ekonometrycznie funkcję popytu $Q = 10 + 0{,}04I - 0{,}000002I^2$ i badasz wrażliwość przy $I = 5000$ zł” vs „porównujesz koszyk zakupowy przed i po podwyżce płacy minimalnej o 15%”).
+* **Zadanie studenta:** Oblicza $E_{I,\text{pkt}} = (dQ_D/dI)\cdot(I_0/Q_0)$ (tolerancja $\pm 0.04$) oraz prognozuje procentową reakcję popytu na mały szok dochodowy ($+5\%$ lub $-5\%$). Po sprawdzeniu wyświetla się wyprowadzenie w KaTeX (a dla krzywej odwróconego U strefy elastyczności na wykresie SVG).
 
-#### Zadanie 3 `[Budżet i prognoza]` — Warunek dodawania Engla i prognozowanie sprzedaży
+#### Zadanie 3 `[Agregacja i udział]` – Udział w budżecie i warunek dodawania Engla
 
-* **Mechanizm:** Dwuetapowe wyzwanie ilościowe dla analityka rynkowego i ekonomisty:
+* **Część A – Zmiana udziału w wydatkach ($s_i = P_i Q_i / I$):** Student przewiduje zmianę udziału w budżecie przy wzroście dochodu i stałej cenie dla czterech przedziałów ($E_I < 0$, $0 < E_I < 1$, $E_I = 1$, $E_I > 1$), a wykres słupkowy SVG z suwakiem wzrostu dochodu $\%\Delta I$ porównuje początkowy udział $s_0 = 20\%$ z nowym udziałem $s_1$.
 
-  * **Część A — Zagadka koszyka budżetowego (Engel aggregation):** Gospodarstwo domowe dzieli cały budżet między 3 grupy dóbr o znanych udziałach $s_1, s_2, s_3$ (sumujących się do $100\%$). Podane są elastyczności dochodowe dla dwóch pierwszych grup ($E_{I,1}$ oraz $E_{I,2}$). Student musi obliczyć brakującą elastyczność trzeciej grupy $E_{I,3}$ z warunku $\sum s_i E_{I,i} = 1$ i określić, jakim dobrem jest trzecia kategoria.
+* **Część B – Warunek dodawania Engla ($\sum s_i E_{I,i} = 1$):** 3 scenariusze dla 3-składnikowego koszyka wydatków (wyznaczanie brakującej elastyczności dobra luksusowego, wyznaczanie brakującej elastyczności dobra podrzędnego oraz wyznaczanie brakującego udziału w budżecie $s_1$) z paskiem kontrolnym średniej ważonej oraz wyprowadzeniem w KaTeX.
 
-  * **Część B — Symulator portfela firmy w cyklu koniunkturalnym:** Student zarządza firmą posiadającą 3 linie produktowe (ekonomiczną $E_I = -0{,}4$, podstawową $E_I = 0{,}5$, premium $E_I = 1{,}8$). Dla zadanego szoku makroekonomicznego (np. recesja $\%\Delta I = -6\%$ lub boom $\%\Delta I = +10\%$) oblicza prognozowaną zmianę wolumenu każdej linii oraz dobiera strukturę produkcji, aby ustabilizować łączne przychody przedsiębiorstwa.
-
-*Pod zakładką Zadania umieszczona zostaje stała karta „Wykaz oznaczeń” objaśniająca symbole:* $E_{I,\text{pkt}}$*,* $E_{I,\text{łuk}}$*,* $E_{I,\text{baz}}$*,* $I$*,* $\bar{I}$*,* $Q_D$*,* $\bar{Q}$*,* $s_i$*,* $E_p$*.*
+*Pod zadaniami umieszczona jest stała karta „Wykaz oznaczeń” (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`) objaśniająca symbole:* $E_{I,\text{pkt}}$*,* $E_{I,\text{łuk}}$*,* $I$*,* $\bar{I}$*,* $Q_D$*,* $\bar{Q}$*,* $dQ_D/dI$*,* $P_i$*,* $s_i$*,* $\sum s_i E_{I,i}$*.*
 
 ### 2.6. Zakładka 6: Quiz
 
