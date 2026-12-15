@@ -159,10 +159,3 @@ U góry zakładki znajduje się biała karta nagłówkowa z przełącznikiem seg
 3. **Stan języka:** odczyt i zapis pod kluczem `localStorage` `'econlab:lang'` (domyślnie `'en'`, wewnątrz bloków `try { ... } catch (e) {}`), synchronizacja `document.documentElement.lang`, pełne zachowanie stanu suwaków, podzakładek, zadań i quizu po przełączeniu języka.
 4. **Nagłówki i legendy wykresów:** zgodne z konwencją EconLab – etykieta trybu, zwięzły tytuł, krótki podtytuł oraz zwarta legenda odwzorowująca dokładnie kolory, style linii i zacieniowania widoczne na rysunku SVG, z ochroną krótkich wyrażeń (`whitespace-nowrap`).
 5. **Typografia i styl językowy:** wyłącznie *Sentence case* w nagłówkach, przyciskach i etykietach, brak surowych podkreśleń `_` w widocznym tekście UI (wyłącznie `<sub>`/`<sup>` w HTML, `<tspan baseline-shift="sub">` w SVG oraz KaTeX), półpauzy (`–`) ze spacjami zamiast pauz (`—`), proste czasowniki (`jest`/`to`/`ma`) i brak słownictwa z listy zakazanej.
-
----
-
-## 3. Plan wdrożenia w Antigravity (2 etapy)
-
-1. **Etap A (rdzeń aplikacji):** utworzenie `government-intervention/index.html` z pełnym nagłówkiem, stopką, dwujęzycznością `econlab:lang` oraz kompletnymi zakładkami `Introduction`, `Welfare & incidence`, `Instruments & limits` (z mini-testem intuicji) i `Laboratory` (oba tryby: `Ceny urzędowe` oraz `Podatki i subsydia` z wykresem SVG, KPI i wyprowadzeniami). Zakładki `Tasks` i `Quiz` jako czyste kontenery robocze.
-2. **Etap B (zadania, quiz i podpięcie do Hubu):** wdrożenie 3 zadań interaktywnych ze słownikiem oznaczeń, 16-pytaniowego quizu, dopisanie wpisu do `index.html` (Hub – kategoria Mikroekonomia) oraz aktualizacja `ECONLAB_MANIFEST.md`.
