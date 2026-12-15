@@ -28,7 +28,7 @@ Cel dydaktyczny: uporządkowanie podstawowych instrumentów interwencji państwo
 * **Nadwyżka podaży (*surplus*) i koszt jej zagospodarowania:** niesprzedane zasoby, bezrobocie strukturalne, interwencyjny skup i magazynowanie.
 * **Obciążenie podatkiem jednostkowym (**$t$**):** różnica między formalnym płatnikiem podatku (nałożenie na sprzedawcę vs. na kupującego) a ekonomicznym ciężarem podatku.
 * **Subsydia (dopłaty) jednostkowe (**$s$**):** obniżenie ceny płaconej przez kupującego i podniesienie ceny otrzymywanej przez sprzedającego, przesunięcie krzywych i obciążenie budżetu.
-* **Klin podatkowy i klin regulacyjny (*price wedge*):** wspólny mianownik interwencji – rozdzielenie ceny płaconą przez nabywcę ($P_B$) i ceny otrzymywanej przez sprzedawcę ($P_S$), gdzie $P_B - P_S = t$ (lub $-s$).
+* **Klin podatkowy i klin regulacyjny (*price wedge*):** wspólny mianownik interwencji – rozdzielenie ceny rynkowej płaconej przez nabywcę ($P_1$) od kwoty otrzymywanej przez sprzedawcę ($P_1 - t$ dla podatku oraz $P_1 + s$ dla dotacji), gdzie $t = t_B + t_S$ ($t_B = P_1 - P^*$, $t_S = P^* - (P_1 - t)$) oraz $s = s_B + s_S$ ($s_B = P^* - P_1$, $s_S = (P_1 + s) - P^*$).
 
 **Układ karty `Introduction`:**
 
@@ -43,12 +43,12 @@ Cel dydaktyczny: bezpośrednie przygotowanie analityczne i wykresowe do Laborato
 
 **Zakres merytoryczny (analiza dobrobytu i elastyczności):**
 
-* **Nieefektywność alokacyjna i zbędna strata społeczna (**$DWL$**) przy cenach regulowanych:** spadek wolumenu wymiany do $Q_{\text{reg}} < Q^*$ i utrata wzajemnie korzystnych transakcji.
-* **Rola elastyczności cenowych popytu (**$|\varepsilon_D|$**) i podaży (**$\varepsilon_S$**) w podziale obciążenia podatkiem:** podział ciężaru podatku zgodnie z regułą: większą część płaci strona mniej elastyczna ($\Delta P_B / t = \varepsilon_S / (\varepsilon_S + |\varepsilon_D|)$).
-* **Podatek *ad valorem* (procentowy) a podatek jednostkowy (kwotowy):** różnica między równoległym przesunięciem krzywej a obrotem (zmianą nachylenia) oraz wpływem na wyższe przedziały cenowe.
-* **Zbędna strata społeczna (**$DWL$**) opodatkowania:** trójkąt Harbergera ($DWL = \frac{1}{2} \cdot t \cdot \Delta Q$) i kwadratowy wzrost straty przy podwajaniu stawki podatkowej.
-* **Zbędna strata społeczna (**$DWL$**) subsydiowania i nadprodukcja:** powstawanie transakcji powyżej $Q^*$, dla których koszt krańcowy przewyższa gotowość konsumentów do zapłaty ($MC > WTP$).
-* **Analiza wrażliwości na kształt krzywych:** kiedy podatek generuje wysokie wpływy budżetowe przy niskim $DWL$, a kiedy gwałtownie kurczy rynek.
+* **Nieefektywność alokacyjna i zbędna strata społeczna (**$DWL$**) przy cenach regulowanych:** spadek wolumenu wymiany do $Q_{\text{reg}} < Q^*$ i utrata wzajemnie korzystnych transakcji – z dwupozycyjnym przełącznikiem `Cena maksymalna` / `Cena minimalna` zmieniającym jednocześnie opis i wykres SVG (dla $P_{\max} < P^*$ z klamrą niedoboru oraz dla $P_{\min} > P^*$ z klamrą nadwyżki podaży).
+* **Rola elastyczności cenowych popytu (**$|\varepsilon_D|$**) i podaży (**$\varepsilon_S$**) w podziale obciążenia podatkiem:** podział ciężaru podatku zgodnie z regułą: większą część płaci strona mniej elastyczna ($t_B / t = \varepsilon_S / (\varepsilon_S + |\varepsilon_D|)$, $t_S / t = |\varepsilon_D| / (\varepsilon_S + |\varepsilon_D|)$). Wykresy („Sztywny popyt” i „Sztywna podaż”) prezentują jeden wspólny prostokąt wpływów budżetowych $T = t \cdot Q_1$, przesuniętą krzywą $S + t$, osie z $Q_1, Q^*$ oraz $P_1, P^*, P_1 - t$ i podział obciążenia za pomocą pionowych odcinków jednostkowych $t_B$ i $t_S$ wzdłuż klina podatkowego.
+* **Podatek *ad valorem* (procentowy) a podatek jednostkowy (kwotowy):** różnica między równoległym przesunięciem krzywej ($S + t$) a obrotem ($(1 + \tau)S$) oraz wpływem na wyższe przedziały cenowe.
+* **Zbędna strata społeczna (**$DWL$**) opodatkowania i subsydiowania (układ 3 kart w górnym wierszu + 2 osobne wykresy SVG obok siebie):**
+  * Lewy wykres: $DWL$ przy podatku jednostkowym $t$ (krzywe $D, S, S + t$, ilość $Q_1 < Q^*$, ceny $P_1, P^*, P_1 - t$, prostokąt $T = t \cdot Q_1$ oraz trójkąt Harbergera po lewej od $Q^*$, rosnący z kwadratem $t$).
+  * Prawy wykres: $DWL$ przy dotacji / subsydium $s$ (krzywe $D, S, S - s$, ilość $Q_1 > Q^*$, ceny $P_1 < P^*$ i $P_1 + s > P^*$ oraz trójkąt nadprodukcji $MC > WTP$ po prawej od $Q^*$).
 
 **Układ zakładki `Welfare & incidence`:**
 Przejrzyste karty merytoryczne łączące intuicję wykresową ze wzorami (opcjonalnie z lekkim przełącznikiem widoku *Ujęcie intuicyjne* / *Ujęcie formalne*, bez sztucznego rozbudowywania sekcji).
@@ -79,11 +79,11 @@ Dwie spójne karty tematyczne (1. *Kwoty, cła i podatki korygujące*, 2. *Grani
 Badanie bezpośredniej regulacji cenowej na liniowym rynku popytu i podaży:
 
 $$
-P_D(Q) = a - bQ, \qquad P_S(Q) = c + dQ
+D:\; P = a - bQ, \qquad S:\; P = c + dQ
 $$
 
 * **Kontrolki w lewej kolumnie (`lg:col-span-4`):**
-  * Przełącznik rodzaju regulacji: `Brak (wolny rynek)` / `Cena maksymalna (P_max)` / `Cena minimalna (P_min)`.
+  * Przełącznik rodzaju regulacji: `Brak (wolny rynek)` / `Cena maksymalna` ($P_{\max}$) / `Cena minimalna` ($P_{\min}$).
   * Suwak poziomu ceny regulowanej $P_{\text{reg}} \in [5, 95]$ (krok `1`).
   * Suwaki nachylenia i położenia krzywych: nachylenie popytu $b \in [0.5, 2.0]$, nachylenie podaży $d \in [0.5, 2.0]$ oraz przesunięcie popytu $a \in [70, 120]$.
   * Gotowe scenariusze (*Presets*):
@@ -106,21 +106,21 @@ Badanie opodatkowania pośredniego, podziału obciążenia podatkiem i subsydió
 
 * **Kontrolki w lewej kolumnie (`lg:col-span-4`):**
   * Przełącznik instrumentu: `Podatek jednostkowy (t)` vs. `Subsydium jednostkowe (s)`.
-  * Przełącznik formalnego podmiotu (strony ustawowej): `Nałożony na sprzedawców` vs. `Nałożony na kupujących` (pozwala studentowi na żywo udowodnić, że punkt równowagi, klin $P_B - P_S$, obciążenie obu stron oraz $DWL$ są identyczne niezależnie od formalnego płatnika).
+  * Przełącznik formalnego podmiotu (strony ustawowej): `Nałożony na sprzedawców` vs. `Nałożony na kupujących` (pozwala studentowi na żywo udowodnić, że punkt równowagi, ceny $P_1$ i $P_1 - t$ / $P_1 + s$, obciążenia $t_B, t_S$ oraz $DWL$ są identyczne niezależnie od formalnego płatnika).
   * Suwak stawki podatku $t \in [0, 40]$ lub subsydium $s \in [0, 40]$ (krok `1`).
   * Suwaki elastyczności / nachylenia popytu $b$ oraz podaży $d$.
   * Gotowe scenariusze (*Presets*):
-    1. *Sztywny popyt (np. paliwo / wyroby tytoniowe)* – niemal całe obciążenie podatkiem przerzucone na konsumentów, wysokie wpływy budżetowe.
-    2. *Sztywna podaż w krótkim okresie* – większość obciążenia ponoszą producenci.
-    3. *Podatek zrównoważony (równe nachylenia)* – podział obciążenia 50% / 50%.
-    4. *Dopłata do zakupu (subsydium)* – klin $P_S > P_B$, koszt budżetowy i trójkąt nadprodukcji $DWL$.
+    1. *Sztywny popyt (np. paliwo / wyroby tytoniowe)* – niemal całe obciążenie podatkiem przerzucone na nabywców ($t_B > t_S$), wysokie wpływy budżetowe.
+    2. *Sztywna podaż w krótkim okresie* – większość obciążenia ponoszą sprzedawcy ($t_S > t_B$).
+    3. *Podatek zrównoważony (równe nachylenia)* – podział obciążenia 50% / 50% ($t_B = t_S$).
+    4. *Dopłata do zakupu (subsydium)* – klin $P_1 + s > P_1$, koszt budżetowy $G = s \cdot Q_1$ i trójkąt nadprodukcji $DWL$.
 * **Wykres SVG (`lg:col-span-8`):**
-  * Wyjściowe krzywe $D$ i $S$, przesunięta krzywa ($S + t$ lub $D - t$, analogicznie dla $s$) oraz pionowy odcinek **klina** łączący cenę płaconą przez kupującego $P_B$ z ceną otrzymywaną przez sprzedawcę $P_S$ przy nowym wolumenie $Q_1$.
-  * Podział prostokąta wpływów budżetowych ($T = t \cdot Q_1$) na dwie barwne części: **część obciążającą konsumentów** $(P_B - P^*) \cdot Q_1$ oraz **część obciążającą producentów** $(P^* - P_S) \cdot Q_1$.
+  * Wyjściowe krzywe $D$ i $S$, przesunięta krzywa ($S + t$ lub $D - t$, analogicznie dla $s$) oraz pionowy odcinek **klina** łączący cenę rynkową $P_1$ z kwotą dla sprzedawcy ($P_1 - t$ albo $P_1 + s$) przy nowym wolumenie $Q_1$.
+  * Podział prostokąta wpływów budżetowych ($T = t \cdot Q_1$) na część obciążającą nabywców ($t_B \cdot Q_1$) oraz część obciążającą sprzedawców ($t_S \cdot Q_1$).
   * Trójkąt zbędnej straty społecznej ($DWL$) po prawej stronie od $Q_1$ (lub dla subsydium: trójkąt straty z nadprodukcji po prawej stronie od $Q^*$).
 * **Kafelki KPI i wyprowadzenie algebraiczne:**
-  * Cena płaconą $P_B$, cena otrzymywana $P_S$, nowy wolumen $Q_1$, procentowy udział konsumentów i producentów w obciążeniu podatkiem, dochody (lub wydatki) budżetu państwa oraz zbędna strata społeczna $DWL$.
-  * Krok po kroku: wyznaczenie $Q_1$, $P_B$, $P_S$, podziału obciążenia podatkiem na podstawie elastyczności punktowych w równowadze oraz wzoru na $DWL$.
+  * Cena rynkowa $P_1$, cena netto sprzedawcy $P_1 - t$ (lub kwota z dotacją $P_1 + s$), nowy wolumen $Q_1$, jednostkowe obciążenia $t_B, t_S$ (lub korzyści $s_B, s_S$) wraz z udziałami procentowymi, dochody (lub wydatki) budżetu państwa oraz zbędna strata społeczna $DWL$.
+  * Krok po kroku: wyznaczenie $Q_1$, $P_1$, $P_1 - t$ / $P_1 + s$, podziału obciążenia podatkiem na podstawie elastyczności punktowych w równowadze oraz wzoru na $DWL$.
 
 ### 1.5. Zakładka 5: `Tasks` / `Zadania`
 
@@ -131,12 +131,12 @@ U góry zakładki znajduje się biała karta nagłówkowa z przełącznikiem seg
    * Student najpierw wskazuje, czy interwencja jest wiążąca, a następnie oblicza i wpisuje (z małą tolerancją numeryczną): wielkość niedoboru lub nadwyżki oraz wartość zbędnej straty społecznej ($DWL$).
    * Po zatwierdzeniu wyświetla się mały wykres podglądowy SVG dla danego przypadku oraz pełne rozwiązanie krok po kroku w KaTeX.
 2. **Zadanie 2 `[Obciążenie podatkiem]` – Kto naprawdę płaci podatek?:**
-   * 4 zróżnicowane rynki o odmiennej relacji elastyczności popytu i podaży (np. lokalny rynek najmu krótkoterminowego, rynek benzyny, rynek luksusowych jachtów, rynek sezonowych owoców).
-   * Student analizuje wpływ wprowadzenia podatku jednostkowego (lub zmiany podmiotu zobowiązanego z nabywcy na sprzedawcę), oblicza nową cenę brutto $P_B$, cenę netto $P_S$, procentowy udział konsumenta w obciążeniu podatkiem oraz dochody budżetowe.
-   * Porównanie przewidywań studenta z rozkładem prostokąta podatkowego i obliczeniami w KaTeX.
+   * 4 zróżnicowane rynki o odmiennej relacji elastyczności popytu i podaży (paliwa silnikowe, najem sezonowy, owoce sezonowe, luksusowe zegarki z podatkiem na nabywców).
+   * Student analizuje wpływ wprowadzenia podatku jednostkowego $t$, oblicza nową cenę rynkową $P_1$, cenę netto sprzedawcy $P_1 - t$, procentowy udział nabywców w obciążeniu podatkiem ($t_B / t$) oraz dochody budżetowe $T = t \cdot Q_1$.
+   * Porównanie przewidywań studenta z wykresem SVG i obliczeniami $t_B, t_S, T$ w KaTeX.
 3. **Zadanie 3 `[Symulator polityki]` – Budżet państwa kontra dobrobyt społeczny:**
-   * Zadanie decyzyjno-optymalizacyjne z interaktywnym wykresem SVG i suwakiem stawki podatkowej $t$ (lub kwoty produkcyjnej).
-   * Student wciela się w doradcę Ministerstwa Finansów i ma osiągnąć konkretny cel fiskalny (np. zebrać co najmniej określoną kwotę wpływów budżetowych) przy jednoczesnym utrzymaniu zbędnej straty społecznej ($DWL$) poniżej zadanego progu – lub wybiera między dwoma rynkami, aby zminimalizować zniekształcenie przy tym samym dochodzie budżetu (intuicja reguły Ramseya).
+   * Zadanie decyzyjno-optymalizacyjne z domyślnym fokusem na **Rynek A** oraz suwakiem stawki podatkowej startującym od $t = 0$ na obu rynkach (również po przełączeniu między Rynkiem A i Rynkiem B oraz po resecie).
+   * Dwuetapowa weryfikacja bez niespełnialnego warunku na Rynku B: (1) student eksperymentalnie porównuje na obu rynkach zachowanie $T$, $DWL$, $P_1$, $P_1 - t$, $t_B$ oraz $t_S$; (2) następnie wskazuje rekomendowany rynek do opodatkowania (Rynek A – mniej elastyczny popyt), ustawia na jego suwaku najniższą stawkę podatku $t$ realizującą cel fiskalny $T \ge 300$ przy minimalnym $DWL$ ($t = 9 \implies T = 327.6, DWL = 16.2$) i klika przycisk weryfikacji, otrzymując pełną informację zwrotną z wyliczeniem dla obu rynków w KaTeX (intuicja reguły Ramseya).
 
 ### 1.6. Zakładka 6: `Quiz`
 
