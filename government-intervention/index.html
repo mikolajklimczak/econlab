@@ -981,29 +981,373 @@
     </section>
 
     <section id="view-tasks" class="hidden space-y-6">
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold" data-i18n="stage_b_badge">Stage B – planned</div>
-        <h2 class="text-xl font-display font-bold text-slate-900" data-i18n="tasks_placeholder_title">Guided practice tasks</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl mx-auto" data-i18n="tasks_placeholder_desc">
-          Three interactive exercises (price-control audit, tax burden calculation, and fiscal policy simulator) together with the notation glossary are planned for Stage B of this module.
-        </p>
-        <div class="pt-2 flex flex-wrap justify-center gap-2.5">
-          <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold transition shadow-sm" data-i18n="placeholder_btn_lab">Open Laboratory</button>
-          <button type="button" onclick="switchTab('instruments')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="placeholder_btn_inst">Try policy mini-cases</button>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="tasks_header">Guided practice tasks</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="tasks_sub">Apply price controls, tax burden analysis, and fiscal policy design across three interactive exercises.</p>
+        </div>
+        <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0">
+          <button type="button" id="task-subbtn-t1" onclick="switchTaskSubtab('t1')" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition" data-i18n="task_btn_1">1. Price-control audit</button>
+          <button type="button" id="task-subbtn-t2" onclick="switchTaskSubtab('t2')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task_btn_2">2. Who pays the tax?</button>
+          <button type="button" id="task-subbtn-t3" onclick="switchTaskSubtab('t3')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition" data-i18n="task_btn_3">3. Policy simulator</button>
+        </div>
+      </div>
+
+      <div id="task-panel-t1" class="space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200" data-i18n="t1_mech_badge">Price controls</span>
+                <h3 class="text-base font-display font-bold text-slate-900" data-i18n="t1_title">Price-control audit and allocative effects</h3>
+              </div>
+              <p class="text-xs text-slate-500" data-i18n="t1_sub">Determine whether each regulated price binds, then compute the resulting shortage or surplus and deadweight loss.</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-900 shrink-0">
+              <span data-i18n="tasks_solved_label">Solved:</span>
+              <span id="t1-score-val">0 / 4</span>
+            </div>
+          </div>
+
+          <div id="t1-case-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1 items-start">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="t1-case-badge" class="text-[11px] font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-md"></span>
+                  <span id="t1-case-reg-pill" class="text-[11px] font-mono font-bold text-brand-900 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md whitespace-nowrap"></span>
+                </div>
+                <h4 id="t1-case-heading" class="text-sm sm:text-base font-display font-bold text-slate-900"></h4>
+                <p id="t1-case-story" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                <div id="t1-case-eqs" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1"></div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="space-y-1.5">
+                  <div class="text-xs font-bold text-slate-800" data-i18n="t1_step1_label">1. Is the price control binding?</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="t1-bind-yes" onclick="setT1Binding('binding')" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-brand-400 text-xs font-semibold text-slate-700 transition" data-i18n="t1_opt_binding">Binding</button>
+                    <button type="button" id="t1-bind-no" onclick="setT1Binding('nonbinding')" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-brand-400 text-xs font-semibold text-slate-700 transition" data-i18n="t1_opt_nonbinding">Non-binding</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="space-y-1">
+                    <label for="t1-in-imbalance" id="t1-lbl-imbalance" class="block text-xs font-semibold text-slate-700" data-i18n="t1_in_imb_lbl">2. Shortage or surplus (units)</label>
+                    <input id="t1-in-imbalance" type="number" step="any" oninput="onT1Input('imbalance', this.value)" placeholder="e.g. 40" data-i18n-ph="t1_ph_imb" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:border-brand-600">
+                  </div>
+                  <div class="space-y-1">
+                    <label for="t1-in-dwl" class="block text-xs font-semibold text-slate-700" data-i18n="t1_in_dwl_lbl">3. Deadweight loss (DWL)</label>
+                    <input id="t1-in-dwl" type="number" step="any" oninput="onT1Input('dwl', this.value)" placeholder="e.g. 400" data-i18n-ph="t1_ph_dwl" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:border-brand-600">
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-slate-500" data-i18n="t1_tol_note">Numeric answers accept a tolerance of ±0.5. Enter 0 when a price control is non-binding.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="verifyT1Case()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition shadow-sm" data-i18n="t1_verify_btn">Verify audit</button>
+                <button type="button" onclick="toggleT1Hint()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold transition" data-i18n="tasks_hint_btn">Show hint</button>
+                <button type="button" onclick="resetT1Case()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="tasks_reset_case_btn">Reset case</button>
+              </div>
+
+              <div id="t1-hint-box" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed"></div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div id="t1-locked-box" class="min-h-[280px] p-6 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex flex-col items-center justify-center text-center space-y-2">
+                <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <p class="text-xs font-semibold text-slate-700" data-i18n="t1_locked_title">Preview diagram and solution locked</p>
+                <p class="text-xs text-slate-500 max-w-xs" data-i18n="t1_locked_desc">Select binding status, enter your calculations, and click Verify audit to view the case graph and KaTeX derivation.</p>
+              </div>
+
+              <div id="t1-result-box" class="hidden p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3.5">
+                <div id="t1-verdict-banner" class="text-xs font-bold px-3 py-2 rounded-lg"></div>
+                <div class="rounded-xl bg-white border border-slate-200 p-2.5 space-y-2">
+                  <div id="t1-svg-legend" class="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-700"></div>
+                  <svg id="t1-preview-svg" viewBox="0 0 460 248" class="w-full h-auto select-none font-sans" role="img" aria-label="Price control case preview chart" data-i18n-aria="aria_t1_svg"></svg>
+                </div>
+                <div id="t1-math-solution" class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-2 overflow-x-auto leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="task-panel-t2" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200" data-i18n="t2_mech_badge">Tax incidence</span>
+                <h3 class="text-base font-display font-bold text-slate-900" data-i18n="t2_title">Who really pays the tax?</h3>
+              </div>
+              <p class="text-xs text-slate-500" data-i18n="t2_sub">Compute buyer gross price, seller net price, consumer share of the tax burden, and government revenue across four markets.</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-900 shrink-0">
+              <span data-i18n="tasks_solved_label">Solved:</span>
+              <span id="t2-score-val">0 / 4</span>
+            </div>
+          </div>
+
+          <div id="t2-case-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1 items-start">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="t2-case-badge" class="text-[11px] font-bold text-blue-900 bg-blue-100 px-2.5 py-0.5 rounded-md"></span>
+                  <span id="t2-case-stat-pill" class="text-[11px] font-semibold text-slate-700 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md whitespace-nowrap"></span>
+                </div>
+                <h4 id="t2-case-heading" class="text-sm sm:text-base font-display font-bold text-slate-900"></h4>
+                <p id="t2-case-story" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                <div id="t2-case-eqs" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label for="t2-in-pb" class="block text-xs font-semibold text-slate-700" data-i18n="t2_in_pb_lbl">Buyer gross price P<sub>B</sub></label>
+                  <input id="t2-in-pb" type="number" step="any" oninput="onT2Input('pB', this.value)" placeholder="e.g. 60" data-i18n-ph="t2_ph_pb" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:border-brand-600">
+                </div>
+                <div class="space-y-1">
+                  <label for="t2-in-ps" class="block text-xs font-semibold text-slate-700" data-i18n="t2_in_ps_lbl">Seller net price P<sub>S</sub></label>
+                  <input id="t2-in-ps" type="number" step="any" oninput="onT2Input('pS', this.value)" placeholder="e.g. 35" data-i18n-ph="t2_ph_ps" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:border-brand-600">
+                </div>
+                <div class="space-y-1">
+                  <label for="t2-in-share" class="block text-xs font-semibold text-slate-700" data-i18n="t2_in_share_lbl">Consumer tax share (%)</label>
+                  <input id="t2-in-share" type="number" step="any" oninput="onT2Input('share', this.value)" placeholder="e.g. 80" data-i18n-ph="t2_ph_share" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:border-brand-600">
+                </div>
+                <div class="space-y-1">
+                  <label for="t2-in-rev" class="block text-xs font-semibold text-slate-700" data-i18n="t2_in_rev_lbl">Budget revenue T = t · Q<sub>1</sub></label>
+                  <input id="t2-in-rev" type="number" step="any" oninput="onT2Input('rev', this.value)" placeholder="e.g. 500" data-i18n-ph="t2_ph_rev" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 bg-white focus:outline-none focus:border-brand-600">
+                </div>
+              </div>
+
+              <p class="text-[11px] text-slate-500" data-i18n="t2_tol_note">Numeric answers accept a tolerance of ±0.5. Enter the consumer share as a percentage from 0 to 100.</p>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="verifyT2Case()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-semibold transition shadow-sm" data-i18n="t2_verify_btn">Verify calculations</button>
+                <button type="button" onclick="toggleT2Hint()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold transition" data-i18n="tasks_hint_btn">Show hint</button>
+                <button type="button" onclick="resetT2Case()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="tasks_reset_case_btn">Reset case</button>
+              </div>
+
+              <div id="t2-hint-box" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed"></div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div id="t2-locked-box" class="min-h-[280px] p-6 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex flex-col items-center justify-center text-center space-y-2">
+                <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <p class="text-xs font-semibold text-slate-700" data-i18n="t2_locked_title">Tax burden chart and solution locked</p>
+                <p class="text-xs text-slate-500 max-w-xs" data-i18n="t2_locked_desc">Fill in the four fields and click Verify calculations to inspect the tax revenue split and KaTeX derivation.</p>
+              </div>
+
+              <div id="t2-result-box" class="hidden p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3.5">
+                <div id="t2-verdict-banner" class="text-xs font-bold px-3 py-2 rounded-lg"></div>
+                <div class="rounded-xl bg-white border border-slate-200 p-2.5 space-y-2">
+                  <div id="t2-svg-legend" class="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-700"></div>
+                  <svg id="t2-preview-svg" viewBox="0 0 460 248" class="w-full h-auto select-none font-sans" role="img" aria-label="Tax burden split preview chart" data-i18n-aria="aria_t2_svg"></svg>
+                </div>
+                <div id="t2-math-solution" class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-2 overflow-x-auto leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="task-panel-t3" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-800 border border-brand-200" data-i18n="t3_mech_badge">Policy simulator</span>
+                <h3 class="text-base font-display font-bold text-slate-900" data-i18n="t3_title">State budget vs social welfare</h3>
+              </div>
+              <p class="text-xs text-slate-500" data-i18n="t3_sub">Advise the Ministry of Finance: choose the right market and unit tax rate to meet the fiscal target while limiting deadweight loss.</p>
+            </div>
+            <div id="t3-mission-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border shrink-0"></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brand-50/70 border border-brand-200 text-xs text-brand-950 leading-relaxed" data-i18n="t3_brief">
+            <strong>Policy brief:</strong> Both markets start at the same competitive equilibrium (Q<sup>*</sup> = 40, P<sup>*</sup> = 50) with supply P<sub>S</sub>(Q) = 30 + 0.5Q, but they differ in price elasticity of demand. Your goal is to raise at least <strong>T ≥ 300</strong> in tax revenue while keeping deadweight loss at or below <strong>DWL ≤ 75</strong>.
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800" data-i18n="t3_market_lbl">Target market</span>
+                  <button type="button" onclick="resetT3Sim()" class="text-[11px] font-semibold text-brand-700 hover:text-brand-900 transition" data-i18n="btn_reset">Reset</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <button type="button" id="t3-mkt-btn-A" onclick="selectT3Market('A')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left transition space-y-0.5">
+                    <div class="font-bold text-slate-900" data-i18n="t3_mktA_h">Market A – low elasticity</div>
+                    <div class="text-[11px] text-slate-500" data-i18n="t3_mktA_sub">P<sub>D</sub> = 130 − 2Q (|ε<sub>D</sub>| = 0.63)</div>
+                  </button>
+                  <button type="button" id="t3-mkt-btn-B" onclick="selectT3Market('B')" class="p-2.5 rounded-xl border-2 border-brand-500 bg-brand-50 text-left transition space-y-0.5">
+                    <div class="font-bold text-brand-900" data-i18n="t3_mktB_h">Market B – high elasticity</div>
+                    <div class="text-[11px] text-slate-500" data-i18n="t3_mktB_sub">P<sub>D</sub> = 62 − 0.3Q (|ε<sub>D</sub>| = 4.17)</div>
+                  </button>
+                </div>
+
+                <div class="space-y-1.5 pt-1">
+                  <div class="flex justify-between items-center text-xs">
+                    <label for="t3-slider-t" class="font-semibold text-slate-700" data-i18n="t3_slider_lbl">Unit tax rate (t):</label>
+                    <span id="t3-val-t" class="font-mono font-bold text-brand-900">10</span>
+                  </div>
+                  <input type="range" id="t3-slider-t" min="0" max="40" step="1" value="10" oninput="onT3SliderChange()" class="w-full custom-range range-brand" aria-label="Policy simulator unit tax rate t" data-i18n-aria="aria_t3_slider">
+                  <div class="flex justify-between text-[10px] text-slate-400">
+                    <span>0</span>
+                    <span>20</span>
+                    <span>40</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
+                <div class="text-xs font-bold text-slate-900" data-i18n="t3_goals_title">Live policy targets</div>
+                <div id="t3-goals-list" class="space-y-2.5 text-xs"></div>
+                <div id="t3-outcome-banner" class="p-3 rounded-xl border text-xs leading-relaxed"></div>
+              </div>
+
+              <div id="t3-kpi-grid" class="grid grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+              <div class="rounded-xl border border-slate-200 bg-slate-50/40 p-3.5 space-y-2.5">
+                <div class="space-y-1 border-b border-slate-200/80 pb-2.5">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-brand-800" data-i18n="t3_chart_badge">POLICY SIMULATOR • RAMSEY INTUITION</div>
+                  <h4 id="t3-chart-title" class="text-sm font-display font-bold text-slate-900"></h4>
+                  <p id="t3-chart-sub" class="text-[11px] text-slate-500"></p>
+                  <div id="t3-legend-bar" class="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-medium text-slate-700"></div>
+                </div>
+                <svg id="t3-sim-svg" viewBox="0 0 600 356" class="w-full h-auto select-none font-sans" role="img" aria-label="Interactive fiscal policy simulator diagram" data-i18n-aria="aria_t3_svg"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-base font-display font-bold text-slate-900" data-i18n="dict_title">Notation dictionary</h3>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="dict_sub">Quick reference for symbols used in price controls, tax burden analysis, and welfare accounting.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-brand-900 text-sm">P<sup>*</sup></div>
+            <div class="font-semibold text-slate-800" data-i18n="d_pstar_h">Equilibrium price</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_pstar_p">Market-clearing price without intervention, where quantity demanded equals quantity supplied.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-brand-900 text-sm">Q<sup>*</sup></div>
+            <div class="font-semibold text-slate-800" data-i18n="d_qstar_h">Equilibrium quantity</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_qstar_p">Traded volume in free-market equilibrium that maximizes total social surplus.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-amber-700 text-sm">P<sub>max</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="d_pmax_h">Price ceiling</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_pmax_p">Legal upper limit on transaction price; binds when set below P<sup>*</sup> and creates a shortage.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-amber-700 text-sm">P<sub>min</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="d_pmin_h">Price floor</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_pmin_p">Legal lower limit on transaction price; binds when set above P<sup>*</sup> and creates a surplus.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-blue-700 text-sm">P<sub>B</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="d_pb_h">Buyer price</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_pb_p">Final gross price paid by consumers after including a unit tax or subtracting a subsidy.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-brand-700 text-sm">P<sub>S</sub></div>
+            <div class="font-semibold text-slate-800" data-i18n="d_ps_h">Seller price</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_ps_p">Net price received by producers per unit sold after tax remittance or with a unit subsidy.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-rose-700 text-sm">t</div>
+            <div class="font-semibold text-slate-800" data-i18n="d_t_h">Unit tax</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_t_p">Fixed monetary levy per unit traded, creating a price wedge P<sub>B</sub> − P<sub>S</sub> = t.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-emerald-700 text-sm">s</div>
+            <div class="font-semibold text-slate-800" data-i18n="d_s_h">Unit subsidy</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_s_p">Fixed public payment per unit traded, creating an inverted wedge P<sub>S</sub> − P<sub>B</sub> = s.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-cyan-700 text-sm">CS</div>
+            <div class="font-semibold text-slate-800" data-i18n="d_cs_h">Consumer surplus</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_cs_p">Net benefit to buyers – the area below the demand curve and above the price paid.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-emerald-700 text-sm">PS</div>
+            <div class="font-semibold text-slate-800" data-i18n="d_psurp_h">Producer surplus</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_psurp_p">Net benefit to sellers – the area above the supply curve and below the price received.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-rose-600 text-sm">DWL</div>
+            <div class="font-semibold text-slate-800" data-i18n="d_dwl_h">Deadweight loss</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_dwl_p">Lost social surplus from blocked profitable trades or subsidized units where MC &gt; WTP.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="font-display font-bold text-indigo-700 text-sm">T</div>
+            <div class="font-semibold text-slate-800" data-i18n="d_rev_h">Tax revenue</div>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_rev_p">Total funds collected by the public budget, equal to unit tax rate times volume: T = t · Q<sub>1</sub>.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="view-quiz" class="hidden space-y-6">
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold" data-i18n="stage_b_badge">Stage B – planned</div>
-        <h2 class="text-xl font-display font-bold text-slate-900" data-i18n="quiz_placeholder_title">Module quiz</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl mx-auto" data-i18n="quiz_placeholder_desc">
-          The 16-question single-choice quiz with shuffled options, step-by-step explanations, and a summary screen will be added in Stage B of this module.
-        </p>
-        <div class="pt-2 flex flex-wrap justify-center gap-2.5">
-          <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-bold transition shadow-sm" data-i18n="placeholder_btn_lab">Open Laboratory</button>
-          <button type="button" onclick="switchTab('intro')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="placeholder_btn_intro">Back to Introduction</button>
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_header">Knowledge quiz</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="quiz_sub">16 single-choice questions on price controls, tax burden, deadweight loss, and trade policy.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">1 / 16</span>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold">Score: 0 / 16</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div id="quiz-active-view" class="space-y-4">
+          <div class="space-y-2">
+            <div id="quiz-q-topic" class="inline-block text-[11px] font-bold text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-md"></div>
+            <h3 id="quiz-q-text" class="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options-list" class="space-y-2.5"></div>
+
+          <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border text-xs sm:text-sm leading-relaxed space-y-1"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="restartQuizSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-i18n="quiz_restart_btn">Restart and reshuffle</button>
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition"></button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-view" class="hidden py-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 font-display font-extrabold text-xl" id="quiz-final-pct">0%</div>
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900" data-i18n="quiz_done_title">Quiz completed</h3>
+            <p class="text-sm font-bold text-brand-800" id="quiz-final-score">Final score: 0 / 16</p>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed" id="quiz-final-message"></p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" onclick="restartQuizSession()" class="px-4 py-2 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold transition" data-i18n="quiz_retry_full_btn">Take quiz again (reshuffle)</button>
+            <button type="button" onclick="switchTab('tasks')" class="px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-900 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_go_tasks">Go to tasks</button>
+            <button type="button" onclick="switchTab('lab')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition" data-i18n="quiz_go_lab">Go to laboratory</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1029,6 +1373,7 @@
     let activeTab = 'intro';
     let activeWelfareTrack = 'intuitive';
     let activeLabMode = 'controls';
+    let activeTaskSubtab = 't1';
 
     const ctrlState = {
       type: 'ceiling',
@@ -1370,14 +1715,97 @@
         aria_lab_tax_svg: 'Interactive unit tax and subsidy supply and demand graph',
         tx_math_title: 'Step-by-step algebraic derivation',
 
-        stage_b_badge: 'Stage B – planned',
-        tasks_placeholder_title: 'Guided practice tasks',
-        tasks_placeholder_desc: 'Three interactive exercises (price-control audit, tax burden calculation, and fiscal policy simulator) together with the notation glossary are planned for Stage B of this module.',
-        quiz_placeholder_title: 'Module quiz',
-        quiz_placeholder_desc: 'The 16-question single-choice quiz with shuffled options, step-by-step explanations, and a summary screen will be added in Stage B of this module.',
-        placeholder_btn_lab: 'Open Laboratory',
-        placeholder_btn_inst: 'Try policy mini-cases',
-        placeholder_btn_intro: 'Back to Introduction'
+        tasks_header: 'Guided practice tasks',
+        tasks_sub: 'Apply price controls, tax burden analysis, and fiscal policy design across three interactive exercises.',
+        task_btn_1: '1. Price-control audit',
+        task_btn_2: '2. Who pays the tax?',
+        task_btn_3: '3. Policy simulator',
+        tasks_solved_label: 'Solved:',
+        tasks_hint_btn: 'Show hint',
+        tasks_reset_case_btn: 'Reset case',
+
+        t1_mech_badge: 'Price controls',
+        t1_title: 'Price-control audit and allocative effects',
+        t1_sub: 'Determine whether each regulated price binds, then compute the resulting shortage or surplus and deadweight loss.',
+        t1_step1_label: '1. Is the price control binding?',
+        t1_opt_binding: 'Binding',
+        t1_opt_nonbinding: 'Non-binding',
+        t1_in_imb_lbl: '2. Shortage or surplus (units)',
+        t1_ph_imb: 'e.g. 40',
+        t1_in_dwl_lbl: '3. Deadweight loss (DWL)',
+        t1_ph_dwl: 'e.g. 400',
+        t1_tol_note: 'Numeric answers accept a tolerance of ±0.5. Enter 0 when a price control is non-binding.',
+        t1_verify_btn: 'Verify audit',
+        t1_locked_title: 'Preview diagram and solution locked',
+        t1_locked_desc: 'Select binding status, enter your calculations, and click Verify audit to view the case graph and KaTeX derivation.',
+        aria_t1_svg: 'Price control case preview chart',
+
+        t2_mech_badge: 'Tax incidence',
+        t2_title: 'Who really pays the tax?',
+        t2_sub: 'Compute buyer gross price, seller net price, consumer share of the tax burden, and government revenue across four markets.',
+        t2_in_pb_lbl: 'Buyer gross price P<sub>B</sub>',
+        t2_ph_pb: 'e.g. 60',
+        t2_in_ps_lbl: 'Seller net price P<sub>S</sub>',
+        t2_ph_ps: 'e.g. 35',
+        t2_in_share_lbl: 'Consumer tax share (%)',
+        t2_ph_share: 'e.g. 80',
+        t2_in_rev_lbl: 'Budget revenue T = t · Q<sub>1</sub>',
+        t2_ph_rev: 'e.g. 500',
+        t2_tol_note: 'Numeric answers accept a tolerance of ±0.5. Enter the consumer share as a percentage from 0 to 100.',
+        t2_verify_btn: 'Verify calculations',
+        t2_locked_title: 'Tax burden chart and solution locked',
+        t2_locked_desc: 'Fill in the four fields and click Verify calculations to inspect the tax revenue split and KaTeX derivation.',
+        aria_t2_svg: 'Tax burden split preview chart',
+
+        t3_mech_badge: 'Policy simulator',
+        t3_title: 'State budget vs social welfare',
+        t3_sub: 'Advise the Ministry of Finance: choose the right market and unit tax rate to meet the fiscal target while limiting deadweight loss.',
+        t3_brief: '<strong>Policy brief:</strong> Both markets start at the same competitive equilibrium (Q<sup>*</sup> = 40, P<sup>*</sup> = 50) with supply P<sub>S</sub>(Q) = 30 + 0.5Q, but they differ in price elasticity of demand. Your goal is to raise at least <strong>T ≥ 300</strong> in tax revenue while keeping deadweight loss at or below <strong>DWL ≤ 75</strong>.',
+        t3_market_lbl: 'Target market',
+        t3_mktA_h: 'Market A – low elasticity',
+        t3_mktA_sub: 'P<sub>D</sub> = 130 − 2Q (|ε<sub>D</sub>| = 0.63)',
+        t3_mktB_h: 'Market B – high elasticity',
+        t3_mktB_sub: 'P<sub>D</sub> = 62 − 0.3Q (|ε<sub>D</sub>| = 4.17)',
+        t3_slider_lbl: 'Unit tax rate (t):',
+        aria_t3_slider: 'Policy simulator unit tax rate t',
+        t3_goals_title: 'Live policy targets',
+        t3_chart_badge: 'POLICY SIMULATOR • RAMSEY INTUITION',
+        aria_t3_svg: 'Interactive fiscal policy simulator diagram',
+
+        dict_title: 'Notation dictionary',
+        dict_sub: 'Quick reference for symbols used in price controls, tax burden analysis, and welfare accounting.',
+        d_pstar_h: 'Equilibrium price',
+        d_pstar_p: 'Market-clearing price without intervention, where quantity demanded equals quantity supplied.',
+        d_qstar_h: 'Equilibrium quantity',
+        d_qstar_p: 'Traded volume in free-market equilibrium that maximizes total social surplus.',
+        d_pmax_h: 'Price ceiling',
+        d_pmax_p: 'Legal upper limit on transaction price; binds when set below P<sup>*</sup> and creates a shortage.',
+        d_pmin_h: 'Price floor',
+        d_pmin_p: 'Legal lower limit on transaction price; binds when set above P<sup>*</sup> and creates a surplus.',
+        d_pb_h: 'Buyer price',
+        d_pb_p: 'Final gross price paid by consumers after including a unit tax or subtracting a subsidy.',
+        d_ps_h: 'Seller price',
+        d_ps_p: 'Net price received by producers per unit sold after tax remittance or with a unit subsidy.',
+        d_t_h: 'Unit tax',
+        d_t_p: 'Fixed monetary levy per unit traded, creating a price wedge P<sub>B</sub> − P<sub>S</sub> = t.',
+        d_s_h: 'Unit subsidy',
+        d_s_p: 'Fixed public payment per unit traded, creating an inverted wedge P<sub>S</sub> − P<sub>B</sub> = s.',
+        d_cs_h: 'Consumer surplus',
+        d_cs_p: 'Net benefit to buyers – the area below the demand curve and above the price paid.',
+        d_psurp_h: 'Producer surplus',
+        d_psurp_p: 'Net benefit to sellers – the area above the supply curve and below the price received.',
+        d_dwl_h: 'Deadweight loss',
+        d_dwl_p: 'Lost social surplus from blocked profitable trades or subsidized units where MC &gt; WTP.',
+        d_rev_h: 'Tax revenue',
+        d_rev_p: 'Total funds collected by the public budget, equal to unit tax rate times volume: T = t · Q<sub>1</sub>.',
+
+        quiz_header: 'Knowledge quiz',
+        quiz_sub: '16 single-choice questions on price controls, tax burden, deadweight loss, and trade policy.',
+        quiz_restart_btn: 'Restart and reshuffle',
+        quiz_done_title: 'Quiz completed',
+        quiz_retry_full_btn: 'Take quiz again (reshuffle)',
+        quiz_go_tasks: 'Go to tasks',
+        quiz_go_lab: 'Go to laboratory'
       },
       pl: {
         aria_home: 'Strona główna EconLab',
@@ -1616,14 +2044,97 @@
         aria_lab_tax_svg: 'Interaktywny wykres podatku jednostkowego i subsydium',
         tx_math_title: 'Wyprowadzenie algebraiczne krok po kroku',
 
-        stage_b_badge: 'Etap B – w przygotowaniu',
-        tasks_placeholder_title: 'Zadania praktyczne',
-        tasks_placeholder_desc: 'Trzy interaktywne ćwiczenia (audyt ceny urzędowej, podział obciążenia podatkiem i symulator polityki fiskalnej) wraz ze słownikiem oznaczeń powstaną w Etapie B tego modułu.',
-        quiz_placeholder_title: 'Quiz modułowy',
-        quiz_placeholder_desc: 'Zestaw 16 pytań jednokrotnego wyboru z losowaniem kolejności opcji, wyjaśnieniami oraz ekranem podsumowania zostanie dodany w Etapie B tego modułu.',
-        placeholder_btn_lab: 'Otwórz Laboratorium',
-        placeholder_btn_inst: 'Rozwiąż mini-kazusy',
-        placeholder_btn_intro: 'Wróć do Wprowadzenia'
+        tasks_header: 'Zadania praktyczne',
+        tasks_sub: 'Zastosuj analizę cen urzędowych, obciążenia podatkiem i polityki fiskalnej w trzech interaktywnych ćwiczeniach.',
+        task_btn_1: '1. Audyt ceny urzędowej',
+        task_btn_2: '2. Kto płaci podatek?',
+        task_btn_3: '3. Symulator polityki',
+        tasks_solved_label: 'Zaliczone:',
+        tasks_hint_btn: 'Podpowiedź',
+        tasks_reset_case_btn: 'Resetuj przypadek',
+
+        t1_mech_badge: 'Ceny regulowane',
+        t1_title: 'Audyt ceny urzędowej i skutków alokacyjnych',
+        t1_sub: 'Oceń, czy cena urzędowa jest wiążąca, a następnie oblicz wielkość niedoboru lub nadwyżki oraz zbędną stratę społeczną.',
+        t1_step1_label: '1. Czy interwencja cenowa jest wiążąca?',
+        t1_opt_binding: 'Wiążąca',
+        t1_opt_nonbinding: 'Niewiążąca',
+        t1_in_imb_lbl: '2. Niedobór lub nadwyżka (szt.)',
+        t1_ph_imb: 'np. 40',
+        t1_in_dwl_lbl: '3. Zbędna strata społeczna (DWL)',
+        t1_ph_dwl: 'np. 400',
+        t1_tol_note: 'Odpowiedzi liczbowe mają tolerancję ±0.5. Dla ceny niewiążącej wpisz 0.',
+        t1_verify_btn: 'Zatwierdź audyt',
+        t1_locked_title: 'Wykres podglądowy i rozwiązanie zablokowane',
+        t1_locked_desc: 'Wskaż status regulacji, wpisz obliczenia i kliknij Zatwierdź audyt, aby zobaczyć wykres i wyliczenie krok po kroku w KaTeX.',
+        aria_t1_svg: 'Wykres podglądowy przypadku ceny regulowanej',
+
+        t2_mech_badge: 'Obciążenie podatkiem',
+        t2_title: 'Kto naprawdę płaci podatek?',
+        t2_sub: 'Oblicz cenę płaconą przez nabywcę, cenę netto sprzedawcy, udział konsumenta w obciążeniu podatkiem i wpływy budżetowe.',
+        t2_in_pb_lbl: 'Cena płacona przez nabywcę P<sub>B</sub>',
+        t2_ph_pb: 'np. 60',
+        t2_in_ps_lbl: 'Cena netto sprzedawcy P<sub>S</sub>',
+        t2_ph_ps: 'np. 35',
+        t2_in_share_lbl: 'Udział konsumenta w podatku (%)',
+        t2_ph_share: 'np. 80',
+        t2_in_rev_lbl: 'Dochody budżetowe T = t · Q<sub>1</sub>',
+        t2_ph_rev: 'np. 500',
+        t2_tol_note: 'Odpowiedzi liczbowe mają tolerancję ±0.5. Udział konsumenta podaj w procentach od 0 do 100.',
+        t2_verify_btn: 'Zatwierdź obliczenia',
+        t2_locked_title: 'Wykres obciążenia podatkiem i rozwiązanie zablokowane',
+        t2_locked_desc: 'Uzupełnij cztery pola i kliknij Zatwierdź obliczenia, aby zobaczyć podział prostokąta podatkowego i wyprowadzenie w KaTeX.',
+        aria_t2_svg: 'Wykres podglądowy podziału obciążenia podatkiem',
+
+        t3_mech_badge: 'Symulator polityki',
+        t3_title: 'Budżet państwa kontra dobrobyt społeczny',
+        t3_sub: 'Wciel się w doradcę Ministerstwa Finansów: wybierz właściwy rynek i stawkę podatku, aby spełnić cel fiskalny i limit straty DWL.',
+        t3_brief: '<strong>Zadanie doradcze:</strong> Oba rynki startują z tej samej równowagi konkurencyjnej (Q<sup>*</sup> = 40, P<sup>*</sup> = 50) przy podaży P<sub>S</sub>(Q) = 30 + 0.5Q, ale różnią się elastycznością cenową popytu. Zbierz co najmniej <strong>T ≥ 300</strong> dochodów budżetowych, utrzymując zbędną stratę społeczną na poziomie <strong>DWL ≤ 75</strong>.',
+        t3_market_lbl: 'Wybór rynku',
+        t3_mktA_h: 'Rynek A – mniej elastyczny popyt',
+        t3_mktA_sub: 'P<sub>D</sub> = 130 − 2Q (|ε<sub>D</sub>| = 0.63)',
+        t3_mktB_h: 'Rynek B – bardziej elastyczny popyt',
+        t3_mktB_sub: 'P<sub>D</sub> = 62 − 0.3Q (|ε<sub>D</sub>| = 4.17)',
+        t3_slider_lbl: 'Stawka podatku jednostkowego (t):',
+        aria_t3_slider: 'Stawka podatku jednostkowego w symulatorze polityki',
+        t3_goals_title: 'Bieżące wskaźniki celu',
+        t3_chart_badge: 'SYMULATOR POLITYKI • INTUICJA REGUŁY RAMSEYA',
+        aria_t3_svg: 'Interaktywny wykres symulatora polityki fiskalnej',
+
+        dict_title: 'Wykaz oznaczeń',
+        dict_sub: 'Szybka ściągawka symboli stosowanych przy cenach regulowanych, obciążeniu podatkiem i rachunku dobrobytu.',
+        d_pstar_h: 'Cena równowagi',
+        d_pstar_p: 'Cena równoważąca rynek bez interwencji, przy której wielkość popytu jest równa wielkości podaży.',
+        d_qstar_h: 'Ilość równowagi',
+        d_qstar_p: 'Wolumen wymiany w równowadze wolnorynkowej, który daje maksymalną sumę nadwyżek.',
+        d_pmax_h: 'Cena maksymalna',
+        d_pmax_p: 'Prawny górny limit ceny transakcyjnej; jest wiążący poniżej P<sup>*</sup> i wywołuje niedobór.',
+        d_pmin_h: 'Cena minimalna',
+        d_pmin_p: 'Prawny dolny limit ceny transakcyjnej; jest wiążący powyżej P<sup>*</sup> i wywołuje nadwyżkę.',
+        d_pb_h: 'Cena kupującego',
+        d_pb_p: 'Końcowa cena brutto płacona przez konsumenta po doliczeniu podatku lub odjęciu subsydium.',
+        d_ps_h: 'Cena sprzedawcy',
+        d_ps_p: 'Cena netto otrzymywana przez producenta za sztukę po odprowadzeniu podatku lub z dopłatą.',
+        d_t_h: 'Podatek jednostkowy',
+        d_t_p: 'Stała kwota podatku od każdej sprzedanej sztuki, która tworzy klin P<sub>B</sub> − P<sub>S</sub> = t.',
+        d_s_h: 'Subsydium jednostkowe',
+        d_s_p: 'Stała dopłata z budżetu do każdej sztuki, która tworzy odwrócony klin P<sub>S</sub> − P<sub>B</sub> = s.',
+        d_cs_h: 'Nadwyżka konsumenta',
+        d_cs_p: 'Korzyść netto kupujących – pole pod krzywą popytu i nad ceną płaconą przez nabywcę.',
+        d_psurp_h: 'Nadwyżka producenta',
+        d_psurp_p: 'Korzyść netto sprzedawców – pole nad krzywą podaży i pod ceną otrzymywaną przez firmę.',
+        d_dwl_h: 'Zbędna strata społeczna',
+        d_dwl_p: 'Utracona nadwyżka społeczna z zablokowanych transakcji lub z nadprodukcji, gdzie MC &gt; WTP.',
+        d_rev_h: 'Dochody budżetowe',
+        d_rev_p: 'Łączne wpływy państwa z podatku równe iloczynowi stawki i wolumenu: T = t · Q<sub>1</sub>.',
+
+        quiz_header: 'Quiz wiedzy',
+        quiz_sub: '16 pytań jednokrotnego wyboru z cen regulowanych, obciążenia podatkiem, straty DWL i polityki handlowej.',
+        quiz_restart_btn: 'Restartuj i przetasuj',
+        quiz_done_title: 'Quiz ukończony',
+        quiz_retry_full_btn: 'Rozwiąż quiz ponownie (przetasuj)',
+        quiz_go_tasks: 'Przejdź do zadań',
+        quiz_go_lab: 'Przejdź do laboratorium'
       }
     };
 
@@ -1718,6 +2229,10 @@
       } else if (tabId === 'lab') {
         updateCtrlLab();
         updateTaxLab();
+      } else if (tabId === 'tasks') {
+        renderActiveTask();
+      } else if (tabId === 'quiz') {
+        renderQuiz();
       }
       renderMath();
     }
@@ -2851,6 +3366,1541 @@
       }
     }
 
+    function parseNum(raw) {
+      if (raw === null || raw === undefined) return NaN;
+      const cleaned = String(raw).trim().replace(',', '.');
+      if (cleaned === '') return NaN;
+      return Number(cleaned);
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    const t1Cases = [
+      {
+        type: 'ceiling',
+        a: 100, b: 1, c: 20, d: 1, pReg: 40,
+        tab_en: '1. Public transit',
+        tab_pl: '1. Komunikacja miejska',
+        badge_en: 'Case 1 • Price ceiling',
+        badge_pl: 'Przypadek 1 • Cena maksymalna',
+        heading_en: 'Price ceiling on monthly city transit tickets',
+        heading_pl: 'Cena maksymalna na bilety komunikacji miejskiej',
+        story_en: 'A municipal council caps the monthly transit pass at P<sub>max</sub> = 40 to keep commuting affordable. Audit whether the cap binds and quantify its allocative impact.',
+        story_pl: 'Rada miasta ustala cenę maksymalną miesięcznego biletu komunikacji na poziomie P<sub>max</sub> = 40, aby obniżyć koszty dojazdów. Oceń, czy limit jest wiążący, i oblicz jego skutki alokacyjne.',
+        hint_en: 'First find free-market equilibrium from 100 − Q = 20 + Q (P<sup>*</sup> = 60, Q<sup>*</sup> = 40). Compare P<sub>max</sub> = 40 with P<sup>*</sup>, then compute Q<sub>D</sub>(40), Q<sub>S</sub>(40), and the DWL triangle area.',
+        hint_pl: 'Najpierw wyznacz równowagę rynkową z równania 100 − Q = 20 + Q (P<sup>*</sup> = 60, Q<sup>*</sup> = 40). Porównaj P<sub>max</sub> = 40 z P<sup>*</sup>, a potem oblicz Q<sub>D</sub>(40), Q<sub>S</sub>(40) i pole trójkąta DWL.'
+      },
+      {
+        type: 'floor',
+        a: 70, b: 0.5, c: 10, d: 1, pReg: 56,
+        tab_en: '2. Hospitality wage',
+        tab_pl: '2. Płaca w gastronomii',
+        badge_en: 'Case 2 • Price floor',
+        badge_pl: 'Przypadek 2 • Cena minimalna',
+        heading_en: 'Minimum hourly wage in local hospitality',
+        heading_pl: 'Płaca minimalna w branży gastronomicznej',
+        story_en: 'Labor regulators set a legal hourly wage floor of P<sub>min</sub> = 56 in restaurants and cafes. Check whether the floor binds and compute excess labor supply and DWL.',
+        story_pl: 'Regulator wprowadza minimalną stawkę godzinową P<sub>min</sub> = 56 w lokalnej gastronomii. Sprawdź, czy cena minimalna jest wiążąca, oraz oblicz nadwyżkę podaży pracy i DWL.',
+        hint_en: 'Solve 70 − 0.5Q = 10 + Q to get Q<sup>*</sup> = 40 and P<sup>*</sup> = 50. Since P<sub>min</sub> = 56 &gt; P<sup>*</sup>, traded hours drop to Q<sub>D</sub>(56) = 28 while supply rises to Q<sub>S</sub>(56) = 46.',
+        hint_pl: 'Rozwiąż 70 − 0.5Q = 10 + Q, aby otrzymać Q<sup>*</sup> = 40 i P<sup>*</sup> = 50. Skoro P<sub>min</sub> = 56 &gt; P<sup>*</sup>, zatrudnienie spada do Q<sub>D</sub>(56) = 28, a podaż pracy rośnie do Q<sub>S</sub>(56) = 46.'
+      },
+      {
+        type: 'ceiling',
+        a: 90, b: 1, c: 10, d: 1, pReg: 65,
+        tab_en: '3. Basic OTC drugs',
+        tab_pl: '3. Leki bez recepty',
+        badge_en: 'Case 3 • Price ceiling',
+        badge_pl: 'Przypadek 3 • Cena maksymalna',
+        heading_en: 'Price ceiling on basic over-the-counter medicines',
+        heading_pl: 'Cena maksymalna na podstawowe leki bez recepty',
+        story_en: 'The health ministry introduces a retail price cap of P<sub>max</sub> = 65 on standard painkillers. Check the equilibrium price carefully before computing market imbalance and DWL.',
+        story_pl: 'Ministerstwo zdrowia wprowadza detaliczną cenę maksymalną P<sub>max</sub> = 65 na podstawowe leki przeciwbólowe bez recepty. Sprawdź uważnie cenę równowagi przed obliczeniem nierównowagi i DWL.',
+        hint_en: 'Compute equilibrium from 90 − Q = 10 + Q (P<sup>*</sup> = 50). A price ceiling binds only if P<sub>max</sub> &lt; P<sup>*</sup>. Compare 65 with 50.',
+        hint_pl: 'Wyznacz równowagę z 90 − Q = 10 + Q (P<sup>*</sup> = 50). Cena maksymalna jest wiążąca tylko wtedy, gdy P<sub>max</sub> &lt; P<sup>*</sup>. Porównaj 65 z 50.'
+      },
+      {
+        type: 'floor',
+        a: 110, b: 1.5, c: 10, d: 1, pReg: 80,
+        tab_en: '4. Grain floor price',
+        tab_pl: '4. Skup zboża',
+        badge_en: 'Case 4 • Price floor',
+        badge_pl: 'Przypadek 4 • Cena minimalna',
+        heading_en: 'Intervention grain procurement price floor',
+        heading_pl: 'Interwencyjna cena minimalna skupu zboża',
+        story_en: 'An agricultural agency guarantees a minimum grain purchase price of P<sub>min</sub> = 80 per ton. Evaluate whether the floor binds and calculate the unsold surplus and social loss.',
+        story_pl: 'Agencja rolna gwarantuje interwencyjną cenę minimalną skupu zboża P<sub>min</sub> = 80 za tonę. Oceń, czy interwencja jest wiążąca, oraz oblicz nadwyżkę zboża i zbędną stratę społeczną.',
+        hint_en: 'Equilibrium satisfies 110 − 1.5Q = 10 + Q, giving Q<sup>*</sup> = 40 and P<sup>*</sup> = 50. At P<sub>min</sub> = 80, find Q<sub>D</sub>(80), Q<sub>S</sub>(80), marginal cost P<sub>S</sub>(Q<sub>D</sub>), and the DWL triangle.',
+        hint_pl: 'Równowaga wynika z 110 − 1.5Q = 10 + Q, co daje Q<sup>*</sup> = 40 i P<sup>*</sup> = 50. Dla P<sub>min</sub> = 80 wyznacz Q<sub>D</sub>(80), Q<sub>S</sub>(80), koszt krańcowy P<sub>S</sub>(Q<sub>D</sub>) i pole trójkąta DWL.'
+      }
+    ];
+
+    const t1State = {
+      activeIdx: 0,
+      binding: [null, null, null, null],
+      values: t1Cases.map(() => ({ imbalance: '', dwl: '' })),
+      submitted: [false, false, false, false],
+      solved: [false, false, false, false],
+      showHint: [false, false, false, false]
+    };
+
+    function solveT1Metrics(c) {
+      const qStar = (c.a - c.c) / (c.b + c.d);
+      const pStar = c.c + c.d * qStar;
+      const isBinding = (c.type === 'ceiling' && c.pReg < pStar) || (c.type === 'floor' && c.pReg > pStar);
+      const qD = Math.max(0, (c.a - c.pReg) / c.b);
+      const qS = Math.max(0, (c.pReg - c.c) / c.d);
+      let qTraded = qStar;
+      let imbalance = 0;
+      let pWtp = pStar;
+      let pMc = pStar;
+      let dwl = 0;
+      if (isBinding && c.type === 'ceiling') {
+        qTraded = qS;
+        imbalance = Math.max(0, qD - qS);
+        pWtp = c.a - c.b * qTraded;
+        pMc = c.c + c.d * qTraded;
+        dwl = 0.5 * (pWtp - pMc) * (qStar - qTraded);
+      } else if (isBinding && c.type === 'floor') {
+        qTraded = qD;
+        imbalance = Math.max(0, qS - qD);
+        pWtp = c.a - c.b * qTraded;
+        pMc = c.c + c.d * qTraded;
+        dwl = 0.5 * (pWtp - pMc) * (qStar - qTraded);
+      }
+      return { qStar, pStar, isBinding, qD, qS, qTraded, imbalance, pWtp, pMc, dwl };
+    }
+
+    const t2Cases = [
+      {
+        a: 100, b: 2, c: 25, d: 0.5, t: 25, statutory: 'sellers',
+        tab_en: '1. Motor fuel',
+        tab_pl: '1. Paliwa silnikowe',
+        badge_en: 'Case 1 • Inelastic demand',
+        badge_pl: 'Przypadek 1 • Sztywny popyt',
+        heading_en: 'Motor fuel market with excise on sellers',
+        heading_pl: 'Rynek paliw silnikowych z akcyzą na sprzedawców',
+        story_en: 'Drivers depend heavily on cars in the short run (steep demand), while fuel supply is elastic. The state introduces a unit tax of t = 25 collected from fuel stations (sellers).',
+        story_pl: 'Kierowcy w krótkim okresie słabo reagują na ceny paliwa (stromy popyt), natomiast podaż jest elastyczna. Państwo wprowadza podatek jednostkowy t = 25 pobierany od stacji paliw (sprzedawców).',
+        hint_en: 'Equilibrium without tax is Q<sup>*</sup> = 30, P<sup>*</sup> = 40. With t = 25, set P<sub>D</sub>(Q<sub>1</sub>) − P<sub>S</sub>(Q<sub>1</sub>) = 25 to get Q<sub>1</sub> = 20, then compute P<sub>B</sub>, P<sub>S</sub>, consumer share ΔP<sub>B</sub> / t, and T = t · Q<sub>1</sub>.',
+        hint_pl: 'Równowaga bez podatku to Q<sup>*</sup> = 30, P<sup>*</sup> = 40. Przy t = 25 rozwiąż P<sub>D</sub>(Q<sub>1</sub>) − P<sub>S</sub>(Q<sub>1</sub>) = 25, co daje Q<sub>1</sub> = 20, a następnie oblicz P<sub>B</sub>, P<sub>S</sub>, udział konsumenta ΔP<sub>B</sub> / t i T = t · Q<sub>1</sub>.'
+      },
+      {
+        a: 110, b: 0.5, c: 10, d: 2, t: 25, statutory: 'sellers',
+        tab_en: '2. Seasonal rentals',
+        tab_pl: '2. Najem sezonowy',
+        badge_en: 'Case 2 • Inelastic supply',
+        badge_pl: 'Przypadek 2 • Sztywna podaż',
+        heading_en: 'Local short-term seasonal apartment rentals',
+        heading_pl: 'Rynek lokalnego najmu krótkoterminowego w sezonie',
+        story_en: 'The number of tourist apartments is almost fixed during peak season (steep supply), while visitors can choose nearby resorts (elastic demand). A local tax of t = 25 is levied on hosts (sellers).',
+        story_pl: 'Liczba apartamentów w szczycie sezonu jest niemal stała (stroma podaż), a turyści mogą wybrać inne miejscowości (elastyczny popyt). Podatek t = 25 nałożono na właścicieli lokali (sprzedawców).',
+        hint_en: 'Pre-tax equilibrium is Q<sup>*</sup> = 40, P<sup>*</sup> = 90. With t = 25, Q<sub>1</sub> = (100 − 25) / 2.5 = 30. Notice that steeper supply means producers absorb most of the price drop.',
+        hint_pl: 'Równowaga wyjściowa to Q<sup>*</sup> = 40, P<sup>*</sup> = 90. Przy t = 25 mamy Q<sub>1</sub> = (100 − 25) / 2.5 = 30. Bardziej stroma podaż oznacza, że większość obciążenia podatkiem ponoszą właściciele.'
+      },
+      {
+        a: 80, b: 1, c: 20, d: 1, t: 20, statutory: 'sellers',
+        tab_en: '3. Seasonal fruit',
+        tab_pl: '3. Owoce sezonowe',
+        badge_en: 'Case 3 • Balanced slopes',
+        badge_pl: 'Przypadek 3 • Zbliżone nachylenia',
+        heading_en: 'Regional market for seasonal fruit',
+        heading_pl: 'Rynek sezonowych owoców o równych nachyleniach',
+        story_en: 'Demand and supply for regional berries have identical linear slopes (b = d = 1). A per-crate levy of t = 20 is imposed on wholesale sellers.',
+        story_pl: 'Popyt i podaż na rynku sezonowych owoców mają jednakowe nachylenia (b = d = 1). Na sprzedawców hurtowych nałożono podatek jednostkowy t = 20 za skrzynkę.',
+        hint_en: 'Before tax, Q<sup>*</sup> = 30 and P<sup>*</sup> = 50. With t = 20, Q<sub>1</sub> = (60 − 20) / 2 = 20. When b = d, buyers and sellers share the tax burden evenly.',
+        hint_pl: 'Przed podatkiem Q<sup>*</sup> = 30 i P<sup>*</sup> = 50. Przy t = 20 mamy Q<sub>1</sub> = (60 − 20) / 2 = 20. Gdy b = d, kupujący i sprzedawcy dzielą obciążenie podatkiem po połowie.'
+      },
+      {
+        a: 120, b: 0.5, c: 20, d: 1.5, t: 20, statutory: 'buyers',
+        tab_en: '4. Luxury watches',
+        tab_pl: '4. Luksusowe zegarki',
+        badge_en: 'Case 4 • Tax on buyers',
+        badge_pl: 'Przypadek 4 • Podatek na kupujących',
+        heading_en: 'Luxury watches with tax levied on buyers',
+        heading_pl: 'Rynek luksusowych zegarków z podatkiem na kupujących',
+        story_en: 'Parliament levies a luxury tax of t = 20 formally paid by watch buyers at checkout. Demand is more elastic than specialized Swiss-style craftsmanship supply. Find the true economic split.',
+        story_pl: 'Parlament wprowadza podatek od luksusu t = 20 formalnie opłacany przez kupujących przy zakupie. Popyt jest bardziej elastyczny niż wyspecjalizowana podaż zegarków. Wyznacz rzeczywisty podział obciążenia podatkiem.',
+        hint_en: 'Statutory liability does not alter the economic tax burden. Shifting demand down by 20 gives 100 − 0.5Q<sub>1</sub> = 20 + 1.5Q<sub>1</sub>, so Q<sub>1</sub> = 40. Remember P<sub>B</sub> = P<sub>S</sub> + 20.',
+        hint_pl: 'Formalny płatnik nie zmienia podziału obciążenia podatkiem. Przesunięcie popytu w dół o 20 daje 100 − 0.5Q<sub>1</sub> = 20 + 1.5Q<sub>1</sub>, czyli Q<sub>1</sub> = 40. Pamiętaj, że P<sub>B</sub> = P<sub>S</sub> + 20.'
+      }
+    ];
+
+    const t2State = {
+      activeIdx: 0,
+      values: t2Cases.map(() => ({ pB: '', pS: '', share: '', rev: '' })),
+      submitted: [false, false, false, false],
+      solved: [false, false, false, false],
+      showHint: [false, false, false, false]
+    };
+
+    function solveT2Metrics(c) {
+      const qStar = (c.a - c.c) / (c.b + c.d);
+      const pStar = c.c + c.d * qStar;
+      const q1 = (c.a - c.c - c.t) / (c.b + c.d);
+      const pB = c.a - c.b * q1;
+      const pS = c.c + c.d * q1;
+      const buyerShare = (c.b / (c.b + c.d)) * 100;
+      const sellerShare = 100 - buyerShare;
+      const rev = c.t * q1;
+      const buyerRev = (pB - pStar) * q1;
+      const sellerRev = (pStar - pS) * q1;
+      const dwl = 0.5 * c.t * (qStar - q1);
+      const eD = (1 / c.b) * (pStar / qStar);
+      const eS = (1 / c.d) * (pStar / qStar);
+      return { qStar, pStar, q1, pB, pS, buyerShare, sellerShare, rev, buyerRev, sellerRev, dwl, eD, eS };
+    }
+
+    const t3Markets = {
+      A: {
+        a: 130, b: 2.0, c: 30, d: 0.5,
+        name_en: 'Market A – low demand elasticity (commuting fuel)',
+        name_pl: 'Rynek A – niska elastyczność popytu (paliwo dojazdowe)',
+        short_en: 'Market A',
+        short_pl: 'Rynek A'
+      },
+      B: {
+        a: 62, b: 0.3, c: 30, d: 0.5,
+        name_en: 'Market B – high demand elasticity (restaurant dining)',
+        name_pl: 'Rynek B – wysoka elastyczność popytu (usługi gastronomiczne)',
+        short_en: 'Market B',
+        short_pl: 'Rynek B'
+      }
+    };
+
+    const t3Targets = { minRev: 300, maxDwl: 75 };
+    const t3State = { market: 'B', rate: 10 };
+
+    const quizBank = [
+      {
+        topic_en: 'Price ceilings',
+        topic_pl: 'Ceny maksymalne',
+        q_en: 'When is a legal price ceiling P<sub>max</sub> binding in a competitive market, and what is its direct effect on volume?',
+        q_pl: 'Kiedy prawna cena maksymalna P<sub>max</sub> jest wiążąca na rynku konkurencyjnym i jaki jest jej bezpośredni skutek dla wolumenu?',
+        options_en: [
+          'It binds when set below P<sup>*</sup>, creating a shortage and cutting traded volume to Q<sub>S</sub>.',
+          'It binds when set above P<sup>*</sup>, creating a surplus and raising traded volume to Q<sub>D</sub>.',
+          'It binds at every legal price level, keeping traded volume fixed at equilibrium Q<sup>*</sup>.',
+          'It binds only when demand is elastic, raising both seller supply and consumer surplus.'
+        ],
+        options_pl: [
+          'Jest wiążąca poniżej P<sup>*</sup>, wywołując niedobór rynkowy i obniżając wolumen wymiany do Q<sub>S</sub>.',
+          'Jest wiążąca powyżej P<sup>*</sup>, wywołując nadwyżkę podaży i zwiększając wolumen wymiany do Q<sub>D</sub>.',
+          'Jest wiążąca przy każdym poziomie ceny, utrzymując wolumen wymiany na poziomie równowagi Q<sup>*</sup>.',
+          'Jest wiążąca wyłącznie przy elastycznym popycie, zwiększając podaż firm i nadwyżkę konsumenta.'
+        ],
+        answer: 0,
+        exp_en: 'A price ceiling blocks the equilibrium price only when P<sub>max</sub> &lt; P<sup>*</sup>. Sellers reduce output to Q<sub>S</sub>(P<sub>max</sub>), creating a shortage Q<sub>D</sub> − Q<sub>S</sub>.',
+        exp_pl: 'Cena maksymalna blokuje równowagę wyłącznie wtedy, gdy P<sub>max</sub> &lt; P<sup>*</sup>. Sprzedawcy ograniczają ofertę do Q<sub>S</sub>(P<sub>max</sub>), co tworzy niedobór Q<sub>D</sub> − Q<sub>S</sub>.'
+      },
+      {
+        topic_en: 'Non-binding controls',
+        topic_pl: 'Ceny niewiążące',
+        q_en: 'A government sets a minimum wage P<sub>min</sub> strictly below the free-market equilibrium wage P<sup>*</sup>. What happens on this labor market?',
+        q_pl: 'Państwo ustala płacę minimalną P<sub>min</sub> wyraźnie poniżej równowagowej płacy rynkowej P<sup>*</sup>. Co dzieje się na tym rynku pracy?',
+        options_en: [
+          'The floor causes a large labor shortage because employers pay less than P<sup>*</sup>.',
+          'The floor is non-binding, so the market stays at (Q<sup>*</sup>, P<sup>*</sup>) with DWL = 0.',
+          'The floor forces employers to cut hiring sharply and creates structural unemployment.',
+          'The floor shifts the supply curve downward until equilibrium wage matches P<sub>min</sub>.'
+        ],
+        options_pl: [
+          'Cena minimalna wywołuje głęboki niedobór pracowników, bo firmy płacą mniej niż P<sup>*</sup>.',
+          'Cena minimalna jest niewiążąca, więc rynek pozostaje w (Q<sup>*</sup>, P<sup>*</sup>) przy DWL = 0.',
+          'Cena minimalna zmusza pracodawców do redukcji etatów i tworzy bezrobocie strukturalne.',
+          'Cena minimalna przesuwa krzywą podaży pracy w dół, aż płaca rynkowa spadnie do P<sub>min</sub>.'
+        ],
+        answer: 1,
+        exp_en: 'A price floor binds only if P<sub>min</sub> &gt; P<sup>*</sup>. When P<sub>min</sub> &le; P<sup>*</sup>, market wages already exceed the legal minimum, leaving employment and welfare unchanged.',
+        exp_pl: 'Cena minimalna jest wiążąca tylko przy P<sub>min</sub> &gt; P<sup>*</sup>. Gdy P<sub>min</sub> &le; P<sup>*</sup>, stawki rynkowe już przewyższają minimum prawne, więc rynek zostaje w równowadze.'
+      },
+      {
+        topic_en: 'Non-price allocation',
+        topic_pl: 'Alokacja pozacenowa',
+        q_en: 'Under a binding price ceiling on fuel, why do long queues, rationing, and lower service quality emerge?',
+        q_pl: 'Dlaczego przy wiążącej cenie maksymalnej na paliwo pojawiają się kolejki, racjonowanie i spadek jakości obsługi?',
+        options_en: [
+          'Because sellers have excess unsold inventories and compete aggressively to attract buyers.',
+          'Because price cannot rise to clear excess demand, so scarce supply is rationed non-price.',
+          'Because buyers have lower willingness to pay than the regulated ceiling price P<sub>max</sub>.',
+          'Because the ceiling raises producer surplus and eliminates incentives to cut waiting times.'
+        ],
+        options_pl: [
+          'Ponieważ sprzedawcy mają niesprzedane zapasy i ostro konkurują o pozyskanie klientów.',
+          'Ponieważ cena nie może wzrosnąć i zrównoważyć popytu, więc rzadką podaż dzielą mechanizmy pozacenowe.',
+          'Ponieważ gotowość kupujących do zapłaty jest niższa niż urzędowa cena maksymalna P<sub>max</sub>.',
+          'Ponieważ limit cenowy powiększa nadwyżkę producenta i usuwa bodźce do skracania kolejek.'
+        ],
+        answer: 1,
+        exp_en: 'When Q<sub>D</sub> &gt; Q<sub>S</sub> at P<sub>max</sub>, price no longer clears the market. Allocation shifts to queues, quotas, favoritism, black markets, and lower quality.',
+        exp_pl: 'Gdy przy P<sub>max</sub> zachodzi Q<sub>D</sub> &gt; Q<sub>S</sub>, cena przestaje równoważyć rynek. Towar jest dzielony przez kolejki, limity, faworyzowanie, czarny rynek i spadek jakości.'
+      },
+      {
+        topic_en: 'Price floors',
+        topic_pl: 'Ceny minimalne',
+        q_en: 'When an agricultural agency enforces a binding price floor P<sub>min</sub> &gt; P<sup>*</sup> for grain, what is the immediate market consequence?',
+        q_pl: 'Gdy agencja rolna utrzymuje wiążącą cenę minimalną P<sub>min</sub> &gt; P<sup>*</sup> na zboże, jaki jest bezpośredni skutek rynkowy?',
+        options_en: [
+          'A shortage emerges because buyers purchase more grain at the higher regulated price.',
+          'A supply surplus Q<sub>S</sub> &gt; Q<sub>D</sub> emerges, while private sales fall to Q<sub>D</sub>(P<sub>min</sub>).',
+          'Deadweight loss disappears because farmers earn higher revenue on every unit grown.',
+          'Consumer surplus increases because higher guaranteed prices stabilize food quality.'
+        ],
+        options_pl: [
+          'Powstaje niedobór, ponieważ nabywcy kupują więcej zboża przy wyższej cenie urzędowej.',
+          'Powstaje nadwyżka podaży Q<sub>S</sub> &gt; Q<sub>D</sub>, a sprzedaż rynkowa spada do Q<sub>D</sub>(P<sub>min</sub>).',
+          'Zbędna strata społeczna znika, ponieważ rolnicy osiągają wyższy przychód z każdej tony.',
+          'Rośnie nadwyżka konsumenta, ponieważ wyższa cena gwarantowana stabilizuje jakość żywności.'
+        ],
+        answer: 1,
+        exp_en: 'At P<sub>min</sub> &gt; P<sup>*</sup>, farmers supply Q<sub>S</sub> &gt; Q<sup>*</sup> while private buyers only purchase Q<sub>D</sub> &lt; Q<sup>*</sup>, creating unsold surplus and deadweight loss.',
+        exp_pl: 'Przy P<sub>min</sub> &gt; P<sup>*</sup> rolnicy oferują Q<sub>S</sub> &gt; Q<sup>*</sup>, a nabywcy kupują jedynie Q<sub>D</sub> &lt; Q<sup>*</sup>, co tworzy niesprzedaną nadwyżkę i stratę DWL.'
+      },
+      {
+        topic_en: 'Statutory vs economic burden',
+        topic_pl: 'Formalny płatnik podatku',
+        q_en: 'Why does shifting the legal obligation to remit a unit tax t from sellers to buyers leave the economic tax burden unchanged?',
+        q_pl: 'Dlaczego przeniesienie formalnego obowiązku zapłaty podatku jednostkowego t ze sprzedawców na kupujących nie zmienia obciążenia podatkiem?',
+        options_en: [
+          'Because only the price wedge P<sub>B</sub> − P<sub>S</sub> = t and relative elasticities determine Q<sub>1</sub>, P<sub>B</sub>, and P<sub>S</sub>.',
+          'Because sellers always pass exactly 100% of any tax onto buyers regardless of demand.',
+          'Because buyers ignore taxes collected at checkout and never reduce their quantity demanded.',
+          'Because shifting the statutory payer shifts both supply and demand in opposite directions.'
+        ],
+        options_pl: [
+          'Ponieważ o Q<sub>1</sub>, P<sub>B</sub> i P<sub>S</sub> decydują wyłącznie klin P<sub>B</sub> − P<sub>S</sub> = t oraz relacja elastyczności.',
+          'Ponieważ sprzedawcy zawsze przerzucają dokładnie 100% każdego podatku na nabywców.',
+          'Ponieważ kupujący ignorują podatki doliczane przy kasie i nie ograniczają swoich zakupów.',
+          'Ponieważ zmiana formalnego płatnika przesuwa jednocześnie podaż i popyt w przeciwne strony.'
+        ],
+        answer: 0,
+        exp_en: 'Both statutory rules require P<sub>B</sub> − P<sub>S</sub> = t. Market prices adjust so that Q<sub>1</sub>, P<sub>B</sub>, P<sub>S</sub>, tax revenue, and burden shares remain identical.',
+        exp_pl: 'W obu rozwiązaniach prawnych obowiązuje klin P<sub>B</sub> − P<sub>S</sub> = t. Ceny rynkowe dopasowują się tak, że Q<sub>1</sub>, P<sub>B</sub>, P<sub>S</sub>, wpływy i podział obciążenia podatkiem są identyczne.'
+      },
+      {
+        topic_en: 'Elasticity and tax burden',
+        topic_pl: 'Elastyczność a obciążenie podatkiem',
+        q_en: 'A fuel market has highly inelastic demand (|ε<sub>D</sub>| = 0.3) and elastic supply (ε<sub>S</sub> = 2.1). Who bears the larger share of a unit tax?',
+        q_pl: 'Rynek paliw ma bardzo sztywny popyt (|ε<sub>D</sub>| = 0.3) i elastyczną podaż (ε<sub>S</sub> = 2.1). Kto ponosi większą część obciążenia podatkiem jednostkowym?',
+        options_en: [
+          'Sellers bear most of the burden because their elastic supply reacts quickly to price cuts.',
+          'Buyers bear most of the burden because inelastic demand leaves them with few substitutes.',
+          'Both sides split the burden 50% / 50% whenever the tax is levied as a fixed unit amount.',
+          'Neither side bears the burden because government revenue fully replaces lost surplus.'
+        ],
+        options_pl: [
+          'Większość obciążenia podatkiem ponoszą sprzedawcy, bo elastyczna podaż szybko reaguje na spadki ceny.',
+          'Większość obciążenia podatkiem ponoszą kupujący, bo sztywny popyt oznacza brak bliskich substytutów.',
+          'Obie strony dzielą obciążenie podatkiem 50% / 50%, gdy podatek ma postać stałej stawki kwotowej.',
+          'Żadna ze stron nie ponosi obciążenia podatkiem, bo wpływy budżetu zastępują utraconą nadwyżkę.'
+        ],
+        answer: 1,
+        exp_en: 'The less elastic side has fewer alternatives and absorbs most of the tax wedge. Here buyers pay ε<sub>S</sub> / (ε<sub>S</sub> + |ε<sub>D</sub>|) = 2.1 / 2.4 = 87.5%.',
+        exp_pl: 'Strona mniej elastyczna ma mniej alternatyw i przejmuje większość klina podatkowego. Tutaj kupujący płacą ε<sub>S</sub> / (ε<sub>S</sub> + |ε<sub>D</sub>|) = 2.1 / 2.4 = 87.5%.'
+      },
+      {
+        topic_en: 'Elasticity and tax burden',
+        topic_pl: 'Elastyczność a obciążenie podatkiem',
+        q_en: 'During peak summer, beachfront hotel room supply is nearly fixed (low ε<sub>S</sub>), while tourist demand is elastic. How is a per-night tax shared?',
+        q_pl: 'W szczycie lata podaż pokoi w nadmorskich hotelach jest niemal stała (niskie ε<sub>S</sub>), a popyt turystów elastyczny. Jak rozkłada się podatek od noclegu?',
+        options_en: [
+          'Tourists bear nearly all of the tax because hotels can easily move rooms to other cities.',
+          'Hotel owners bear most of the tax through a sharper drop in their net price P<sub>S</sub>.',
+          'Hotel owners bear zero tax whenever the city bills the levy directly to hotel guests.',
+          'Deadweight loss becomes larger than total tax revenue even at a very small tax rate.'
+        ],
+        options_pl: [
+          'Turyści płacą niemal cały podatek, ponieważ hotele łatwo przenoszą pokoje do innych miast.',
+          'Większość obciążenia podatkiem ponoszą właściciele hoteli poprzez wyraźny spadek ceny netto P<sub>S</sub>.',
+          'Właściciele hoteli nie ponoszą żadnego ciężaru, jeśli miasto pobiera opłatę bezpośrednio od gości.',
+          'Zbędna strata społeczna przewyższa wtedy całe wpływy budżetowe nawet przy minimalnej stawce.'
+        ],
+        answer: 1,
+        exp_en: 'When supply is inelastic relative to demand (ε<sub>S</sub> &lt; |ε<sub>D</sub>|), producers cannot easily withdraw capacity and absorb most of the tax via a lower P<sub>S</sub>.',
+        exp_pl: 'Gdy podaż jest mniej elastyczna niż popyt (ε<sub>S</sub> &lt; |ε<sub>D</sub>|), właściciele nie mogą wycofać miejsc noclegowych i przejmują większość obciążenia podatkiem przez spadek P<sub>S</sub>.'
+      },
+      {
+        topic_en: 'Burden share formula',
+        topic_pl: 'Wzór na podział obciążenia',
+        q_en: 'At equilibrium, |ε<sub>D</sub>| = 0.5 and ε<sub>S</sub> = 1.5. A unit tax of t = 20 is introduced. By how much does buyer price P<sub>B</sub> rise?',
+        q_pl: 'W równowadze |ε<sub>D</sub>| = 0.5 oraz ε<sub>S</sub> = 1.5. Wprowadzono podatek jednostkowy t = 20. O ile wzrośnie cena płacona przez kupujących P<sub>B</sub>?',
+        options_en: [
+          'By 5 units (25% of the tax), while seller net price P<sub>S</sub> falls by 15 units.',
+          'By 10 units (50% of the tax), while seller net price P<sub>S</sub> falls by 10 units.',
+          'By 15 units (75% of the tax), while seller net price P<sub>S</sub> falls by 5 units.',
+          'By 20 units (100% of the tax), while seller net price P<sub>S</sub> stays completely unchanged.'
+        ],
+        options_pl: [
+          'O 5 jednostek (25% podatku), podczas gdy cena netto sprzedawcy P<sub>S</sub> spada o 15.',
+          'O 10 jednostek (50% podatku), podczas gdy cena netto sprzedawcy P<sub>S</sub> spada o 10.',
+          'O 15 jednostek (75% podatku), podczas gdy cena netto sprzedawcy P<sub>S</sub> spada o 5.',
+          'O 20 jednostek (100% podatku), podczas gdy cena netto sprzedawcy P<sub>S</sub> nie zmienia się.'
+        ],
+        answer: 2,
+        exp_en: 'Using ΔP<sub>B</sub> / t = ε<sub>S</sub> / (ε<sub>S</sub> + |ε<sub>D</sub>|) = 1.5 / (1.5 + 0.5) = 0.75, buyers pay 0.75 × 20 = 15 and sellers absorb the remaining 5.',
+        exp_pl: 'Ze wzoru ΔP<sub>B</sub> / t = ε<sub>S</sub> / (ε<sub>S</sub> + |ε<sub>D</sub>|) = 1.5 / (1.5 + 0.5) = 0.75 wynika, że cena kupującego rośnie o 0.75 × 20 = 15, a cena sprzedawcy spada o 5.'
+      },
+      {
+        topic_en: 'Tax deadweight loss',
+        topic_pl: 'Obliczanie DWL podatku',
+        q_en: 'A unit tax of t = 12 reduces traded quantity in a linear competitive market from Q<sup>*</sup> = 50 to Q<sub>1</sub> = 40. What is the deadweight loss?',
+        q_pl: 'Podatek jednostkowy t = 12 zmniejsza wolumen wymiany na liniowym rynku konkurencyjnym z Q<sup>*</sup> = 50 do Q<sub>1</sub> = 40. Ile wynosi zbędna strata społeczna?',
+        options_en: [
+          'DWL = 60, equal to half the tax wedge multiplied by the quantity drop ΔQ = 10.',
+          'DWL = 120, equal to the full tax wedge multiplied by the quantity drop ΔQ = 10.',
+          'DWL = 480, equal to the tax rate multiplied by the post-tax traded volume Q<sub>1</sub> = 40.',
+          'DWL = 600, equal to the tax rate multiplied by the initial equilibrium volume Q<sup>*</sup> = 50.'
+        ],
+        options_pl: [
+          'DWL = 60, czyli połowa iloczynu stawki podatku t = 12 i spadku wolumenu ΔQ = 10.',
+          'DWL = 120, czyli pełny iloczyn stawki podatku t = 12 i spadku wolumenu ΔQ = 10.',
+          'DWL = 480, czyli iloczyn stawki podatku t = 12 i wolumenu po podatku Q<sub>1</sub> = 40.',
+          'DWL = 600, czyli iloczyn stawki podatku t = 12 i wyjściowej ilości równowagi Q<sup>*</sup> = 50.'
+        ],
+        answer: 0,
+        exp_en: 'The Harberger triangle has area DWL = ½ · t · ΔQ = ½ × 12 × (50 − 40) = 60. Notice that 480 is government tax revenue T = t · Q<sub>1</sub>.',
+        exp_pl: 'Pole trójkąta Harbergera wynosi DWL = ½ · t · ΔQ = ½ × 12 × (50 − 40) = 60. Wartość 480 to wpływy budżetowe T = t · Q<sub>1</sub>.'
+      },
+      {
+        topic_en: 'Quadratic DWL scaling',
+        topic_pl: 'Podwojenie stawki podatku',
+        q_en: 'On a linear competitive market, parliament doubles a unit tax from t to 2t. How does deadweight loss respond?',
+        q_pl: 'Na liniowym rynku konkurencyjnym parlament podwaja stawkę podatku jednostkowego z t do 2t. Jak zmienia się zbędna strata społeczna DWL?',
+        options_en: [
+          'DWL doubles because only the height of the Harberger triangle grows while ΔQ stays fixed.',
+          'DWL becomes four times larger because both the wedge height t and quantity drop ΔQ double.',
+          'DWL stays constant because higher tax revenue fully compensates the lost market transactions.',
+          'DWL rises by half because consumer surplus and producer surplus decline at a slower pace.'
+        ],
+        options_pl: [
+          'DWL rośnie dwukrotnie, bo zwiększa się tylko wysokość trójkąta Harbergera przy stałym ΔQ.',
+          'DWL rośnie czterokrotnie, bo podwajają się jednocześnie klin t oraz spadek wolumenu ΔQ.',
+          'DWL pozostaje bez zmian, bo wyższe wpływy budżetu całkowicie kompensują utracone transakcje.',
+          'DWL rośnie o połowę, bo nadwyżki konsumenta i producenta maleją wolniej niż stawka podatku.'
+        ],
+        answer: 1,
+        exp_en: 'Since DWL = t<sup>2</sup> / [2(b + d)], deadweight loss scales with the square of the tax rate: doubling t multiplies DWL by 2<sup>2</sup> = 4.',
+        exp_pl: 'Ponieważ DWL = t<sup>2</sup> / [2(b + d)], strata społeczna rośnie z kwadratem stawki podatku: podwojenie t zwiększa DWL aż 2<sup>2</sup> = 4 razy.'
+      },
+      {
+        topic_en: 'Price-control DWL',
+        topic_pl: 'DWL ceny regulowanej',
+        q_en: 'A binding price ceiling cuts traded volume from Q<sup>*</sup> = 40 to Q<sub>reg</sub> = 30. At Q = 30, P<sub>D</sub>(30) = 70 and P<sub>S</sub>(30) = 40. What is DWL?',
+        q_pl: 'Wiążąca cena maksymalna ogranicza wymianę z Q<sup>*</sup> = 40 do Q<sub>reg</sub> = 30. Dla Q = 30 mamy P<sub>D</sub>(30) = 70 i P<sub>S</sub>(30) = 40. Ile wynosi DWL?',
+        options_en: [
+          'DWL = 75, calculated from one quarter of the price gap times the lost volume.',
+          'DWL = 150, calculated as ½ · (70 − 40) · (40 − 30) for the blocked trades.',
+          'DWL = 300, calculated as the full rectangle (70 − 40) · (40 − 30) between curves.',
+          'DWL = 400, calculated as the regulated price P<sub>S</sub>(30) = 40 times lost volume 10.'
+        ],
+        options_pl: [
+          'DWL = 75, obliczone jako jedna czwarta luki cenowej pomnożona przez utracony wolumen.',
+          'DWL = 150, obliczone jako ½ · (70 − 40) · (40 − 30) dla zablokowanych transakcji.',
+          'DWL = 300, obliczone jako pełny prostokąt (70 − 40) · (40 − 30) między krzywymi.',
+          'DWL = 400, obliczone jako cena regulowana P<sub>S</sub>(30) = 40 razy utracona ilość 10.'
+        ],
+        answer: 1,
+        exp_en: 'The regulatory wedge at Q<sub>reg</sub> = 30 is P<sub>D</sub> − P<sub>S</sub> = 30 and the volume loss is Q<sup>*</sup> − Q<sub>reg</sub> = 10, so DWL = ½ × 30 × 10 = 150.',
+        exp_pl: 'Klin regulacyjny przy Q<sub>reg</sub> = 30 wynosi P<sub>D</sub> − P<sub>S</sub> = 30, a spadek wolumenu Q<sup>*</sup> − Q<sub>reg</sub> = 10, więc DWL = ½ × 30 × 10 = 150.'
+      },
+      {
+        topic_en: 'Ad valorem vs unit tax',
+        topic_pl: 'Podatek ad valorem a jednostkowy',
+        q_en: 'How does an ad valorem tax (rate τ, such as VAT) differ graphically from a unit tax t when applied to sellers?',
+        q_pl: 'Czym na wykresie różni się podatek ad valorem (procentowy τ, np. VAT) od podatku jednostkowego t nałożonego na sprzedawców?',
+        options_en: [
+          'A unit tax shifts supply in parallel, whereas an ad valorem tax rotates supply upward with a wider wedge at higher prices.',
+          'An ad valorem tax shifts supply downward in parallel, whereas a unit tax keeps the vertical intercept unchanged.',
+          'A unit tax rotates demand clockwise, whereas an ad valorem tax creates zero wedge at positive prices.',
+          'Both taxes produce identical parallel shifts because percentage rates always add a constant monetary amount.'
+        ],
+        options_pl: [
+          'Podatek jednostkowy przesuwa podaż równolegle, a ad valorem obraca ją w górę, zwiększając kwotowy klin przy wyższych cenach.',
+          'Podatek ad valorem przesuwa podaż równolegle w dół, a podatek jednostkowy nie zmienia wyrazu wolnego na osi cen.',
+          'Podatek jednostkowy obraca krzywą popytu zgodnie ze wskazówkami zegara, a ad valorem daje zerowy klin cenowy.',
+          'Oba podatki dają identyczne równoległe przesunięcie, bo stawka procentowa zawsze dodaje stałą kwotę.'
+        ],
+        answer: 0,
+        exp_en: 'Under a unit tax, P<sub>B</sub> = P<sub>S</sub> + t (parallel shift). Under an ad valorem tax, P<sub>B</sub> = (1 + τ)P<sub>S</sub>, so the monetary wedge τP<sub>S</sub> widens as price rises.',
+        exp_pl: 'Dla podatku jednostkowego P<sub>B</sub> = P<sub>S</sub> + t (przesunięcie równoległe). Dla ad valorem P<sub>B</sub> = (1 + τ)P<sub>S</sub>, więc klin kwotowy τP<sub>S</sub> rośnie wraz z ceną.'
+      },
+      {
+        topic_en: 'Pigouvian taxation',
+        topic_pl: 'Podatek pigouviański',
+        q_en: 'What distinguishes a corrective Pigouvian tax from a purely fiscal tax levied on an efficient competitive market?',
+        q_pl: 'Co odróżnia podatek korygujący (pigouviański) od zwykłego podatku fiskalnego nałożonego na sprawny rynek konkurencyjny?',
+        options_en: [
+          'A Pigouvian tax is paid exclusively by producers, whereas a fiscal tax is paid exclusively by consumers.',
+          'A Pigouvian tax internalizes negative externalities where MSC &gt; MPC and increases total social welfare.',
+          'A Pigouvian tax always expands market output above Q<sup>*</sup> to maximize domestic employment.',
+          'A Pigouvian tax eliminates all government budget revenue because the proceeds return to polluting firms.'
+        ],
+        options_pl: [
+          'Podatek pigouviański płacą wyłącznie producenci, podczas gdy podatek fiskalny płacą wyłącznie konsumenci.',
+          'Podatek pigouviański internalizuje negatywne efekty zewnętrzne (MSC &gt; MPC) i podnosi łączny dobrobyt społeczny.',
+          'Podatek pigouviański zawsze zwiększa produkcję powyżej Q<sup>*</sup>, aby zmaksymalizować krajowe zatrudnienie.',
+          'Podatek pigouviański nie generuje wpływów budżetowych, ponieważ środki wracają do firm emitujących zanieczyszczenia.'
+        ],
+        answer: 1,
+        exp_en: 'When negative externalities cause overproduction (MSC &gt; MPC), a Pigouvian tax equal to marginal external damage aligns private incentives with social cost and improves welfare.',
+        exp_pl: 'Przy negatywnych efektach zewnętrznych (MSC &gt; MPC) rynek produkuje za dużo. Podatek pigouviański równy krańcowej szkodzie zewnętrznej koryguje alokację i zwiększa dobrobyt.'
+      },
+      {
+        topic_en: 'Unit subsidies',
+        topic_pl: 'Subsydia jednostkowe',
+        q_en: 'Why does a unit subsidy s on a competitive market without positive externalities create a deadweight loss?',
+        q_pl: 'Dlaczego subsydium jednostkowe s na konkurencyjnym rynku bez pozytywnych efektów zewnętrznych tworzy zbędną stratę społeczną DWL?',
+        options_en: [
+          'Because the subsidy shrinks traded volume below Q<sup>*</sup> and prevents mutually beneficial trades.',
+          'Because extra units past Q<sup>*</sup> have marginal cost above willingness to pay (MC &gt; WTP), so budget cost exceeds ΔCS + ΔPS.',
+          'Because buyer price rises above P<sup>*</sup> while seller price falls below P<sup>*</sup>, shrinking both surpluses.',
+          'Because subsidies eliminate producer surplus completely whenever supply is upward sloping.'
+        ],
+        options_pl: [
+          'Ponieważ subsydium obniża wolumen wymiany poniżej Q<sup>*</sup> i blokuje wzajemnie korzystne transakcje.',
+          'Ponieważ dodatkowe sztuki powyżej Q<sup>*</sup> mają MC &gt; WTP, więc wydatek budżetu przewyższa wzrost CS + PS.',
+          'Ponieważ cena płacona przez kupującego rośnie powyżej P<sup>*</sup>, a cena sprzedawcy spada poniżej P<sup>*</sup>.',
+          'Ponieważ dopłaty całkowicie zerują nadwyżkę producenta na każdym rynku o rosnącej krzywej podaży.'
+        ],
+        answer: 1,
+        exp_en: 'A subsidy creates the inverted wedge P<sub>S</sub> − P<sub>B</sub> = s and pushes volume to Q<sub>1</sub> &gt; Q<sup>*</sup>. Those extra units cost more to make than buyers value them, generating overproduction DWL.',
+        exp_pl: 'Subsydium tworzy odwrócony klin P<sub>S</sub> − P<sub>B</sub> = s i zwiększa ilość do Q<sub>1</sub> &gt; Q<sup>*</sup>. Dodatkowe sztuki kosztują społeczeństwo więcej niż są warte dla nabywców (DWL z nadprodukcji).'
+      },
+      {
+        topic_en: 'Quotas and import tariffs',
+        topic_pl: 'Kwoty i cła importowe',
+        q_en: 'In a small open economy, how does replacing an import tariff with an equivalent free import quota affect welfare?',
+        q_pl: 'Jak w małej gospodarce otwartej zastąpienie cła importowego równoważnym, bezpłatnym kontyngentem importowym zmienia rozkład dobrobytu?',
+        options_en: [
+          'Domestic price and both DWL triangles remain identical, while budget tariff revenue becomes quota rent for license holders.',
+          'Both deadweight loss triangles disappear completely while domestic price drops back to world price P<sub>W</sub>.',
+          'Government revenue doubles because domestic producers pay an extra license fee on all local sales.',
+          'Domestic production falls below the free-trade level while imports expand beyond initial demand.'
+        ],
+        options_pl: [
+          'Cena krajowa i oba trójkąty DWL pozostają takie same, a wpływy celne budżetu zamieniają się w rentę kwotową posiadaczy licencji.',
+          'Oba trójkąty zbędnej straty społecznej całkowicie znikają, a cena krajowa wraca do ceny światowej P<sub>W</sub>.',
+          'Wpływy budżetowe podwajają się, ponieważ krajowi producenci płacą dodatkową opłatę licencyjną od całej produkcji.',
+          'Produkcja krajowa spada poniżej poziomu wolnego handlu, podczas gdy import rośnie ponad początkowy popyt.'
+        ],
+        answer: 0,
+        exp_en: 'An import quota restricting imports to the same volume M<sub>1</sub> raises domestic price to P<sub>W</sub> + t with the same production and consumption DWL triangles, transferring the revenue box into quota rent.',
+        exp_pl: 'Kontyngent ograniczający import do tego samego wolumenu M<sub>1</sub> podnosi cenę krajową do P<sub>W</sub> + t i daje identyczne dwa trójkąty DWL, przenosząc prostokąt wpływów z budżetu do posiadaczy licencji.'
+      },
+      {
+        topic_en: 'Short run vs long run',
+        topic_pl: 'Krótki a długi okres',
+        q_en: 'Why does a binding rent ceiling create a much larger housing shortage in the long run than in the first year?',
+        q_pl: 'Dlaczego wiążąca cena maksymalna na czynsze wywołuje znacznie większy niedobór mieszkań w długim okresie niż w pierwszym roku?',
+        options_en: [
+          'Because landlords immediately demolish existing buildings in year one and rebuild them later.',
+          'Because both housing supply and demand become more elastic over time, widening the gap Q<sub>D</sub> − Q<sub>S</sub>.',
+          'Because equilibrium rent P<sup>*</sup> automatically falls below the regulated ceiling after several years.',
+          'Because long-run supply is perfectly vertical, so the regulated market clears without waiting lists.'
+        ],
+        options_pl: [
+          'Ponieważ właściciele natychmiast wyburzają istniejące budynki w pierwszym roku, a potem je odbudowują.',
+          'Ponieważ w długim okresie podaż i popyt na mieszkania stają się bardziej elastyczne, powiększając lukę Q<sub>D</sub> − Q<sub>S</sub>.',
+          'Ponieważ równowagowy czynsz P<sup>*</sup> samoczynnie spada poniżej urzędowego limitu po kilku latach.',
+          'Ponieważ w długim okresie podaż mieszkań jest idealnie pionowa, więc kolejki całkowicie znikają.'
+        ],
+        answer: 1,
+        exp_en: 'In the short run, the housing stock is mostly fixed. Over years, builders construct fewer rental units, owners convert flats, and more tenants seek cheap housing – expanding the shortage.',
+        exp_pl: 'W krótkim okresie zasób mieszkań jest niemal stały. Z czasem deweloperzy budują mniej lokali na wynajem, a więcej najemców szuka tanich mieszkań – wyższe elastyczności pogłębiają niedobór.'
+      }
+    ];
+
+    const quizSession = {
+      currentIdx: 0,
+      score: 0,
+      finished: false,
+      questionOrder: [],
+      optionOrders: [],
+      selectedOrig: []
+    };
+
+    function switchTaskSubtab(subtab) {
+      activeTaskSubtab = subtab;
+      ['t1', 't2', 't3'].forEach(k => {
+        const panel = document.getElementById('task-panel-' + k);
+        const btn = document.getElementById('task-subbtn-' + k);
+        if (!panel || !btn) return;
+        if (k === subtab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+      renderActiveTask();
+      renderMath();
+    }
+
+    function renderActiveTask() {
+      if (activeTaskSubtab === 't1') {
+        renderTask1();
+      } else if (activeTaskSubtab === 't2') {
+        renderTask2();
+      } else {
+        renderTask3();
+      }
+    }
+
+    function selectT1Case(idx) {
+      t1State.activeIdx = idx;
+      renderTask1();
+      renderMath();
+    }
+
+    function setT1Binding(choice) {
+      t1State.binding[t1State.activeIdx] = choice;
+      renderTask1();
+    }
+
+    function onT1Input(field, val) {
+      t1State.values[t1State.activeIdx][field] = val;
+    }
+
+    function toggleT1Hint() {
+      const i = t1State.activeIdx;
+      t1State.showHint[i] = !t1State.showHint[i];
+      renderTask1();
+    }
+
+    function resetT1Case() {
+      const i = t1State.activeIdx;
+      t1State.binding[i] = null;
+      t1State.values[i] = { imbalance: '', dwl: '' };
+      t1State.submitted[i] = false;
+      t1State.solved[i] = false;
+      t1State.showHint[i] = false;
+      renderTask1();
+      renderMath();
+    }
+
+    function verifyT1Case() {
+      const i = t1State.activeIdx;
+      const c = t1Cases[i];
+      const m = solveT1Metrics(c);
+      const chosenBind = t1State.binding[i];
+      const expectedBind = m.isBinding ? 'binding' : 'nonbinding';
+      const imbVal = parseNum(t1State.values[i].imbalance);
+      const dwlVal = parseNum(t1State.values[i].dwl);
+
+      t1State.submitted[i] = true;
+      const okBind = chosenBind === expectedBind;
+      const okImb = Number.isFinite(imbVal) && Math.abs(imbVal - m.imbalance) <= 0.5;
+      const okDwl = Number.isFinite(dwlVal) && Math.abs(dwlVal - m.dwl) <= 0.5;
+      if (okBind && okImb && okDwl) {
+        t1State.solved[i] = true;
+      }
+      renderTask1();
+      renderMath();
+    }
+
+    function renderT1PreviewSVG(c, m) {
+      const svg = document.getElementById('t1-preview-svg');
+      const leg = document.getElementById('t1-svg-legend');
+      if (!svg || !leg) return;
+      const en = currentLang === 'en';
+      const regText = c.type === 'ceiling'
+        ? (en ? 'Price ceiling' : 'Cena maksymalna')
+        : (en ? 'Price floor' : 'Cena minimalna');
+
+      leg.innerHTML = `
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 whitespace-nowrap">
+          <span class="w-3 h-0.5 bg-brand-900 inline-block"></span><span>D</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 whitespace-nowrap">
+          <span class="w-3 h-0.5 bg-brand-600 inline-block"></span><span>S</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 whitespace-nowrap">
+          <span class="w-3 ${m.isBinding ? 'h-0.5 bg-amber-600' : 'border-t-2 border-dashed border-slate-400'} inline-block"></span>
+          <span>${regText}</span>
+        </span>
+        ${m.isBinding ? `
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 whitespace-nowrap">
+            <span class="w-3 h-2.5 rounded-sm bg-rose-500/30 border border-rose-600 inline-block"></span>
+            <span>DWL</span>
+          </span>` : ''}
+      `;
+
+      const L = 48, R = 434, T = 18, B = 198;
+      const pMaxAx = Math.ceil(Math.max(c.a, c.pReg + 15) / 20) * 20;
+      const qMaxAx = Math.ceil(Math.max(m.qStar * 1.5, m.qD * 1.15, m.qS * 1.15, 70) / 20) * 20;
+      const x = q => L + (Math.min(q, qMaxAx) / qMaxAx) * (R - L);
+      const y = p => B - (Math.max(0, Math.min(p, pMaxAx)) / pMaxAx) * (B - T);
+
+      const dEndQ = Math.min(qMaxAx, c.a / c.b);
+      const dEndP = Math.max(0, c.a - c.b * dEndQ);
+      const sEndQ = Math.min(qMaxAx, (pMaxAx - c.c) / c.d);
+      const sEndP = Math.min(pMaxAx, c.c + c.d * sEndQ);
+
+      let dwlPoly = '';
+      let bracket = '';
+      if (m.isBinding) {
+        dwlPoly = `<polygon points="${x(m.qTraded)},${y(m.pWtp)} ${x(m.qStar)},${y(m.pStar)} ${x(m.qTraded)},${y(m.pMc)}" fill="#e11d48" fill-opacity="0.30" stroke="#e11d48" stroke-width="1.2" />`;
+        const qL = Math.min(m.qD, m.qS);
+        const qR = Math.max(m.qD, m.qS);
+        const brY = B + 26;
+        const bCol = c.type === 'ceiling' ? '#e11d48' : '#d97706';
+        const imbLbl = c.type === 'ceiling'
+          ? (en ? `Shortage = ${fmt(m.imbalance, 1)}` : `Niedobór = ${fmt(m.imbalance, 1)}`)
+          : (en ? `Surplus = ${fmt(m.imbalance, 1)}` : `Nadwyżka = ${fmt(m.imbalance, 1)}`);
+        bracket = `
+          <line x1="${x(m.qD)}" y1="${y(c.pReg)}" x2="${x(m.qD)}" y2="${B}" stroke="#64748b" stroke-dasharray="3 3" stroke-width="1" />
+          <line x1="${x(m.qS)}" y1="${y(c.pReg)}" x2="${x(m.qS)}" y2="${B}" stroke="#64748b" stroke-dasharray="3 3" stroke-width="1" />
+          <circle cx="${x(m.qD)}" cy="${y(c.pReg)}" r="3.6" fill="#d97706" />
+          <circle cx="${x(m.qS)}" cy="${y(c.pReg)}" r="3.6" fill="#d97706" />
+          <line x1="${x(qL)}" y1="${brY}" x2="${x(qR)}" y2="${brY}" stroke="${bCol}" stroke-width="2" />
+          <line x1="${x(qL)}" y1="${brY - 4}" x2="${x(qL)}" y2="${brY + 4}" stroke="${bCol}" stroke-width="2" />
+          <line x1="${x(qR)}" y1="${brY - 4}" x2="${x(qR)}" y2="${brY + 4}" stroke="${bCol}" stroke-width="2" />
+          <text x="${(x(qL) + x(qR)) / 2}" y="${brY + 14}" text-anchor="middle" font-size="10" font-weight="700" fill="${bCol}">${imbLbl}</text>
+          <text x="${x(m.qTraded)}" y="${B + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0e2b46">${fmt(m.qTraded, 0)}</text>
+          <text x="${x(qR)}" y="${B + 14}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">${fmt(qR, 0)}</text>
+          <text x="${x((2 * m.qTraded + m.qStar) / 3)}" y="${y((m.pWtp + m.pMc + m.pStar) / 3) + 3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">DWL</text>
+        `;
+      }
+
+      const regSym = c.type === 'ceiling' ? svgSub('P', 'max') : svgSub('P', 'min');
+      const regCol = m.isBinding ? '#d97706' : '#94a3b8';
+      const regDash = m.isBinding ? '' : 'stroke-dasharray="6 4"';
+
+      svg.innerHTML = `
+        <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#ffffff" />
+        ${dwlPoly}
+        <line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#334155" stroke-width="1.6" />
+        <line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#334155" stroke-width="1.6" />
+        <line x1="${x(0)}" y1="${y(c.a)}" x2="${x(dEndQ)}" y2="${y(dEndP)}" stroke="#0e2b46" stroke-width="2.4" />
+        <line x1="${x(0)}" y1="${y(c.c)}" x2="${x(sEndQ)}" y2="${y(sEndP)}" stroke="#00a8b5" stroke-width="2.4" />
+        <line x1="${L}" y1="${y(m.pStar)}" x2="${x(m.qStar)}" y2="${y(m.pStar)}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.1" />
+        <line x1="${x(m.qStar)}" y1="${y(m.pStar)}" x2="${x(m.qStar)}" y2="${B}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.1" />
+        <line x1="${L}" y1="${y(c.pReg)}" x2="${R - 6}" y2="${y(c.pReg)}" stroke="${regCol}" stroke-width="2.2" ${regDash} />
+        ${bracket}
+        <circle cx="${x(m.qStar)}" cy="${y(m.pStar)}" r="4" fill="${m.isBinding ? '#ffffff' : '#0e2b46'}" stroke="#0e2b46" stroke-width="2" />
+        <text x="${L - 7}" y="${T + 6}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">P</text>
+        <text x="${R}" y="${B + 14}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">Q</text>
+        <text x="${L - 6}" y="${y(m.pStar) + 3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">${svgSup('P', '*')}=${fmt(m.pStar, 0)}</text>
+        <text x="${R - 8}" y="${y(c.pReg) - 6}" text-anchor="end" font-size="10" font-weight="700" fill="${m.isBinding ? '#b45309' : '#64748b'}">${regSym} = ${fmt(c.pReg, 0)}${m.isBinding ? '' : (en ? ' (non-binding)' : ' (niewiążąca)')}</text>
+        <text x="${x(m.qStar)}" y="${B + 14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${svgSup('Q', '*')}=${fmt(m.qStar, 0)}</text>
+        <text x="${x(dEndQ) - 6}" y="${Math.max(T + 14, y(dEndP) - 8)}" font-size="11" font-weight="800" fill="#0e2b46">D</text>
+        <text x="${x(sEndQ) - 8}" y="${Math.min(B - 8, y(sEndP) + 14)}" font-size="11" font-weight="800" fill="#00a8b5">S</text>
+      `;
+    }
+
+    function renderTask1() {
+      const en = currentLang === 'en';
+      const idx = t1State.activeIdx;
+      const c = t1Cases[idx];
+      const m = solveT1Metrics(c);
+
+      const solvedCount = t1State.solved.filter(Boolean).length;
+      const scoreEl = document.getElementById('t1-score-val');
+      if (scoreEl) scoreEl.textContent = `${solvedCount} / ${t1Cases.length}`;
+
+      const selWrap = document.getElementById('t1-case-selector');
+      if (!selWrap) return;
+      selWrap.innerHTML = t1Cases.map((item, i) => {
+        const dot = t1State.solved[i]
+          ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>'
+          : (t1State.submitted[i]
+            ? '<span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>'
+            : '<span class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>');
+        const cls = i === idx
+          ? 'px-3 py-2.5 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-900 font-bold text-xs flex items-center justify-between gap-2 text-left transition'
+          : 'px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-between gap-2 text-left transition';
+        return `<button type="button" onclick="selectT1Case(${i})" class="${cls}"><span>${en ? item.tab_en : item.tab_pl}</span>${dot}</button>`;
+      }).join('');
+
+      document.getElementById('t1-case-badge').textContent = en ? c.badge_en : c.badge_pl;
+      document.getElementById('t1-case-reg-pill').innerHTML = c.type === 'ceiling'
+        ? `P<sub>max</sub> = ${c.pReg}`
+        : `P<sub>min</sub> = ${c.pReg}`;
+      document.getElementById('t1-case-heading').textContent = en ? c.heading_en : c.heading_pl;
+      document.getElementById('t1-case-story').innerHTML = en ? c.story_en : c.story_pl;
+
+      const bStr = c.b === 1 ? '' : String(c.b);
+      const dStr = c.d === 1 ? '' : String(c.d);
+      document.getElementById('t1-case-eqs').innerHTML = `
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+          <div class="text-[10px] font-semibold text-slate-500">${en ? 'Demand' : 'Popyt'}</div>
+          <div class="text-xs font-mono font-bold text-brand-900 whitespace-nowrap">P<sub>D</sub> = ${c.a} − ${bStr}Q</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+          <div class="text-[10px] font-semibold text-slate-500">${en ? 'Supply' : 'Podaż'}</div>
+          <div class="text-xs font-mono font-bold text-brand-700 whitespace-nowrap">P<sub>S</sub> = ${c.c} + ${dStr}Q</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+          <div class="text-[10px] font-semibold text-slate-500">${c.type === 'ceiling' ? (en ? 'Price ceiling' : 'Cena maksymalna') : (en ? 'Price floor' : 'Cena minimalna')}</div>
+          <div class="text-xs font-mono font-bold text-amber-800 whitespace-nowrap">${c.type === 'ceiling' ? 'P<sub>max</sub>' : 'P<sub>min</sub>'} = ${c.pReg}</div>
+        </div>
+      `;
+
+      const imbLbl = document.getElementById('t1-lbl-imbalance');
+      if (imbLbl) {
+        imbLbl.innerHTML = c.type === 'ceiling'
+          ? (en ? '2. Shortage (Q<sub>D</sub> − Q<sub>S</sub>, or 0)' : '2. Niedobór (Q<sub>D</sub> − Q<sub>S</sub>, lub 0)')
+          : (en ? '2. Surplus (Q<sub>S</sub> − Q<sub>D</sub>, or 0)' : '2. Nadwyżka (Q<sub>S</sub> − Q<sub>D</sub>, lub 0)');
+      }
+
+      const bindChoice = t1State.binding[idx];
+      const submitted = t1State.submitted[idx];
+      const expectedBind = m.isBinding ? 'binding' : 'nonbinding';
+      const yesBtn = document.getElementById('t1-bind-yes');
+      const noBtn = document.getElementById('t1-bind-no');
+      const styleBindBtn = (btn, val) => {
+        if (!btn) return;
+        const selected = bindChoice === val;
+        if (submitted && selected) {
+          btn.className = val === expectedBind
+            ? 'p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold transition'
+            : 'p-2.5 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-900 text-xs font-bold transition';
+        } else if (selected) {
+          btn.className = 'p-2.5 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-900 text-xs font-bold transition';
+        } else {
+          btn.className = 'p-2.5 rounded-xl border border-slate-200 bg-white hover:border-brand-400 text-xs font-semibold text-slate-700 transition';
+        }
+      };
+      styleBindBtn(yesBtn, 'binding');
+      styleBindBtn(noBtn, 'nonbinding');
+
+      const inImb = document.getElementById('t1-in-imbalance');
+      const inDwl = document.getElementById('t1-in-dwl');
+      const vImb = t1State.values[idx].imbalance;
+      const vDwl = t1State.values[idx].dwl;
+      if (inImb) {
+        inImb.value = vImb;
+        const ok = Number.isFinite(parseNum(vImb)) && Math.abs(parseNum(vImb) - m.imbalance) <= 0.5;
+        inImb.className = 'w-full px-3 py-2 rounded-xl border text-xs font-mono text-slate-900 focus:outline-none ' +
+          (submitted ? (ok ? 'border-emerald-500 bg-emerald-50/50' : 'border-rose-400 bg-rose-50/40') : 'border-slate-300 bg-white focus:border-brand-600');
+      }
+      if (inDwl) {
+        inDwl.value = vDwl;
+        const ok = Number.isFinite(parseNum(vDwl)) && Math.abs(parseNum(vDwl) - m.dwl) <= 0.5;
+        inDwl.className = 'w-full px-3 py-2 rounded-xl border text-xs font-mono text-slate-900 focus:outline-none ' +
+          (submitted ? (ok ? 'border-emerald-500 bg-emerald-50/50' : 'border-rose-400 bg-rose-50/40') : 'border-slate-300 bg-white focus:border-brand-600');
+      }
+
+      const hintBox = document.getElementById('t1-hint-box');
+      if (hintBox) {
+        if (t1State.showHint[idx]) {
+          hintBox.classList.remove('hidden');
+          hintBox.innerHTML = en ? c.hint_en : c.hint_pl;
+        } else {
+          hintBox.classList.add('hidden');
+        }
+      }
+
+      const lockedBox = document.getElementById('t1-locked-box');
+      const resBox = document.getElementById('t1-result-box');
+      if (!submitted) {
+        lockedBox.classList.remove('hidden');
+        resBox.classList.add('hidden');
+        return;
+      }
+
+      lockedBox.classList.add('hidden');
+      resBox.classList.remove('hidden');
+
+      const verdict = document.getElementById('t1-verdict-banner');
+      if (t1State.solved[idx]) {
+        verdict.className = 'text-xs font-bold px-3 py-2 rounded-lg bg-emerald-100 border border-emerald-200 text-emerald-900';
+        verdict.textContent = en
+          ? 'Audit verified – all three answers match the market model.'
+          : 'Audyt zaliczony – wszystkie trzy odpowiedzi są poprawne.';
+      } else {
+        verdict.className = 'text-xs font-bold px-3 py-2 rounded-lg bg-rose-100 border border-rose-200 text-rose-900';
+        verdict.textContent = en
+          ? 'Some answers need correction – compare highlighted fields with the graph and KaTeX steps below, then verify again.'
+          : 'Część odpowiedzi wymaga poprawy – porównaj podświetlone pola z wykresem i obliczeniami w KaTeX, a potem zatwierdź ponownie.';
+      }
+
+      renderT1PreviewSVG(c, m);
+
+      const mathEl = document.getElementById('t1-math-solution');
+      if (mathEl) {
+        const regTex = c.type === 'ceiling' ? 'P_{\\max}' : 'P_{\\min}';
+        if (!m.isBinding) {
+          mathEl.innerHTML = `
+            <p class="font-semibold text-slate-800">${en ? '1. Free-market equilibrium:' : '1. Równowaga wolnorynkowa:'}</p>
+            <div>$$${c.a} - ${bStr}Q = ${c.c} + ${dStr}Q \\implies Q^* = ${fmt(m.qStar, 1)}, \\quad P^* = ${fmt(m.pStar, 1)}$$</div>
+            <p class="font-semibold text-slate-800">${en ? '2. Binding test and welfare effect:' : '2. Test wiążącego charakteru i skutki:'}</p>
+            <div>$$${regTex} = ${c.pReg} > P^* = ${fmt(m.pStar, 1)} \\implies \\text{${en ? 'non-binding' : 'niewiążąca'}}, \\quad \\text{${en ? 'Shortage' : 'Niedobór'}} = 0, \\quad DWL = 0$$</div>
+          `;
+        } else {
+          const imbName = c.type === 'ceiling' ? (en ? 'Shortage' : 'Niedobór') : (en ? 'Surplus' : 'Nadwyżka');
+          const imbExpr = c.type === 'ceiling'
+            ? `Q_D - Q_S = ${fmt(m.qD, 1)} - ${fmt(m.qS, 1)} = ${fmt(m.imbalance, 1)}`
+            : `Q_S - Q_D = ${fmt(m.qS, 1)} - ${fmt(m.qD, 1)} = ${fmt(m.imbalance, 1)}`;
+          mathEl.innerHTML = `
+            <p class="font-semibold text-slate-800">${en ? '1. Free-market equilibrium:' : '1. Równowaga wolnorynkowa:'}</p>
+            <div>$$${c.a} - ${bStr}Q = ${c.c} + ${dStr}Q \\implies Q^* = ${fmt(m.qStar, 1)}, \\quad P^* = ${fmt(m.pStar, 1)}$$</div>
+            <p class="font-semibold text-slate-800">${en ? '2. Binding check and market imbalance:' : '2. Test wiązania i nierównowaga rynkowa:'}</p>
+            <div>$$Q_D(${c.pReg}) = ${fmt(m.qD, 1)}, \\quad Q_S(${c.pReg}) = ${fmt(m.qS, 1)} \\implies \\text{${imbName}} = ${imbExpr}$$</div>
+            <p class="font-semibold text-slate-800">${en ? '3. Deadweight loss at traded volume' : '3. Zbędna strata społeczna przy wolumenie'} Q<sub>traded</sub> = ${fmt(m.qTraded, 1)}:</p>
+            <div>$$DWL = \\frac{1}{2}\\left(${fmt(m.pWtp, 1)} - ${fmt(m.pMc, 1)}\\right)(${fmt(m.qStar, 1)} - ${fmt(m.qTraded, 1)}) = ${fmt(m.dwl, 1)}$$</div>
+          `;
+        }
+      }
+    }
+
+    function selectT2Case(idx) {
+      t2State.activeIdx = idx;
+      renderTask2();
+      renderMath();
+    }
+
+    function onT2Input(field, val) {
+      t2State.values[t2State.activeIdx][field] = val;
+    }
+
+    function toggleT2Hint() {
+      const i = t2State.activeIdx;
+      t2State.showHint[i] = !t2State.showHint[i];
+      renderTask2();
+    }
+
+    function resetT2Case() {
+      const i = t2State.activeIdx;
+      t2State.values[i] = { pB: '', pS: '', share: '', rev: '' };
+      t2State.submitted[i] = false;
+      t2State.solved[i] = false;
+      t2State.showHint[i] = false;
+      renderTask2();
+      renderMath();
+    }
+
+    function verifyT2Case() {
+      const i = t2State.activeIdx;
+      const m = solveT2Metrics(t2Cases[i]);
+      const v = t2State.values[i];
+      t2State.submitted[i] = true;
+
+      const okPB = Number.isFinite(parseNum(v.pB)) && Math.abs(parseNum(v.pB) - m.pB) <= 0.5;
+      const okPS = Number.isFinite(parseNum(v.pS)) && Math.abs(parseNum(v.pS) - m.pS) <= 0.5;
+      const okSh = Number.isFinite(parseNum(v.share)) && Math.abs(parseNum(v.share) - m.buyerShare) <= 0.5;
+      const okRev = Number.isFinite(parseNum(v.rev)) && Math.abs(parseNum(v.rev) - m.rev) <= 0.5;
+      if (okPB && okPS && okSh && okRev) {
+        t2State.solved[i] = true;
+      }
+      renderTask2();
+      renderMath();
+    }
+
+    function renderT2PreviewSVG(c, m) {
+      const svg = document.getElementById('t2-preview-svg');
+      const leg = document.getElementById('t2-svg-legend');
+      if (!svg || !leg) return;
+      const en = currentLang === 'en';
+      const shiftLbl = c.statutory === 'sellers' ? 'S + t' : 'D − t';
+
+      leg.innerHTML = `
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 whitespace-nowrap">
+          <span class="w-3 h-2.5 rounded-sm bg-blue-600/25 border border-blue-600 inline-block"></span>
+          <span>${en ? 'Buyer burden' : 'Część konsumenta'}</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 whitespace-nowrap">
+          <span class="w-3 h-2.5 rounded-sm bg-amber-500/25 border border-amber-600 inline-block"></span>
+          <span>${en ? 'Seller burden' : 'Część producenta'}</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 whitespace-nowrap">
+          <span class="w-3 h-2.5 rounded-sm bg-rose-500/30 border border-rose-600 inline-block"></span>
+          <span>DWL</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 whitespace-nowrap">
+          <span class="w-3 border-t-2 border-dashed border-indigo-600 inline-block"></span>
+          <span>${shiftLbl}</span>
+        </span>
+      `;
+
+      const L = 54, R = 434, T = 18, B = 204;
+      const pMaxAx = Math.ceil(Math.max(c.a, m.pB + 20) / 20) * 20;
+      const qMaxAx = Math.ceil(Math.max(m.qStar * 1.4, 60) / 20) * 20;
+      const x = q => L + (Math.min(q, qMaxAx) / qMaxAx) * (R - L);
+      const y = p => B - (Math.max(0, Math.min(p, pMaxAx)) / pMaxAx) * (B - T);
+
+      const dEndQ = Math.min(qMaxAx, c.a / c.b);
+      const dEndP = Math.max(0, c.a - c.b * dEndQ);
+      const sEndQ = Math.min(qMaxAx, (pMaxAx - c.c) / c.d);
+      const sEndP = Math.min(pMaxAx, c.c + c.d * sEndQ);
+
+      let shiftedSvg = '';
+      if (c.statutory === 'sellers') {
+        const c2 = c.c + c.t;
+        const eQ = Math.min(qMaxAx, (pMaxAx - c2) / c.d);
+        shiftedSvg = `<line x1="${x(0)}" y1="${y(c2)}" x2="${x(eQ)}" y2="${y(c2 + c.d * eQ)}" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="6 4" />`;
+      } else {
+        const a2 = c.a - c.t;
+        const eQ = Math.min(qMaxAx, a2 / c.b);
+        shiftedSvg = `<line x1="${x(0)}" y1="${y(a2)}" x2="${x(eQ)}" y2="${y(Math.max(0, a2 - c.b * eQ))}" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="6 4" />`;
+      }
+
+      const cx = (x(0) + x(m.q1)) / 2;
+      const bH = Math.abs(y(m.pB) - y(m.pStar));
+      const sH = Math.abs(y(m.pStar) - y(m.pS));
+
+      svg.innerHTML = `
+        <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#ffffff" />
+        <rect x="${x(0)}" y="${y(m.pB)}" width="${x(m.q1) - x(0)}" height="${y(m.pStar) - y(m.pB)}" fill="#2563eb" fill-opacity="0.22" />
+        <rect x="${x(0)}" y="${y(m.pStar)}" width="${x(m.q1) - x(0)}" height="${y(m.pS) - y(m.pStar)}" fill="#d97706" fill-opacity="0.24" />
+        <polygon points="${x(m.q1)},${y(m.pB)} ${x(m.qStar)},${y(m.pStar)} ${x(m.q1)},${y(m.pS)}" fill="#e11d48" fill-opacity="0.30" stroke="#e11d48" stroke-width="1.1" />
+        <line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#334155" stroke-width="1.6" />
+        <line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#334155" stroke-width="1.6" />
+        <line x1="${x(0)}" y1="${y(c.a)}" x2="${x(dEndQ)}" y2="${y(dEndP)}" stroke="#0e2b46" stroke-width="2.3" />
+        <line x1="${x(0)}" y1="${y(c.c)}" x2="${x(sEndQ)}" y2="${y(sEndP)}" stroke="#00a8b5" stroke-width="2.3" />
+        ${shiftedSvg}
+        <line x1="${L}" y1="${y(m.pStar)}" x2="${x(m.qStar)}" y2="${y(m.pStar)}" stroke="#64748b" stroke-dasharray="3 3" stroke-width="1" />
+        <line x1="${x(m.qStar)}" y1="${y(m.pStar)}" x2="${x(m.qStar)}" y2="${B}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1" />
+        <line x1="${x(m.q1)}" y1="${y(m.pS)}" x2="${x(m.q1)}" y2="${B}" stroke="#475569" stroke-dasharray="3 3" stroke-width="1.1" />
+        <line x1="${x(m.q1)}" y1="${y(m.pB)}" x2="${x(m.q1)}" y2="${y(m.pS)}" stroke="#e11d48" stroke-width="2.8" />
+        <circle cx="${x(m.q1)}" cy="${y(m.pB)}" r="3.8" fill="#2563eb" />
+        <circle cx="${x(m.q1)}" cy="${y(m.pS)}" r="3.8" fill="#d97706" />
+        <circle cx="${x(m.qStar)}" cy="${y(m.pStar)}" r="3.8" fill="#ffffff" stroke="#0e2b46" stroke-width="1.8" />
+        ${bH > 12 ? `<text x="${cx}" y="${(y(m.pB) + y(m.pStar)) / 2 + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">${fmt(m.buyerShare, 0)}% (${fmt(m.buyerRev, 0)})</text>` : ''}
+        ${sH > 12 ? `<text x="${cx}" y="${(y(m.pStar) + y(m.pS)) / 2 + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">${fmt(m.sellerShare, 0)}% (${fmt(m.sellerRev, 0)})</text>` : ''}
+        <text x="${L - 6}" y="${y(m.pB) + 3}" text-anchor="end" font-size="9" font-weight="700" fill="#1d4ed8">${svgSub('P', 'B')}=${fmt(m.pB, 0)}</text>
+        <text x="${L - 6}" y="${y(m.pS) + 3}" text-anchor="end" font-size="9" font-weight="700" fill="#b45309">${svgSub('P', 'S')}=${fmt(m.pS, 0)}</text>
+        <text x="${x(m.q1)}" y="${B + 15}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0e2b46">${svgSub('Q', '1')}=${fmt(m.q1, 0)}</text>
+        <text x="${x(m.qStar)}" y="${B + 15}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">${svgSup('Q', '*')}=${fmt(m.qStar, 0)}</text>
+        <text x="${L - 8}" y="${T + 6}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">P</text>
+        <text x="${R}" y="${B + 15}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">Q</text>
+        <text x="${x(dEndQ) - 6}" y="${Math.max(T + 14, y(dEndP) - 8)}" font-size="10.5" font-weight="800" fill="#0e2b46">D</text>
+        <text x="${x(sEndQ) - 8}" y="${Math.min(B - 8, y(sEndP) + 14)}" font-size="10.5" font-weight="800" fill="#00a8b5">S</text>
+      `;
+    }
+
+    function renderTask2() {
+      const en = currentLang === 'en';
+      const idx = t2State.activeIdx;
+      const c = t2Cases[idx];
+      const m = solveT2Metrics(c);
+
+      const solvedCount = t2State.solved.filter(Boolean).length;
+      const scoreEl = document.getElementById('t2-score-val');
+      if (scoreEl) scoreEl.textContent = `${solvedCount} / ${t2Cases.length}`;
+
+      const selWrap = document.getElementById('t2-case-selector');
+      if (!selWrap) return;
+      selWrap.innerHTML = t2Cases.map((item, i) => {
+        const dot = t2State.solved[i]
+          ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>'
+          : (t2State.submitted[i]
+            ? '<span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>'
+            : '<span class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>');
+        const cls = i === idx
+          ? 'px-3 py-2.5 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-900 font-bold text-xs flex items-center justify-between gap-2 text-left transition'
+          : 'px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-between gap-2 text-left transition';
+        return `<button type="button" onclick="selectT2Case(${i})" class="${cls}"><span>${en ? item.tab_en : item.tab_pl}</span>${dot}</button>`;
+      }).join('');
+
+      document.getElementById('t2-case-badge').textContent = en ? c.badge_en : c.badge_pl;
+      document.getElementById('t2-case-stat-pill').textContent = c.statutory === 'sellers'
+        ? (en ? 'Statutory payer: sellers' : 'Formalny płatnik: sprzedawcy')
+        : (en ? 'Statutory payer: buyers' : 'Formalny płatnik: kupujący');
+      document.getElementById('t2-case-heading').textContent = en ? c.heading_en : c.heading_pl;
+      document.getElementById('t2-case-story').innerHTML = en ? c.story_en : c.story_pl;
+
+      const bStr = c.b === 1 ? '' : String(c.b);
+      const dStr = c.d === 1 ? '' : String(c.d);
+      document.getElementById('t2-case-eqs').innerHTML = `
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+          <div class="text-[10px] font-semibold text-slate-500">${en ? 'Demand' : 'Popyt'}</div>
+          <div class="text-xs font-mono font-bold text-brand-900 whitespace-nowrap">P<sub>D</sub> = ${c.a} − ${bStr}Q</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+          <div class="text-[10px] font-semibold text-slate-500">${en ? 'Supply' : 'Podaż'}</div>
+          <div class="text-xs font-mono font-bold text-brand-700 whitespace-nowrap">P<sub>S</sub> = ${c.c} + ${dStr}Q</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+          <div class="text-[10px] font-semibold text-slate-500">${en ? 'Unit tax' : 'Podatek jednostkowy'}</div>
+          <div class="text-xs font-mono font-bold text-rose-700 whitespace-nowrap">t = ${c.t}</div>
+        </div>
+      `;
+
+      const v = t2State.values[idx];
+      const submitted = t2State.submitted[idx];
+      const bindField = (elId, raw, target) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.value = raw;
+        const ok = Number.isFinite(parseNum(raw)) && Math.abs(parseNum(raw) - target) <= 0.5;
+        el.className = 'w-full px-3 py-2 rounded-xl border text-xs font-mono text-slate-900 focus:outline-none ' +
+          (submitted ? (ok ? 'border-emerald-500 bg-emerald-50/50' : 'border-rose-400 bg-rose-50/40') : 'border-slate-300 bg-white focus:border-brand-600');
+      };
+      bindField('t2-in-pb', v.pB, m.pB);
+      bindField('t2-in-ps', v.pS, m.pS);
+      bindField('t2-in-share', v.share, m.buyerShare);
+      bindField('t2-in-rev', v.rev, m.rev);
+
+      const hintBox = document.getElementById('t2-hint-box');
+      if (hintBox) {
+        if (t2State.showHint[idx]) {
+          hintBox.classList.remove('hidden');
+          hintBox.innerHTML = en ? c.hint_en : c.hint_pl;
+        } else {
+          hintBox.classList.add('hidden');
+        }
+      }
+
+      const lockedBox = document.getElementById('t2-locked-box');
+      const resBox = document.getElementById('t2-result-box');
+      if (!submitted) {
+        lockedBox.classList.remove('hidden');
+        resBox.classList.add('hidden');
+        return;
+      }
+
+      lockedBox.classList.add('hidden');
+      resBox.classList.remove('hidden');
+
+      const verdict = document.getElementById('t2-verdict-banner');
+      if (t2State.solved[idx]) {
+        verdict.className = 'text-xs font-bold px-3 py-2 rounded-lg bg-emerald-100 border border-emerald-200 text-emerald-900';
+        verdict.textContent = en
+          ? 'All four calculations verified – market solved.'
+          : 'Wszystkie cztery wyniki poprawne – rynek zaliczony.';
+      } else {
+        verdict.className = 'text-xs font-bold px-3 py-2 rounded-lg bg-rose-100 border border-rose-200 text-rose-900';
+        verdict.textContent = en
+          ? 'Some fields do not match – check highlighted boxes against the diagram and KaTeX derivation, then verify again.'
+          : 'Część pól wymaga poprawy – sprawdź podświetlone pola na wykresie i w wyprowadzeniu KaTeX, a potem zatwierdź ponownie.';
+      }
+
+      renderT2PreviewSVG(c, m);
+
+      const mathEl = document.getElementById('t2-math-solution');
+      if (mathEl) {
+        const statNote = c.statutory === 'buyers'
+          ? `<p class="text-[11px] font-semibold text-blue-900 bg-blue-50 border border-blue-200 rounded-lg p-2.5">${en
+            ? 'Statutory invariance: even though buyers legally pay t = 20, elastic demand shifts 75% of the economic tax burden onto watchmakers.'
+            : 'Niezależność od formalnego płatnika: mimo że podatek t = 20 płacą formalnie kupujący, elastyczny popyt przerzuca 75% obciążenia podatkiem na producentów.'}</p>`
+          : '';
+        mathEl.innerHTML = `
+          <p class="font-semibold text-slate-800">${en ? '1. Pre-tax equilibrium and point elasticities:' : '1. Równowaga wyjściowa i elastyczności punktowe:'}</p>
+          <div>$$Q^* = \\frac{${c.a} - ${c.c}}{${c.b} + ${c.d}} = ${fmt(m.qStar, 1)}, \\quad P^* = ${fmt(m.pStar, 1)}, \\quad |\\varepsilon_D| = ${fmt(m.eD, 2)}, \\quad \\varepsilon_S = ${fmt(m.eS, 2)}$$</div>
+          <p class="font-semibold text-slate-800">${en ? '2. Post-tax volume and prices:' : '2. Wolumen i ceny po wprowadzeniu podatku:'}</p>
+          <div>$$Q_1 = \\frac{${c.a - c.c} - ${c.t}}{${c.b + c.d}} = ${fmt(m.q1, 1)}, \\quad P_B = ${fmt(m.pB, 1)}, \\quad P_S = ${fmt(m.pS, 1)}$$</div>
+          <p class="font-semibold text-slate-800">${en ? '3. Tax burden split and budget revenue:' : '3. Podział obciążenia podatkiem i dochody budżetu:'}</p>
+          <div>$$\\frac{P_B - P^*}{t} = \\frac{${fmt(m.pB - m.pStar, 1)}}{${c.t}} = ${fmt(m.buyerShare, 0)}\\%, \\qquad T = ${c.t} \\cdot ${fmt(m.q1, 1)} = ${fmt(m.rev, 1)} = \\underbrace{${fmt(m.buyerRev, 0)}}_{\\text{${en ? 'buyers' : 'kup.'}}} + \\underbrace{${fmt(m.sellerRev, 0)}}_{\\text{${en ? 'sellers' : 'sprz.'}}}$$</div>
+          ${statNote}
+        `;
+      }
+    }
+
+    function selectT3Market(mkt) {
+      t3State.market = mkt;
+      renderTask3();
+    }
+
+    function onT3SliderChange() {
+      t3State.rate = Number(document.getElementById('t3-slider-t').value);
+      renderTask3();
+    }
+
+    function resetT3Sim() {
+      t3State.market = 'B';
+      t3State.rate = 10;
+      const sl = document.getElementById('t3-slider-t');
+      if (sl) sl.value = 10;
+      renderTask3();
+    }
+
+    function renderTask3() {
+      const en = currentLang === 'en';
+      const mkt = t3Markets[t3State.market];
+      const t = t3State.rate;
+
+      const sl = document.getElementById('t3-slider-t');
+      if (sl) sl.value = t;
+      const valT = document.getElementById('t3-val-t');
+      if (valT) valT.textContent = fmt(t, 0);
+
+      ['A', 'B'].forEach(k => {
+        const btn = document.getElementById('t3-mkt-btn-' + k);
+        if (!btn) return;
+        btn.className = t3State.market === k
+          ? 'p-2.5 rounded-xl border-2 border-brand-500 bg-brand-50 text-left transition space-y-0.5'
+          : 'p-2.5 rounded-xl border border-slate-200 bg-white hover:border-brand-300 text-left transition space-y-0.5';
+      });
+
+      const qStar = (mkt.a - mkt.c) / (mkt.b + mkt.d);
+      const pStar = mkt.c + mkt.d * qStar;
+      const eD = (1 / mkt.b) * (pStar / qStar);
+      const eS = (1 / mkt.d) * (pStar / qStar);
+      const maxTax = mkt.a - mkt.c;
+      const collapsed = t >= maxTax;
+      const q1 = collapsed ? 0 : (mkt.a - mkt.c - t) / (mkt.b + mkt.d);
+      const pB = collapsed ? mkt.a : mkt.a - mkt.b * q1;
+      const pS = collapsed ? mkt.c : mkt.c + mkt.d * q1;
+      const rev = collapsed ? 0 : t * q1;
+      const dwl = collapsed ? 0.5 * (mkt.a - mkt.c) * qStar : 0.5 * t * (qStar - q1);
+      const buyerShare = (mkt.b / (mkt.b + mkt.d)) * 100;
+
+      const revOk = rev >= t3Targets.minRev - 1e-9;
+      const dwlOk = dwl <= t3Targets.maxDwl + 1e-9;
+      const bothOk = revOk && dwlOk;
+
+      const pill = document.getElementById('t3-mission-pill');
+      if (pill) {
+        if (bothOk) {
+          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-emerald-50 border-emerald-300 text-emerald-800 shrink-0';
+          pill.textContent = en ? 'Target achieved' : 'Cel osiągnięty';
+        } else {
+          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-amber-50 border-amber-200 text-amber-900 shrink-0';
+          pill.textContent = en ? 'In progress' : 'W trakcie doboru';
+        }
+      }
+
+      const goalsEl = document.getElementById('t3-goals-list');
+      if (goalsEl) {
+        const revPct = Math.min(100, (rev / t3Targets.minRev) * 100);
+        const dwlPct = Math.min(100, (dwl / t3Targets.maxDwl) * 100);
+        goalsEl.innerHTML = `
+          <div class="p-3 rounded-xl border ${revOk ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-slate-50'} space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-800">${en ? '1. Fiscal target (T ≥ 300)' : '1. Warunek fiskalny (T ≥ 300)'}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${revOk ? 'bg-emerald-500 text-white' : 'bg-amber-100 text-amber-900'}">${revOk ? (en ? 'Met' : 'Spełniony') : (en ? 'Too low' : 'Za niski')}</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-600">
+              <span>${en ? 'Current revenue T:' : 'Bieżące wpływy T:'}</span>
+              <span class="font-mono font-bold text-slate-900">${fmt(rev, 1)} / ${t3Targets.minRev}</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${revOk ? 'bg-emerald-500' : 'bg-amber-500'} transition-all duration-200" style="width:${revPct.toFixed(1)}%"></div>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl border ${dwlOk ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'} space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-800">${en ? '2. Efficiency limit (DWL ≤ 75)' : '2. Warunek efektywności (DWL ≤ 75)'}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${dwlOk ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">${dwlOk ? (en ? 'Met' : 'Spełniony') : (en ? 'Exceeded' : 'Przekroczony')}</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-600">
+              <span>${en ? 'Current DWL:' : 'Bieżąca strata DWL:'}</span>
+              <span class="font-mono font-bold ${dwlOk ? 'text-slate-900' : 'text-rose-700'}">${fmt(dwl, 1)} / ${t3Targets.maxDwl}</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${dwlOk ? 'bg-emerald-500' : 'bg-rose-500'} transition-all duration-200" style="width:${dwlPct.toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      const outEl = document.getElementById('t3-outcome-banner');
+      if (outEl) {
+        if (bothOk) {
+          outEl.className = 'p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs leading-relaxed';
+          outEl.innerHTML = en
+            ? `<strong>Ramsey rule confirmed:</strong> On Market A (|ε<sub>D</sub>| = ${fmt(eD, 2)}), tax rate t = ${t} raises T = ${fmt(rev, 1)} with DWL = ${fmt(dwl, 1)}. Lower demand elasticity shrinks Q<sub>1</sub> less per unit of revenue collected.`
+            : `<strong>Intuicja reguły Ramseya potwierdzona:</strong> na Rynku A (|ε<sub>D</sub>| = ${fmt(eD, 2)}) stawka t = ${t} daje wpływy T = ${fmt(rev, 1)} przy stracie DWL = ${fmt(dwl, 1)}. Niższa elastyczność popytu słabiej ogranicza wolumen przy tym samym dochodzie budżetu.`;
+        } else if (t3State.market === 'B') {
+          outEl.className = 'p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-950 text-xs leading-relaxed';
+          outEl.innerHTML = collapsed
+            ? (en
+              ? 'Tax rate t exceeds the entire price gap (a − c = 32) on elastic Market B, wiping out trade completely (Q<sub>1</sub> = 0, T = 0). Switch to Market A.'
+              : 'Stawka podatku przekracza rozpiętość cen (a − c = 32) na elastycznym Rynku B i całkowicie wygasza wymianę (Q<sub>1</sub> = 0, T = 0). Przełącz się na Rynek A.')
+            : (en
+              ? 'Notice the trade-off on elastic Market B (|ε<sub>D</sub>| = 4.17): raising t enough to reach T ≥ 300 pushes DWL above 75. Compare with Market A.'
+              : 'Zwróć uwagę na konflikt celów na elastycznym Rynku B (|ε<sub>D</sub>| = 4.17): stawka zapewniająca T ≥ 300 przekracza limit DWL ≤ 75. Sprawdź Rynek A.');
+        } else if (!revOk) {
+          outEl.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs leading-relaxed';
+          outEl.innerHTML = en
+            ? 'Market A has low demand elasticity, so DWL stays small. Increase the unit tax rate t until T reaches at least 300.'
+            : 'Rynek A ma niską elastyczność popytu, więc DWL jest niewielkie. Zwiększ stawkę podatku t, aby wpływy T osiągnęły co najmniej 300.';
+        } else {
+          outEl.className = 'p-3 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs leading-relaxed';
+          outEl.innerHTML = en
+            ? 'Revenue exceeds the target, but DWL grows with the square of t and crossed 75. Lower the tax rate t.'
+            : 'Wpływy przewyższają cel, ale strata DWL rośnie z kwadratem stawki t i przekroczyła 75. Obniż stawkę podatku t.';
+        }
+      }
+
+      const kpiEl = document.getElementById('t3-kpi-grid');
+      if (kpiEl) {
+        kpiEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${en ? 'Volume Q<sub>1</sub>' : 'Wolumen Q<sub>1</sub>'}</div>
+            <div class="text-sm font-display font-bold text-slate-900 mt-0.5">${fmt(q1, 1)} <span class="text-[11px] font-normal text-slate-500">(Q<sup>*</sup> = 40)</span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${en ? 'Buyer burden share' : 'Udział konsumenta'}</div>
+            <div class="text-sm font-display font-bold text-blue-800 mt-0.5">${fmt(buyerShare, 0)}% <span class="text-[11px] font-normal text-slate-500">(|ε<sub>D</sub>| = ${fmt(eD, 2)})</span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${en ? 'Prices P<sub>B</sub> / P<sub>S</sub>' : 'Ceny P<sub>B</sub> / P<sub>S</sub>'}</div>
+            <div class="text-sm font-display font-bold text-brand-900 mt-0.5">${collapsed ? '–' : `${fmt(pB, 1)} / ${fmt(pS, 1)}`}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">${en ? 'DWL per 100 of T' : 'DWL na 100 wpływów T'}</div>
+            <div class="text-sm font-display font-bold ${dwlOk ? 'text-emerald-700' : 'text-rose-700'} mt-0.5">${rev > 0 ? fmt((dwl / rev) * 100, 1) : '–'}</div>
+          </div>
+        `;
+      }
+
+      const cTitle = document.getElementById('t3-chart-title');
+      if (cTitle) cTitle.textContent = en ? mkt.name_en : mkt.name_pl;
+      const cSub = document.getElementById('t3-chart-sub');
+      if (cSub) {
+        cSub.innerHTML = en
+          ? `Supply P<sub>S</sub> = 30 + 0.5Q (ε<sub>S</sub> = ${fmt(eS, 2)}). Compare how much quantity drops on each market for the same tax rate t = ${t}.`
+          : `Podaż P<sub>S</sub> = 30 + 0.5Q (ε<sub>S</sub> = ${fmt(eS, 2)}). Porównaj spadek wolumenu na obu rynkach przy tej samej stawce t = ${t}.`;
+      }
+
+      const leg = document.getElementById('t3-legend-bar');
+      if (leg) {
+        leg.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white border border-slate-200 whitespace-nowrap">
+            <span class="w-3 h-0.5 bg-brand-900 inline-block"></span><span>${en ? 'Demand' : 'Popyt'}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white border border-slate-200 whitespace-nowrap">
+            <span class="w-3 h-0.5 bg-brand-600 inline-block"></span><span>${en ? 'Supply' : 'Podaż'}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white border border-slate-200 whitespace-nowrap">
+            <span class="w-3 h-2.5 rounded-sm bg-blue-600/25 border border-blue-600 inline-block"></span><span>${en ? 'Buyer tax' : 'Część kupujących'}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white border border-slate-200 whitespace-nowrap">
+            <span class="w-3 h-2.5 rounded-sm bg-amber-500/25 border border-amber-600 inline-block"></span><span>${en ? 'Seller tax' : 'Część sprzedawców'}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white border border-slate-200 whitespace-nowrap">
+            <span class="w-3 h-2.5 rounded-sm bg-rose-500/30 border border-rose-600 inline-block"></span><span>DWL</span>
+          </span>
+        `;
+      }
+
+      const svg = document.getElementById('t3-sim-svg');
+      if (svg) {
+        const L = 58, R = 572, T = 20, B = 304;
+        const pMaxAx = 140;
+        const qMaxAx = 80;
+        const x = q => L + (Math.min(q, qMaxAx) / qMaxAx) * (R - L);
+        const y = p => B - (Math.max(0, Math.min(p, pMaxAx)) / pMaxAx) * (B - T);
+
+        let grid = '';
+        for (let pv = 0; pv <= 140; pv += 20) {
+          grid += `<line x1="${L}" y1="${y(pv)}" x2="${R}" y2="${y(pv)}" stroke="#f1f5f9" stroke-width="1" />`;
+          grid += `<text x="${L - 8}" y="${y(pv) + 3.5}" text-anchor="end" font-size="10" fill="#64748b">${pv}</text>`;
+        }
+        for (let qv = 0; qv <= 80; qv += 10) {
+          grid += `<line x1="${x(qv)}" y1="${T}" x2="${x(qv)}" y2="${B}" stroke="#f1f5f9" stroke-width="1" />`;
+          grid += `<text x="${x(qv)}" y="${B + 16}" text-anchor="middle" font-size="10" fill="#64748b">${qv}</text>`;
+        }
+
+        const dEndQ = Math.min(qMaxAx, mkt.a / mkt.b);
+        const dEndP = Math.max(0, mkt.a - mkt.b * dEndQ);
+        const sEndQ = Math.min(qMaxAx, (pMaxAx - mkt.c) / mkt.d);
+        const sEndP = Math.min(pMaxAx, mkt.c + mkt.d * sEndQ);
+
+        let areas = '';
+        let wedge = '';
+        let shifted = '';
+        if (t > 0) {
+          const c2 = mkt.c + t;
+          const stEndQ = Math.min(qMaxAx, (pMaxAx - c2) / mkt.d);
+          if (c2 < pMaxAx) {
+            shifted = `<line x1="${x(0)}" y1="${y(c2)}" x2="${x(stEndQ)}" y2="${y(c2 + mkt.d * stEndQ)}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="6 4" />`;
+          }
+          if (!collapsed && q1 > 0) {
+            const closeQ = Math.abs(x(q1) - x(qStar)) < 38;
+            const q1LblX = closeQ ? x(q1) - 18 : x(q1);
+            areas += `<rect x="${x(0)}" y="${y(pB)}" width="${x(q1) - x(0)}" height="${y(pStar) - y(pB)}" fill="#2563eb" fill-opacity="0.22" />`;
+            areas += `<rect x="${x(0)}" y="${y(pStar)}" width="${x(q1) - x(0)}" height="${y(pS) - y(pStar)}" fill="#d97706" fill-opacity="0.24" />`;
+            areas += `<polygon points="${x(q1)},${y(pB)} ${x(qStar)},${y(pStar)} ${x(q1)},${y(pS)}" fill="#e11d48" fill-opacity="0.30" stroke="#e11d48" stroke-width="1.3" />`;
+            wedge = `
+              <line x1="${L}" y1="${y(pB)}" x2="${x(q1)}" y2="${y(pB)}" stroke="#2563eb" stroke-dasharray="3 3" stroke-width="1.1" />
+              <line x1="${L}" y1="${y(pS)}" x2="${x(q1)}" y2="${y(pS)}" stroke="#d97706" stroke-dasharray="3 3" stroke-width="1.1" />
+              <line x1="${x(q1)}" y1="${y(pS)}" x2="${x(q1)}" y2="${B}" stroke="#475569" stroke-dasharray="3 3" stroke-width="1.2" />
+              <line x1="${x(q1)}" y1="${y(pB)}" x2="${x(q1)}" y2="${y(pS)}" stroke="#e11d48" stroke-width="3" />
+              <circle cx="${x(q1)}" cy="${y(pB)}" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.3" />
+              <circle cx="${x(q1)}" cy="${y(pS)}" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1.3" />
+              <text x="${q1LblX}" y="${B + 32}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e2b46">${svgSub('Q', '1')}=${fmt(q1, 1)}</text>
+            `;
+          } else {
+            areas += `<polygon points="${x(0)},${y(mkt.a)} ${x(qStar)},${y(pStar)} ${x(0)},${y(mkt.c)}" fill="#e11d48" fill-opacity="0.30" stroke="#e11d48" stroke-width="1.3" />`;
+          }
+        }
+
+        const qStarLblX = (t > 0 && !collapsed && Math.abs(x(q1) - x(qStar)) < 38) ? x(qStar) + 12 : x(qStar);
+        const badgeColor = bothOk ? '#15803d' : '#be123c';
+        const badgeBg = bothOk ? '#f0fdf4' : '#fff1f2';
+        const badgeStroke = bothOk ? '#86efac' : '#fecdd3';
+
+        svg.innerHTML = `
+          <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#ffffff" />
+          ${grid}
+          ${areas}
+          <line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#334155" stroke-width="1.7" />
+          <line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#334155" stroke-width="1.7" />
+          <line x1="${x(0)}" y1="${y(mkt.a)}" x2="${x(dEndQ)}" y2="${y(dEndP)}" stroke="#0e2b46" stroke-width="2.6" />
+          <line x1="${x(0)}" y1="${y(mkt.c)}" x2="${x(sEndQ)}" y2="${y(sEndP)}" stroke="#00a8b5" stroke-width="2.6" />
+          ${shifted}
+          <line x1="${L}" y1="${y(pStar)}" x2="${x(qStar)}" y2="${y(pStar)}" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.1" />
+          <line x1="${x(qStar)}" y1="${y(pStar)}" x2="${x(qStar)}" y2="${B}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.1" />
+          ${wedge}
+          <circle cx="${x(qStar)}" cy="${y(pStar)}" r="4.5" fill="${t > 0 ? '#ffffff' : '#0e2b46'}" stroke="#0e2b46" stroke-width="2" />
+          <text x="${x(qStar) + 7}" y="${y(pStar) - 7}" font-size="10.5" font-weight="700" fill="#0e2b46">${svgSup('E', '*')}(40, 50)</text>
+          <text x="${qStarLblX}" y="${B + 32}" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">${svgSup('Q', '*')}</text>
+          <rect x="${R - 178}" y="${T + 8}" width="170" height="44" rx="8" fill="${badgeBg}" stroke="${badgeStroke}" stroke-width="1.1" />
+          <text x="${R - 168}" y="${T + 26}" font-size="10.5" font-weight="700" fill="#0e2b46">T = ${fmt(rev, 1)} ${revOk ? '✓' : '✗'}</text>
+          <text x="${R - 168}" y="${T + 43}" font-size="10.5" font-weight="700" fill="${badgeColor}">DWL = ${fmt(dwl, 1)} ${dwlOk ? '✓' : '✗'}</text>
+          <text x="${x(dEndQ) - 8}" y="${Math.max(T + 16, y(dEndP) - 8)}" font-size="11.5" font-weight="800" fill="#0e2b46">D</text>
+          <text x="${x(sEndQ) - 10}" y="${Math.min(B - 10, y(sEndP) + 16)}" font-size="11.5" font-weight="800" fill="#00a8b5">S</text>
+          <text x="${L - 8}" y="${T - 5}" text-anchor="end" font-size="11" font-weight="700" fill="#334155">P</text>
+          <text x="${R}" y="${B + 46}" text-anchor="end" font-size="11" font-weight="700" fill="#334155">${en ? 'Quantity (Q)' : 'Ilość (Q)'}</text>
+        `;
+      }
+    }
+
+    function initQuizSession() {
+      quizSession.currentIdx = 0;
+      quizSession.score = 0;
+      quizSession.finished = false;
+      quizSession.questionOrder = fisherYatesShuffle(quizBank.map((_, idx) => idx));
+      quizSession.optionOrders = quizSession.questionOrder.map(bankIdx =>
+        fisherYatesShuffle(quizBank[bankIdx].options_en.map((_, idx) => idx))
+      );
+      quizSession.selectedOrig = quizSession.questionOrder.map(() => null);
+      renderQuiz();
+    }
+
+    function restartQuizSession() {
+      initQuizSession();
+      renderMath();
+    }
+
+    function selectQuizOption(origIdx) {
+      const qi = quizSession.currentIdx;
+      if (quizSession.selectedOrig[qi] !== null) return;
+      const q = quizBank[quizSession.questionOrder[qi]];
+      quizSession.selectedOrig[qi] = origIdx;
+      if (origIdx === q.answer) {
+        quizSession.score += 1;
+      }
+      renderQuiz();
+      renderMath();
+    }
+
+    function nextQuizQuestion() {
+      const qi = quizSession.currentIdx;
+      if (quizSession.selectedOrig[qi] === null) return;
+      if (qi < quizSession.questionOrder.length - 1) {
+        quizSession.currentIdx += 1;
+      } else {
+        quizSession.finished = true;
+      }
+      renderQuiz();
+      renderMath();
+    }
+
+    function renderQuiz() {
+      const en = currentLang === 'en';
+      const total = quizBank.length;
+
+      const progBadge = document.getElementById('quiz-progress-badge');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const progBar = document.getElementById('quiz-progress-bar');
+      const activeView = document.getElementById('quiz-active-view');
+      const summaryView = document.getElementById('quiz-summary-view');
+      if (!progBadge || !activeView || !summaryView) return;
+
+      scoreBadge.textContent = en ? `Score: ${quizSession.score} / ${total}` : `Wynik: ${quizSession.score} / ${total}`;
+
+      if (quizSession.finished) {
+        progBadge.textContent = `${total} / ${total}`;
+        progBar.style.width = '100%';
+        activeView.classList.add('hidden');
+        summaryView.classList.remove('hidden');
+
+        const pct = Math.round((quizSession.score / total) * 100);
+        document.getElementById('quiz-final-pct').textContent = `${pct}%`;
+        document.getElementById('quiz-final-score').textContent = en
+          ? `Final score: ${quizSession.score} / ${total}`
+          : `Wynik końcowy: ${quizSession.score} / ${total}`;
+
+        let msg = '';
+        if (pct >= 85) {
+          msg = en
+            ? 'Strong command of price controls, tax burden elasticities, deadweight loss scaling, and trade policy.'
+            : 'Bardzo dobre opanowanie cen regulowanych, elastyczności w obciążeniu podatkiem, straty DWL oraz polityki handlowej.';
+        } else if (pct >= 60) {
+          msg = en
+            ? 'Solid grasp of core mechanisms. Review statutory invariance, quadratic DWL growth, and import quota rent in the laboratory.'
+            : 'Dobre opanowanie podstaw. Warto powtórzyć w laboratorium niezależność od formalnego płatnika, kwadratowy wzrost DWL i rentę kwotową.';
+        } else {
+          msg = en
+            ? 'Revisit Welfare & incidence and try the guided practice tasks before taking the reshuffled quiz again.'
+            : 'Wróć do zakładki Dobrobyt i obciążenie oraz rozwiąż zadania praktyczne przed kolejną próbą z przetasowanym quizem.';
+        }
+        document.getElementById('quiz-final-message').innerHTML = msg;
+        return;
+      }
+
+      activeView.classList.remove('hidden');
+      summaryView.classList.add('hidden');
+
+      const qi = quizSession.currentIdx;
+      const q = quizBank[quizSession.questionOrder[qi]];
+      const order = quizSession.optionOrders[qi];
+      const chosenOrig = quizSession.selectedOrig[qi];
+
+      progBadge.textContent = `${qi + 1} / ${total}`;
+      progBar.style.width = `${(((qi + (chosenOrig !== null ? 1 : 0)) / total) * 100).toFixed(1)}%`;
+
+      document.getElementById('quiz-q-topic').textContent = en ? q.topic_en : q.topic_pl;
+      document.getElementById('quiz-q-text').innerHTML = en ? q.q_en : q.q_pl;
+
+      const optsTexts = en ? q.options_en : q.options_pl;
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('quiz-options-list').innerHTML = order.map((origIdx, pos) => {
+        let cls = 'w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition ';
+        let badgeCls = 'w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
+        if (chosenOrig === null) {
+          cls += 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 text-slate-800';
+          badgeCls += 'bg-slate-100 text-slate-700';
+        } else if (origIdx === q.answer) {
+          cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          badgeCls += 'bg-emerald-500 text-white';
+        } else if (origIdx === chosenOrig) {
+          cls += 'border-rose-400 bg-rose-50 text-rose-900 font-semibold';
+          badgeCls += 'bg-rose-500 text-white';
+        } else {
+          cls += 'border-slate-200 bg-slate-50 text-slate-400';
+          badgeCls += 'bg-slate-200 text-slate-500';
+        }
+        return `<button type="button" ${chosenOrig !== null ? 'disabled' : ''} onclick="selectQuizOption(${origIdx})" class="${cls}"><span class="${badgeCls}">${letters[pos]}</span><span class="leading-relaxed">${optsTexts[origIdx]}</span></button>`;
+      }).join('');
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (chosenOrig !== null) {
+        const isRight = chosenOrig === q.answer;
+        fbBox.classList.remove('hidden');
+        fbBox.className = isRight
+          ? 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs sm:text-sm leading-relaxed space-y-1'
+          : 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-xs sm:text-sm leading-relaxed space-y-1';
+        const title = isRight
+          ? (en ? 'Correct answer' : 'Poprawna odpowiedź')
+          : (en ? 'Incorrect answer' : 'Błędna odpowiedź');
+        fbBox.innerHTML = `<div class="font-bold">${title}</div><div>${en ? q.exp_en : q.exp_pl}</div>`;
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = qi < total - 1
+          ? (en ? 'Next question →' : 'Następne pytanie →')
+          : (en ? 'View summary' : 'Zobacz podsumowanie');
+      } else {
+        fbBox.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      }
+    }
+
     function toggleLanguage() {
       currentLang = currentLang === 'en' ? 'pl' : 'en';
       document.documentElement.lang = currentLang;
@@ -2865,6 +4915,8 @@
       renderMiniCases();
       updateCtrlLab();
       updateTaxLab();
+      renderActiveTask();
+      renderQuiz();
       renderMath();
     }
 
@@ -2877,6 +4929,8 @@
       renderMiniCases();
       updateCtrlLab();
       updateTaxLab();
+      initQuizSession();
+      renderActiveTask();
       renderMath();
 
       (function initTwoTierHeader() {
