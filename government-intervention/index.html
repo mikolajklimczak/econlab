@@ -1507,7 +1507,7 @@
         tag_en: 'Case 4 • Externalities',
         tag_pl: 'Kazus 4 • Efekty zewnętrzne',
         q_en: 'A chemical plant pollutes a river, so marginal social cost exceeds marginal private cost ($MSC > MPC$). A Pigouvian tax $t$ equal to marginal external damage is introduced. What happens to social welfare?',
-        q_pl: 'Zakład chemiczny zanieczyszcza rzekę, więc krańcowy koszt społeczny przewyższa koszt prywatny ($MSC > MPC$). Wprowadzono podatek pigouviański $t$ równy krańcowej szkodzie zewnętrznej. Co dzieje się z dobrobytem społecznym?',,
+        q_pl: 'Zakład chemiczny zanieczyszcza rzekę, więc krańcowy koszt społeczny przewyższa koszt prywatny ($MSC > MPC$). Wprowadzono podatek pigouviański $t$ równy krańcowej szkodzie zewnętrznej. Co dzieje się z dobrobytem społecznym?',
         options_en: [
           'It rises, because the tax curbs overproduction where social cost exceeded willingness to pay.',
           'It falls, because every tax creates deadweight loss.',
@@ -2231,10 +2231,10 @@
       return `${base}<tspan baseline-shift="super" font-size="0.72em">${sup}</tspan>`;
     }
 
-    function renderMath() {
+    function renderMath(root) {
       if (typeof renderMathInElement === 'function') {
         try {
-          renderMathInElement(document.body, {
+          renderMathInElement(root || document.body, {
             delimiters: [
               { left: '$$', right: '$$', display: true },
               { left: '$', right: '$', display: false }
@@ -5364,8 +5364,13 @@
       renderMath();
     }
 
-    window.onload = function() {
+    let appInitialized = false;
+    function initApp() {
+      if (appInitialized) return;
+      appInitialized = true;
+
       applyDomTranslations();
+      syncWelfarePcButtons();
       syncCtrlButtons();
       syncTaxButtons();
       renderWelfareDiagrams();
@@ -5405,7 +5410,13 @@
         }
         applyHeaderState();
       })();
-    };
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('load', () => {
+      initApp();
+      renderMath();
+    });
   </script>
   <script data-goatcounter="https://mikolajklimczak.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
