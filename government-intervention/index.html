@@ -170,7 +170,7 @@
             Government intervention in competitive markets
           </h1>
           <p class="text-sm sm:text-base text-brand-100 leading-relaxed" data-i18n="intro_hero_desc">
-            Governments set price ceilings, establish price floors, collect indirect taxes, and pay unit subsidies. Every policy alters equilibrium prices and traded quantities, redistributes surplus between buyers and sellers, and often creates a deadweight loss.
+            Governments use price controls, indirect taxes, and unit subsidies to raise public revenue, protect selected groups, or correct market failures. In the baseline competitive market model, you can trace how binding interventions alter prices and traded volumes, shift surplus between buyers and sellers, and affect allocative efficiency.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <button type="button" onclick="switchTab('welfare')" class="px-4 py-2 bg-white text-brand-900 font-bold rounded-xl text-xs sm:text-sm shadow-sm hover:bg-brand-50 transition inline-flex items-center gap-1.5">
@@ -181,6 +181,31 @@
               <span data-i18n="intro_hero_btn_lab">Open interactive laboratory</span>
               <span aria-hidden="true">→</span>
             </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-base sm:text-lg font-display font-bold text-slate-900" data-i18n="intro_assump_title">Assumptions and scope of the baseline model</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="intro_assump_sub">This module examines a textbook competitive market as an analytical starting point – before adding market power or macroeconomic feedback</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <h3 class="font-display font-bold text-sm text-slate-900" data-i18n="intro_assump_c1_h">Competitive market</h3>
+            <p class="text-slate-600 leading-relaxed" data-i18n="intro_assump_c1_p">Many small buyers and sellers are price-takers. Local monopolies, oligopolies, and employer monopsony power work differently and appear in later modules.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <h3 class="font-display font-bold text-sm text-slate-900" data-i18n="intro_assump_c2_h">Partial equilibrium</h3>
+            <p class="text-slate-600 leading-relaxed" data-i18n="intro_assump_c2_p">We isolate a single market (ceteris paribus), leaving aside macroeconomic feedback such as the effect of wages on aggregate demand.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <h3 class="font-display font-bold text-sm text-slate-900" data-i18n="intro_assump_c3_h">No externalities (baseline)</h3>
+            <p class="text-slate-600 leading-relaxed" data-i18n="intro_assump_c3_p">In the basic diagrams, demand and supply reflect full social benefits and costs. Exceptions are introduced via Pigouvian taxes in the third tab.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <h3 class="font-display font-bold text-sm text-slate-900" data-i18n="intro_assump_c4_h">Analytical benchmark</h3>
+            <p class="text-slate-600 leading-relaxed" data-i18n="intro_assump_c4_p">Like a frictionless plane in physics, this simplified model clarifies incentives and trade-offs rather than giving ready-made policy prescriptions.</p>
           </div>
         </div>
       </div>
@@ -253,7 +278,7 @@
               When a binding floor $P_{\min}$ keeps price above $P^*$, producers supply more units than buyers purchase at that price. Unsold output or unused resources accumulate on the market.
             </p>
             <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
-              <li data-i18n="intro_surp_li1"><strong>Labor markets:</strong> a wage floor above equilibrium can create structural unemployment among lower-skilled workers.</li>
+              <li data-i18n="intro_surp_li1"><strong>Labor markets (competitive model):</strong> on a competitive market without employer market power, a wage floor above equilibrium can create excess labor supply among lower-skilled workers.</li>
               <li data-i18n="intro_surp_li2"><strong>Agricultural markets:</strong> intervention agencies buy unsold grain or milk, adding storage and taxpayer costs.</li>
               <li data-i18n="intro_surp_li3"><strong>Inefficient sellers:</strong> high-cost firms remain active while low-cost firms cannot sell their full output.</li>
             </ul>
@@ -322,7 +347,7 @@
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-display font-bold text-slate-900" data-i18n="welf_header_title">Welfare, elasticity, and tax burden</h2>
-          <p class="text-xs text-slate-500 mt-0.5" data-i18n="welf_header_sub">Analytical and graphical foundation for consumer surplus, producer surplus, deadweight loss, and burden sharing.</p>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="welf_header_sub">Analytical and graphical foundation for consumer surplus ($CS$), producer surplus ($PS$), deadweight loss ($DWL$), and burden sharing on a competitive market without externalities.</p>
         </div>
         <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 text-xs font-semibold shrink-0">
           <button type="button" id="welf-track-btn-intuitive" onclick="switchWelfareTrack('intuitive')" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-brand-800 font-bold transition" data-i18n="welf_btn_int">Intuitive view</button>
@@ -667,24 +692,24 @@
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
         <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base sm:text-lg font-display font-bold text-slate-900" data-i18n="inst_c2_title">2. Limits of regulation and time horizon</h2>
-            <p class="text-xs text-slate-500 mt-0.5" data-i18n="inst_c2_sub">Trade-offs between equity and efficiency, market failure vs government failure, and short-run vs long-run adjustment</p>
+            <h2 class="text-base sm:text-lg font-display font-bold text-slate-900" data-i18n="inst_c2_title">2. When intervention helps and when it creates costs</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="inst_c2_sub">Market failures, redistribution vs efficiency, limits of regulation, time horizon, and empirical context</p>
           </div>
-          <span class="text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200 whitespace-nowrap" data-i18n="inst_c2_badge">Practical limits</span>
+          <span class="text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200 whitespace-nowrap" data-i18n="inst_c2_badge">Policy trade-offs</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <h3 class="font-display font-bold text-sm text-slate-900" data-i18n="inst_eq_h">Equity vs efficiency trade-off</h3>
-            <p class="text-slate-600 leading-relaxed" data-i18n="inst_eq_p">
-              Many interventions aim to protect low-income households or support domestic workers. Even when redistribution reaches its target group, distorting market prices shrinks total surplus (CS + PS) – Arthur Okun's "leaky bucket" effect.
-            </p>
-          </div>
-
           <div class="p-4 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-1.5">
             <h3 class="font-display font-bold text-sm text-emerald-950" data-i18n="inst_mf_h">Market failure as a rationale for intervention</h3>
             <p class="text-slate-700 leading-relaxed" data-i18n="inst_mf_p">
-              Competitive equilibrium is efficient only when key assumptions hold. Well-targeted regulation can raise welfare in the presence of externalities, market power (monopolies), information asymmetry, or underprovided public goods.
+              Competitive equilibrium is efficient only when standard assumptions hold. Well-targeted regulation can raise social welfare under externalities, monopoly or employer monopsony power, information asymmetry, or underprovided public goods.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-display font-bold text-sm text-slate-900" data-i18n="inst_eq_h">Equity vs efficiency trade-off</h3>
+            <p class="text-slate-600 leading-relaxed" data-i18n="inst_eq_p">
+              Standard $DWL$ counts every currency unit of surplus equally across all participants. A society may deliberately accept a smaller sum of $CS + PS$ to support lower-income households; economics measures the efficiency cost (Arthur Okun's "leaky bucket") and compares price controls with direct income transfers.
             </p>
           </div>
 
@@ -698,8 +723,16 @@
           <div class="p-4 rounded-xl bg-brand-50/40 border border-brand-200 space-y-1.5">
             <h3 class="font-display font-bold text-sm text-brand-950" data-i18n="inst_sr_h">Short run vs long run adjustment</h3>
             <p class="text-slate-700 leading-relaxed" data-i18n="inst_sr_p">
-              Supply and demand are relatively inelastic in the short run, so a price ceiling initially causes a modest shortage. Over years, landlords stop building or convert apartments while more tenants seek cheap flats – elasticities rise and the shortage widens sharply.
+              In the short run, supply and demand are relatively inelastic because firms have fixed capacity and buyers adjust habits slowly, so a binding price control initially causes a modest imbalance. Over time, firms adjust investment and resource allocation while consumers change their decisions – elasticities rise, and under a uniform price limit the shortage or surplus widens.
             </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-brand-200/80 space-y-2.5">
+          <h3 class="font-display font-bold text-sm text-brand-900" data-i18n="inst_emp_h">From the baseline model to empirical evidence</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700 leading-relaxed">
+            <p data-i18n="inst_emp_mw"><strong>Minimum wage:</strong> empirical studies often find small or near-zero employment drops after moderate wage hikes. One reason is local employer market power (monopsony), where a well-calibrated wage floor can raise both pay and hiring; macroeconomic demand effects also operate outside a single-market model.</p>
+            <p data-i18n="inst_emp_rc"><strong>Rent regulation:</strong> real-world housing rules rarely freeze all rents permanently. Second-generation regulations often exempt new construction or index rents to inflation, so actual effects on housing supply, maintenance, and tenant mobility depend on specific statutory design.</p>
           </div>
         </div>
       </div>
@@ -826,15 +859,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-xs">
               <button type="button" id="pc-preset-rent_sr" onclick="applyCtrlPreset('rent_sr')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50/60 hover:border-brand-300 text-left transition space-y-0.5">
                 <div class="font-bold text-slate-900" data-i18n="pc_p1_h">Rent control – short run</div>
-                <div class="text-[11px] text-slate-500" data-i18n="pc_p1_sub">Steep supply, binding $P_{\max}$, moderate shortage</div>
+                <div class="text-[11px] text-slate-500" data-i18n="pc_p1_sub">Steep supply, uniform binding $P_{\max}$, moderate shortage</div>
               </button>
               <button type="button" id="pc-preset-rent_lr" onclick="applyCtrlPreset('rent_lr')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50/60 hover:border-brand-300 text-left transition space-y-0.5">
                 <div class="font-bold text-slate-900" data-i18n="pc_p2_h">Rent control – long run</div>
-                <div class="text-[11px] text-slate-500" data-i18n="pc_p2_sub">Elastic supply and demand, much wider shortage</div>
+                <div class="text-[11px] text-slate-500" data-i18n="pc_p2_sub">Elastic supply and demand under uniform $P_{\max}$, wider shortage</div>
               </button>
               <button type="button" id="pc-preset-min_wage" onclick="applyCtrlPreset('min_wage')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50/60 hover:border-brand-300 text-left transition space-y-0.5">
-                <div class="font-bold text-slate-900" data-i18n="pc_p3_h">Minimum wage above equilibrium</div>
-                <div class="text-[11px] text-slate-500" data-i18n="pc_p3_sub">Binding $P_{\min}$, excess supply of labor</div>
+                <div class="font-bold text-slate-900" data-i18n="pc_p3_h">Minimum wage (competitive model)</div>
+                <div class="text-[11px] text-slate-500" data-i18n="pc_p3_sub">Binding $P_{\min}$, excess supply of labor without monopsony</div>
               </button>
               <button type="button" id="pc-preset-nonbind" onclick="applyCtrlPreset('nonbind')" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50/60 hover:border-brand-300 text-left transition space-y-0.5">
                 <div class="font-bold text-slate-900" data-i18n="pc_p4_h">Non-binding price ceiling</div>
@@ -1343,7 +1376,7 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
             <div class="font-display font-bold text-rose-600 text-sm">$DWL,\; T$</div>
             <div class="font-semibold text-slate-800" data-i18n="d_dwlt_h">Deadweight loss and revenue</div>
-            <p class="text-slate-600 leading-relaxed" data-i18n="d_dwlt_p">Lost social surplus ($DWL$) and government tax revenue $T = t \cdot Q_1$ (or subsidy spending $G = s \cdot Q_1$).</p>
+            <p class="text-slate-600 leading-relaxed" data-i18n="d_dwlt_p">Lost aggregate market surplus ($DWL$, measured without externalities or distributional weights) and government tax revenue $T = t \cdot Q_1$ (or subsidy spending $G = s \cdot Q_1$).</p>
           </div>
         </div>
       </div>
@@ -1449,8 +1482,8 @@
       {
         tag_en: 'Case 1 • Time horizon',
         tag_pl: 'Kazus 1 • Horyzont czasowy',
-        q_en: 'A city sets a binding rent ceiling on apartments. How does the housing shortage change between year 1 and year 5?',
-        q_pl: 'Miasto wprowadza wiążącą cenę maksymalną na czynsze mieszkań. Jak zmienia się niedobór mieszkań między 1. a 5. rokiem?',
+        q_en: 'A city sets a uniform, binding rent ceiling across the entire rental market (with no exemptions for new construction). How does the housing shortage change between year 1 and year 5?',
+        q_pl: 'Miasto wprowadza jednolitą, wiążącą cenę maksymalną obejmującą cały rynek najmu (bez wyłączenia nowego budownictwa). Jak zmienia się niedobór mieszkań między 1. a 5. rokiem?',
         options_en: [
           'It shrinks because landlords adapt to lower rents.',
           'It widens because both housing supply and demand become more elastic over time.',
@@ -1462,8 +1495,8 @@
           'Pozostaje taki sam, bo prawny limit czynszu się nie zmienia.'
         ],
         correct: 1,
-        exp_en: 'Over time, developers build fewer rental units, owners convert flats to other uses, and more tenants seek low-rent housing. Higher long-run elasticities expand $Q_D - Q_S$.',
-        exp_pl: 'Z upływem czasu deweloperzy budują mniej mieszkań na wynajem, część lokali znika z rynku, a więcej najemców szuka taniego lokum. Wyższa elastyczność w długim okresie powiększa lukę $Q_D - Q_S$.'
+        exp_en: 'Under a uniform market-wide ceiling with no exemptions for new construction, developers build fewer rental units over time, owners convert flats to other uses, and more tenants seek low-rent housing. Higher long-run elasticities expand $Q_D - Q_S$.',
+        exp_pl: 'Przy jednolitej cenie maksymalnej na całym rynku (bez wyłączenia nowego budownictwa) deweloperzy z czasem budują mniej mieszkań na wynajem, część lokali znika z rynku, a więcej najemców szuka taniego lokum. Wyższa elastyczność w długim okresie powiększa lukę $Q_D - Q_S$.'
       },
       {
         tag_en: 'Case 2 • Statutory payer',
@@ -1546,9 +1579,20 @@
 
         intro_hero_tag: 'Microeconomics and public policy',
         intro_hero_title: 'Government intervention in competitive markets',
-        intro_hero_desc: 'Governments set price ceilings, establish price floors, collect indirect taxes, and pay unit subsidies. Every policy alters equilibrium prices and traded quantities, redistributes surplus between buyers and sellers, and often creates a deadweight loss.',
+        intro_hero_desc: 'Governments use price controls, indirect taxes, and unit subsidies to raise public revenue, protect selected groups, or correct market failures. In the baseline competitive market model, you can trace how binding interventions alter prices and traded volumes, shift surplus between buyers and sellers, and affect allocative efficiency.',
         intro_hero_btn_welfare: 'Study welfare and tax burden',
         intro_hero_btn_lab: 'Open interactive laboratory',
+
+        intro_assump_title: 'Assumptions and scope of the baseline model',
+        intro_assump_sub: 'This module examines a textbook competitive market as an analytical starting point – before adding market power or macroeconomic feedback',
+        intro_assump_c1_h: 'Competitive market',
+        intro_assump_c1_p: 'Many small buyers and sellers are price-takers. Local monopolies, oligopolies, and employer monopsony power work differently and appear in later modules.',
+        intro_assump_c2_h: 'Partial equilibrium',
+        intro_assump_c2_p: 'We isolate a single market (ceteris paribus), leaving aside macroeconomic feedback such as the effect of wages on aggregate demand.',
+        intro_assump_c3_h: 'No externalities (baseline)',
+        intro_assump_c3_p: 'In the basic diagrams, demand and supply reflect full social benefits and costs. Exceptions are introduced via Pigouvian taxes in the third tab.',
+        intro_assump_c4_h: 'Analytical benchmark',
+        intro_assump_c4_p: 'Like a frictionless plane in physics, this simplified model clarifies incentives and trade-offs rather than giving ready-made policy prescriptions.',
 
         intro_pc_title: 'Price controls – price ceiling and price floor',
         intro_pc_sub: 'Direct legal limits on transaction prices bind only when they block the free-market equilibrium price $P^*$',
@@ -1580,7 +1624,7 @@
         intro_surp_h: 'Supply surplus and disposal costs',
         intro_surp_badge: '$Q_S > Q_D$',
         intro_surp_p1: 'When a binding floor $P_{\\min}$ keeps price above $P^*$, producers supply more units than buyers purchase at that price. Unsold output or unused resources accumulate on the market.',
-        intro_surp_li1: '<strong>Labor markets:</strong> a wage floor above equilibrium can create structural unemployment among lower-skilled workers.',
+        intro_surp_li1: '<strong>Labor markets (competitive model):</strong> on a competitive market without employer market power, a wage floor above equilibrium can create excess labor supply among lower-skilled workers.',
         intro_surp_li2: '<strong>Agricultural markets:</strong> intervention agencies buy unsold grain or milk, adding storage and taxpayer costs.',
         intro_surp_li3: '<strong>Inefficient sellers:</strong> high-cost firms remain active while low-cost firms cannot sell their full output.',
 
@@ -1603,7 +1647,7 @@
         intro_cta_lab: 'Go to Laboratory →',
 
         welf_header_title: 'Welfare, elasticity, and tax burden',
-        welf_header_sub: 'Analytical and graphical foundation for consumer surplus ($CS$), producer surplus ($PS$), deadweight loss ($DWL$), and burden sharing.',
+        welf_header_sub: 'Analytical and graphical foundation for consumer surplus ($CS$), producer surplus ($PS$), deadweight loss ($DWL$), and burden sharing on a competitive market without externalities.',
         welf_btn_int: 'Intuitive view',
         welf_btn_form: 'Formal view',
         w_badge_int: 'Intuitive view',
@@ -1686,17 +1730,20 @@
         aria_inst_tariff_svg: 'Import tariff in a small open economy showing tariff revenue and two deadweight loss triangles',
         inst_tar_svg_note: 'Under an import quota of identical size $M_1$, the blue rectangle transfers from the state budget to import license holders as quota rent.',
 
-        inst_c2_title: '2. Limits of regulation and time horizon',
-        inst_c2_sub: 'Trade-offs between equity and efficiency, market failure vs government failure, and short-run vs long-run adjustment',
-        inst_c2_badge: 'Practical limits',
+        inst_c2_title: '2. When intervention helps and when it creates costs',
+        inst_c2_sub: 'Market failures, redistribution vs efficiency, limits of regulation, time horizon, and empirical context',
+        inst_c2_badge: 'Policy trade-offs',
         inst_eq_h: 'Equity vs efficiency trade-off',
-        inst_eq_p: 'Many interventions aim to protect low-income households or support domestic workers. Even when redistribution reaches its target group, distorting market prices shrinks total surplus ($CS + PS$) – Arthur Okun\'s "leaky bucket" effect.',
+        inst_eq_p: 'Standard $DWL$ counts every currency unit of surplus equally across all participants. A society may deliberately accept a smaller sum of $CS + PS$ to support lower-income households; economics measures the efficiency cost (Arthur Okun\'s "leaky bucket") and compares price controls with direct income transfers.',
         inst_mf_h: 'Market failure as a rationale for intervention',
-        inst_mf_p: 'Competitive equilibrium is efficient only when key assumptions hold. Well-targeted regulation can raise welfare in the presence of externalities, market power (monopolies), information asymmetry, or underprovided public goods.',
+        inst_mf_p: 'Competitive equilibrium is efficient only when standard assumptions hold. Well-targeted regulation can raise social welfare under externalities, monopoly or employer monopsony power, information asymmetry, or underprovided public goods.',
         inst_gf_h: 'Government failure and unintended side effects',
         inst_gf_p: 'Regulators face imperfect information, administrative costs, and political lobbying. Poorly calibrated controls trigger black markets, declining product quality under price freezes, and rent-seeking behavior to capture licenses or subsidies.',
         inst_sr_h: 'Short run vs long run adjustment',
-        inst_sr_p: 'Supply and demand are relatively inelastic in the short run, so a price ceiling initially causes a modest shortage. Over years, landlords stop building or convert apartments while more tenants seek cheap flats – elasticities rise and the shortage widens sharply.',
+        inst_sr_p: 'In the short run, supply and demand are relatively inelastic because firms have fixed capacity and buyers adjust habits slowly, so a binding price control initially causes a modest imbalance. Over time, firms adjust investment and resource allocation while consumers change their decisions – elasticities rise, and under a uniform price limit the shortage or surplus widens.',
+        inst_emp_h: 'From the baseline model to empirical evidence',
+        inst_emp_mw: '<strong>Minimum wage:</strong> empirical studies often find small or near-zero employment drops after moderate wage hikes. One reason is local employer market power (monopsony), where a well-calibrated wage floor can raise both pay and hiring; macroeconomic demand effects also operate outside a single-market model.',
+        inst_emp_rc: '<strong>Rent regulation:</strong> real-world housing rules rarely freeze all rents permanently. Second-generation regulations often exempt new construction or index rents to inflation, so actual effects on housing supply, maintenance, and tenant mobility depend on specific statutory design.',
 
         mini_title: 'Quick intuition check – policy cases',
         mini_sub: 'Choose the best economic diagnosis for each policy scenario and get immediate feedback',
@@ -1727,11 +1774,11 @@
         pc_presets_title: 'Policy presets',
         pc_presets_sub: 'Load classic textbook price-control scenarios',
         pc_p1_h: 'Rent control – short run',
-        pc_p1_sub: 'Steep supply, binding $P_{\\max}$, moderate shortage',
+        pc_p1_sub: 'Steep supply, uniform binding $P_{\\max}$, moderate shortage',
         pc_p2_h: 'Rent control – long run',
-        pc_p2_sub: 'Elastic supply and demand, much wider shortage',
-        pc_p3_h: 'Minimum wage above equilibrium',
-        pc_p3_sub: 'Binding $P_{\\min}$, excess supply of labor',
+        pc_p2_sub: 'Elastic supply and demand under uniform $P_{\\max}$, wider shortage',
+        pc_p3_h: 'Minimum wage (competitive model)',
+        pc_p3_sub: 'Binding $P_{\\min}$, excess supply of labor without monopsony',
         pc_p4_h: 'Non-binding price ceiling',
         pc_p4_sub: '$P_{\\max} > P^*$, market remains at $E^*$',
         pc_chart_badge: 'LABORATORY • PRICE CONTROLS',
@@ -1857,7 +1904,7 @@
         d_csps_h: 'Consumer and producer surplus',
         d_csps_p: 'Net gains from trade: $CS$ lies below demand and above price; $PS$ lies above supply and below receipts.',
         d_dwlt_h: 'Deadweight loss and revenue',
-        d_dwlt_p: 'Lost social surplus ($DWL$) and government tax revenue $T = t \\cdot Q_1$ (or subsidy spending $G = s \\cdot Q_1$).',
+        d_dwlt_p: 'Lost aggregate market surplus ($DWL$, measured without externalities or distributional weights) and government tax revenue $T = t \\cdot Q_1$ (or subsidy spending $G = s \\cdot Q_1$).',
 
         quiz_header: 'Knowledge quiz',
         quiz_sub: '16 single-choice questions on price controls, tax burden, deadweight loss ($DWL$), and trade policy.',
@@ -1888,9 +1935,20 @@
 
         intro_hero_tag: 'Mikroekonomia i polityka gospodarcza',
         intro_hero_title: 'Wpływ państwa na rynek konkurencyjny',
-        intro_hero_desc: 'Państwo wyznacza ceny maksymalne i minimalne, nakłada podatki pośrednie oraz wypłaca subsydia jednostkowe. Każda interwencja zmienia ceny i wolumen wymiany, przesuwa nadwyżkę między stronami rynku oraz często tworzy zbędną stratę społeczną.',
+        intro_hero_desc: 'Państwo stosuje ceny urzędowe, podatki pośrednie i subsydia jednostkowe, aby zbierać dochody budżetowe, chronić wybrane grupy lub korygować zawodności rynku. W bazowym modelu rynku konkurencyjnego możesz prześledzić, jak wiążąca interwencja zmienia ceny i wolumen wymiany, przesuwa nadwyżkę między stronami rynku oraz wpływa na efektywność alokacyjną.',
         intro_hero_btn_welfare: 'Poznaj dobrobyt i obciążenie',
         intro_hero_btn_lab: 'Otwórz laboratorium',
+
+        intro_assump_title: 'Założenia i granice modelu bazowego',
+        intro_assump_sub: 'Moduł analizuje uproszczony rynek konkurencyjny jako punkt wyjścia – przed wprowadzeniem siły rynkowej i sprzężeń makroekonomicznych',
+        intro_assump_c1_h: 'Rynek konkurencyjny',
+        intro_assump_c1_p: 'Wielu drobnych uczestników jest cenobiorcami. Lokalne monopole, oligopole oraz monopson pracodawców działają inaczej i są tematem późniejszych modułów.',
+        intro_assump_c2_h: 'Równowaga cząstkowa',
+        intro_assump_c2_p: 'Analizujemy jeden wyizolowany rynek (ceteris paribus), pomijając efekty makroekonomiczne, takie jak wpływ płac na popyt zagregowany.',
+        intro_assump_c3_h: 'Brak efektów zewnętrznych',
+        intro_assump_c3_p: 'Na podstawowych wykresach krzywe popytu i podaży oddają pełne korzyści i koszty społeczne. Odstępstwo omawia podatek pigouviański w trzeciej zakładce.',
+        intro_assump_c4_h: 'Punkt odniesienia',
+        intro_assump_c4_p: 'Jak równia pochyła bez tarcia w fizyce, ten prosty model wyjaśnia mechanizm bodźców i kosztów alternatywnych, ale nie jest gotową receptą dla rządu.',
 
         intro_pc_title: 'Ceny urzędowe – cena maksymalna i cena minimalna',
         intro_pc_sub: 'Bezpośrednie limity prawne są wiążące tylko wtedy, gdy blokują cenę równowagi wolnorynkowej $P^*$',
@@ -1922,7 +1980,7 @@
         intro_surp_h: 'Nadwyżka podaży i koszty jej zagospodarowania',
         intro_surp_badge: '$Q_S > Q_D$',
         intro_surp_p1: 'Gdy wiążąca cena minimalna $P_{\\min}$ utrzymuje cenę powyżej $P^*$, producenci oferują więcej sztuk, niż kupujący chcą nabyć po tej cenie. Na rynku narastają niesprzedane zapasy lub niewykorzystane zasoby.',
-        intro_surp_li1: '<strong>Rynek pracy:</strong> płaca minimalna powyżej równowagi może tworzyć bezrobocie strukturalne wśród osób o niższych kwalifikacjach.',
+        intro_surp_li1: '<strong>Rynek pracy (model konkurencyjny):</strong> na konkurencyjnym rynku bez siły rynkowej pracodawców płaca minimalna powyżej równowagi może tworzyć nadwyżkę podaży pracy w grupie o niższych kwalifikacjach.',
         intro_surp_li2: '<strong>Rynek rolny:</strong> agencje interwencyjne skupują niesprzedane zboże lub mleko, co generuje koszty magazynowania dla podatników.',
         intro_surp_li3: '<strong>Nieefektywni dostawcy:</strong> firmy o wysokim koszcie utrzymują produkcję, a tańsi dostawcy nie mogą sprzedać całej oferty.',
 
@@ -1945,7 +2003,7 @@
         intro_cta_lab: 'Przejdź do Laboratorium →',
 
         welf_header_title: 'Dobrobyt, elastyczność i obciążenie podatkiem',
-        welf_header_sub: 'Przygotowanie analityczne i wykresowe do Laboratorium: nadwyżki $CS$ i $PS$, zbędna strata społeczna $DWL$ oraz podział obciążenia podatkiem.',
+        welf_header_sub: 'Przygotowanie analityczne i wykresowe do Laboratorium: nadwyżki $CS$ i $PS$, zbędna strata społeczna $DWL$ oraz podział obciążenia podatkiem na rynku konkurencyjnym bez efektów zewnętrznych.',
         welf_btn_int: 'Ujęcie intuicyjne',
         welf_btn_form: 'Ujęcie formalne',
         w_badge_int: 'Ujęcie intuicyjne',
@@ -2028,17 +2086,20 @@
         aria_inst_tariff_svg: 'Cło importowe w małej gospodarce otwartej z wpływami celnymi i dwoma trójkątami zbędnej straty społecznej',
         inst_tar_svg_note: 'Przy kontyngencie importowym o tej samej wielkości $M_1$ niebieski prostokąt przechodzi z budżetu państwa do posiadaczy licencji jako renta kwotowa.',
 
-        inst_c2_title: '2. Granice skuteczności regulacji i horyzont czasowy',
-        inst_c2_sub: 'Redystrybucja a efektywność, zawodność rynku kontra zawodność państwa oraz reakcja w krótkim i długim okresie',
-        inst_c2_badge: 'Granice regulacji',
+        inst_c2_title: '2. Kiedy interwencja pomaga, a kiedy tworzy koszty',
+        inst_c2_sub: 'Zawodność rynku, redystrybucja a efektywność, granice regulacji, horyzont czasowy oraz wyniki badań empirycznych',
+        inst_c2_badge: 'Bilans regulacji',
         inst_eq_h: 'Redystrybucja a efektywność',
-        inst_eq_p: 'Wiele regulacji ma chronić gospodarstwa o niższych dochodach lub wybrane branże. Nawet gdy transfer trafia do grupy docelowej, zniekształcenie cen zmniejsza całkowity tort dobrobytu ($CS + PS$) – efekt „dziurawego wiadra” Arthura Okuna.',
+        inst_eq_p: 'Klasyczny rachunek $DWL$ przypisuje każdej złotówce nadwyżki taką samą wagę u wszystkich uczestników rynku. Społeczeństwo może świadomie zaakceptować mniejszą sumę $CS + PS$, aby wesprzeć uboższe gospodarstwa; ekonomia pozwala oszacować koszt takiego wyboru (efekt „dziurawego wiadra” Arthura Okuna) i porównać regulację cen z bezpośrednim transferem dochodowym.',
         inst_mf_h: 'Zawodność rynku jako przesłanka interwencji',
-        inst_mf_p: 'Równowaga rynkowa jest efektywna tylko przy spełnieniu warunków konkurencji doskonałej. Dobrze dobrana interwencja może poprawić alokację przy efektach zewnętrznych, sile rynkowej monopolu, asymetrii informacji lub dobrach publicznych.',
+        inst_mf_p: 'Równowaga rynkowa jest efektywna tylko przy spełnieniu założeń konkurencji doskonałej. Dobrze dobrana interwencja może podnieść dobrobyt przy efektach zewnętrznych, sile rynkowej monopolu lub monopsonu pracodawców, asymetrii informacji albo dobrach publicznych.',
         inst_gf_h: 'Zawodność państwa i skutki uboczne',
         inst_gf_p: 'Regulator dysponuje niepełną informacją, ponosi koszty administracyjne i podlega presji grup interesu. Źle dobrane limity wywołują czarny rynek, spadek jakości towarów przy zamrożeniu cen oraz pogoń za rentą przy ubieganiu się o licencje lub dopłaty.',
         inst_sr_h: 'Krótki a długi okres w reakcji na regulacje',
-        inst_sr_p: 'W krótkim okresie popyt i podaż są stosunkowo sztywne, więc cena maksymalna wywołuje umiarkowany niedobór. W długim horyzoncie inwestorzy ograniczają budowę mieszkań na wynajem, a coraz więcej osób szuka tańszego lokum – elastyczności rosną i niedobór gwałtownie się pogłębia.',
+        inst_sr_p: 'W krótkim okresie popyt i podaż są stosunkowo sztywne, ponieważ firmy mają stałe moce wytwórcze, a kupujący wolno zmieniają nawyki – wiążąca cena regulowana wywołuje więc początkowo umiarkowaną nierównowagę. W długim okresie przedsiębiorstwa dostosowują inwestycje i zasoby, a odbiorcy zmieniają swoje wybory, przez co elastyczności rosną i przy jednolitym limicie cenowym niedobór lub nadwyżka wyraźnie się pogłębia.',
+        inst_emp_h: 'Od modelu bazowego do badań empirycznych',
+        inst_emp_mw: '<strong>Płaca minimalna:</strong> liczne badania empiryczne pokazują niewielki lub zerowy spadek zatrudnienia po umiarkowanych podwyżkach. Jednym z wyjaśnień jest lokalna siła rynkowa pracodawców (monopson), w którym odpowiednio dobrana płaca minimalna może zwiększać jednocześnie zarobki i zatrudnienie; poza modelem jednego rynku działają też efekty popytowe w skali makro.',
+        inst_emp_rc: '<strong>Regulacja czynszów:</strong> współczesne przepisy rzadko zamrażają wszystkie czynsze na stałe. Regulacje drugiej generacji często wyłączają nowe budownictwo albo stosują indeksację inflacyjną, przez co faktyczny wpływ na podaż mieszkań, remonty i mobilność najemców zależy od szczegółów konstrukcji ustawy.',
 
         mini_title: 'Mini-test intuicji – kazusy decyzyjne',
         mini_sub: 'Wybierz właściwą diagnozę ekonomiczną dla każdego scenariusza i sprawdź natychmiastowe uzasadnienie',
@@ -2069,11 +2130,11 @@
         pc_presets_title: 'Gotowe scenariusze',
         pc_presets_sub: 'Wczytaj klasyczne przykłady regulacji cenowych',
         pc_p1_h: 'Kontrola czynszów – krótki okres',
-        pc_p1_sub: 'Sztywna podaż, wiążące $P_{\\max}$, umiarkowany niedobór',
+        pc_p1_sub: 'Sztywna podaż, jednolite wiążące $P_{\\max}$, umiarkowany niedobór',
         pc_p2_h: 'Kontrola czynszów – długi okres',
-        pc_p2_sub: 'Elastyczna podaż i popyt, znacznie głębszy niedobór',
-        pc_p3_h: 'Płaca minimalna powyżej równowagi',
-        pc_p3_sub: 'Wiążące $P_{\\min}$, nadwyżka podaży pracy',
+        pc_p2_sub: 'Elastyczna podaż i popyt przy jednolitym $P_{\\max}$, głębszy niedobór',
+        pc_p3_h: 'Płaca minimalna (model konkurencyjny)',
+        pc_p3_sub: 'Wiążące $P_{\\min}$, nadwyżka podaży pracy bez monopsonu',
         pc_p4_h: 'Niewiążąca cena maksymalna',
         pc_p4_sub: '$P_{\\max} > P^*$, rynek pozostaje w $E^*$',
         pc_chart_badge: 'LABORATORIUM • CENY URZĘDOWE',
@@ -2199,7 +2260,7 @@
         d_csps_h: 'Nadwyżka konsumenta i producenta',
         d_csps_p: 'Korzyści netto z wymiany: $CS$ leży pod krzywą popytu i nad ceną; $PS$ nad krzywą podaży i pod kwotą sprzedawcy.',
         d_dwlt_h: 'Zbędna strata społeczna i wpływy',
-        d_dwlt_p: 'Utracony dobrobyt ($DWL$) oraz dochody budżetu z podatku $T = t \\cdot Q_1$ (lub wydatek dotacji $G = s \\cdot Q_1$).',
+        d_dwlt_p: 'Utracona łączna nadwyżka rynkowa ($DWL$, liczona bez efektów zewnętrznych i bez wag redystrybucyjnych) oraz dochody budżetu z podatku $T = t \\cdot Q_1$ (lub wydatek dotacji $G = s \\cdot Q_1$).',
 
         quiz_header: 'Quiz wiedzy',
         quiz_sub: '16 pytań jednokrotnego wyboru z cen regulowanych, obciążenia podatkiem, straty $DWL$ i polityki handlowej.',
@@ -3686,8 +3747,8 @@
         badge_pl: 'Przypadek 2 • Cena minimalna',
         heading_en: 'Minimum hourly wage in local hospitality',
         heading_pl: 'Płaca minimalna w branży gastronomicznej',
-        story_en: 'Labor regulators set a legal hourly wage floor of $P_{\\min} = 56$ in restaurants and cafes. Check whether the floor binds and compute excess labor supply and $DWL$.',
-        story_pl: 'Regulator wprowadza minimalną stawkę godzinową $P_{\\min} = 56$ w lokalnej gastronomii. Sprawdź, czy cena minimalna jest wiążąca, oraz oblicz nadwyżkę podaży pracy i $DWL$.',
+        story_en: 'Assuming a competitive local labor market, regulators set a legal hourly wage floor of $P_{\\min} = 56$ in restaurants and cafes. Check whether the floor binds and compute excess labor supply and $DWL$.',
+        story_pl: 'Przy założeniu konkurencyjnego lokalnego rynku pracy regulator wprowadza minimalną stawkę godzinową $P_{\\min} = 56$ w lokalnej gastronomii. Sprawdź, czy cena minimalna jest wiążąca, oraz oblicz nadwyżkę podaży pracy i $DWL$.',
         hint_en: 'Solve $70 - 0.5Q = 10 + Q$ to get $Q^* = 40$ and $P^* = 50$. Since $P_{\\min} = 56 > P^*$, traded hours drop to $Q_D(56) = 28$ while supply rises to $Q_S(56) = 46$.',
         hint_pl: 'Rozwiąż $70 - 0.5Q = 10 + Q$, aby otrzymać $Q^* = 40$ i $P^* = 50$. Skoro $P_{\\min} = 56 > P^*$, zatrudnienie spada do $Q_D(56) = 28$, a podaż pracy rośnie do $Q_S(56) = 46$.'
       },
@@ -4185,8 +4246,8 @@
       {
         topic_en: 'Short run vs long run',
         topic_pl: 'Krótki a długi okres',
-        q_en: 'Why does a binding rent ceiling create a much larger housing shortage in the long run than in the first year?',
-        q_pl: 'Dlaczego wiążąca cena maksymalna na czynsze wywołuje znacznie większy niedobór mieszkań w długim okresie niż w pierwszym roku?',
+        q_en: 'Why does a uniform, binding rent ceiling across the entire rental market (with no exemptions for new construction) create a much larger housing shortage in the long run than in the first year?',
+        q_pl: 'Dlaczego jednolita, wiążąca cena maksymalna obejmująca cały rynek najmu (bez wyłączenia nowego budownictwa) wywołuje znacznie większy niedobór mieszkań w długim okresie niż w pierwszym roku?',
         options_en: [
           'Because landlords immediately demolish existing buildings in year one and rebuild them later.',
           'Because both housing supply and demand become more elastic over time, widening the gap $Q_D - Q_S$.',
@@ -4200,8 +4261,8 @@
           'Ponieważ w długim okresie podaż mieszkań jest idealnie pionowa, więc kolejki całkowicie znikają.'
         ],
         answer: 1,
-        exp_en: 'In the short run, the housing stock is mostly fixed. Over years, builders construct fewer rental units, owners convert flats, and more tenants seek cheap housing – expanding the shortage $Q_D - Q_S$.',
-        exp_pl: 'W krótkim okresie zasób mieszkań jest niemal stały. Z czasem deweloperzy budują mniej lokali na wynajem, a więcej najemców szuka tanich mieszkań – wyższe elastyczności pogłębiają niedobór $Q_D - Q_S$.'
+        exp_en: 'In the short run, the housing stock is mostly fixed. Under a uniform market-wide ceiling with no exemptions for new construction, builders construct fewer rental units over time, owners convert flats, and more tenants seek cheap housing – expanding the shortage $Q_D - Q_S$.',
+        exp_pl: 'W krótkim okresie zasób mieszkań jest niemal stały. Przy jednolitej cenie maksymalnej na całym rynku (bez wyłączenia nowego budownictwa) deweloperzy budują z czasem mniej lokali na wynajem, a więcej najemców szuka tanich mieszkań – wyższe elastyczności pogłębiają niedobór $Q_D - Q_S$.'
       }
     ];
 
